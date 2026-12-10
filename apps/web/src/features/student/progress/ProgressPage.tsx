@@ -52,11 +52,12 @@ export default function ProgressPage() {
   return (
     <>
       <PageHeader
+        wide
         breadcrumbs={[{ label: 'Home', to: '/s' }, { label: 'Progress' }]}
         title="Progress"
         description="How your scores are changing, topic by topic."
       />
-      <div className="max-w-5xl space-y-6">
+      <div className="space-y-6">
         <section aria-labelledby="topics-heading">
           <h2 id="topics-heading" className="mb-2 text-base font-semibold text-text">
             Topics

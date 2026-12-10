@@ -1,7 +1,7 @@
 import type { ColumnDef } from '@tanstack/react-table'
 import { Briefcase, Plus } from 'lucide-react'
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { DataTable } from '@/components/DataTable'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
@@ -62,12 +62,14 @@ const COLUMNS: ColumnDef<TpDriveRow, unknown>[] = [
 ]
 
 export default function TpDrivesPage() {
+  const navigate = useNavigate()
   const drives = useTpDrives()
   const [status, setStatus] = useState(ALL)
   const filtered = drives.data.filter((d) => status === ALL || d.status === status)
   return (
     <>
       <PageHeader
+        wide
         breadcrumbs={[{ label: 'Home', to: '/tp' }, { label: 'Drives' }]}
         title="Drives"
         description="Campus recruitment drives, who is eligible and who is shortlisted."
@@ -79,13 +81,16 @@ export default function TpDrivesPage() {
           </Button>
         }
       />
-      <div className="max-w-6xl">
+      <div>
         <DataTable
           columns={COLUMNS}
           data={filtered}
           loading={drives.isLoading}
           error={drives.isError}
           onRetry={drives.refetch}
+          onRowClick={(d) => navigate(`/tp/drives/${d.id}/eligibility`)}
+          filtersActive={status !== ALL}
+          onClearFilters={() => setStatus(ALL)}
           searchLabel="Search drives"
           searchPlaceholder="Company or role"
           filters={

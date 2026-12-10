@@ -100,7 +100,11 @@ jobs:
           } > .env
 
       - name: Start the stack
-        run: docker compose up -d --build
+        # The test API (profile e2e) is started by the Playwright global setup, after it creates its
+        # own database; it is built here so the first run does not pay for it.
+        run: |
+          docker compose up -d --build
+          docker compose --profile e2e build api-e2e
 
       # Postgres has a health check; the API and the analyzer are polled until they answer.
       - name: Wait for the stack to be healthy
@@ -150,8 +154,8 @@ jobs:
 
       - name: Show the container logs
         if: failure()
-        run: docker compose logs --tail=300
+        run: docker compose --profile e2e logs --tail=300
 
       - name: Stop the stack
         if: always()
-        run: docker compose down -v
+        run: docker compose --profile e2e down -v

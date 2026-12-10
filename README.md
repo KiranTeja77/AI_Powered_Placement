@@ -130,7 +130,8 @@ drives or other records are created. A step-by-step review script is in
 cd apps/web && pnpm lint && pnpm typecheck && pnpm test && pnpm build
 cd apps/api && ./mvnw verify                       # starts PostgreSQL with Testcontainers
 cd apps/ai-service && uv run ruff check . && uv run mypy app && uv run pytest
-cd apps/web && pnpm e2e                            # needs the stack running (docker compose up -d)
+cd apps/web && pnpm e2e                            # needs postgres up; the tests use their own API (8081) and database
+docker compose --profile e2e up -d api-e2e         # started for you by the e2e setup in CI
 ```
 
 - `pnpm e2e` runs the whole Playwright suite: sign-in and sessions, the resume analyzer, every role's

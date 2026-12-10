@@ -9,11 +9,12 @@ import {
   type SortingState,
 } from '@tanstack/react-table'
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
-import { DataTablePagination } from '@/components/DataTablePagination'
+import { useState, type MouseEvent, type ReactNode } from 'react'
+import { TableFooter } from '@/components/table/TableFooter'
 import { ErrorState } from '@/components/ErrorState'
 import { FilterBar } from '@/components/FilterBar'
 import { Skeleton } from '@/components/ui/skeleton'
+import { cn } from '@/lib/utils'
 import {
   Table,
   TableBody,
@@ -28,6 +29,8 @@ declare module '@tanstack/react-table' {
   interface ColumnMeta<TData, TValue> {
     /** Right-aligned with tabular figures. */
     numeric?: boolean
+    /** The cell has a second line (an email under a name), so rows are 52 px tall. */
+    twoLine?: boolean
   }
 }
 
@@ -44,6 +47,14 @@ interface DataTableProps<T> {
   /** Extra filter controls shown beside the search box. */
   filters?: ReactNode
   pageSize?: number
+  /**
+   * Opens a row's detail view. When set, the whole row is clickable; a link in the row stays for
+   * keyboard users, and clicks on links, buttons and menus inside the row are left alone.
+   */
+  onRowClick?: (row: T) => void
+  /** Shown beside the search box when the page's own filters are active. */
+  filtersActive?: boolean
+  onClearFilters?: () => void
 }
 
 export function DataTable<T>({
@@ -56,7 +67,10 @@ export function DataTable<T>({
   searchLabel,
   searchPlaceholder,
   filters,
-  pageSize = 10,
+  pageSize = 20,
+  onRowClick,
+  filtersActive,
+  onClearFilters,
 }: DataTableProps<T>) {
   const [sorting, setSorting] = useState<SortingState>([])
   const [globalFilter, setGlobalFilter] = useState('')
@@ -76,6 +90,16 @@ export function DataTable<T>({
   })
 
   const rows = table.getRowModel().rows
+  const tall = columns.some((c) => c.meta?.twoLine)
+  const clearAll = () => {
+    setGlobalFilter('')
+    onClearFilters?.()
+  }
+  const openRow = (event: MouseEvent, row: T) => {
+    if (!onRowClick || (event.target as HTMLElement).closest('a, button, input, [role="menuitem"]'))
+      return
+    onRowClick(row)
+  }
   const headerGroups = table.getHeaderGroups()
   const showToolbar = data.length > 0 || Boolean(filters) || Boolean(searchLabel)
 
@@ -106,7 +130,7 @@ export function DataTable<T>({
                     ) : sorted === 'desc' ? (
                       <ArrowDown className="size-3.5" />
                     ) : (
-                      <ArrowUpDown className="size-3.5" />
+                      <ArrowUpDown className="size-3.5 text-text-muted/50" />
                     )}
                   </button>
                 ) : (
@@ -152,7 +176,13 @@ export function DataTable<T>({
             {tableHead}
             <TableBody>
               {rows.map((row) => (
-                <TableRow key={row.id} data-state={row.getIsSelected() ? 'selected' : undefined}>
+                <TableRow
+                  key={row.id}
+                  data-tall={tall}
+                  data-state={row.getIsSelected() ? 'selected' : undefined}
+                  className={onRowClick ? 'cursor-pointer' : undefined}
+                  onClick={onRowClick ? (e) => openRow(e, row.original) : undefined}
+                >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id} data-numeric={cell.column.columnDef.meta?.numeric}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -163,29 +193,35 @@ export function DataTable<T>({
             </TableBody>
           </Table>
         </div>
-        {/* Below 768px: stacked rows */}
+        {/* Below 768px: stacked rows, the first cell as the title */}
         <ul className="divide-y divide-border md:hidden">
-          {rows.map((row) => (
-            <li key={row.id} className="space-y-1 px-3 py-3">
-              {row.getVisibleCells().map((cell) => {
-                const header = cell.column.columnDef.header
-                return (
-                  <div key={cell.id} className="flex justify-between gap-3 text-base">
-                    {typeof header === 'string' && (
-                      <span className="text-text-muted">{header}</span>
-                    )}
-                    <span className="text-right">
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </span>
-                  </div>
-                )
-              })}
-            </li>
-          ))}
+          {rows.map((row) => {
+            return (
+              <li
+                key={row.id}
+                className={cn('space-y-1.5 px-4 py-3', onRowClick && 'cursor-pointer')}
+                onClick={onRowClick ? (e) => openRow(e, row.original) : undefined}
+              >
+                {row.getVisibleCells().map((cell, index) => {
+                  const header = cell.column.columnDef.header
+                  const content = flexRender(cell.column.columnDef.cell, cell.getContext())
+                  if (index === 0) return <div key={cell.id}>{content}</div>
+                  return (
+                    <div key={cell.id} className="flex justify-between gap-3 text-base">
+                      {typeof header === 'string' && (
+                        <span className="text-text-muted">{header}</span>
+                      )}
+                      <span className="text-right">{content}</span>
+                    </div>
+                  )
+                })}
+              </li>
+            )
+          })}
         </ul>
-        <DataTablePagination
+        <TableFooter
           page={table.getState().pagination.pageIndex}
-          pageCount={table.getPageCount()}
+          pageSize={table.getState().pagination.pageSize}
           total={table.getFilteredRowModel().rows.length}
           onPrevious={() => table.previousPage()}
           onNext={() => table.nextPage()}
@@ -195,7 +231,7 @@ export function DataTable<T>({
   }
 
   return (
-    <div className="rounded-md border border-border bg-surface">
+    <div className="overflow-clip rounded-md border border-border bg-surface">
       {showToolbar && !loading && !error && (
         <FilterBar
           search={globalFilter}
@@ -203,6 +239,8 @@ export function DataTable<T>({
           searchLabel={searchLabel}
           searchPlaceholder={searchPlaceholder}
           disabled={data.length === 0}
+          hasActiveFilters={globalFilter !== '' || Boolean(filtersActive)}
+          onClear={clearAll}
         >
           {filters}
         </FilterBar>

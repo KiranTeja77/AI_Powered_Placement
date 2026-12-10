@@ -24,3 +24,30 @@ export function formatMinutes(minutes: number): string {
 
 export const percent = (part: number, whole: number): number =>
   whole === 0 ? 0 : Math.round((part / whole) * 100)
+
+const MINUTE = 60_000
+const HOUR = 60 * MINUTE
+const DAY = 24 * HOUR
+
+/**
+ * "just now", "12 minutes ago", "2 hours ago", "Yesterday", "3 days ago". Older than about a
+ * month falls back to the date, because "47 days ago" is harder to read than a date.
+ */
+export function formatRelative(iso: string, now: number = Date.now()): string {
+  const then = new Date(iso).getTime()
+  const diff = now - then
+  if (diff < 0) return formatDate(iso)
+  if (diff < MINUTE) return 'Just now'
+  if (diff < HOUR) {
+    const n = Math.floor(diff / MINUTE)
+    return `${n} ${n === 1 ? 'minute' : 'minutes'} ago`
+  }
+  const startOfToday = new Date(now).setHours(0, 0, 0, 0)
+  if (then >= startOfToday) {
+    const n = Math.floor(diff / HOUR)
+    return `${n} ${n === 1 ? 'hour' : 'hours'} ago`
+  }
+  if (then >= startOfToday - DAY) return 'Yesterday'
+  if (diff < 30 * DAY) return `${Math.floor((startOfToday - then) / DAY) + 1} days ago`
+  return formatDate(iso)
+}

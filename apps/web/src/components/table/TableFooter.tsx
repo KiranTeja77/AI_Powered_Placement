@@ -1,34 +1,32 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
-interface DataTablePaginationProps {
+interface TableFooterProps {
+  /** Zero-based. */
   page: number
-  pageCount: number
+  pageSize: number
   total: number
   onPrevious: () => void
   onNext: () => void
 }
 
-export function DataTablePagination({
-  page,
-  pageCount,
-  total,
-  onPrevious,
-  onNext,
-}: DataTablePaginationProps) {
+/** "Showing 1-20 of 134" on the left, page controls on the right, inside the table card. */
+export function TableFooter({ page, pageSize, total, onPrevious, onNext }: TableFooterProps) {
+  const from = total === 0 ? 0 : page * pageSize + 1
+  const to = Math.min(total, (page + 1) * pageSize)
+  const pageCount = Math.max(1, Math.ceil(total / pageSize))
   return (
-    <div className="flex items-center justify-between gap-2 border-t border-border px-3 py-2">
-      <p className="text-sm text-text-muted">
-        {total} {total === 1 ? 'result' : 'results'}
+    <div className="flex items-center justify-between gap-2 border-t border-border px-4 py-2.5">
+      <p className="text-sm text-text-muted tabular-nums">
+        Showing {from}–{to} of {total}
       </p>
       <div className="flex items-center gap-2">
-        <span className="text-sm text-text-muted">
-          Page {page + 1} of {Math.max(pageCount, 1)}
+        <span className="text-sm text-text-muted tabular-nums">
+          Page {page + 1} of {pageCount}
         </span>
         <Button
           variant="secondary"
           size="icon"
-          className="size-8"
           aria-label="Previous page"
           disabled={page <= 0}
           onClick={onPrevious}
@@ -38,7 +36,6 @@ export function DataTablePagination({
         <Button
           variant="secondary"
           size="icon"
-          className="size-8"
           aria-label="Next page"
           disabled={page >= pageCount - 1}
           onClick={onNext}

@@ -1,7 +1,7 @@
 import type { ColumnDef } from '@tanstack/react-table'
 import { ListChecks, Plus } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { DataTable } from '@/components/DataTable'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
@@ -62,6 +62,7 @@ const withAll = (word: string, list: readonly { value: string; label: string }[]
 ]
 
 export default function QuestionsPage() {
+  const navigate = useNavigate()
   const bank = useQuestionBank()
   const [topic, setTopic] = useState(ALL)
   const [difficulty, setDifficulty] = useState(ALL)
@@ -83,6 +84,7 @@ export default function QuestionsPage() {
   return (
     <>
       <PageHeader
+        wide
         breadcrumbs={[{ label: 'Home', to: '/f' }, { label: 'Question bank' }]}
         title="Question bank"
         description="Questions you can add to assessments, and their review status."
@@ -94,13 +96,21 @@ export default function QuestionsPage() {
           </Button>
         }
       />
-      <div className="max-w-6xl">
+      <div>
         <DataTable
           columns={QUESTION_COLUMNS}
           data={filtered}
           loading={bank.isLoading}
           error={bank.isError}
           onRetry={bank.refetch}
+          onRowClick={(q) => navigate(`/f/questions/${q.id}`)}
+          filtersActive={topic !== ALL || difficulty !== ALL || type !== ALL || status !== ALL}
+          onClearFilters={() => {
+            setTopic(ALL)
+            setDifficulty(ALL)
+            setType(ALL)
+            setStatus(ALL)
+          }}
           searchLabel="Search questions"
           filters={
             <>

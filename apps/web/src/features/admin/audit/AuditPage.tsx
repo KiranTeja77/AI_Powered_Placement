@@ -39,11 +39,12 @@ export default function AuditPage() {
   return (
     <>
       <PageHeader
+        wide
         breadcrumbs={[{ label: 'Home', to: '/admin' }, { label: 'Audit log' }]}
         title="Audit log"
         description="Who did what, when and from where."
       />
-      <div className="mb-3 flex max-w-5xl flex-wrap items-end gap-3">
+      <div className="mb-3 flex flex-wrap items-end gap-3">
         <SelectField
           label="Action"
           value={action}
@@ -62,7 +63,7 @@ export default function AuditPage() {
         />
         <TextField label="To" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
       </div>
-      <div className="max-w-5xl">
+      <div>
         <DataTable
           columns={COLUMNS}
           data={shown}

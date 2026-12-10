@@ -28,6 +28,7 @@ export default function PlacementsPage() {
   return (
     <>
       <PageHeader
+        wide
         breadcrumbs={[{ label: 'Home', to: '/tp' }, { label: 'Placements' }]}
         title="Placements"
         description="How many students reached each stage, drive by drive."
@@ -35,7 +36,7 @@ export default function PlacementsPage() {
       <p className="mb-3 text-sm text-text-muted">
         Stages in order: applied, shortlisted, interviewed, offered.
       </p>
-      <div className="max-w-5xl">
+      <div>
         <DataTable
           columns={COLUMNS}
           data={placements.data}

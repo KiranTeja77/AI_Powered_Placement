@@ -1,9 +1,12 @@
-import { Users } from 'lucide-react'
-import { DataTablePagination } from '@/components/DataTablePagination'
+import { RotateCw, UserCheck, UserX, Users } from 'lucide-react'
 import { EmptyState } from '@/components/EmptyState'
 import { ErrorState } from '@/components/ErrorState'
 import { StatusBadge } from '@/components/StatusBadge'
-import { Button } from '@/components/ui/button'
+import { DepartmentLabel } from '@/components/table/DepartmentLabel'
+import { PersonCell } from '@/components/table/PersonCell'
+import { RelativeTime } from '@/components/table/RelativeTime'
+import { RowActions, type RowAction } from '@/components/table/RowActions'
+import { TableFooter } from '@/components/table/TableFooter'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
   Table,
@@ -14,11 +17,11 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import type { AdminUser, AdminUserPage } from '@/lib/api/admin-types'
-import { formatDateTime } from '@/lib/format'
 import { ROLE_LABEL } from './schemas'
 
 interface UsersTableProps {
   data: AdminUserPage | undefined
+  pageSize: number
   loading: boolean
   error: boolean
   onRetry: () => void
@@ -38,69 +41,43 @@ function StatusCell({ user }: { user: AdminUser }) {
   return <StatusBadge tone="success" label="Active" />
 }
 
-function Actions({
-  user,
-  selfId,
-  onToggle,
-  onResend,
-  resendingId,
-}: {
-  user: AdminUser
-  selfId: string
-  onToggle: (user: AdminUser) => void
-  onResend: (user: AdminUser) => void
-  resendingId: string | null
-}) {
-  return (
-    <span className="inline-flex flex-wrap justify-end gap-2">
-      {user.invitePending && user.status === 'ACTIVE' && (
-        <Button
-          variant="secondary"
-          size="sm"
-          disabled={resendingId === user.id}
-          onClick={() => onResend(user)}
-        >
-          {resendingId === user.id ? 'Sending' : 'Resend invite'}
-          <span className="sr-only"> to {user.fullName}</span>
-        </Button>
-      )}
-      <ToggleButton user={user} selfId={selfId} onToggle={onToggle} />
-    </span>
-  )
-}
-
-function ToggleButton({
-  user,
-  selfId,
-  onToggle,
-}: {
-  user: AdminUser
-  selfId: string
-  onToggle: (user: AdminUser) => void
-}) {
-  const self = user.id === selfId
+/** What can be done to one account. Deactivating asks for confirmation in a dialog. */
+function actionsFor(
+  user: AdminUser,
+  selfId: string,
+  resendingId: string | null,
+  onToggle: (user: AdminUser) => void,
+  onResend: (user: AdminUser) => void,
+): RowAction[] {
   const active = user.status === 'ACTIVE'
-  return (
-    <Button
-      variant="secondary"
-      size="sm"
-      disabled={self && active}
-      title={self && active ? 'You cannot deactivate your own account' : undefined}
-      onClick={() => onToggle(user)}
-    >
-      {active ? 'Deactivate' : 'Activate'}
-      <span className="sr-only">
-        {' '}
-        {user.fullName}
-        {self && active ? ', not allowed for your own account' : ''}
-      </span>
-    </Button>
-  )
+  const actions: RowAction[] = []
+  if (user.invitePending && active) {
+    actions.push({
+      label: resendingId === user.id ? 'Sending invite' : 'Resend invite',
+      icon: RotateCw,
+      disabled: resendingId === user.id,
+      onSelect: () => onResend(user),
+    })
+  }
+  if (active) {
+    const self = user.id === selfId
+    actions.push({
+      label: self ? 'Deactivate (not your own account)' : 'Deactivate',
+      icon: UserX,
+      destructive: true,
+      disabled: self,
+      onSelect: () => onToggle(user),
+    })
+  } else {
+    actions.push({ label: 'Activate', icon: UserCheck, onSelect: () => onToggle(user) })
+  }
+  return actions
 }
 
 /** The accounts on one page. Paging, filtering and search happen on the server. */
 export function UsersTable({
   data,
+  pageSize,
   loading,
   error,
   onRetry,
@@ -115,7 +92,7 @@ export function UsersTable({
     return (
       <div role="status" aria-label="Loading users" className="space-y-px p-3">
         {Array.from({ length: 6 }, (_, i) => (
-          <Skeleton key={i} className="h-10 w-full" />
+          <Skeleton key={i} className="h-[52px] w-full" />
         ))}
       </div>
     )
@@ -133,6 +110,8 @@ export function UsersTable({
     )
   }
 
+  const actions = (u: AdminUser) => actionsFor(u, selfId, resendingId, onToggle, onResend)
+
   return (
     <>
       <div className="hidden md:block">
@@ -145,35 +124,30 @@ export function UsersTable({
               <TableHead>Roll no</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Last sign-in</TableHead>
-              <TableHead>
+              <TableHead className="w-12">
                 <span className="sr-only">Actions</span>
               </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {data.items.map((u) => (
-              <TableRow key={u.id}>
+              <TableRow key={u.id} data-tall="true">
                 <TableCell>
-                  {u.fullName}
-                  <span className="block text-sm text-text-muted">{u.email}</span>
+                  <PersonCell name={u.fullName} email={u.email} />
                 </TableCell>
                 <TableCell>{ROLE_LABEL[u.role] ?? u.role}</TableCell>
-                <TableCell>{u.department?.code ?? '—'}</TableCell>
+                <TableCell>
+                  <DepartmentLabel department={u.department} />
+                </TableCell>
                 <TableCell className="font-mono text-sm">{u.rollNo ?? '—'}</TableCell>
                 <TableCell>
                   <StatusCell user={u} />
                 </TableCell>
-                <TableCell className="whitespace-nowrap">
-                  {u.lastLoginAt ? formatDateTime(u.lastLoginAt) : 'Never'}
+                <TableCell>
+                  <RelativeTime iso={u.lastLoginAt} />
                 </TableCell>
                 <TableCell className="text-right">
-                  <Actions
-                    user={u}
-                    selfId={selfId}
-                    onToggle={onToggle}
-                    onResend={onResend}
-                    resendingId={resendingId}
-                  />
+                  <RowActions label={u.fullName} actions={actions(u)} />
                 </TableCell>
               </TableRow>
             ))}
@@ -182,32 +156,26 @@ export function UsersTable({
       </div>
       <ul className="divide-y divide-border md:hidden">
         {data.items.map((u) => (
-          <li key={u.id} className="space-y-1 px-3 py-3">
+          <li key={u.id} className="space-y-2 px-4 py-3">
             <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-base text-text">{u.fullName}</p>
-                <p className="truncate text-sm text-text-muted">{u.email}</p>
-              </div>
-              <StatusCell user={u} />
+              <PersonCell name={u.fullName} email={u.email} />
+              <RowActions label={u.fullName} actions={actions(u)} />
             </div>
-            <p className="text-sm text-text-muted">
-              {ROLE_LABEL[u.role] ?? u.role}
-              {u.department ? `, ${u.department.code}` : ''}
-              {u.rollNo ? `, ${u.rollNo}` : ''}
-            </p>
-            <Actions
-              user={u}
-              selfId={selfId}
-              onToggle={onToggle}
-              onResend={onResend}
-              resendingId={resendingId}
-            />
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-text-muted">
+              <StatusCell user={u} />
+              <span>{ROLE_LABEL[u.role] ?? u.role}</span>
+              {u.department && <DepartmentLabel department={u.department} />}
+              {u.rollNo && <span className="font-mono">{u.rollNo}</span>}
+              <span>
+                Last sign-in: <RelativeTime iso={u.lastLoginAt} />
+              </span>
+            </div>
           </li>
         ))}
       </ul>
-      <DataTablePagination
+      <TableFooter
         page={data.page}
-        pageCount={data.totalPages}
+        pageSize={pageSize}
         total={data.totalItems}
         onPrevious={() => onPage(Math.max(0, data.page - 1))}
         onNext={() => onPage(data.page + 1)}

@@ -14,6 +14,7 @@ export default function RecruiterDrivePage() {
   return (
     <>
       <PageHeader
+        wide
         breadcrumbs={[{ label: 'Home', to: '/r' }, { label: d ? d.company : 'Drive' }]}
         title={d ? `${d.company}, ${d.role}` : 'Drive'}
         description={
@@ -24,13 +25,13 @@ export default function RecruiterDrivePage() {
       />
       <p
         role="note"
-        className="mb-4 flex max-w-5xl items-start gap-2 rounded-md border border-border bg-surface-muted px-3 py-2 text-base text-text"
+        className="mb-4 flex items-start gap-2 rounded-md border border-border bg-surface-muted px-3 py-2 text-base text-text"
       >
         <Info className="mt-0.5 size-4 shrink-0 text-text-muted" aria-hidden="true" />
         Only profiles the placement team has approved, and whose owners agreed to share them, appear
         here.
       </p>
-      <div className="max-w-6xl">
+      <div>
         <CandidatesTable
           candidates={candidates.data}
           stages={d?.stages ?? []}

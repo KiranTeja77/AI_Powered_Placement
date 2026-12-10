@@ -53,7 +53,8 @@ test('an admin creates a faculty user, who sets a password from the email and la
 
   // Resending emails a new link and kills the first one.
   const firstToken = await setPasswordToken(request, email)
-  await row.getByRole('button', { name: /Resend invite/ }).click()
+  await row.getByRole('button', { name: /^Actions for/ }).click()
+  await page.getByRole('menuitem', { name: /Resend invite/ }).click()
   await expect(page.getByText(/The old link no longer works/)).toBeVisible()
   await expect
     .poll(async () => await setPasswordToken(request, email), { timeout: 15_000 })
@@ -124,13 +125,15 @@ test('deactivating a user ends their session, and an admin cannot deactivate the
   await expect(row).toContainText('Active')
 
   // Cancelling changes nothing.
-  await row.getByRole('button', { name: /Deactivate/ }).click()
+  await row.getByRole('button', { name: /^Actions for/ }).click()
+  await page.getByRole('menuitem', { name: /Deactivate/ }).click()
   const dialog = page.getByRole('dialog', { name: 'Deactivate this account' })
   await expect(dialog).toContainText('signed out on every device straight away')
   await dialog.getByRole('button', { name: 'Cancel' }).click()
   await expect(row).toContainText('Active')
 
-  await row.getByRole('button', { name: /Deactivate/ }).click()
+  await row.getByRole('button', { name: /^Actions for/ }).click()
+  await page.getByRole('menuitem', { name: /Deactivate/ }).click()
   await dialog.getByRole('button', { name: 'Deactivate' }).click()
   await expect(page.getByText(`${staff.name} deactivated`)).toBeVisible()
   await expect(row).toContainText('Inactive')
@@ -145,7 +148,8 @@ test('deactivating a user ends their session, and an admin cannot deactivate the
   await expect(faculty.getByRole('alert')).toContainText(/deactivated/i)
 
   // Activating again lets them in.
-  await row.getByRole('button', { name: /Activate/ }).click()
+  await row.getByRole('button', { name: /^Actions for/ }).click()
+  await page.getByRole('menuitem', { name: /Activate/ }).click()
   await page
     .getByRole('dialog', { name: 'Activate this account' })
     .getByRole('button', { name: 'Activate' })
@@ -158,7 +162,11 @@ test('deactivating a user ends their session, and an admin cannot deactivate the
   // An admin's own row cannot be deactivated.
   await page.getByLabel('Search users').fill(adminCredentials().email)
   const self = page.getByRole('row', { name: /Administrator/ })
-  await expect(self.getByRole('button', { name: /Deactivate/ })).toBeDisabled()
+  await self.getByRole('button', { name: /^Actions for/ }).click()
+  await expect(page.getByRole('menuitem', { name: /Deactivate/ })).toHaveAttribute(
+    'aria-disabled',
+    'true',
+  )
 })
 
 test('only admins reach the admin screens', async ({ page, request }) => {

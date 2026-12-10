@@ -45,7 +45,20 @@ const page = (items: AdminUser[]): AdminUserPage => ({
   size: 20,
   totalItems: items.length,
   totalPages: 1,
+  roleCounts: {
+    ALL: items.length,
+    STUDENT: 0,
+    FACULTY: 0,
+    TP_HEAD: 0,
+    RECRUITER: items.length,
+    ADMIN: 0,
+  },
 })
+
+/** Opens a row's "..." menu (the table and the stacked list both render, so take the first). */
+async function openActions(name: string) {
+  await userEvent.click((await screen.findAllByRole('button', { name: `Actions for ${name}` }))[0]!)
+}
 
 beforeEach(() => {
   vi.resetAllMocks()
@@ -64,18 +77,19 @@ describe('pending invites', () => {
     const table = await screen.findByRole('table')
     const rows = within(table).getAllByRole('row')
     expect(rows[1]).toHaveTextContent('Invite pending')
-    expect(
-      within(rows[1]!).getByRole('button', { name: /Resend invite to Person 3/ }),
-    ).toBeInTheDocument()
+    await openActions('Person 3')
+    expect(await screen.findByRole('menuitem', { name: 'Resend invite' })).toBeInTheDocument()
+    await userEvent.keyboard('{Escape}')
     // Inactive wins over pending, and has no resend until it is activated.
     expect(rows[2]).toHaveTextContent('Inactive')
-    expect(
-      within(rows[2]!).queryByRole('button', { name: /Resend invite/ }),
-    ).not.toBeInTheDocument()
+    await openActions('Person 4')
+    expect(await screen.findByRole('menuitem', { name: 'Activate' })).toBeInTheDocument()
+    expect(screen.queryByRole('menuitem', { name: /Resend invite/ })).not.toBeInTheDocument()
+    await userEvent.keyboard('{Escape}')
     expect(rows[3]).toHaveTextContent('Active')
-    expect(
-      within(rows[3]!).queryByRole('button', { name: /Resend invite/ }),
-    ).not.toBeInTheDocument()
+    await openActions('Person 5')
+    expect(await screen.findByRole('menuitem', { name: 'Deactivate' })).toBeInTheDocument()
+    expect(screen.queryByRole('menuitem', { name: /Resend invite/ })).not.toBeInTheDocument()
   })
 
   it('resends and says the old link stops working', async () => {
@@ -83,9 +97,8 @@ describe('pending invites', () => {
     api.resendInvite.mockResolvedValue(pending)
     renderScreen(<UsersPage />)
     // The table and the stacked list are both in the DOM (CSS hides one), so take the first.
-    await userEvent.click(
-      (await screen.findAllByRole('button', { name: /Resend invite to Person 3/ }))[0]!,
-    )
+    await openActions('Person 3')
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Resend invite' }))
     await waitFor(() => expect(api.resendInvite).toHaveBeenCalled())
     expect(api.resendInvite.mock.calls[0]![0]).toBe(pending.id)
     expect(toast).toHaveBeenCalledWith(expect.stringContaining('The old link no longer works'))
@@ -96,9 +109,8 @@ describe('pending invites', () => {
     api.resendInvite.mockRejectedValue(new ApiError({ status: 503, message: 'Mail is down' }))
     renderScreen(<UsersPage />)
     // The table and the stacked list are both in the DOM (CSS hides one), so take the first.
-    await userEvent.click(
-      (await screen.findAllByRole('button', { name: /Resend invite to Person 3/ }))[0]!,
-    )
+    await openActions('Person 3')
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Resend invite' }))
     await waitFor(() =>
       expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('could not be sent')),
     )

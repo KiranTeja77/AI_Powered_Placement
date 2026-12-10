@@ -29,12 +29,13 @@ export default function MentoringPage() {
   return (
     <>
       <PageHeader
+        wide
         breadcrumbs={[{ label: 'Home', to: '/f' }, { label: 'Mentoring' }]}
         title="Mentoring"
         description="Your notes, the practice you assigned and when to follow up."
         action={<AddNoteDialog />}
       />
-      <div className="max-w-6xl">
+      <div>
         <DataTable
           columns={COLUMNS}
           data={notes.data}

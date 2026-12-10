@@ -1,6 +1,6 @@
 /* Design tokens. Components use these only; no hard-coded colours. */
 :root {
-  --bg: #fafaf9;
+  --bg: #f6f7f9;
   --surface: #ffffff;
   --surface-muted: #f4f4f2;
   --border: #e6e5e1;

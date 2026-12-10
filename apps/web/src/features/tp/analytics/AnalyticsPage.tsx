@@ -30,6 +30,7 @@ export default function AnalyticsPage() {
   return (
     <>
       <PageHeader
+        wide
         breadcrumbs={[{ label: 'Home', to: '/tp' }, { label: 'Analytics' }]}
         title="Analytics"
         description="Where students are weak, by department and topic, and how that is changing."
@@ -39,7 +40,7 @@ export default function AnalyticsPage() {
           </Button>
         }
       />
-      <div className="mb-4 flex max-w-5xl flex-wrap gap-3">
+      <div className="mb-4 flex flex-wrap gap-3">
         <SelectField
           label="Department"
           value={department}
@@ -62,7 +63,7 @@ export default function AnalyticsPage() {
           className="grid w-full gap-1.5 sm:w-44"
         />
       </div>
-      <div className="max-w-5xl">
+      <div>
         <AnalyticsView
           cells={cells.data}
           trend={trend.data}

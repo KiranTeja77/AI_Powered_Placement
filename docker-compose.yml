@@ -36,6 +36,7 @@ services:
     networks: [internal]
 
   api:
+    &api
     restart: unless-stopped
     build:
       # Context is ./apps so the image can read ai-service/data (the shared skill and role catalogue).
@@ -58,6 +59,27 @@ services:
     ports:
       - "8080:8080"
     networks: [backend, internal]
+
+  # The end-to-end tests run against this copy of the API, on its own database, so they never
+  # write to the development data. Start it with `docker compose --profile e2e up -d`. The test
+  # runner drops and recreates the database before every run (apps/web/e2e/global-setup.ts).
+  api-e2e:
+    <<: *api
+    profiles: [e2e]
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${E2E_POSTGRES_DB:-placewise_test}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      AI_SERVICE_URL: http://ai-service:8000
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      # The tests open the app on 5174 (the development app stays on 5173).
+      WEB_ORIGIN: http://localhost:5174
+    ports:
+      - "8081:8080"
 
 volumes:
   pgdata:

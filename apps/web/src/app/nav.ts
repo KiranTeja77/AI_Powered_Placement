@@ -68,10 +68,10 @@ export const NAV: Record<Role, NavItem[]> = {
   ],
   ADMIN: [
     { label: 'Overview', to: '/admin', icon: LayoutDashboard, end: true },
-    { label: 'Users', to: '/admin/users', icon: Users },
+    { label: 'Users', to: '/admin/users', icon: Users, group: 'Manage' },
     { label: 'Departments', to: '/admin/departments', icon: Building2 },
     { label: 'Roles and permissions', to: '/admin/roles', icon: UserCog },
-    { label: 'Audit log', to: '/admin/audit', icon: ScrollText },
+    { label: 'Audit log', to: '/admin/audit', icon: ScrollText, group: 'System' },
     { label: 'Settings', to: '/admin/settings', icon: Settings },
   ],
   RECRUITER: [{ label: 'Overview', to: '/r', icon: LayoutDashboard, end: true }],

@@ -1,6 +1,5 @@
-import { Search, X } from 'lucide-react'
+import { Search } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
 interface FilterBarProps {
@@ -27,7 +26,7 @@ export function FilterBar({
   disabled,
 }: FilterBarProps) {
   return (
-    <div className="flex flex-wrap items-center gap-2 border-b border-border p-3">
+    <div className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-3">
       <div className="relative w-full sm:w-64">
         <Search
           className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-text-muted"
@@ -44,9 +43,13 @@ export function FilterBar({
       </div>
       {children}
       {onClear && hasActiveFilters && (
-        <Button variant="ghost" size="sm" onClick={onClear}>
-          <X /> Clear filters
-        </Button>
+        <button
+          type="button"
+          onClick={onClear}
+          className="rounded-sm px-1 text-sm text-primary underline underline-offset-2 hover:text-primary-hover"
+        >
+          Clear filters
+        </button>
       )}
     </div>
   )
