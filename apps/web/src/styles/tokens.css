@@ -10,6 +10,8 @@
   --primary-hover: #184963;
   --primary-subtle: #e8f1f6;
   --primary-foreground: #ffffff;
+  --primary-button-text: #ffffff;
+  --brand-panel: #eef4f8;
   --success: #1e7a4c;
   --warning: #a85b0a;
   --danger: #b42318;
@@ -34,6 +36,8 @@
   --primary-hover: #7ab6d6;
   --primary-subtle: #16303d;
   --primary-foreground: #111210;
+  --primary-button-text: #111210;
+  --brand-panel: #16222a;
   --success: #4fbf86;
   --warning: #e0a24a;
   --danger: #f07167;

@@ -1,3 +1,4 @@
+import { Logo } from '@/components/brand/Logo'
 import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
@@ -60,7 +61,7 @@ export function AppShell() {
       <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
         <SheetContent side="left" className="gap-0 p-0 md:hidden">
           <SheetTitle className="flex h-14 items-center border-b border-border px-4">
-            PlaceWise
+            <Logo />
           </SheetTitle>
           <SheetDescription className="sr-only">Navigation</SheetDescription>
           <TooltipProvider>
