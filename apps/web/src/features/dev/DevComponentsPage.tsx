@@ -1,4 +1,4 @@
-import { Monitor, Moon, Sun } from 'lucide-react'
+import { Moon, Sun } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTheme } from '@/lib/theme/theme-context'
 import { DevComposites } from './DevComposites'
@@ -26,7 +26,6 @@ export default function DevComponentsPage() {
             [
               ['light', Sun, 'Light'],
               ['dark', Moon, 'Dark'],
-              ['system', Monitor, 'System'],
             ] as const
           ).map(([value, Icon, label]) => (
             <Button

@@ -1,9 +1,8 @@
-// Applies the stored or system theme before first paint, to avoid a flash of the wrong theme.
+// Applies the stored theme before first paint, to avoid a flash of the wrong theme.
+// The default is light for everyone; dark applies only if the user chose it from the theme toggle.
 // It is a separate file, not an inline script, so the Content-Security-Policy can forbid inline scripts.
 try {
-  var t = localStorage.getItem('theme')
-  var dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-  if (dark) document.documentElement.classList.add('dark')
+  if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark')
 } catch (e) {
-  /* storage can be blocked; the page then follows the system theme through CSS */
+  /* storage can be blocked; the page then stays light */
 }

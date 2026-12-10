@@ -74,28 +74,37 @@ Dashboard, GitHub, Atlassian). It must NOT look AI-generated.
 - Purple/indigo/violet anywhere; Tailwind's default palette classes (`indigo-500`, `slate-*`, etc.)
 - Emoji in UI; sparkle icons for "AI"; "Welcome back! 👋" style greetings; exclamation marks in UI copy
 - Heavy shadows; `rounded-2xl`/`rounded-3xl`; wrapping every section in its own card
-- Hero banners inside the app; centred dashboard layouts
+- Hero banners inside the app; centred dashboard layouts. The only large brand-tinted area allowed is the left panel of the split auth layout (see Layout)
 - Marketing copy ("Unlock your potential", "Supercharge", "Seamless", "Revolutionize")
 - Animated counters, bouncing/pulsing elements, transitions over 200 ms
 - Hard-coded hex colours in components — **use the tokens below only**
 
 ### Tokens (`apps/web/src/styles/tokens.css`, mapped into Tailwind v4 `@theme`)
 
-| Token              | Light                                           | Dark           | Use                                            |
-| ------------------ | ----------------------------------------------- | -------------- | ---------------------------------------------- |
-| `--bg`             | #FAFAF9                                         | #111210        | Page background                                |
-| `--surface`        | #FFFFFF                                         | #1A1B19        | Cards, tables, sidebar                         |
-| `--surface-muted`  | #F4F4F2                                         | #222320        | Table header, hover row                        |
-| `--border`         | #E6E5E1                                         | #2C2D2A        | All dividers and outlines                      |
-| `--text`           | #1A1A18                                         | #ECECE9        | Primary text                                   |
-| `--text-muted`     | #6B6A65                                         | #9C9B95        | Secondary text                                 |
-| `--primary`        | #1F5A7A                                         | #5FA3C7        | Primary buttons, links, active nav, focus ring |
-| `--primary-hover`  | #184963                                         | #7AB6D6        | Hover                                          |
-| `--primary-subtle` | #E8F1F6                                         | #16303D        | Active nav background, selected rows           |
-| `--success`        | #1E7A4C                                         | #4FBF86        | Eligible, matched, passed                      |
-| `--warning`        | #A85B0A                                         | #E0A24A        | Partial, needs review, unknown                 |
-| `--danger`         | #B42318                                         | #F07167        | Missing, not eligible, errors                  |
-| `--chart-1..6`     | #1F5A7A #4C8F6B #C98A3A #7D8530 #B5524A #6A7A8C | +10% lightness | Max 6 series                                   |
+| Token                   | Light                                           | Dark           | Use                                            |
+| ----------------------- | ----------------------------------------------- | -------------- | ---------------------------------------------- |
+| `--bg`                  | #FAFAF9                                         | #111210        | Page background                                |
+| `--surface`             | #FFFFFF                                         | #1A1B19        | Cards, tables, sidebar                         |
+| `--surface-muted`       | #F4F4F2                                         | #222320        | Table header, hover row                        |
+| `--border`              | #E6E5E1                                         | #2C2D2A        | All dividers and outlines                      |
+| `--text`                | #1A1A18                                         | #ECECE9        | Primary text                                   |
+| `--text-muted`          | #6B6A65                                         | #9C9B95        | Secondary text                                 |
+| `--primary`             | #1F5A7A                                         | #5FA3C7        | Primary buttons, links, active nav, focus ring |
+| `--primary-hover`       | #184963                                         | #7AB6D6        | Hover                                          |
+| `--primary-subtle`      | #E8F1F6                                         | #16303D        | Active nav background, selected rows           |
+| `--primary-button-text` | #FFFFFF                                         | #111210        | Text on solid primary buttons (AA contrast)    |
+| `--brand-panel`         | #EEF4F8                                         | #16222A        | Auth brand panel and mobile brand bar only     |
+| `--success`             | #1E7A4C                                         | #4FBF86        | Eligible, matched, passed                      |
+| `--warning`             | #A85B0A                                         | #E0A24A        | Partial, needs review, unknown                 |
+| `--danger`              | #B42318                                         | #F07167        | Missing, not eligible, errors                  |
+| `--chart-1..6`          | #1F5A7A #4C8F6B #C98A3A #7D8530 #B5524A #6A7A8C | +10% lightness | Max 6 series                                   |
+
+### Theme
+
+- The default theme is **light for everyone**, whatever the system setting says. Dark applies only
+  if the user picks it from the theme toggle; the choice is remembered (`localStorage` key
+  `theme`). There is no "system" option. `public/theme-init.js` applies the stored choice before
+  first paint so there is no flash.
 
 ### Type, spacing, shape
 
@@ -108,6 +117,14 @@ Dashboard, GitHub, Atlassian). It must NOT look AI-generated.
 
 - App shell: 240 px left sidebar (role-specific nav, collapsible to 64 px icons), 56 px top bar
   (global search, notifications, theme toggle, account menu).
+- Auth pages (`/login`, `/register`, `/forgot-password`, `/reset-password`, `/set-password`): from
+  1024 px two columns. Left 5/12: `--brand-panel` with a 1 px `--border` on its right edge, logo mark
+  and wordmark at the top, a 28 px headline with three icon points in the middle, a muted
+  audience line at the bottom. Right 7/12: `--surface`, form centred, max width 400 px, title 24 px.
+  No gradient, pattern or image. Below 1024 px: a 56 px `--brand-panel` bar with the logo, then the
+  form. This is the only place a large brand-tinted area is allowed. Inputs are 40 px tall.
+- Empty pages keep their structure: page header, section titles, table headers and filter bars stay
+  visible, and the empty state sits inside its section, never alone on a blank screen.
 - Page header: breadcrumb → title (20 px, 600) → optional one-line description; at most ONE primary
   action, right-aligned. Content max width 1280 px, left-aligned.
 - Tables: 40 px rows, sticky header, numbers right-aligned with tabular figures.
@@ -196,13 +213,35 @@ Full design in `docs/resume-analyzer.md`. Summary:
 - Conventional Commits: `type(scope): imperative summary` (≤ 72 chars).
   Types: feat, fix, refactor, style, test, docs, chore, ci. Scopes: web, api, ai, db, docs, ci.
 - Commit after every working unit (a component, a page, an endpoint, a migration) — small commits.
-- Before each commit: web `pnpm lint && pnpm typecheck && pnpm test`; api `./mvnw verify`;
-  ai `uv run pytest`. Fix failures before committing.
+- Before each commit and merge, run only what your change touches (see "Testing rules" below).
+  Fix failures before committing.
+
+### Testing rules
+
+Run locally, while working and before each merge:
+
+- Lint and typecheck (fast): web `pnpm lint && pnpm typecheck`.
+- Unit tests for the files you changed: `pnpm exec vitest related <files>` or `pnpm exec vitest --changed`.
+- Only the Playwright specs that cover the routes or features you changed.
+- The design audit only for the routes you changed, at 375 px and 1280 px in light mode. Dark mode
+  only if you touched the theme or tokens.
+- Backend: only the tests for the area you changed. `./mvnw verify` only when API files changed;
+  `uv run pytest` only when ai-service files changed. Web-only changes run no backend tests, and
+  backend-only changes run no web tests.
+
+Do **not** run locally unless the user asks:
+
+- The full Playwright suite.
+- The full design audit across every route.
+- Anything twice in a row.
+
+The full suite runs in CI (the `e2e` job) on push to `main` and on manual dispatch. If CI fails,
+fix it then. Screenshots in the design audit are written only with `AUDIT_SCREENSHOTS=1`.
 
 ## Definition of done (every task)
 
 1. Matches the design system above (re-read "Banned").
 2. Loading, empty and error states exist.
-3. Works at 375 px and 1280 px, light and dark.
-4. Lint, typecheck and tests pass.
+3. Works at 375 px and 1280 px in light mode; dark mode checked when the theme or tokens changed.
+4. Lint, typecheck, and the targeted tests from "Testing rules" pass. The full suite is CI's job.
 5. Committed with a Conventional Commit message; summarize what changed and what's next.

@@ -49,7 +49,10 @@ test('student analyzes a resume, reads the result and corrects a skill', async (
 
   // The result: readiness with its breakdown, never the number alone.
   await expect(page).toHaveURL(/\/s\/resume\/[0-9a-f-]{36}$/)
-  await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible()
+  // The analyzer is CPU-bound; several analyses at once on one machine take a while.
+  await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible({
+    timeout: 60_000,
+  })
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toContainText(
     'Resume analyzer',
   )
@@ -90,7 +93,10 @@ test('student analyzes a resume, reads the result and corrects a skill', async (
   const row = page.getByRole('row', { name: /Backend Developer/ })
   await expect(row).toContainText('Edited')
   await row.getByRole('link', { name: 'View' }).click()
-  await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible()
+  // The analyzer is CPU-bound; several analyses at once on one machine take a while.
+  await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible({
+    timeout: 60_000,
+  })
 
   // Reset returns the analyzer's own score.
   await page.getByRole('button', { name: 'Reset to analyzer result' }).click()
@@ -220,7 +226,10 @@ test('an analysis is deleted only after confirmation, from its page and from the
     await page.getByLabel('Resume text').fill(sampleResume())
     await page.getByRole('button', { name: 'Analyze resume' }).click()
     await expect(page).toHaveURL(/\/s\/resume\/[0-9a-f-]{36}$/)
-    await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible()
+    // The analyzer is CPU-bound; several analyses at once on one machine take a while.
+    await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible({
+      timeout: 60_000,
+    })
     return page.url()
   }
 

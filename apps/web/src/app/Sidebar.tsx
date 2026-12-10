@@ -1,3 +1,4 @@
+import { Logo } from '@/components/brand/Logo'
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
@@ -24,12 +25,12 @@ export function Sidebar({ items, homePath, collapsed, onToggle }: SidebarProps) 
     >
       <div
         className={cn(
-          'flex h-14 shrink-0 items-center border-b border-border',
+          'flex h-[56px] shrink-0 items-center border-b border-border',
           collapsed ? 'justify-center' : 'px-4',
         )}
       >
-        <Link to={homePath} className="text-md font-semibold text-text" aria-label="PlaceWise home">
-          {collapsed ? 'PW' : 'PlaceWise'}
+        <Link to={homePath} aria-label="PlaceWise home">
+          <Logo hideName={collapsed} />
         </Link>
       </div>
       <TooltipProvider delayDuration={200}>

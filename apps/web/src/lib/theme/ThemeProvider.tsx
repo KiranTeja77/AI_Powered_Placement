@@ -5,49 +5,33 @@ const STORAGE_KEY = 'theme'
 
 function readPreference(): ThemePreference {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    if (stored === 'light' || stored === 'dark') return stored
+    if (localStorage.getItem(STORAGE_KEY) === 'dark') return 'dark'
   } catch {
-    /* storage unavailable: fall back to system */
+    /* storage unavailable: stay light */
   }
-  return 'system'
+  return 'light'
 }
 
-function systemIsDark() {
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
-}
-
-/** Dark mode is a class on <html>; the default follows the system setting. */
+/** Dark mode is a class on <html>. The default is light, whatever the system setting is. */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [preference, setPreferenceState] = useState<ThemePreference>(readPreference)
-  const [systemDark, setSystemDark] = useState(systemIsDark)
 
   useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const onChange = () => setSystemDark(media.matches)
-    media.addEventListener('change', onChange)
-    return () => media.removeEventListener('change', onChange)
-  }, [])
-
-  const resolved = preference === 'system' ? (systemDark ? 'dark' : 'light') : preference
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', resolved === 'dark')
-  }, [resolved])
+    document.documentElement.classList.toggle('dark', preference === 'dark')
+  }, [preference])
 
   const setPreference = useCallback((value: ThemePreference) => {
     setPreferenceState(value)
     try {
-      if (value === 'system') localStorage.removeItem(STORAGE_KEY)
-      else localStorage.setItem(STORAGE_KEY, value)
+      localStorage.setItem(STORAGE_KEY, value)
     } catch {
       /* ignore */
     }
   }, [])
 
   const value = useMemo(
-    () => ({ preference, resolved, setPreference }),
-    [preference, resolved, setPreference],
+    () => ({ preference, resolved: preference, setPreference }),
+    [preference, setPreference],
   )
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }

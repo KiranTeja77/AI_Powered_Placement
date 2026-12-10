@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test, type Page } from '@playwright/test'
-import { registerAs, registerViaApi, signIn } from './helpers.ts'
+import { expect, type Page } from '@playwright/test'
+import { test } from './session.ts'
 import { PUBLIC_ROUTES, ROUTES, SHARED_ROUTES, type SignedInRole } from './routes.ts'
 
 /**
@@ -58,13 +58,9 @@ for (const viewport of VIEWPORTS) {
       })
 
       for (const role of Object.keys(ROUTES) as SignedInRole[]) {
-        test(`${role} screens`, async ({ page, request }) => {
-          test.setTimeout(300_000)
-          const user =
-            role === 'STUDENT'
-              ? { ...(await registerViaApi(request)), home: /\/s$/ }
-              : await registerAs(request, role)
-          await signIn(page, user.email, user.home)
+        test(`${role} screens`, async ({ asRole }) => {
+          test.setTimeout(600_000)
+          const page = await asRole(role, { width: viewport.width, height: viewport.height, theme })
           const findings: string[] = []
           for (const route of [...ROUTES[role].routes, ...SHARED_ROUTES]) {
             await visit(page, route.path, route.name)

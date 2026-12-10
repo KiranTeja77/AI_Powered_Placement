@@ -42,12 +42,18 @@ export function TrackView({ groups, kind, loading, error, onRetry }: TrackViewPr
   }
   if (groups.length === 0) {
     return (
-      <div className="max-w-4xl rounded-md border border-border bg-surface">
-        <EmptyState
-          icon={BookOpen}
-          title="No training yet"
-          description={`Topics for the ${kind} track will appear here, grouped, with your progress in each.`}
-        />
+      <div className="max-w-4xl space-y-6">
+        <div className="grid max-w-sm gap-1.5">
+          <Label htmlFor="topic-search">Search topics</Label>
+          <Input id="topic-search" disabled />
+        </div>
+        <Section title="Topics" description="Grouped by area, with your progress in each.">
+          <EmptyState
+            icon={BookOpen}
+            title="No training yet"
+            description={`Topics for the ${kind} track will appear here, grouped, with your progress in each.`}
+          />
+        </Section>
       </div>
     )
   }

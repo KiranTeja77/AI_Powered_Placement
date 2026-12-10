@@ -74,3 +74,21 @@ test('admin users', async ({ page }) => {
   await page.waitForLoadState('networkidle')
   await page.screenshot({ path: shot('admin-users') })
 })
+
+test('sign-in, registration and the student overview', async ({ page, request }) => {
+  for (const [path, name] of [
+    ['/login', 'login'],
+    ['/register', 'register'],
+  ] as const) {
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await page.screenshot({ path: shot(name) })
+  }
+  const student = await registerViaApi(request)
+  await signIn(page, student.email)
+  await expect(page.getByRole('heading', { name: 'Overview', level: 1 })).toBeVisible()
+  await expect(page.getByText('No tasks this week')).toBeVisible()
+  await expect(page.getByText(/[0-9] of 5/).first()).toBeVisible()
+  await expect(page.getByRole('status')).toHaveCount(0)
+  await page.screenshot({ path: shot('student-overview') })
+})

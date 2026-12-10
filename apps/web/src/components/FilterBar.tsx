@@ -12,6 +12,8 @@ interface FilterBarProps {
   children?: ReactNode
   onClear?: () => void
   hasActiveFilters?: boolean
+  /** Dims the search box when there is nothing to search. */
+  disabled?: boolean
 }
 
 export function FilterBar({
@@ -22,6 +24,7 @@ export function FilterBar({
   children,
   onClear,
   hasActiveFilters,
+  disabled,
 }: FilterBarProps) {
   return (
     <div className="flex flex-wrap items-center gap-2 border-b border-border p-3">
@@ -35,6 +38,7 @@ export function FilterBar({
           placeholder={searchPlaceholder}
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
+          disabled={disabled}
           className="pl-8"
         />
       </div>

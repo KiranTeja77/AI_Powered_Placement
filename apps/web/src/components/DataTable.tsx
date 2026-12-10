@@ -77,7 +77,48 @@ export function DataTable<T>({
 
   const rows = table.getRowModel().rows
   const headerGroups = table.getHeaderGroups()
-  const showToolbar = data.length > 0 || Boolean(filters)
+  const showToolbar = data.length > 0 || Boolean(filters) || Boolean(searchLabel)
+
+  const tableHead = (
+    <TableHeader>
+      {headerGroups.map((group) => (
+        <TableRow key={group.id} className="hover:bg-surface-muted">
+          {group.headers.map((header) => {
+            const sorted = header.column.getIsSorted()
+            const numeric = header.column.columnDef.meta?.numeric
+            return (
+              <TableHead
+                key={header.id}
+                data-numeric={numeric}
+                aria-sort={
+                  sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : undefined
+                }
+              >
+                {header.column.getCanSort() ? (
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1 hover:text-text"
+                    onClick={header.column.getToggleSortingHandler()}
+                  >
+                    {flexRender(header.column.columnDef.header, header.getContext())}
+                    {sorted === 'asc' ? (
+                      <ArrowUp className="size-3.5" />
+                    ) : sorted === 'desc' ? (
+                      <ArrowDown className="size-3.5" />
+                    ) : (
+                      <ArrowUpDown className="size-3.5" />
+                    )}
+                  </button>
+                ) : (
+                  flexRender(header.column.columnDef.header, header.getContext())
+                )}
+              </TableHead>
+            )
+          })}
+        </TableRow>
+      ))}
+    </TableHeader>
+  )
 
   let body: ReactNode
   if (loading) {
@@ -91,7 +132,15 @@ export function DataTable<T>({
   } else if (error) {
     body = <ErrorState onRetry={onRetry} />
   } else if (data.length === 0) {
-    body = empty
+    // The columns stay visible, so an empty table still shows what it will hold.
+    body = (
+      <>
+        <div className="hidden md:block">
+          <Table>{tableHead}</Table>
+        </div>
+        {empty}
+      </>
+    )
   } else if (rows.length === 0) {
     body = <p className="px-4 py-10 text-base text-text-muted">No results match your search.</p>
   } else {
@@ -100,48 +149,7 @@ export function DataTable<T>({
         {/* 768px and up: a regular table */}
         <div className="hidden md:block">
           <Table>
-            <TableHeader>
-              {headerGroups.map((group) => (
-                <TableRow key={group.id} className="hover:bg-surface-muted">
-                  {group.headers.map((header) => {
-                    const sorted = header.column.getIsSorted()
-                    const numeric = header.column.columnDef.meta?.numeric
-                    return (
-                      <TableHead
-                        key={header.id}
-                        data-numeric={numeric}
-                        aria-sort={
-                          sorted === 'asc'
-                            ? 'ascending'
-                            : sorted === 'desc'
-                              ? 'descending'
-                              : undefined
-                        }
-                      >
-                        {header.column.getCanSort() ? (
-                          <button
-                            type="button"
-                            className="inline-flex items-center gap-1 hover:text-text"
-                            onClick={header.column.getToggleSortingHandler()}
-                          >
-                            {flexRender(header.column.columnDef.header, header.getContext())}
-                            {sorted === 'asc' ? (
-                              <ArrowUp className="size-3.5" />
-                            ) : sorted === 'desc' ? (
-                              <ArrowDown className="size-3.5" />
-                            ) : (
-                              <ArrowUpDown className="size-3.5" />
-                            )}
-                          </button>
-                        ) : (
-                          flexRender(header.column.columnDef.header, header.getContext())
-                        )}
-                      </TableHead>
-                    )
-                  })}
-                </TableRow>
-              ))}
-            </TableHeader>
+            {tableHead}
             <TableBody>
               {rows.map((row) => (
                 <TableRow key={row.id} data-state={row.getIsSelected() ? 'selected' : undefined}>
@@ -194,6 +202,7 @@ export function DataTable<T>({
           onSearchChange={setGlobalFilter}
           searchLabel={searchLabel}
           searchPlaceholder={searchPlaceholder}
+          disabled={data.length === 0}
         >
           {filters}
         </FilterBar>
