@@ -60,8 +60,25 @@ const page = (items: AdminUser[], extra: Partial<AdminUserPage> = {}): AdminUser
   size: 20,
   totalItems: items.length,
   totalPages: items.length ? 1 : 0,
+  roleCounts: {
+    ALL: items.length,
+    STUDENT: 0,
+    FACULTY: items.length,
+    TP_HEAD: 0,
+    RECRUITER: 0,
+    ADMIN: 0,
+  },
   ...extra,
 })
+
+/** Opens a row's "..." menu (the table and the stacked list both render, so take the first). */
+async function openActions(name: string) {
+  await userEvent.click((await screen.findAllByRole('button', { name: `Actions for ${name}` }))[0]!)
+}
+async function chooseAction(name: string, item: string | RegExp) {
+  await openActions(name)
+  await userEvent.click(await screen.findByRole('menuitem', { name: item }))
+}
 
 beforeEach(() => {
   vi.stubGlobal('fetch', fetchMock)
@@ -143,23 +160,21 @@ describe('UsersPage', () => {
     renderScreen(<UsersPage />)
     const table = await screen.findByRole('table')
 
-    const own = within(within(table).getAllByRole('row')[2]!).getByRole('button', {
-      name: /Deactivate/,
-    })
-    expect(own).toBeDisabled()
-    expect(own).toHaveAccessibleName(/not allowed for your own account/)
-
-    await userEvent.click(
-      within(within(table).getAllByRole('row')[1]!).getByRole('button', { name: /Deactivate/ }),
+    await openActions('Asha Rao')
+    expect(await screen.findByRole('menuitem', { name: /not your own account/ })).toHaveAttribute(
+      'aria-disabled',
+      'true',
     )
+    await userEvent.keyboard('{Escape}')
+
+    expect(within(table).getAllByRole('row')).toHaveLength(3)
+    await chooseAction('Person 1', 'Deactivate')
     const dialog = await screen.findByRole('dialog', { name: 'Deactivate this account' })
     expect(dialog).toHaveTextContent('signed out on every device straight away')
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
     expect(api.setStatus).not.toHaveBeenCalled()
 
-    await userEvent.click(
-      within(within(table).getAllByRole('row')[1]!).getByRole('button', { name: /Deactivate/ }),
-    )
+    await chooseAction('Person 1', 'Deactivate')
     await userEvent.click(
       within(await screen.findByRole('dialog')).getByRole('button', { name: 'Deactivate' }),
     )
@@ -170,10 +185,8 @@ describe('UsersPage', () => {
   it('activates an inactive account after a confirmation', async () => {
     api.setStatus.mockResolvedValue(user(2))
     renderScreen(<UsersPage />)
-    const table = await screen.findByRole('table')
-    await userEvent.click(
-      within(within(table).getAllByRole('row')[2]!).getByRole('button', { name: /Activate/ }),
-    )
+    await screen.findByRole('table')
+    await chooseAction('Person 2', 'Activate')
     await userEvent.click(
       within(await screen.findByRole('dialog')).getByRole('button', { name: 'Activate' }),
     )
@@ -183,10 +196,8 @@ describe('UsersPage', () => {
   it('shows an error in the dialog when the change fails', async () => {
     api.setStatus.mockRejectedValue(new ApiError({ status: 500, message: 'x' }))
     renderScreen(<UsersPage />)
-    const table = await screen.findByRole('table')
-    await userEvent.click(
-      within(within(table).getAllByRole('row')[1]!).getByRole('button', { name: /Deactivate/ }),
-    )
+    await screen.findByRole('table')
+    await chooseAction('Person 1', 'Deactivate')
     const dialog = await screen.findByRole('dialog')
     await userEvent.click(within(dialog).getByRole('button', { name: 'Deactivate' }))
     expect(await within(dialog).findByRole('alert')).toBeInTheDocument()

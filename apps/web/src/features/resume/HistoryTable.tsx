@@ -1,7 +1,8 @@
 import { FileText } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { DataTablePagination } from '@/components/DataTablePagination'
+import { RelativeTime } from '@/components/table/RelativeTime'
+import { TableFooter } from '@/components/table/TableFooter'
 import { EmptyState } from '@/components/EmptyState'
 import { ErrorState } from '@/components/ErrorState'
 import { StatusBadge } from '@/components/StatusBadge'
@@ -82,7 +83,7 @@ export function HistoryTable() {
               {data.items.map((row) => (
                 <TableRow key={row.id}>
                   <TableCell className="whitespace-nowrap">
-                    {formatDateTime(row.createdAt)}
+                    <RelativeTime iso={row.createdAt} />
                   </TableCell>
                   <TableCell className="max-w-64 truncate">{rolesLabel(row)}</TableCell>
                   <TableCell>{row.topRole?.name ?? '—'}</TableCell>
@@ -105,7 +106,7 @@ export function HistoryTable() {
             <li key={row.id} className="space-y-1 px-3 py-3 text-base">
               <div className="flex justify-between gap-3">
                 <span className="text-text-muted">Date</span>
-                <span>{formatDateTime(row.createdAt)}</span>
+                <RelativeTime iso={row.createdAt} />
               </div>
               <div className="flex justify-between gap-3">
                 <span className="text-text-muted">Roles</span>
@@ -131,9 +132,9 @@ export function HistoryTable() {
             </li>
           ))}
         </ul>
-        <DataTablePagination
+        <TableFooter
           page={data.page}
-          pageCount={data.totalPages}
+          pageSize={data.size}
           total={data.totalItems}
           onPrevious={() => setPage((p) => Math.max(0, p - 1))}
           onNext={() => setPage((p) => p + 1)}

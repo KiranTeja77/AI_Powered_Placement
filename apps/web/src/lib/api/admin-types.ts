@@ -20,6 +20,8 @@ export interface AdminUserPage {
   size: number
   totalItems: number
   totalPages: number
+  /** Accounts per role under the department, status and search filters. ALL is the total. */
+  roleCounts: Record<string, number>
 }
 
 export interface AdminUserFilters {
