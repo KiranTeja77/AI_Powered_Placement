@@ -83,7 +83,7 @@ Dashboard, GitHub, Atlassian). It must NOT look AI-generated.
 
 | Token                   | Light                                           | Dark           | Use                                            |
 | ----------------------- | ----------------------------------------------- | -------------- | ---------------------------------------------- |
-| `--bg`                  | #FAFAF9                                         | #111210        | Page background                                |
+| `--bg`                  | #F6F7F9                                         | #111210        | Page background                                |
 | `--surface`             | #FFFFFF                                         | #1A1B19        | Cards, tables, sidebar                         |
 | `--surface-muted`       | #F4F4F2                                         | #222320        | Table header, hover row                        |
 | `--border`              | #E6E5E1                                         | #2C2D2A        | All dividers and outlines                      |
@@ -109,7 +109,7 @@ Dashboard, GitHub, Atlassian). It must NOT look AI-generated.
 ### Type, spacing, shape
 
 - Inter 400/500/600 with `font-feature-settings: "tnum", "cv11"`. JetBrains Mono for roll numbers, IDs, code.
-- Sizes: 12 / 13 / 14 (base) / 16 / 20 / 24 px. Nothing above 24 px inside the app (auth pages may use 28).
+- Sizes: 11 (sidebar section labels) / 12 / 13 / 14 (base) / 16 / 20 / 22 (page titles) / 24 px. Nothing above 24 px inside the app (auth pages may use 28).
 - 4 px spacing grid. Radius: 6 px (cards, buttons), 4 px (inputs, badges).
 - Borders separate things; shadow only on popovers/dialogs (`0 4px 16px rgb(0 0 0 / 0.08)`).
 
@@ -126,8 +126,12 @@ Dashboard, GitHub, Atlassian). It must NOT look AI-generated.
 - Empty pages keep their structure: page header, section titles, table headers and filter bars stay
   visible, and the empty state sits inside its section, never alone on a blank screen.
 - Page header: breadcrumb → title (20 px, 600) → optional one-line description; at most ONE primary
-  action, right-aligned. Content max width 1280 px, left-aligned.
-- Tables: 40 px rows, sticky header, numbers right-aligned with tabular figures.
+  action, right-aligned. Forms and detail pages keep a 1280 px max width; list pages (`PageHeader wide`)
+  use the full content width so the header, filters and table share one edge.
+- Tables: 44 px rows (52 px when a cell has two lines, e.g. avatar + name + email), sticky header, numbers
+  right-aligned with tabular figures. Row actions live in a "more" menu (destructive items in `--danger`,
+  confirmed first); the whole row opens the detail view when one exists. Dates are relative with the exact
+  time in a tooltip. The filter bar sits inside the table card, with "Clear filters" when any is active.
 - Mobile: sidebar becomes a sheet; tables become stacked rows below 768 px.
 
 ### Components and states
