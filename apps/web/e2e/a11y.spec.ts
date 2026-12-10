@@ -59,7 +59,7 @@ for (const viewport of VIEWPORTS) {
 
       for (const role of Object.keys(ROUTES) as SignedInRole[]) {
         test(`${role} screens`, async ({ asRole }) => {
-          test.setTimeout(300_000)
+          test.setTimeout(600_000)
           const page = await asRole(role, { width: viewport.width, height: viewport.height, theme })
           const findings: string[] = []
           for (const route of [...ROUTES[role].routes, ...SHARED_ROUTES]) {

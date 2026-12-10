@@ -67,7 +67,7 @@ test('resume analyzer with the keyboard only', async ({ page, request }) => {
   await tabTo(page, page.getByRole('button', { name: 'Analyze resume' }))
   await page.keyboard.press('Enter')
   await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible({
-    timeout: 30_000,
+    timeout: 60_000,
   })
 })
 

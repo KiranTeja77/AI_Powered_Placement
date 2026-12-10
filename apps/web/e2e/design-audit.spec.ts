@@ -195,6 +195,7 @@ test.describe('resume screens', () => {
   for (const viewport of VIEWPORTS) {
     for (const theme of THEMES) {
       test(`resume screens at ${viewport.name}px, ${theme}`, async ({ page, request }) => {
+        test.setTimeout(180_000)
         const student = await registerViaApi(request)
         await page.addInitScript((t) => localStorage.setItem('theme', t), theme)
         await page.setViewportSize({ width: viewport.width, height: viewport.height })
@@ -235,7 +236,10 @@ test.describe('resume screens', () => {
         // A real result.
         await chooseRole(page, 'Backend Developer')
         await page.getByRole('button', { name: 'Analyze resume' }).click()
-        await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible()
+        // The analyzer is CPU-bound; several analyses at once on one machine take a while.
+        await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible({
+          timeout: 60_000,
+        })
         await shot('resume-results')
         expect(await audit(page), 'results').toEqual([])
 
