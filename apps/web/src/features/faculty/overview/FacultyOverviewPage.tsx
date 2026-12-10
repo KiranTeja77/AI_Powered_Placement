@@ -110,8 +110,8 @@ export default function FacultyOverviewPage() {
   const students = useMentoredStudents()
   return (
     <>
-      <PageHeader title="Overview" description={`Signed in as ${user.fullName}.`} />
-      <div className="mb-6 grid max-w-5xl gap-3 sm:grid-cols-3">
+      <PageHeader wide title="Overview" description={`Signed in as ${user.fullName}.`} />
+      <div className="mb-6 grid gap-3 sm:grid-cols-3">
         <StatCard
           label="Assigned students"
           value={students.data.length === 0 ? null : students.data.length}
@@ -120,7 +120,7 @@ export default function FacultyOverviewPage() {
         <StatCard label="Average latest score" value={null} hint="Across your students" />
         <StatCard label="Awaiting review" value={null} hint="Proctoring alerts" />
       </div>
-      <div className="grid max-w-5xl gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-6">
           <AttentionSection />
           <FollowUpsSection />

@@ -43,6 +43,7 @@ export function ShortlistView({ report }: { report: ShortlistReport }) {
   return (
     <>
       <PageHeader
+        wide
         breadcrumbs={[
           { label: 'Home', to: '/tp' },
           { label: 'Drives', to: '/tp/drives' },
@@ -57,7 +58,7 @@ export function ShortlistView({ report }: { report: ShortlistReport }) {
           </Button>
         }
       />
-      <div className="max-w-5xl space-y-3">
+      <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm text-text-muted" aria-live="polite">
             {picked.size} of {report.candidates.length} selected

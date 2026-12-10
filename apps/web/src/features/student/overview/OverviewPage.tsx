@@ -104,8 +104,8 @@ export default function OverviewPage() {
   const { complete, total, loading } = useProfileChecklist()
   return (
     <>
-      <PageHeader title="Overview" description={`Signed in as ${user.fullName}.`} />
-      <div className="mb-6 grid max-w-5xl gap-3 sm:grid-cols-3">
+      <PageHeader wide title="Overview" description={`Signed in as ${user.fullName}.`} />
+      <div className="mb-6 grid gap-3 sm:grid-cols-3">
         <StatCard
           label="Profile completeness"
           value={loading ? null : `${complete} of ${total}`}
@@ -115,7 +115,7 @@ export default function OverviewPage() {
         <StatCard label="Latest score" value={null} hint="After your first assessment" />
         <StatCard label="Tasks done this week" value={null} hint="Once a plan exists" />
       </div>
-      <div className="grid max-w-5xl gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-6">
           <TasksSection />
           <ScoresSection />

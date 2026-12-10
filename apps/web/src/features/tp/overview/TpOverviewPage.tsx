@@ -106,14 +106,14 @@ export default function TpOverviewPage() {
   const user = useCurrentUser()
   return (
     <>
-      <PageHeader title="Overview" description={`Signed in as ${user.fullName}.`} />
-      <div className="mb-6 grid max-w-5xl gap-3 sm:grid-cols-4">
+      <PageHeader wide title="Overview" description={`Signed in as ${user.fullName}.`} />
+      <div className="mb-6 grid gap-3 sm:grid-cols-4">
         <StatCard label="Registered students" value={null} />
         <StatCard label="Average readiness" value={null} />
         <StatCard label="Open drives" value={null} />
         <StatCard label="Placed so far" value={null} />
       </div>
-      <div className="grid max-w-5xl gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-6">
           <ReadinessSection />
           <ParticipationSection />

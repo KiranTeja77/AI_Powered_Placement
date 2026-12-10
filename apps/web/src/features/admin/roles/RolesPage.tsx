@@ -40,19 +40,20 @@ export default function RolesPage() {
   return (
     <>
       <PageHeader
+        wide
         breadcrumbs={[{ label: 'Home', to: '/admin' }, { label: 'Roles and permissions' }]}
         title="Roles and permissions"
         description="What each role can do, as the API enforces it today."
       />
       <p
         role="note"
-        className="mb-4 flex max-w-5xl items-start gap-2 rounded-md border border-border bg-surface-muted px-3 py-2 text-base text-text"
+        className="mb-4 flex items-start gap-2 rounded-md border border-border bg-surface-muted px-3 py-2 text-base text-text"
       >
         <Info className="mt-0.5 size-4 shrink-0 text-text-muted" aria-hidden="true" />
         This matrix is read only. It comes from the rules the API actually applies, so it cannot
         disagree with them. Changing permissions is not available yet.
       </p>
-      <div className="max-w-5xl rounded-md border border-border bg-surface">{body}</div>
+      <div className="rounded-md border border-border bg-surface">{body}</div>
     </>
   )
 }

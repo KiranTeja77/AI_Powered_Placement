@@ -1,16 +1,17 @@
 import type { ColumnDef } from '@tanstack/react-table'
 import { GraduationCap } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router'
+import { useNavigate } from 'react-router'
 import { DataTable } from '@/components/DataTable'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
+import { PersonCell } from '@/components/table/PersonCell'
+import { RelativeTime } from '@/components/table/RelativeTime'
 import { SelectField } from '@/components/SelectField'
 import { StatusBadge, type StatusTone } from '@/components/StatusBadge'
 import { useMentoredStudents } from '@/lib/api/pending'
 import type { MentoredStudent, StudentStatus } from '@/lib/api/faculty-types'
 import { useDepartmentOptions } from '@/lib/api/useDepartments'
-import { formatDate } from '@/lib/format'
 
 const STATUS: Record<StudentStatus, { label: string; tone: StatusTone }> = {
   on_track: { label: 'On track', tone: 'success' },
@@ -36,16 +37,8 @@ const COLUMNS: ColumnDef<MentoredStudent, unknown>[] = [
   {
     accessorKey: 'name',
     header: 'Name',
-    cell: ({ row }) => (
-      <Link to={`/f/students/${row.original.id}`} className="text-primary hover:underline">
-        {row.original.name}
-      </Link>
-    ),
-  },
-  {
-    accessorKey: 'rollNo',
-    header: 'Roll no',
-    cell: ({ row }) => <span className="font-mono text-sm">{row.original.rollNo}</span>,
+    meta: { twoLine: true },
+    cell: ({ row }) => <PersonCell name={row.original.name} email={row.original.rollNo} />,
   },
   { accessorKey: 'department', header: 'Department' },
   { accessorKey: 'graduationYear', header: 'Year', meta: { numeric: true } },
@@ -64,8 +57,7 @@ const COLUMNS: ColumnDef<MentoredStudent, unknown>[] = [
   {
     accessorKey: 'lastActivityAt',
     header: 'Last activity',
-    cell: ({ row }) =>
-      row.original.lastActivityAt ? formatDate(row.original.lastActivityAt) : 'No activity',
+    cell: ({ row }) => <RelativeTime iso={row.original.lastActivityAt} empty="No activity" />,
   },
   {
     accessorKey: 'status',
@@ -78,6 +70,7 @@ const COLUMNS: ColumnDef<MentoredStudent, unknown>[] = [
 ]
 
 export default function StudentsPage() {
+  const navigate = useNavigate()
   const students = useMentoredStudents()
   const departments = useDepartmentOptions()
   const [department, setDepartment] = useState(ALL)
@@ -100,17 +93,25 @@ export default function StudentsPage() {
   return (
     <>
       <PageHeader
+        wide
         breadcrumbs={[{ label: 'Home', to: '/f' }, { label: 'Students' }]}
         title="Students"
         description="The students assigned to you for mentoring."
       />
-      <div className="max-w-6xl">
+      <div>
         <DataTable
           columns={COLUMNS}
           data={filtered}
           loading={students.isLoading}
           error={students.isError}
           onRetry={students.refetch}
+          onRowClick={(s) => navigate(`/f/students/${s.id}`)}
+          filtersActive={department !== ALL || year !== ALL || status !== ALL}
+          onClearFilters={() => {
+            setDepartment(ALL)
+            setYear(ALL)
+            setStatus(ALL)
+          }}
           searchLabel="Search students"
           searchPlaceholder="Name or roll no"
           filters={

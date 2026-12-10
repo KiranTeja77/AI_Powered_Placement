@@ -68,6 +68,7 @@ export function EligibilityView({ report }: { report: EligibilityReport }) {
   return (
     <>
       <PageHeader
+        wide
         breadcrumbs={[
           { label: 'Home', to: '/tp' },
           { label: 'Drives', to: '/tp/drives' },
@@ -77,7 +78,7 @@ export function EligibilityView({ report }: { report: EligibilityReport }) {
         title={`Eligibility, ${report.driveTitle}`}
         description={`Criteria source: ${report.criteriaSource}.`}
       />
-      <div className="max-w-6xl space-y-3">
+      <div className="space-y-3">
         <p className="text-sm text-text-muted">
           Unknown means a record needed for the check is missing. It is not the same as not met.
         </p>

@@ -52,11 +52,12 @@ export default function DrivesPage() {
   return (
     <>
       <PageHeader
+        wide
         breadcrumbs={[{ label: 'Home', to: '/s' }, { label: 'Drives' }]}
         title="Drives"
         description="Campus recruitment drives and whether you meet each one's criteria."
       />
-      <div className="max-w-5xl">
+      <div>
         <DataTable
           columns={COLUMNS}
           data={drives.data}

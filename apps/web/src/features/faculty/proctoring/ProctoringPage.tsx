@@ -24,12 +24,13 @@ export default function ProctoringPage() {
   return (
     <>
       <PageHeader
+        wide
         breadcrumbs={[{ label: 'Home', to: '/f' }, { label: 'Proctoring review' }]}
         title="Proctoring review"
         description="Attempts with monitoring alerts, for a person to look at."
       />
       <SignalsNote />
-      <div className="max-w-7xl">
+      <div>
         <ProctoringReview
           attempts={queue.data}
           loading={queue.isLoading}

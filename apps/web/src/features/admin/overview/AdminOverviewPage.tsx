@@ -31,16 +31,16 @@ export default function AdminOverviewPage() {
 
   return (
     <>
-      <PageHeader title="Overview" description={`Signed in as ${me.fullName}.`} />
+      <PageHeader wide title="Overview" description={`Signed in as ${me.fullName}.`} />
       {overview.isError ? (
-        <div className="mb-6 max-w-5xl rounded-md border border-border bg-surface">
+        <div className="mb-6 rounded-md border border-border bg-surface">
           <ErrorState
             title="The overview could not be loaded"
             onRetry={() => void overview.refetch()}
           />
         </div>
       ) : (
-        <div className="mb-6 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard label="Users" value={o?.totalUsers} loading={overview.isLoading} />
           <StatCard label="Active" value={o?.activeUsers} loading={overview.isLoading} />
           <StatCard label="Inactive" value={o?.inactiveUsers} loading={overview.isLoading} />
@@ -52,7 +52,7 @@ export default function AdminOverviewPage() {
           />
         </div>
       )}
-      <div className="grid max-w-5xl gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Section title="Users by role">
           {overview.isLoading ? (
             <div role="status" aria-label="Loading users by role" className="space-y-2 p-4">

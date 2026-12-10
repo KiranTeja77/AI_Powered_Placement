@@ -37,11 +37,12 @@ export default function InterviewsPage() {
   return (
     <>
       <PageHeader
+        wide
         breadcrumbs={[{ label: 'Home', to: '/s' }, { label: 'Interviews' }]}
         title="Interviews"
         description="Mock and campus interviews you are scheduled for."
       />
-      <div className="max-w-5xl">
+      <div>
         <DataTable
           columns={COLUMNS}
           data={interviews.data}
