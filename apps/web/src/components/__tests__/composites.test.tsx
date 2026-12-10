@@ -71,6 +71,13 @@ describe('DataTable', () => {
     expect(screen.getByText('Nothing here')).toBeInTheDocument()
   })
 
+  it('keeps the column headers and a disabled search when it is empty', () => {
+    render(<DataTable columns={columns} data={[]} empty={empty} searchLabel="Search rows" />)
+    expect(screen.getByRole('columnheader', { name: 'Name' })).toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: 'Search rows' })).toBeDisabled()
+    expect(screen.getByText('Nothing here')).toBeInTheDocument()
+  })
+
   it('shows loading and error states', async () => {
     const { rerender } = render(<DataTable columns={columns} data={[]} loading empty={empty} />)
     expect(screen.getByRole('status', { name: 'Loading' })).toBeInTheDocument()
