@@ -1,10 +1,11 @@
 import { createContext, useContext } from 'react'
 
-export type ThemePreference = 'light' | 'dark' | 'system'
+/** The choice a person made. Light is the default; there is no "follow the system" option. */
+export type ThemePreference = 'light' | 'dark'
 
 export interface ThemeContextValue {
   preference: ThemePreference
-  resolved: 'light' | 'dark'
+  resolved: ThemePreference
   setPreference: (value: ThemePreference) => void
 }
 
