@@ -4,12 +4,21 @@ import type {
   AdminUser,
   AdminUserFilters,
   AdminUserPage,
+  DepartmentCount,
+  RecentSignIn,
+  SignInDay,
+  SignupWeek,
   CreateUserInput,
 } from './admin-types'
 import type { PermissionMatrix } from './ops-types'
 
 export const adminApi = {
   overview: () => apiRequest<AdminOverview>('/admin/overview'),
+  signups: (weeks: number) => apiRequest<SignupWeek[]>(`/admin/stats/signups?weeks=${weeks}`),
+  studentsByDepartment: () => apiRequest<DepartmentCount[]>('/admin/stats/departments'),
+  signIns: (days: number) => apiRequest<SignInDay[]>(`/admin/stats/sign-ins?days=${days}`),
+  recentSignIns: (limit: number) =>
+    apiRequest<RecentSignIn[]>(`/admin/stats/recent-sign-ins?limit=${limit}`),
   permissions: () => apiRequest<PermissionMatrix>('/admin/permissions'),
   resendInvite: (id: string) =>
     apiRequest<AdminUser>(`/admin/users/${id}/resend-invite`, { method: 'POST' }),

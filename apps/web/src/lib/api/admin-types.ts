@@ -50,3 +50,28 @@ export interface AdminOverview {
   pendingInvites: number
   usersByRole: { role: Role; total: number; active: number }[]
 }
+
+/** Accounts created in one week (the Monday, UTC), per role. Every role is present. */
+export interface SignupWeek {
+  week: string
+  counts: Record<Role, number>
+}
+
+export interface DepartmentCount {
+  code: string
+  name: string
+  students: number
+}
+
+/** Distinct users who signed in on one day. */
+export interface SignInDay {
+  day: string
+  users: number
+}
+
+export interface RecentSignIn {
+  userId: string
+  fullName: string
+  role: Role
+  signedInAt: string
+}

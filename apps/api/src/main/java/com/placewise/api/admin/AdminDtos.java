@@ -70,4 +70,15 @@ public final class AdminDtos {
     /** {@code access} is "public", "signed_in" or "roles". */
     public record PermissionRow(String id, String label, String group, String access,
             java.util.List<String> endpoints) {}
+
+    /** Accounts created in one week (Monday, UTC), per role name. Every role is present, zero when none. */
+    public record SignupWeek(java.time.LocalDate week, Map<String, Long> counts) {}
+
+    /** Students in one department. */
+    public record DepartmentCount(String code, String name, long students) {}
+
+    /** Distinct users who signed in on one day (UTC). */
+    public record SignInDay(java.time.LocalDate day, long users) {}
+
+    public record RecentSignIn(UUID userId, String fullName, Role role, Instant signedInAt) {}
 }

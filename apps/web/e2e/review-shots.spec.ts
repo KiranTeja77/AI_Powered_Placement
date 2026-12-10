@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test'
+import { execFileSync } from 'node:child_process'
+import { expect, test, type APIRequestContext } from '@playwright/test'
 import {
   adminToken,
   newStudent,
@@ -34,8 +35,7 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('theme', 'light'))
 })
 
-test('admin users', async ({ page, request }) => {
-  test.setTimeout(240_000)
+async function seedAccounts(request: APIRequestContext) {
   for (const name of STUDENTS) {
     const s = newStudent()
     await registerViaApi(request, { ...s, name })
@@ -59,6 +59,11 @@ test('admin users', async ({ page, request }) => {
       },
     })
   }
+}
+
+test('admin users', async ({ page, request }) => {
+  test.setTimeout(240_000)
+  await seedAccounts(request)
   await signInAsAdmin(page)
   await page.goto('/admin/users')
   await expect(page.getByRole('heading', { name: 'Users', level: 1 })).toBeVisible()
@@ -83,4 +88,35 @@ test('student overview', async ({ page, request }) => {
   await expect(page.getByText(/[0-9] of 5/).first()).toBeVisible()
   await expect(page.getByRole('status')).toHaveCount(0)
   await page.screenshot({ path: `${dir}/${LABEL}-student-overview.png` })
+})
+
+/**
+ * The admin overview needs history to show anything. In the test database only, spread the
+ * accounts over the last ten weeks and add sign-ins over the last month, then take the shot.
+ */
+test('admin overview', async ({ page, request }) => {
+  test.setTimeout(240_000)
+  await seedAccounts(request)
+  const sql = `
+    UPDATE app_user SET created_at = now() - (floor(random() * 70) || ' days')::interval
+      WHERE email NOT LIKE 'admin%';
+    INSERT INTO sign_in_event (user_id, signed_in_at)
+      SELECT u.id, now() - (floor(random() * 30) || ' days')::interval - (floor(random() * 20) || ' hours')::interval
+      FROM app_user u, generate_series(1, 6) g;`
+  execFileSync('docker', [
+    'exec',
+    'placewise-postgres-1',
+    'psql',
+    '-U',
+    process.env.POSTGRES_USER ?? 'placewise',
+    '-d',
+    'placewise_test',
+    '-c',
+    sql,
+  ])
+  await signInAsAdmin(page)
+  await page.goto('/admin')
+  await expect(page.getByRole('heading', { name: 'New accounts' })).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  await page.screenshot({ path: `${dir}/${LABEL}-admin-overview.png`, fullPage: true })
 })

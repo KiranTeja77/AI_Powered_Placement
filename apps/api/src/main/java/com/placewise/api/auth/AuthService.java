@@ -11,6 +11,7 @@ import com.placewise.api.user.Role;
 import com.placewise.api.user.UserMapper;
 import com.placewise.api.user.UserResponse;
 import java.time.Clock;
+import java.time.Instant;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
@@ -35,12 +36,13 @@ public class AuthService {
     private final LoginRateLimiter limiter;
     private final UserMapper mapper;
     private final Clock clock;
+    private final SignInRecorder signIns;
     /** Compared against when the account does not exist, so timing does not reveal it. */
     private final String dummyHash;
 
     AuthService(AppUserRepository users, StudentRepository students, DepartmentRepository departments,
             PasswordEncoder encoder, AccessTokenService accessTokens, RefreshTokenService refreshTokens,
-            LoginRateLimiter limiter, UserMapper mapper, Clock clock) {
+            LoginRateLimiter limiter, UserMapper mapper, Clock clock, SignInRecorder signIns) {
         this.users = users;
         this.students = students;
         this.departments = departments;
@@ -50,6 +52,7 @@ public class AuthService {
         this.limiter = limiter;
         this.mapper = mapper;
         this.clock = clock;
+        this.signIns = signIns;
         this.dummyHash = encoder.encode("not-a-real-password-1");
     }
 
@@ -95,7 +98,9 @@ public class AuthService {
             throw ApiException.forbidden("account_disabled", "This account has been deactivated.");
         }
         limiter.clear(identifier, ip);
-        user.recordLogin(clock.instant());
+        Instant now = clock.instant();
+        user.recordLogin(now);
+        signIns.record(user.getId(), now);
         return session(user, refreshTokens.startSession(user.getId()));
     }
 
