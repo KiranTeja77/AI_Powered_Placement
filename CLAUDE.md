@@ -213,13 +213,35 @@ Full design in `docs/resume-analyzer.md`. Summary:
 - Conventional Commits: `type(scope): imperative summary` (≤ 72 chars).
   Types: feat, fix, refactor, style, test, docs, chore, ci. Scopes: web, api, ai, db, docs, ci.
 - Commit after every working unit (a component, a page, an endpoint, a migration) — small commits.
-- Before each commit: web `pnpm lint && pnpm typecheck && pnpm test`; api `./mvnw verify`;
-  ai `uv run pytest`. Fix failures before committing.
+- Before each commit and merge, run only what your change touches (see "Testing rules" below).
+  Fix failures before committing.
+
+### Testing rules
+
+Run locally, while working and before each merge:
+
+- Lint and typecheck (fast): web `pnpm lint && pnpm typecheck`.
+- Unit tests for the files you changed: `pnpm exec vitest related <files>` or `pnpm exec vitest --changed`.
+- Only the Playwright specs that cover the routes or features you changed.
+- The design audit only for the routes you changed, at 375 px and 1280 px in light mode. Dark mode
+  only if you touched the theme or tokens.
+- Backend: only the tests for the area you changed. `./mvnw verify` only when API files changed;
+  `uv run pytest` only when ai-service files changed. Web-only changes run no backend tests, and
+  backend-only changes run no web tests.
+
+Do **not** run locally unless the user asks:
+
+- The full Playwright suite.
+- The full design audit across every route.
+- Anything twice in a row.
+
+The full suite runs in CI (the `e2e` job) on push to `main` and on manual dispatch. If CI fails,
+fix it then. Screenshots in the design audit are written only with `AUDIT_SCREENSHOTS=1`.
 
 ## Definition of done (every task)
 
 1. Matches the design system above (re-read "Banned").
 2. Loading, empty and error states exist.
-3. Works at 375 px and 1280 px, light and dark.
-4. Lint, typecheck and tests pass.
+3. Works at 375 px and 1280 px in light mode; dark mode checked when the theme or tokens changed.
+4. Lint, typecheck, and the targeted tests from "Testing rules" pass. The full suite is CI's job.
 5. Committed with a Conventional Commit message; summarize what changed and what's next.

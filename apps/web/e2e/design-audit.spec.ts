@@ -1,5 +1,6 @@
-import { expect, test, type Page } from '@playwright/test'
-import { chooseRole, registerAs, registerViaApi, sampleResume, signIn } from './helpers.ts'
+import { expect, type Page } from '@playwright/test'
+import { test } from './session.ts'
+import { chooseRole, registerViaApi, sampleResume, signIn } from './helpers.ts'
 import { PUBLIC_ROUTES, ROUTES, SHARED_ROUTES, type SignedInRole } from './routes.ts'
 
 /**
@@ -12,6 +13,8 @@ const VIEWPORTS = [
   { name: '1280', width: 1280, height: 900 },
 ] as const
 const THEMES = ['light', 'dark'] as const
+/** Screenshots are written only on request: AUDIT_SCREENSHOTS=1. */
+const SCREENSHOTS = Boolean(process.env.AUDIT_SCREENSHOTS)
 
 interface Violation {
   rule: string
@@ -103,10 +106,11 @@ for (const viewport of VIEWPORTS) {
       await expect(page.getByRole('heading', { name: 'Component catalogue' })).toBeVisible()
       await expect(page.locator('html')).toHaveClass(theme === 'dark' ? /dark/ : /^((?!dark).)*$/)
 
-      await page.screenshot({
-        path: `e2e/screenshots/components-${viewport.name}-${theme}.png`,
-        fullPage: true,
-      })
+      if (SCREENSHOTS)
+        await page.screenshot({
+          path: `e2e/screenshots/components-${viewport.name}-${theme}.png`,
+          fullPage: true,
+        })
 
       const violations = await audit(page)
       expect(violations, JSON.stringify(violations, null, 2)).toEqual([])
@@ -140,7 +144,8 @@ test.describe('app screens', () => {
       test(`screens at ${viewport.name}px, ${theme}`, async ({ page }) => {
         await page.addInitScript((t) => localStorage.setItem('theme', t), theme)
         await page.setViewportSize({ width: viewport.width, height: viewport.height })
-        const shot = (name: string) =>
+        const shot = async (name: string) =>
+          SCREENSHOTS &&
           page.screenshot({
             path: `e2e/screenshots/${name}-${viewport.name}-${theme}.png`,
             fullPage: true,
@@ -193,7 +198,8 @@ test.describe('resume screens', () => {
         const student = await registerViaApi(request)
         await page.addInitScript((t) => localStorage.setItem('theme', t), theme)
         await page.setViewportSize({ width: viewport.width, height: viewport.height })
-        const shot = (name: string) =>
+        const shot = async (name: string) =>
+          SCREENSHOTS &&
           page.screenshot({
             path: `e2e/screenshots/${name}-${viewport.name}-${theme}.png`,
             fullPage: true,
@@ -274,15 +280,9 @@ function auditRole(role: SignedInRole) {
   test.describe(`${prefix} screens`, () => {
     for (const viewport of VIEWPORTS) {
       for (const theme of THEMES) {
-        test(`${prefix} screens at ${viewport.name}px, ${theme}`, async ({ page, request }) => {
+        test(`${prefix} screens at ${viewport.name}px, ${theme}`, async ({ asRole }) => {
           test.setTimeout(300_000)
-          const user =
-            role === 'STUDENT'
-              ? { ...(await registerViaApi(request)), home: /\/s$/ }
-              : await registerAs(request, role)
-          await page.addInitScript((t) => localStorage.setItem('theme', t), theme)
-          await page.setViewportSize({ width: viewport.width, height: viewport.height })
-          await signIn(page, user.email, user.home)
+          const page = await asRole(role, { width: viewport.width, height: viewport.height, theme })
 
           const failures: Record<string, Violation[]> = {}
           for (const route of all) {
@@ -293,10 +293,11 @@ function auditRole(role: SignedInRole) {
               await expect(page.locator('.monaco-editor')).toBeVisible({ timeout: 60_000 })
             }
             await page.waitForLoadState('networkidle')
-            await page.screenshot({
-              path: `e2e/screenshots/${prefix}-${route.name}-${viewport.name}-${theme}.png`,
-              fullPage: true,
-            })
+            if (SCREENSHOTS)
+              await page.screenshot({
+                path: `e2e/screenshots/${prefix}-${route.name}-${viewport.name}-${theme}.png`,
+                fullPage: true,
+              })
             const violations = await audit(page)
             if (violations.length > 0) failures[route.path] = violations
           }
