@@ -329,3 +329,74 @@ test.describe('public screens', () => {
     }
   }
 })
+
+/** The split layout on the five auth pages: panel at 1024 px and up, a compact bar below. */
+const AUTH_ROUTES = [
+  '/login',
+  '/register',
+  '/forgot-password',
+  '/reset-password?token=sample',
+  '/set-password?token=sample',
+]
+
+test.describe('auth layout', () => {
+  for (const viewport of VIEWPORTS) {
+    test(`auth pages at ${viewport.name}px`, async ({ page }) => {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height })
+      for (const path of AUTH_ROUTES) {
+        await page.goto(path)
+        await expect(page.getByRole('heading', { level: 1 }), path).toBeVisible()
+        const m = await page.evaluate(() => {
+          const panel = document.querySelector('aside')
+          const bar = document.querySelector('header')
+          const rect = (el: Element | null) => (el ? el.getBoundingClientRect() : null)
+          const input = document.querySelector('main input')
+          const form = document.querySelector('main > div')
+          const cs = (el: Element | null) => (el ? getComputedStyle(el) : null)
+          return {
+            vw: window.innerWidth,
+            panelVisible: !!panel && cs(panel)!.display !== 'none',
+            panelWidth: rect(panel)?.width ?? 0,
+            panelHeight: rect(panel)?.height ?? 0,
+            panelBorder: cs(panel)?.borderRightWidth,
+            barVisible: !!bar && cs(bar)!.display !== 'none',
+            barHeight: rect(bar)?.height ?? 0,
+            inputHeight: rect(input)?.height ?? 0,
+            formWidth: rect(form)?.width ?? 0,
+          }
+        })
+        if (viewport.width >= 1024) {
+          expect(m.panelVisible, path).toBe(true)
+          expect(m.barVisible, path).toBe(false)
+          expect(Math.abs(m.panelWidth - (m.vw * 5) / 12), path).toBeLessThan(2)
+          expect(m.panelHeight, path).toBeGreaterThanOrEqual(viewport.height)
+          expect(m.panelBorder, path).toBe('1px')
+        } else {
+          expect(m.panelVisible, path).toBe(false)
+          expect(m.barVisible, path).toBe(true)
+          expect(m.barHeight, path).toBe(57) // 56 px bar plus its 1 px border
+        }
+        if (m.inputHeight > 0) expect(m.inputHeight, path).toBe(40)
+        expect(m.formWidth, path).toBeLessThanOrEqual(400)
+      }
+    })
+  }
+})
+
+test.describe('theme default', () => {
+  test.use({ colorScheme: 'dark' })
+
+  test('is light even when the system prefers dark, until the user picks dark', async ({
+    page,
+  }) => {
+    await page.goto('/login')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.locator('html')).not.toHaveClass(/dark/)
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe(
+      'rgb(17, 18, 16)',
+    )
+    await page.evaluate(() => localStorage.setItem('theme', 'dark'))
+    await page.reload()
+    await expect(page.locator('html')).toHaveClass(/dark/)
+  })
+})
