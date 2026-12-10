@@ -1,5 +1,6 @@
 package com.placewise.api.admin;
 
+import com.placewise.api.admin.AdminDtos.AdminUserPage;
 import com.placewise.api.admin.AdminDtos.AdminUserRow;
 import com.placewise.api.admin.AdminDtos.CreateUserRequest;
 import com.placewise.api.admin.AdminDtos.DepartmentRef;
@@ -7,7 +8,6 @@ import com.placewise.api.auth.PasswordResetService;
 import com.placewise.api.auth.RefreshTokenService;
 import com.placewise.api.auth.TokenCodec;
 import com.placewise.api.common.ApiException;
-import com.placewise.api.common.PageResponse;
 import com.placewise.api.student.Student;
 import com.placewise.api.student.StudentRepository;
 import com.placewise.api.user.AppUser;
@@ -21,6 +21,7 @@ import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Subquery;
 import java.time.Clock;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -66,15 +67,23 @@ class AdminUserService {
     }
 
     @Transactional(readOnly = true)
-    PageResponse<AdminUserRow> list(int page, int size, Role role, UUID departmentId, UserStatus status,
+    AdminUserPage list(int page, int size, Role role, UUID departmentId, UserStatus status,
             String search) {
         Page<AppUser> rows = users.findAll(filter(role, departmentId, status, search),
                 PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt"), Sort.Order.asc("id"))));
         Map<UUID, Student> byUser = students.findAllById(rows.stream().map(AppUser::getId).toList()).stream()
                 .collect(Collectors.toMap(Student::getUserId, Function.identity()));
         List<AdminUserRow> items = rows.stream().map(u -> toRow(u, byUser.get(u.getId()))).toList();
-        return new PageResponse<>(items, rows.getNumber(), rows.getSize(), rows.getTotalElements(),
-                rows.getTotalPages());
+        Map<String, Long> roleCounts = new LinkedHashMap<>();
+        long all = 0;
+        for (Role r : Role.values()) {
+            long count = users.count(filter(r, departmentId, status, search));
+            roleCounts.put(r.name(), count);
+            all += count;
+        }
+        roleCounts.put("ALL", all);
+        return new AdminUserPage(items, rows.getNumber(), rows.getSize(), rows.getTotalElements(),
+                rows.getTotalPages(), roleCounts);
     }
 
     /**

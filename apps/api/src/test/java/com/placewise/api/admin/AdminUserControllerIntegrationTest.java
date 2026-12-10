@@ -117,6 +117,30 @@ class AdminUserControllerIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
+    void countsEachRoleUnderTheOtherFiltersSoTheTabsStayPut() throws Exception {
+        register("student@college.edu", "21CS001");
+        insertUser("f1@college.edu", "FACULTY", "ACTIVE");
+        insertUser("f2@college.edu", "FACULTY", "INACTIVE");
+        insertUser("t1@college.edu", "TP_HEAD", "ACTIVE");
+
+        // The seeded admin, one student, two faculty and one T&P head.
+        list(admin, "").andExpect(jsonPath("$.roleCounts.ALL").value(5))
+                .andExpect(jsonPath("$.roleCounts.STUDENT").value(1))
+                .andExpect(jsonPath("$.roleCounts.FACULTY").value(2))
+                .andExpect(jsonPath("$.roleCounts.TP_HEAD").value(1))
+                .andExpect(jsonPath("$.roleCounts.RECRUITER").value(0))
+                .andExpect(jsonPath("$.roleCounts.ADMIN").value(1));
+        // Choosing the faculty tab narrows the list but not the counts of the other tabs.
+        list(admin, "?role=FACULTY").andExpect(jsonPath("$.totalItems").value(2))
+                .andExpect(jsonPath("$.roleCounts.ALL").value(5))
+                .andExpect(jsonPath("$.roleCounts.STUDENT").value(1));
+        // The status filter does change them.
+        list(admin, "?status=INACTIVE").andExpect(jsonPath("$.roleCounts.ALL").value(1))
+                .andExpect(jsonPath("$.roleCounts.FACULTY").value(1))
+                .andExpect(jsonPath("$.roleCounts.STUDENT").value(0));
+    }
+
+    @Test
     void searchesNameEmailAndRollNumberWithoutTreatingWildcardsAsPatterns() throws Exception {
         register("asha.rao@college.edu", "21CS777");
         insertUser("other@college.edu", "FACULTY", "ACTIVE");

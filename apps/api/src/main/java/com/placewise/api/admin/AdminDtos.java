@@ -7,6 +7,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.time.Instant;
+import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 /** Request and response bodies for the admin user endpoints. */
@@ -17,6 +19,14 @@ public final class AdminDtos {
     public record DepartmentRef(UUID id, String code, String name) {}
 
     /** One account in the admin's list. Never carries anything secret. */
+    /**
+     * One page of accounts, plus how many accounts each role has under the same department,
+     * status and search filters (the role filter itself is left out, so the tab counts stay put
+     * while a tab is chosen). The key ALL is the total.
+     */
+    public record AdminUserPage(List<AdminUserRow> items, int page, int size, long totalItems, int totalPages,
+            Map<String, Long> roleCounts) {}
+
     public record AdminUserRow(
             UUID id,
             String email,

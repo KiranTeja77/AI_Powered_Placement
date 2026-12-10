@@ -1,9 +1,9 @@
 package com.placewise.api.admin;
 
+import com.placewise.api.admin.AdminDtos.AdminUserPage;
 import com.placewise.api.admin.AdminDtos.AdminUserRow;
 import com.placewise.api.admin.AdminDtos.CreateUserRequest;
 import com.placewise.api.admin.AdminDtos.UpdateStatusRequest;
-import com.placewise.api.common.PageResponse;
 import com.placewise.api.user.Role;
 import com.placewise.api.user.UserStatus;
 import jakarta.validation.Valid;
@@ -35,7 +35,7 @@ class AdminUserController {
     }
 
     @GetMapping
-    PageResponse<AdminUserRow> list(
+    AdminUserPage list(
             @RequestParam(defaultValue = "0") @Min(0) int page,
             @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size,
             @RequestParam(required = false) Role role,
