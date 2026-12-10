@@ -24,7 +24,7 @@ export function TableRow({ className, ...props }: ComponentProps<'tr'>) {
   return (
     <tr
       className={cn(
-        'h-10 border-b border-border hover:bg-surface-muted data-[state=selected]:bg-primary-subtle',
+        'h-[40px] border-b border-border hover:bg-surface-muted data-[state=selected]:bg-primary-subtle',
         className,
       )}
       {...props}
@@ -36,7 +36,7 @@ export function TableHead({ className, ...props }: ComponentProps<'th'>) {
   return (
     <th
       className={cn(
-        'h-10 border-b border-border px-3 text-left text-sm font-medium whitespace-nowrap text-text-muted data-[numeric=true]:text-right',
+        'h-[40px] border-b border-border px-3 text-left text-sm font-medium whitespace-nowrap text-text-muted data-[numeric=true]:text-right',
         className,
       )}
       {...props}

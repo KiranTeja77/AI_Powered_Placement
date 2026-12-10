@@ -69,13 +69,13 @@ export function AuthLayout({ title, description, children, footer }: AuthLayoutP
   return (
     <div className="min-h-screen bg-surface lg:grid lg:grid-cols-12">
       <BrandPanel />
-      <header className="flex h-14 items-center border-b border-border bg-brand-panel px-4 lg:hidden">
+      <header className="flex h-[56px] items-center border-b border-border bg-brand-panel px-4 lg:hidden">
         <Link to="/" aria-label="PlaceWise home">
           <Logo />
         </Link>
       </header>
       <main className="flex flex-col justify-center px-4 py-10 sm:px-8 lg:col-span-7 lg:min-h-screen lg:py-12">
-        <div className="mx-auto w-full max-w-[400px] [&_input]:h-10">
+        <div className="mx-auto w-full max-w-[400px] [&_input]:h-[40px]! [&_button[role=combobox]]:h-[40px]!">
           <h1 className="text-xl font-semibold text-text">{title}</h1>
           {description && <p className="mt-2 text-base text-text-muted">{description}</p>}
           <div className="mt-6">{children}</div>

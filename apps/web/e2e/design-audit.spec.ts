@@ -374,7 +374,7 @@ test.describe('auth layout', () => {
         } else {
           expect(m.panelVisible, path).toBe(false)
           expect(m.barVisible, path).toBe(true)
-          expect(m.barHeight, path).toBe(57) // 56 px bar plus its 1 px border
+          expect(m.barHeight, path).toBe(56)
         }
         if (m.inputHeight > 0) expect(m.inputHeight, path).toBe(40)
         expect(m.formWidth, path).toBeLessThanOrEqual(400)

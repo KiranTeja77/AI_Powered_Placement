@@ -25,7 +25,7 @@ export function Sidebar({ items, homePath, collapsed, onToggle }: SidebarProps) 
     >
       <div
         className={cn(
-          'flex h-14 shrink-0 items-center border-b border-border',
+          'flex h-[56px] shrink-0 items-center border-b border-border',
           collapsed ? 'justify-center' : 'px-4',
         )}
       >
