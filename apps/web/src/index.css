@@ -33,13 +33,15 @@
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Type scale: 12 / 13 / 14 / 16 / 20 / 24 (auth pages may use 28). */
+  /* Type scale: 11 (nav section labels) / 12 / 13 / 14 / 16 / 20 / 22 (page titles) / 24 (auth pages may use 28). */
   --text-*: initial;
   --text-xs: 12px;
   --text-sm: 13px;
   --text-base: 14px;
   --text-md: 16px;
+  --text-2xs: 11px;
   --text-lg: 20px;
+  --text-title: 22px;
   --text-xl: 24px;
   --text-auth: 28px;
 

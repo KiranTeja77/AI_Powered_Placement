@@ -12,9 +12,9 @@ export const buttonVariants = cva(
         link: 'h-auto p-0 text-primary hover:underline',
       },
       size: {
-        default: 'h-9 px-3',
-        sm: 'h-8 px-2.5 text-sm',
-        icon: 'size-9',
+        default: 'h-[36px] px-3.5',
+        sm: 'h-[32px] px-3 text-sm',
+        icon: 'size-[32px]',
       },
     },
     defaultVariants: { variant: 'primary', size: 'default' },

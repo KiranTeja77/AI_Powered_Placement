@@ -12,11 +12,16 @@ interface PageHeaderProps {
   description?: string
   /** At most one primary action, right-aligned. */
   action?: ReactNode
+  /**
+   * List pages fill the content width, so the action lines up with the table's right edge. Forms
+   * and detail pages leave this off and keep the 1280 px column.
+   */
+  wide?: boolean
 }
 
-export function PageHeader({ breadcrumbs, title, description, action }: PageHeaderProps) {
+export function PageHeader({ breadcrumbs, title, description, action, wide }: PageHeaderProps) {
   return (
-    <header className="mb-6">
+    <header className="mb-[24px]" data-wide={wide ? '' : undefined}>
       {breadcrumbs && breadcrumbs.length > 0 && (
         <nav aria-label="Breadcrumb" className="mb-2">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-text-muted">
@@ -46,7 +51,7 @@ export function PageHeader({ breadcrumbs, title, description, action }: PageHead
       )}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-lg font-semibold text-text">{title}</h1>
+          <h1 className="text-title font-semibold text-text">{title}</h1>
           {description && <p className="mt-1 text-base text-text-muted">{description}</p>}
         </div>
         {action && <div className="shrink-0">{action}</div>}

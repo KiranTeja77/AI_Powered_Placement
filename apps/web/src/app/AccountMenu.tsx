@@ -1,3 +1,4 @@
+import { initials } from '@/lib/person'
 import { LogOut, Settings } from 'lucide-react'
 import { useNavigate } from 'react-router'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -11,15 +12,6 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useAuth, useCurrentUser } from '@/features/auth/auth-context'
 import { ROLE_LABEL } from '@/features/auth/roles'
-
-function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? '')
-    .join('')
-}
 
 export function AccountMenu() {
   const user = useCurrentUser()

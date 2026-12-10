@@ -24,10 +24,10 @@ export function SidebarNav({ items, collapsed, onNavigate }: SidebarNavProps) {
               aria-label={collapsed ? item.label : undefined}
               className={({ isActive }) =>
                 cn(
-                  'flex h-9 items-center gap-3 rounded-md px-2.5 text-base font-medium',
+                  'relative flex h-[36px] items-center gap-3 rounded-md px-2.5 text-base font-medium',
                   collapsed && 'justify-center px-0',
                   isActive
-                    ? 'bg-primary-subtle text-primary'
+                    ? 'bg-primary-subtle text-primary before:absolute before:inset-y-1.5 before:left-0 before:w-[2px] before:rounded-full before:bg-primary'
                     : 'text-text-muted hover:bg-surface-muted hover:text-text',
                 )
               }
@@ -39,7 +39,7 @@ export function SidebarNav({ items, collapsed, onNavigate }: SidebarNavProps) {
           return (
             <Fragment key={item.to}>
               {item.group && !collapsed && (
-                <li className="px-2.5 pt-4 pb-1 text-xs font-medium text-text-muted">
+                <li className="px-2.5 pt-4 pb-1 text-2xs font-medium text-text-muted">
                   {item.group}
                 </li>
               )}
