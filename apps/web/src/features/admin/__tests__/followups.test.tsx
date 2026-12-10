@@ -20,6 +20,10 @@ vi.mock('@/lib/api/admin-api', () => ({
     resendInvite: vi.fn(),
     overview: vi.fn(),
     permissions: vi.fn(),
+    signups: vi.fn(),
+    studentsByDepartment: vi.fn(),
+    signIns: vi.fn(),
+    recentSignIns: vi.fn(),
   },
 }))
 vi.mock('@/lib/api/auth-api', () => ({ authApi: { departments: vi.fn() } }))
@@ -132,22 +136,59 @@ describe('AdminOverviewPage', () => {
     ],
   }
 
-  it('shows the real counts, users by role and quick links', async () => {
+  const quiet = () => {
+    api.signups.mockResolvedValue([])
+    api.studentsByDepartment.mockResolvedValue([])
+    api.signIns.mockResolvedValue([])
+    api.recentSignIns.mockResolvedValue([])
+    api.users.mockResolvedValue({
+      items: [],
+      page: 0,
+      size: 5,
+      totalItems: 0,
+      totalPages: 0,
+      roleCounts: {},
+    })
+  }
+
+  it('shows the real counts and users by role with their share', async () => {
+    quiet()
     api.overview.mockResolvedValue(overview)
     renderScreen(<AdminOverviewPage />)
-    expect(await screen.findByText('9')).toBeInTheDocument()
-    expect(screen.getByText('Invites pending')).toBeInTheDocument()
-    const table = screen.getByRole('table', { name: 'Accounts by role' })
-    expect(within(table).getByRole('row', { name: /Faculty/ })).toHaveTextContent('2')
-    expect(within(table).getByRole('row', { name: /T&P head/ })).toHaveTextContent('0')
-    expect(screen.getByRole('link', { name: /Users/ })).toHaveAttribute('href', '/admin/users')
-    expect(screen.getByRole('link', { name: /Departments/ })).toHaveAttribute(
-      'href',
-      '/admin/departments',
-    )
+    expect(await screen.findByText('Invites pending')).toBeInTheDocument()
+    const table = await screen.findByRole('table', { name: 'Accounts by role' })
+    expect(within(table).getByRole('row', { name: /Faculty/ })).toHaveTextContent('222%')
+    expect(within(table).getByRole('row', { name: /T&P/ })).toHaveTextContent('00%')
+    expect(within(table).getByRole('row', { name: /Student/ })).toHaveTextContent('556%')
+  })
+
+  it('gives every chart and list its own empty state when there is nothing to plot', async () => {
+    quiet()
+    api.overview.mockResolvedValue(overview)
+    renderScreen(<AdminOverviewPage />)
+    expect(await screen.findByText('No new accounts')).toBeInTheDocument()
+    expect(await screen.findByText('No students yet')).toBeInTheDocument()
+    expect(await screen.findAllByText('No sign-ins yet')).toHaveLength(2)
+  })
+
+  it('plots the weekly sign-ups the API returns', async () => {
+    quiet()
+    api.overview.mockResolvedValue(overview)
+    api.signups.mockResolvedValue([
+      {
+        week: '2026-11-30',
+        counts: { STUDENT: 3, FACULTY: 0, TP_HEAD: 0, RECRUITER: 0, ADMIN: 1 },
+      },
+    ])
+    renderScreen(<AdminOverviewPage />)
+    expect(
+      await screen.findByRole('img', { name: /New accounts per week.*4 in total/ }),
+    ).toBeInTheDocument()
+    expect(screen.queryByText('No new accounts')).not.toBeInTheDocument()
   })
 
   it('has loading and error states', async () => {
+    quiet()
     api.overview.mockReturnValue(new Promise(() => undefined))
     const loading = renderScreen(<AdminOverviewPage />)
     expect(screen.getByRole('status', { name: 'Loading users by role' })).toBeInTheDocument()

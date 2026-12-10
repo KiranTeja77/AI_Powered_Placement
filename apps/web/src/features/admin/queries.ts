@@ -56,3 +56,34 @@ export function useResendInvite() {
     },
   })
 }
+
+export const SIGNUP_WEEKS = 12
+export const SIGN_IN_DAYS = 30
+
+export function useSignups() {
+  return useQuery({
+    queryKey: ['admin-stats', 'signups', SIGNUP_WEEKS],
+    queryFn: () => adminApi.signups(SIGNUP_WEEKS),
+  })
+}
+
+export function useStudentsByDepartment() {
+  return useQuery({
+    queryKey: ['admin-stats', 'departments'],
+    queryFn: adminApi.studentsByDepartment,
+  })
+}
+
+export function useSignInActivity() {
+  return useQuery({
+    queryKey: ['admin-stats', 'sign-ins', SIGN_IN_DAYS],
+    queryFn: () => adminApi.signIns(SIGN_IN_DAYS),
+  })
+}
+
+export function useRecentSignIns() {
+  return useQuery({
+    queryKey: ['admin-stats', 'recent-sign-ins'],
+    queryFn: () => adminApi.recentSignIns(5),
+  })
+}

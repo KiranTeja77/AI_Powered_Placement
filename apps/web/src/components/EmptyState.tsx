@@ -15,16 +15,16 @@ interface EmptyStateProps {
 
 export function EmptyState({ icon: Icon, title, description, action, className }: EmptyStateProps) {
   return (
-    <div
-      className={cn(
-        'flex flex-col items-start gap-2 px-4 py-10 sm:items-center sm:text-center',
-        className,
-      )}
-    >
-      <Icon className="size-5 text-text-muted" aria-hidden="true" />
-      <p className="text-base font-medium text-text">{title}</p>
-      <p className="max-w-md text-base text-text-muted">{description}</p>
-      {action && <div className="mt-2">{action}</div>}
+    <div className={cn('flex flex-col items-center gap-1 px-4 py-10 text-center', className)}>
+      <span
+        aria-hidden="true"
+        className="mb-2 flex size-[40px] items-center justify-center rounded-full bg-primary-subtle text-primary"
+      >
+        <Icon className="size-5" />
+      </span>
+      <p className="text-base font-semibold text-text">{title}</p>
+      <p className="max-w-[360px] text-sm text-text-muted">{description}</p>
+      {action && <div className="mt-3">{action}</div>}
     </div>
   )
 }
