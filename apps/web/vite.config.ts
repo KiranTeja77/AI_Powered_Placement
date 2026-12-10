@@ -50,7 +50,8 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 5173,
       // Same-origin API access in dev: the refresh cookie and CORS need no special handling.
-      proxy: { '/api': 'http://localhost:8080' },
+      // The end-to-end tests point this at their own API with API_PROXY.
+      proxy: { '/api': process.env.API_PROXY ?? 'http://localhost:8080' },
     },
     test: {
       environment: 'jsdom',
