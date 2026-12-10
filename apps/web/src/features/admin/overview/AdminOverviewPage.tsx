@@ -39,7 +39,7 @@ export default function AdminOverviewPage() {
           </div>
         )}
         <SignupsChart />
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
           <RoleDonut
             overview={o}
             loading={overview.isLoading}
@@ -49,7 +49,7 @@ export default function AdminOverviewPage() {
           <DepartmentBars />
         </div>
         <SignInChart />
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
           <RecentlyAdded />
           <RecentSignIns />
         </div>

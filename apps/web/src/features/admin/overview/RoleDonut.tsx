@@ -17,7 +17,9 @@ export function RoleDonut({
   onRetry: () => void
 }) {
   const rows = ROLE_SERIES.map((s) => ({
-    ...s,
+    id: s.role,
+    label: s.label,
+    color: s.color,
     count: overview?.usersByRole.find((r) => r.role === s.role)?.total ?? 0,
   }))
   const total = rows.reduce((n, r) => n + r.count, 0)
@@ -40,39 +42,41 @@ export function RoleDonut({
           aria-label={`${total} accounts by role`}
           className="relative aspect-square h-full max-w-[50%] shrink-0"
         >
-          <ResponsiveContainer width="100%" height="100%">
-            <PieChart accessibilityLayer={false}>
-              <Pie
-                data={rows.filter((r) => r.count > 0)}
-                dataKey="count"
-                nameKey="label"
-                innerRadius="64%"
-                outerRadius="100%"
-                paddingAngle={1}
-                stroke="var(--surface)"
-                strokeWidth={2}
-                isAnimationActive={false}
-              >
-                {rows
-                  .filter((r) => r.count > 0)
-                  .map((r) => (
-                    <Cell key={r.role} fill={r.color} />
-                  ))}
-              </Pie>
-              <Tooltip
-                content={(p) => (
-                  <ChartTooltip
-                    active={p.active}
-                    payload={p.payload?.map((x) => ({
-                      name: x.name,
-                      value: x.value as number,
-                      color: x.payload?.color as string,
-                    }))}
-                  />
-                )}
-              />
-            </PieChart>
-          </ResponsiveContainer>
+          <div className="h-full w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart accessibilityLayer={false} tabIndex={-1}>
+                <Pie
+                  data={rows.filter((r) => r.count > 0)}
+                  dataKey="count"
+                  nameKey="label"
+                  innerRadius="64%"
+                  outerRadius="100%"
+                  paddingAngle={1}
+                  stroke="var(--surface)"
+                  strokeWidth={2}
+                  isAnimationActive={false}
+                >
+                  {rows
+                    .filter((r) => r.count > 0)
+                    .map((r) => (
+                      <Cell key={r.id} fill={r.color} />
+                    ))}
+                </Pie>
+                <Tooltip
+                  content={(p) => (
+                    <ChartTooltip
+                      active={p.active}
+                      payload={p.payload?.map((x) => ({
+                        name: x.name,
+                        value: x.value as number,
+                        color: x.payload?.color as string,
+                      }))}
+                    />
+                  )}
+                />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
             <span className="text-[24px] leading-none font-semibold text-text tabular-nums">
               {total}
@@ -84,7 +88,7 @@ export function RoleDonut({
           <caption className="sr-only">Accounts by role</caption>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.role}>
+              <tr key={r.id}>
                 <th scope="row" className="py-1 text-left font-normal text-text">
                   <span className="flex items-center gap-2">
                     <span

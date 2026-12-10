@@ -37,7 +37,7 @@ export function DepartmentBars() {
             margin={{ top: 0, right: 16, bottom: 0, left: 0 }}
             accessibilityLayer={false}
           >
-            <CartesianGrid stroke={GRID_STROKE} horizontal={false} vertical />
+            <CartesianGrid stroke={GRID_STROKE} horizontal={false} vertical={false} />
             <XAxis
               type="number"
               tick={AXIS_TICK}

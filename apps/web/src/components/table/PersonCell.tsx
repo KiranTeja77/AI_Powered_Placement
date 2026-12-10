@@ -6,12 +6,12 @@ import { cn } from '@/lib/utils'
  * same colour, so the initials stay readable. Written out in full so Tailwind finds each class.
  */
 const TONES = [
-  'bg-chart-1/15 text-[color-mix(in_srgb,var(--chart-1)_70%,var(--text))]',
-  'bg-chart-2/15 text-[color-mix(in_srgb,var(--chart-2)_70%,var(--text))]',
-  'bg-chart-3/15 text-[color-mix(in_srgb,var(--chart-3)_70%,var(--text))]',
-  'bg-chart-4/15 text-[color-mix(in_srgb,var(--chart-4)_70%,var(--text))]',
-  'bg-chart-5/15 text-[color-mix(in_srgb,var(--chart-5)_70%,var(--text))]',
-  'bg-chart-6/15 text-[color-mix(in_srgb,var(--chart-6)_70%,var(--text))]',
+  'bg-chart-1/15 text-[color-mix(in_srgb,var(--chart-1)_50%,var(--text))]',
+  'bg-chart-2/15 text-[color-mix(in_srgb,var(--chart-2)_50%,var(--text))]',
+  'bg-chart-3/15 text-[color-mix(in_srgb,var(--chart-3)_50%,var(--text))]',
+  'bg-chart-4/15 text-[color-mix(in_srgb,var(--chart-4)_50%,var(--text))]',
+  'bg-chart-5/15 text-[color-mix(in_srgb,var(--chart-5)_50%,var(--text))]',
+  'bg-chart-6/15 text-[color-mix(in_srgb,var(--chart-6)_50%,var(--text))]',
 ]
 
 /** A 32 px circle with a person's initials. The colour comes from the name, so it never changes. */
