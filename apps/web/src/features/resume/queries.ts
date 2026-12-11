@@ -78,3 +78,38 @@ export function useSaveCareerInterests() {
     onSuccess: (saved) => client.setQueryData(['career-interests'], saved),
   })
 }
+
+/** The saved job description matches of one analysis, newest first. */
+export function useJdMatches(analysisId: string) {
+  return useQuery({
+    queryKey: ['jd-matches', analysisId],
+    queryFn: () => resumeApi.jdMatches(analysisId),
+  })
+}
+
+export function useJdMatch(analysisId: string, matchId: string | null) {
+  return useQuery({
+    queryKey: ['jd-match', analysisId, matchId],
+    queryFn: () => resumeApi.jdMatch(analysisId, matchId as string),
+    enabled: matchId !== null,
+  })
+}
+
+export function useCreateJdMatch(analysisId: string) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (text: string) => resumeApi.createJdMatch(analysisId, text),
+    onSuccess: (detail) => {
+      client.setQueryData(['jd-match', analysisId, detail.id], detail)
+      void client.invalidateQueries({ queryKey: ['jd-matches', analysisId] })
+    },
+  })
+}
+
+export function useDeleteJdMatch(analysisId: string) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (matchId: string) => resumeApi.deleteJdMatch(analysisId, matchId),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['jd-matches', analysisId] }),
+  })
+}

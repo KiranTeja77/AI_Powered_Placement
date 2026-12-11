@@ -4,6 +4,8 @@ import type {
   AnalysisSummary,
   AnalyzeInput,
   CareerInterests,
+  JdMatchDetail,
+  JdMatchSummary,
   Page,
   RoleDefinition,
   SkillDefinition,
@@ -21,6 +23,16 @@ export const resumeApi = {
   updateSkills: (id: string, body: SkillEditsInput) =>
     apiRequest<AnalysisDetail>(`/resumes/analyses/${id}/skills`, { method: 'PATCH', body }),
   deleteAnalysis: (id: string) => apiRequest<void>(`/resumes/analyses/${id}`, { method: 'DELETE' }),
+  jdMatches: (id: string) => apiRequest<JdMatchSummary[]>(`/resumes/analyses/${id}/jd-matches`),
+  jdMatch: (id: string, matchId: string) =>
+    apiRequest<JdMatchDetail>(`/resumes/analyses/${id}/jd-matches/${matchId}`),
+  createJdMatch: (id: string, text: string) =>
+    apiRequest<JdMatchDetail>(`/resumes/analyses/${id}/jd-matches`, {
+      method: 'POST',
+      body: { text },
+    }),
+  deleteJdMatch: (id: string, matchId: string) =>
+    apiRequest<void>(`/resumes/analyses/${id}/jd-matches/${matchId}`, { method: 'DELETE' }),
   careerInterests: () => apiRequest<CareerInterests>('/me/career-interests'),
   saveCareerInterests: (roleSlugs: string[]) =>
     apiRequest<CareerInterests>('/me/career-interests', { method: 'PUT', body: { roleSlugs } }),

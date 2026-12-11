@@ -5,6 +5,7 @@ import { SuggestionsPanel } from '../SuggestionsPanel'
 import type { SkillEditing } from '../useSkillEdits'
 import { CategoryBars } from './CategoryBars'
 import { GapsTab } from './GapsTab'
+import { JdMatchTab } from './JdMatchTab'
 import { QualityTab } from './QualityTab'
 
 /** Skills, gaps, quality and suggestions, one tab each. */
@@ -28,6 +29,7 @@ export function ReportTabs({
         <TabsTrigger value="gaps">Gaps</TabsTrigger>
         <TabsTrigger value="quality">Quality</TabsTrigger>
         <TabsTrigger value="suggestions">Suggestions</TabsTrigger>
+        <TabsTrigger value="job">Job match</TabsTrigger>
       </TabsList>
       <TabsContent value="skills" className="space-y-6">
         <CategoryBars skills={result.skills} removed={removed} />
@@ -41,6 +43,9 @@ export function ReportTabs({
       </TabsContent>
       <TabsContent value="suggestions">
         <SuggestionsPanel suggestions={effective.suggestions} edited={edited} />
+      </TabsContent>
+      <TabsContent value="job">
+        <JdMatchTab analysisId={detail.id} />
       </TabsContent>
     </Tabs>
   )
