@@ -132,7 +132,7 @@ test('resume input', async ({ page, request }) => {
   await page.screenshot({ path: `${dir}/${LABEL}-resume-input.png`, fullPage: true })
   await page.getByRole('button', { name: 'Analyze resume' }).click()
   await expect(page).toHaveURL(/\/s\/resume\/[0-9a-f-]{36}$/, { timeout: 90_000 })
-  await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Scores' })).toBeVisible()
   await page.screenshot({ path: `${dir}/${LABEL}-resume-report.png`, fullPage: true })
   await page.goto('/s/resume')
   await expect(page.getByRole('link', { name: /^Open/ })).toBeVisible()

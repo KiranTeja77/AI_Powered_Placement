@@ -17,7 +17,9 @@ public record AnalysisResult(
         AnalysisFields fields,
         List<AnalysisSkill> skills,
         List<RoleReadiness> roles,
-        List<AnalysisSuggestion> suggestions) {
+        List<AnalysisSuggestion> suggestions,
+        /** Absent on analyses made before the quality checks existed. */
+        AnalysisQuality quality) {
 
     /** Skills carry snippets of the resume, so only counts are printed. */
     @Override
@@ -95,4 +97,13 @@ public record AnalysisResult(
 
     public record AnalysisSuggestion(
             String id, String kind, String priority, String message, String reason, List<String> skills) {}
+
+    /** group: structure, impact, evidence or contact. severity: high, medium or low (when not passed). */
+    public record QualityCheck(
+            String id, String group, boolean passed, String severity, String message, Integer start, Integer end) {}
+
+    public record QualityScore(String group, String label, double score, double weight) {}
+
+    /** How well the resume is written: an overall 0-100 score, four weighted group scores and the checks. */
+    public record AnalysisQuality(double score, List<QualityScore> scores, List<QualityCheck> checks) {}
 }

@@ -192,7 +192,7 @@ class ResumeService {
         SkillEdits edits = stored == null ? null : new SkillEdits(stored.confirmedSkillIds(),
                 stored.removedSkillIds(), stored.addedSkillIds(), Instant.parse(stored.updatedAt()));
         return new AnalysisDetail(analysis.getId(), analysis.getCreatedAt(), analysis.getUpdatedAt(),
-                targetRoles(readRoles(analysis)), result, edits, effective);
+                targetRoles(readRoles(analysis)), result, edits, effective, analysis.getRawText());
     }
 
     private AnalysisSummary summary(SummaryRow row) {

@@ -186,6 +186,36 @@ class Suggestion(Frozen):
     skills: list[str] = []
 
 
+QualityGroup = Literal["structure", "impact", "evidence", "contact"]
+Severity = Literal["high", "medium", "low"]
+
+
+class QualityCheck(Frozen):
+    """One thing checked in the resume. A failed check has a severity and, where it points at a
+    place in the text, the character range resume[start:end] it refers to."""
+
+    id: str
+    group: QualityGroup
+    passed: bool
+    severity: Severity
+    message: str
+    start: int | None = None
+    end: int | None = None
+
+
+class QualityScore(Frozen):
+    group: QualityGroup
+    label: str
+    score: float  # 0-100
+    weight: float  # share of the overall score, 0-1
+
+
+class Quality(Frozen):
+    score: float  # 0-100, the weighted sum of the four group scores
+    scores: list[QualityScore]
+    checks: list[QualityCheck]
+
+
 # --------------------------------------------------------------------------- HTTP contract
 
 
@@ -212,6 +242,7 @@ class AnalyzeResponse(BaseModel):
     skills: list[DetectedSkill]
     roles: list[RoleReadiness]
     suggestions: list[Suggestion]
+    quality: Quality
 
 
 class SkillStrength(BaseModel):

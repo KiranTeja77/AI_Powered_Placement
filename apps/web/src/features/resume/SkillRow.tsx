@@ -18,6 +18,8 @@ interface SkillRowProps {
   confirmedSaved: boolean
   onToggleRemove: () => void
   onToggleConfirm: () => void
+  /** Scrolls the resume viewer to a place in the text. */
+  onLocate?: (start: number, end: number) => void
 }
 
 /** One skill with its badges, the words it came from, and the action the student can take. */
@@ -29,6 +31,7 @@ export function SkillRow({
   confirmedSaved,
   onToggleRemove,
   onToggleConfirm,
+  onLocate,
 }: SkillRowProps) {
   const possible = skill.status === 'possible'
   const [first, ...rest] = skill.evidence
@@ -82,7 +85,22 @@ export function SkillRow({
           )}
         </div>
       </div>
-      {first && <EvidenceSnippet evidence={first} />}
+      {first && (
+        <div className="flex items-start gap-3">
+          <div className="min-w-0 flex-1">
+            <EvidenceSnippet evidence={first} />
+          </div>
+          {onLocate && (
+            <button
+              type="button"
+              onClick={() => onLocate(first.start, first.end)}
+              className="shrink-0 text-sm text-primary hover:underline"
+            >
+              Show in resume<span className="sr-only"> for {skill.name}</span>
+            </button>
+          )}
+        </div>
+      )}
       {rest.length > 0 && (
         <details className="text-sm">
           <summary className="cursor-pointer text-primary">

@@ -91,3 +91,22 @@
     }
   }
 }
+
+/* "Download report": print only the one-page summary, whatever page it is printed from. */
+@media print {
+  body:has(.print-report) * {
+    visibility: hidden;
+  }
+  body:has(.print-report) .print-report,
+  body:has(.print-report) .print-report * {
+    visibility: visible;
+  }
+  body:has(.print-report) .print-report {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+  }
+  @page {
+    margin: 16mm;
+  }
+}

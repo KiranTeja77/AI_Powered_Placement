@@ -95,6 +95,12 @@ class ResumeControllerIntegrationTest extends IntegrationTestBase {
                 .andExpect(jsonPath("$.result.roles[0].score").value(30.8))
                 .andExpect(jsonPath("$.result.roles[0].byImportance.length()").value(3))
                 .andExpect(jsonPath("$.edits").doesNotExist())
+                // the quality checks are stored with the result, and the owner gets the text back
+                .andExpect(jsonPath("$.result.quality.score").value(62.5))
+                .andExpect(jsonPath("$.result.quality.scores.length()").value(4))
+                .andExpect(jsonPath("$.result.quality.checks[1].start").value(10))
+                .andExpect(jsonPath("$.result.quality.checks[0].start").doesNotExist())
+                .andExpect(jsonPath("$.text").value(SAMPLE))
                 // possible matches are shown but never scored, so the effective list has 10, not 11
                 .andExpect(jsonPath("$.effective.skills.length()").value(10))
                 .andExpect(jsonPath("$.effective.roles[0].score").value(30.8))

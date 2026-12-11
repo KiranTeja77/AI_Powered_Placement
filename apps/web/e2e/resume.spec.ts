@@ -11,11 +11,10 @@ function skillRow(page: Page, name: string) {
 
 /** The score shown for a role card, e.g. 47.1. */
 async function scoreOf(page: Page, role: string): Promise<number> {
-  const text = await page
-    .getByRole('article', { name: role })
-    .getByLabel(/^Readiness/)
-    .textContent()
-  return parseFloat(text ?? '')
+  const label = await page
+    .getByRole('img', { name: new RegExp(`^${role} readiness: \\d+ out of 100`) })
+    .getAttribute('aria-label')
+  return parseFloat(/readiness: (\d+)/.exec(label ?? '')?.[1] ?? '')
 }
 
 test('student analyzes a resume, reads the result and corrects a skill', async ({
@@ -50,23 +49,29 @@ test('student analyzes a resume, reads the result and corrects a skill', async (
   // The result: readiness with its breakdown, never the number alone.
   await expect(page).toHaveURL(/\/s\/resume\/[0-9a-f-]{36}$/)
   // The analyzer is CPU-bound; several analyses at once on one machine take a while.
-  await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible({
+  await expect(page.getByRole('region', { name: 'Scores' })).toBeVisible({
     timeout: 60_000,
   })
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toContainText(
     'Resume analyzer',
   )
+  await expect(
+    page.getByRole('img', { name: /^Backend Developer readiness: \d+ out of 100/ }),
+  ).toBeVisible()
+  await expect(page.getByRole('img', { name: /^Resume quality: \d+ out of 100/ })).toBeVisible()
+  await page.getByRole('tab', { name: 'Gaps' }).click()
   const role = page.getByRole('article', { name: 'Backend Developer' })
-  await expect(role).toBeVisible()
-  await expect(role.getByLabel(/^Readiness/)).toHaveText(/^\d+\.\d%$/)
-  await expect(role.getByText(/points available/)).toBeVisible()
+  await expect(role.getByText(/How Backend Developer was scored/)).toBeVisible()
+  await role.getByText(/How Backend Developer was scored/).click()
   await expect(role.getByRole('table', { name: 'Breakdown for Backend Developer' })).toBeVisible()
   await expect(role.getByRole('cell', { name: /Core/ })).toBeVisible()
+  await page.getByRole('tab', { name: 'Skills' }).click()
 
   // Skills carry their grade and the words they came from, highlighted.
   const docker = skillRow(page, 'Docker')
   await expect(docker.getByText('Applied')).toBeVisible()
   await expect(docker.locator('mark').first()).toHaveText('Docker')
+  await page.getByRole('tab', { name: 'Suggestions' }).click()
   await expect(page.getByRole('heading', { name: 'Suggestions' })).toBeVisible()
   await expect(page.getByText(/Reason:/).first()).toBeVisible()
 
@@ -75,6 +80,7 @@ test('student analyzes a resume, reads the result and corrects a skill', async (
   await page.screenshot({ path: 'e2e/screenshots/resume-results-1280-light.png', fullPage: true })
 
   // Remove a skill, save, and watch the gap update.
+  await page.getByRole('tab', { name: 'Skills' }).click()
   const before = await scoreOf(page, 'Backend Developer')
   await page.getByRole('button', { name: 'Remove Docker' }).click()
   await expect(page.getByText('Removed, not saved')).toBeVisible()
@@ -94,7 +100,7 @@ test('student analyzes a resume, reads the result and corrects a skill', async (
   await expect(card).toContainText('Edited')
   await card.getByRole('link', { name: /Open/ }).click()
   // The analyzer is CPU-bound; several analyses at once on one machine take a while.
-  await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible({
+  await expect(page.getByRole('region', { name: 'Scores' })).toBeVisible({
     timeout: 60_000,
   })
 
@@ -114,7 +120,7 @@ test('a possible match is confirmed before it counts, and a skill can be added b
   await page.getByLabel('Resume text').fill(text)
   await chooseRole(page, 'DevOps Engineer')
   await page.getByRole('button', { name: 'Analyze resume' }).click()
-  await expect(page).toHaveURL(/\/s\/resume\/[0-9a-f-]{36}$/)
+  await expect(page).toHaveURL(/\/s\/resume\/[0-9a-f-]{36}$/, { timeout: 60_000 })
 
   // "Kubernets" is close to Kubernetes but not exact: shown as possible, not scored.
   const kubernetes = skillRow(page, 'Kubernetes')
@@ -227,7 +233,7 @@ test('an analysis is deleted only after confirmation, from its page and from the
     await page.getByRole('button', { name: 'Analyze resume' }).click()
     await expect(page).toHaveURL(/\/s\/resume\/[0-9a-f-]{36}$/)
     // The analyzer is CPU-bound; several analyses at once on one machine take a while.
-    await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible({
+    await expect(page.getByRole('region', { name: 'Scores' })).toBeVisible({
       timeout: 60_000,
     })
     return page.url()

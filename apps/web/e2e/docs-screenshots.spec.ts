@@ -32,7 +32,7 @@ test('resume results', async ({ page, request }) => {
   await page.getByLabel('Resume text').fill(sampleResume())
   await chooseRole(page, 'Backend Developer')
   await page.getByRole('button', { name: 'Analyze resume' }).click()
-  await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Scores' })).toBeVisible()
   await page.waitForLoadState('networkidle')
   await page.screenshot({ path: shot('resume-results') })
 })

@@ -760,5 +760,20 @@
    "reason": "The resume has fewer than 120 words, which leaves little to assess.",
    "skills": []
   }
- ]
+ ],
+ "quality": {
+  "score": 62.5,
+  "scores": [
+   {"group": "structure", "label": "Structure", "score": 75.0, "weight": 0.25},
+   {"group": "impact", "label": "Impact", "score": 50.0, "weight": 0.35},
+   {"group": "evidence", "label": "Skills evidence", "score": 60.0, "weight": 0.25},
+   {"group": "contact", "label": "Contact and links", "score": 75.0, "weight": 0.15}
+  ],
+  "checks": [
+   {"id": "contact:github", "group": "contact", "passed": false, "severity": "medium",
+    "message": "Add your GitHub link so reviewers can see your code.", "start": null, "end": null},
+   {"id": "impact:bullet:10", "group": "impact", "passed": false, "severity": "medium",
+    "message": "Add a number to this bullet.", "start": 10, "end": 40}
+  ]
+ }
 }
