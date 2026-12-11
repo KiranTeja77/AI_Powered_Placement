@@ -65,7 +65,9 @@ public final class ResumeDtos {
             List<TargetRole> targetRoles,
             AnalysisResult result,
             SkillEdits edits,
-            EffectiveAnalysis effective) {
+            EffectiveAnalysis effective,
+            /** The resume text as submitted, for the owner only. Never logged. */
+            String text) {
 
         /** Evidence snippets and contact details come from the resume, so they are not printed. */
         @Override
