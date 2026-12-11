@@ -17,10 +17,13 @@ async function scoreOf(page: Page, role: string): Promise<number> {
   return parseFloat(/readiness: (\d+)/.exec(label ?? '')?.[1] ?? '')
 }
 
+const JOB_DESCRIPTION = `Backend Developer\n\nAbout us\nWe build payment software for colleges across India and care about quality.\n\nRequirements\n- Strong Python and SQL skills.\n- Hands-on experience with Docker.\n- Must know Git.\n\nNice to have\n- Redis is a plus.\n\nBenefits\n- Free lunch.\n`
+
 test('student analyzes a resume, reads the result and corrects a skill', async ({
   page,
   request,
 }) => {
+  test.setTimeout(180_000)
   const student = await registerViaApi(request)
   await signIn(page, student.email)
 
@@ -74,6 +77,18 @@ test('student analyzes a resume, reads the result and corrects a skill', async (
   await page.getByRole('tab', { name: 'Suggestions' }).click()
   await expect(page.getByRole('heading', { name: 'Suggestions' })).toBeVisible()
   await expect(page.getByText(/Reason:/).first()).toBeVisible()
+
+  // A job description is matched against the resume and saved in the history.
+  await page.getByRole('tab', { name: 'Job match' }).click()
+  await page.getByLabel('Job description').fill(JOB_DESCRIPTION)
+  await page.getByRole('button', { name: 'Match job description' }).click()
+  const jd = page.getByTestId('jd-result')
+  await expect(jd.getByRole('img', { name: /^Job match: \d+ out of 100/ })).toBeVisible({
+    timeout: 30_000,
+  })
+  await expect(jd.getByRole('region', { name: 'Must have' })).toContainText('Python')
+  await expect(jd.getByRole('region', { name: 'Nice to have' })).toContainText('Redis')
+  await expect(page.getByRole('button', { name: /^Open match: Backend Developer/ })).toBeVisible()
 
   // Scroll up first so the sticky top bar does not cover the breadcrumb in the capture.
   await page.evaluate(() => window.scrollTo(0, 0))

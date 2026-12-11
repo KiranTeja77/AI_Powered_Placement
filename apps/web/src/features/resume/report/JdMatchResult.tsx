@@ -39,7 +39,8 @@ function Requirements({ title, items }: { title: string; items: JdRequirement[] 
                 <span className="text-sm text-text-muted">{LABEL[req.status]}</span>
               </div>
               <p className="text-sm text-text-muted">
-                <span className="sr-only">From the job description: </span>“{req.sentence}”
+                <span className="sr-only">From the job description: </span>“
+                {req.sentence.replace(/^[-•*]\s*/, '')}”
               </p>
             </li>
           )
@@ -55,11 +56,14 @@ export function JdMatchResult({ match }: { match: JdMatchDetail }) {
   const must = result.requirements.filter((r) => r.level === 'must')
   const nice = result.requirements.filter((r) => r.level === 'nice')
   const missing = result.requirements.filter((r) => r.status === 'missing' && r.level === 'must')
+  const listedOnly = must.filter((r) => r.status === 'partial')
   const verdict =
     result.requirements.length === 0
       ? 'No skills from the catalogue were found in this job description.'
       : missing.length === 0
-        ? 'Your resume covers every must-have skill in this job description.'
+        ? listedOnly.length === 0
+          ? 'Your resume uses every must-have skill in this job description.'
+          : `No must-have skill is missing, but ${listedOnly.length} ${listedOnly.length === 1 ? 'is' : 'are'} only listed. Show them in a project.`
         : `${pluralize(missing.length, 'must-have skill')} missing: ${missing
             .slice(0, 3)
             .map((m) => m.name)
