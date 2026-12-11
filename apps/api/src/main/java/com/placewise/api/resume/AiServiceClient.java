@@ -71,6 +71,13 @@ public class AiServiceClient {
         return parse(body, AnalysisResult.class);
     }
 
+    /** Compares a job description with the skills that count for one analysis. */
+    public JdMatchResult jdMatch(String jdText, List<ResumeDtos.EffectiveSkill> skills) {
+        String body = post("/jd-match", new JdMatchCall(jdText,
+                skills.stream().map(s -> new SkillStrengthCall(s.id(), s.strength())).toList()));
+        return parse(body, JdMatchResult.class);
+    }
+
     /** The student's corrections, relative to the analyzer's own answer. */
     public record Edits(List<String> confirmed, List<String> removed, List<String> added) {}
 
@@ -97,6 +104,17 @@ public class AiServiceClient {
         @Override
         public String toString() {
             return "AnalyzeCall[text=<" + text.length() + " characters>, targetRoles=" + targetRoles + "]";
+        }
+    }
+
+    private record SkillStrengthCall(
+            @JsonProperty("skill_id") String skillId, @JsonProperty("strength") double strength) {}
+
+    private record JdMatchCall(
+            @JsonProperty("jd_text") String jdText, @JsonProperty("skills") List<SkillStrengthCall> skills) {
+        @Override
+        public String toString() {
+            return "JdMatchCall[jdText=<" + jdText.length() + " characters>, skills=" + skills.size() + "]";
         }
     }
 

@@ -3,9 +3,13 @@ package com.placewise.api.resume;
 import com.placewise.api.resume.ResumeDtos.AnalysisDetail;
 import com.placewise.api.resume.ResumeDtos.AnalysisSummary;
 import com.placewise.api.resume.ResumeDtos.AnalyzeRequest;
+import com.placewise.api.resume.ResumeDtos.JdMatchDetail;
+import com.placewise.api.resume.ResumeDtos.JdMatchRequest;
+import com.placewise.api.resume.ResumeDtos.JdMatchSummary;
 import com.placewise.api.common.PageResponse;
 import com.placewise.api.resume.ResumeDtos.UpdateSkillsRequest;
 import jakarta.validation.Valid;
+import java.util.List;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -62,6 +66,30 @@ class ResumeController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void delete(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
         resumes.delete(studentId(jwt), id);
+    }
+
+    /** Compares a pasted job description with this analysis; the result is saved in its history. */
+    @PostMapping("/analyses/{id}/jd-matches")
+    @ResponseStatus(HttpStatus.CREATED)
+    JdMatchDetail matchJobDescription(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id,
+            @Valid @RequestBody JdMatchRequest request) {
+        return resumes.matchJobDescription(studentId(jwt), id, request.text());
+    }
+
+    @GetMapping("/analyses/{id}/jd-matches")
+    List<JdMatchSummary> jdMatches(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
+        return resumes.jdMatches(studentId(jwt), id);
+    }
+
+    @GetMapping("/analyses/{id}/jd-matches/{matchId}")
+    JdMatchDetail jdMatch(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @PathVariable UUID matchId) {
+        return resumes.jdMatch(studentId(jwt), id, matchId);
+    }
+
+    @DeleteMapping("/analyses/{id}/jd-matches/{matchId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void deleteJdMatch(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @PathVariable UUID matchId) {
+        resumes.deleteJdMatch(studentId(jwt), id, matchId);
     }
 
     private static UUID studentId(Jwt jwt) {

@@ -96,4 +96,26 @@ public final class ResumeDtos {
             List<RoleReadiness> roles,
             List<AnalysisSuggestion> suggestions,
             String updatedAt) {}
+
+    // ------------------------------------------------------------------ job description match
+
+    /** A pasted job description, 200 to 8,000 characters. */
+    public record JdMatchRequest(
+            @NotNull(message = "Paste the job description")
+            @Size(max = 8_000, message = "Use 8,000 characters or fewer") String text) {
+
+        /** Never prints the text: framework debug logging calls toString on request bodies. */
+        @Override
+        public String toString() {
+            return "JdMatchRequest[text=<" + (text == null ? 0 : text.length()) + " characters>]";
+        }
+    }
+
+    /** One row of the match history for an analysis. */
+    public record JdMatchSummary(
+            UUID id, Instant createdAt, double matchPercent, int matched, int partial, int missing,
+            int total, String preview) {}
+
+    /** A saved match, with the job description it was made from. */
+    public record JdMatchDetail(UUID id, UUID analysisId, Instant createdAt, String text, JdMatchResult result) {}
 }
