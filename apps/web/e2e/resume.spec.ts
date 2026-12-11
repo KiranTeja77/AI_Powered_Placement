@@ -90,9 +90,9 @@ test('student analyzes a resume, reads the result and corrects a skill', async (
   await page.reload()
   await expect.poll(() => scoreOf(page, 'Backend Developer')).toBeLessThan(before)
   await page.goto('/s/resume')
-  const row = page.getByRole('row', { name: /Backend Developer/ })
-  await expect(row).toContainText('Edited')
-  await row.getByRole('link', { name: 'View' }).click()
+  const card = page.getByRole('listitem').filter({ hasText: 'Backend Developer' }).first()
+  await expect(card).toContainText('Edited')
+  await card.getByRole('link', { name: /Open/ }).click()
   // The analyzer is CPU-bound; several analyses at once on one machine take a while.
   await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible({
     timeout: 60_000,
@@ -249,11 +249,11 @@ test('an analysis is deleted only after confirmation, from its page and from the
   await page.goto(first)
   await expect(page.getByText('Analysis not found')).toBeVisible()
 
-  // From the history table.
+  // From the history cards.
   await analyze()
   await page.goto('/s/resume')
-  const row = page.getByRole('row', { name: /All roles/ })
-  await row.getByRole('button', { name: /Delete analysis from/ }).click()
+  const card = page.getByRole('listitem').filter({ hasText: 'All roles' })
+  await card.getByRole('button', { name: /Delete analysis from/ }).click()
   await dialog.getByRole('button', { name: 'Delete analysis' }).click()
   await expect(page.getByText('No analyses yet')).toBeVisible()
 })

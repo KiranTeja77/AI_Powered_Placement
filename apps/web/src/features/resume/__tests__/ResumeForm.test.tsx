@@ -28,11 +28,11 @@ async function typeResume(text = RESUME) {
 describe('ResumeForm', () => {
   it('counts characters live and says how many more are needed', async () => {
     renderWithProviders(<ResumeForm />)
-    expect(screen.getByText('0 of 20,000 characters')).toBeInTheDocument()
+    expect(screen.getByText('0 words · 0 of 20,000 characters')).toBeInTheDocument()
     expect(screen.getByText('200 more characters needed')).toBeInTheDocument()
 
     await typeResume('x'.repeat(150))
-    expect(screen.getByText('150 of 20,000 characters')).toBeInTheDocument()
+    expect(screen.getByText(/^\d+ words · 150 of 20,000 characters$/)).toBeInTheDocument()
     expect(screen.getByText('50 more characters needed')).toBeInTheDocument()
 
     await userEvent.type(screen.getByLabelText('Resume text'), 'y'.repeat(60))
@@ -161,5 +161,46 @@ describe('ResumeForm saved interests', () => {
     renderWithProviders(<ResumeForm />)
     expect(await screen.findByText(/Leave empty to compare your resume/)).toBeInTheDocument()
     expect(screen.queryByText(/Pre-selected/)).not.toBeInTheDocument()
+  })
+})
+
+describe('ResumeForm input helpers', () => {
+  it('fills a labelled sample, counts its words, and clears it again', async () => {
+    renderWithProviders(<ResumeForm />)
+    await userEvent.click(screen.getByRole('button', { name: 'Paste sample resume' }))
+    const box = screen.getByLabelText('Resume text') as HTMLTextAreaElement
+    expect(box.value).toMatch(/^SAMPLE RESUME/)
+    expect(screen.getByText('Ready to analyze')).toBeInTheDocument()
+    expect(screen.getByText(/^[\d,]{3,} words/)).toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Clear' }))
+    expect(box.value).toBe('')
+    expect(screen.getByRole('button', { name: 'Clear' })).toBeDisabled()
+  })
+
+  it('shows which sections the text has as it changes', async () => {
+    renderWithProviders(<ResumeForm />)
+    const chips = screen.getByRole('list', { name: 'Sections found in your text' })
+    expect(within(chips).getByText('Education').parentElement).toHaveTextContent('not found')
+
+    await typeResume('EDUCATION\nB.Tech CSE\n\nSKILLS\nPython, SQL\n\nPROJECTS\nA thing')
+    expect(within(chips).getByText('Education').parentElement).toHaveTextContent('Education found')
+    expect(within(chips).getByText('Skills').parentElement).toHaveTextContent('found')
+    expect(within(chips).getByText('Projects').parentElement).toHaveTextContent('found')
+    expect(within(chips).getByText('Experience').parentElement).toHaveTextContent('not found')
+  })
+
+  it('shows progress steps only while the request is running', async () => {
+    let finish: (value: ReturnType<typeof makeDetail>) => void = () => undefined
+    api.analyze.mockReturnValue(new Promise((resolve) => (finish = resolve)))
+    renderWithProviders(<ResumeForm />)
+    expect(screen.queryByRole('status', { name: 'Analysis progress' })).not.toBeInTheDocument()
+    await typeResume()
+    await userEvent.click(screen.getByRole('button', { name: 'Analyze resume' }))
+    const progress = await screen.findByRole('status', { name: 'Analysis progress' })
+    expect(within(progress).getByText('Reading sections')).toBeInTheDocument()
+    expect(within(progress).getByText('Writing suggestions')).toBeInTheDocument()
+    finish(makeDetail())
+    expect(await screen.findByText('analysis page')).toBeInTheDocument()
   })
 })

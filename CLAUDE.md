@@ -16,23 +16,34 @@ approved candidates.
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Frontend         | **Every screen for every role**, responsive (375 / 768 / 1280+), light + dark                                                                                      |
 | Authentication   | **Complete and real**: student registration, login, logout, refresh tokens, forgot/reset password, change password, role-based route guards and API authorization  |
-| Resume analyzer  | **Real backend** (text input only): sections, skills with evidence, skill gap per target role, suggestions, history. The page also explains how the analysis works |
+| Resume analyzer  | **Real backend** (text input only): sections, skills with evidence, skill gap per target role, quality checks, suggestions, history, job-description match, optional AI bullet rewrite. The page also explains how the analysis works |
 | Role catalogue   | Real (seeded in DB, served by API)                                                                                                                                 |
 | Admin users list | Real (lists users from DB)                                                                                                                                         |
-| Everything else  | **UI only. No mock or fake data.** Screens render zero records with a designed empty state                                                                         |
+| Everything else  | **UI only. No mock or fake data.** Screens render zero records with a designed empty state, each with a faint layout preview                                          |
+| Demo mode        | Off by default. `VITE_DEMO_MODE=true` (docker-compose `demo` profile only) makes the pending hooks return clearly labelled sample data from `src/demo/`            |
 | Proctoring       | **UI only**: consent screen, device-check layout, full-screen prompt, monitoring banner, review-queue layout. No event logging, recording or upload                |
+
+Resume input stays **text only**: no file upload, no OCR. The AI rewrite is the one place a language
+model is used (Anthropic SDK in `ai-service`, key from `ANTHROPIC_API_KEY`); it is hidden when no key
+is set and its output is checked in code so it can never add a fact the resume does not contain.
 
 Out of scope now: PDF/image resume upload and OCR, question bank logic, scoring, proctoring logic,
 eligibility engine, exports, recruiter access control, notifications delivery.
 
 ### The "no mock data" rule
 
+This holds whenever `VITE_DEMO_MODE` is off, which is the default and the only mode in CI and
+production. Demo mode (see the scope table) is the single, labelled exception: sample data lives only
+in `apps/web/src/demo/`, shows a "Demo data" badge in the top bar, never saves anything, and a test
+proves it is absent when the flag is off.
+
 - Never create fixture files, fake students, fake scores, fake companies or placeholder charts.
 - A screen whose backend does not exist yet uses a hook from `apps/web/src/lib/api/pending.ts`
   that returns an empty result (`[]`, `null`, or `{ items: [], total: 0 }`) **without a network call**,
   with a `// TODO(api): GET /api/v1/...` comment naming the intended endpoint and response type.
 - Stat cards show `—` (em dash), never `0%` or invented numbers.
-- Charts with no data render the empty state, not an empty axis.
+- Charts with no data render the empty state, not an empty axis. Empty sections may sit in front of
+  a faint, non-interactive, labelled "Preview" of their layout (grey skeleton rows or bars), never numbers.
 - Forms (e.g. "Create drive", "New question") are fully built and validated with Zod; on submit
   they show a toast "Saving isn't available yet" and do not pretend to succeed.
 
@@ -57,7 +68,7 @@ docker-compose.yml   postgres:18, mailpit, api, ai-service
   lucide-react, Monaco editor (coding screen only), sonner (toasts). Fonts: Inter, JetBrains Mono.
 - **API**: Java 21, Spring Boot 4.1, Spring Web, Spring Security, Spring Data JPA, Flyway,
   Bean Validation, springdoc-openapi, JJWT (or Spring's resource-server JWT), Testcontainers.
-- **AI service**: Python 3.12, FastAPI, Pydantic v2, spaCy (PhraseMatcher), RapidFuzz, pytest. uv for deps.
+- **AI service**: Python 3.12, FastAPI, Pydantic v2, spaCy (PhraseMatcher), RapidFuzz, Anthropic SDK (bullet rewrite only), pytest. uv for deps.
 - **DB**: PostgreSQL 18. UUID primary keys `DEFAULT uuidv7()`. All schema changes via Flyway.
 - **Dev**: Docker Compose, Mailpit for emails, GitHub Actions.
 

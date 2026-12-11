@@ -9,7 +9,11 @@ import { Textarea } from '@/components/ui/textarea'
 import { ApiError, applyFieldErrors, describeError } from '@/lib/api/errors'
 import { MAX_TEXT } from '@/lib/api/resume-types'
 import { cn } from '@/lib/utils'
+import { AnalyzeProgress } from './AnalyzeProgress'
 import { RolePicker } from './RolePicker'
+import { SectionChips } from './SectionChips'
+import { SAMPLE_RESUME } from './sample'
+import { countWords } from './sections'
 import { useAnalyze, useCareerInterests, useRoles } from './queries'
 import { analyzeSchema, describeLength, type AnalyzeValues } from './schemas'
 
@@ -75,9 +79,31 @@ export function ResumeForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="max-w-3xl space-y-5">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="max-w-4xl space-y-5">
       <div className="grid gap-1.5">
-        <Label htmlFor="resume-text">Resume text</Label>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Label htmlFor="resume-text">Resume text</Label>
+          <div className="flex items-center gap-3 text-base">
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => setValue('text', SAMPLE_RESUME, { shouldDirty: true })}
+              className="text-primary hover:underline disabled:opacity-50"
+            >
+              Paste sample resume
+            </button>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              disabled={busy || text.length === 0}
+              onClick={() => setValue('text', '', { shouldDirty: true })}
+            >
+              Clear
+            </Button>
+          </div>
+        </div>
+        <SectionChips text={text} />
         <Textarea
           id="resume-text"
           rows={14}
@@ -85,7 +111,7 @@ export function ResumeForm() {
           aria-invalid={errors.text ? true : undefined}
           aria-describedby={`resume-text-count${errors.text ? ' resume-text-error' : ''}`}
           disabled={busy}
-          className="min-h-72 leading-relaxed"
+          className="min-h-[420px] resize-y p-4 leading-relaxed"
           {...register('text')}
         />
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
@@ -106,7 +132,8 @@ export function ResumeForm() {
             </p>
           )}
           <p id="resume-text-count" aria-live="polite" className="text-sm text-text-muted">
-            {text.length.toLocaleString('en-US')} of {MAX_TEXT.toLocaleString('en-US')} characters
+            {countWords(text).toLocaleString('en-US')} words · {text.length.toLocaleString('en-US')}{' '}
+            of {MAX_TEXT.toLocaleString('en-US')} characters
           </p>
         </div>
         <p className="text-sm text-text-muted">
@@ -141,6 +168,7 @@ export function ResumeForm() {
       </div>
 
       <FormError message={formError} />
+      {analyze.isPending && <AnalyzeProgress />}
       <Button type="submit" disabled={busy}>
         {busy ? 'Analyzing resume' : 'Analyze resume'}
       </Button>
