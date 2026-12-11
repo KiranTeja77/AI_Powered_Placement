@@ -1,5 +1,5 @@
 import { PageHeader } from '@/components/PageHeader'
-import { HistoryTable } from './HistoryTable'
+import { HistoryCards } from './HistoryCards'
 import { HowItWorksPanel } from './HowItWorksPanel'
 import { ResumeForm } from './ResumeForm'
 
@@ -14,7 +14,7 @@ export default function ResumePage() {
       <div className="space-y-8">
         <ResumeForm />
         <HowItWorksPanel />
-        <HistoryTable />
+        <HistoryCards />
       </div>
     </>
   )

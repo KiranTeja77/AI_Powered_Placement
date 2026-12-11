@@ -251,7 +251,7 @@ test.describe('resume screens', () => {
 
         // History with one row, and the career catalogue.
         await page.goto('/s/resume')
-        await expect(page.getByRole('link', { name: /^View/ }).first()).toBeVisible()
+        await expect(page.getByRole('link', { name: /^Open/ }).first()).toBeVisible()
         await shot('resume-history')
         expect(await audit(page), 'history').toEqual([])
 

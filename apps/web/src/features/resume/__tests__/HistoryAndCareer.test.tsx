@@ -5,7 +5,7 @@ import CareerPage from '@/features/career/CareerPage'
 import { ApiError } from '@/lib/api/errors'
 import { resumeApi } from '@/lib/api/resume-api'
 import type { AnalysisSummary, Page } from '@/lib/api/resume-types'
-import { HistoryTable } from '../HistoryTable'
+import { HistoryCards } from '../HistoryCards'
 import { renderWithProviders, ROLES } from './support'
 
 vi.mock('@/lib/api/resume-api', () => ({
@@ -49,28 +49,30 @@ beforeEach(() => {
   api.careerInterests.mockResolvedValue({ roleSlugs: [] })
 })
 
-describe('HistoryTable', () => {
+describe('HistoryCards', () => {
   it('shows a loading state, then the rows', async () => {
     api.analyses.mockResolvedValue(page([row(1)]))
-    renderWithProviders(<HistoryTable />)
+    renderWithProviders(<HistoryCards />)
     expect(screen.getByRole('status', { name: 'Loading past analyses' })).toBeInTheDocument()
     expect(await screen.findAllByText('47.1%')).not.toHaveLength(0)
   })
 
-  it('shows the date, roles, best match, readiness and skill count with a link to open it', async () => {
+  it('shows the date, roles, best match and readiness with a link to open it', async () => {
     api.analyses.mockResolvedValue(
       page([row(1), row(2, { targetRoles: [], edited: true, topScore: 62.5 })]),
     )
-    renderWithProviders(<HistoryTable />)
-    const table = await screen.findByRole('table')
-    const rows = within(table).getAllByRole('row')
-    expect(rows).toHaveLength(3)
-    expect(rows[1]).toHaveTextContent('Backend Developer')
-    expect(rows[1]).toHaveTextContent('47.1%')
-    expect(rows[1]).toHaveTextContent('28')
-    expect(rows[2]).toHaveTextContent('All roles')
-    expect(rows[2]).toHaveTextContent('Edited')
-    expect(within(rows[1]!).getByRole('link', { name: 'View' })).toHaveAttribute(
+    renderWithProviders(<HistoryCards />)
+    const cards = await screen.findAllByRole('listitem')
+    expect(cards).toHaveLength(2)
+    expect(cards[0]).toHaveTextContent('Backend Developer')
+    expect(cards[0]).toHaveTextContent('47.1%')
+    expect(cards[0]).toHaveTextContent('28 skills')
+    expect(
+      within(cards[0]!).getByRole('img', { name: /Best readiness for Backend Developer: 47/ }),
+    ).toBeInTheDocument()
+    expect(cards[1]).toHaveTextContent('All roles')
+    expect(cards[1]).toHaveTextContent('Edited')
+    expect(within(cards[0]!).getByRole('link', { name: /Open/ })).toHaveAttribute(
       'href',
       '/s/resume/00000000-0000-7000-8000-000000000001',
     )
@@ -78,25 +80,25 @@ describe('HistoryTable', () => {
 
   it('has a designed empty state', async () => {
     api.analyses.mockResolvedValue(page([]))
-    renderWithProviders(<HistoryTable />)
+    renderWithProviders(<HistoryCards />)
     expect(await screen.findByText('No analyses yet')).toBeInTheDocument()
     expect(screen.getByText(/will appear here after you analyze a resume/)).toBeInTheDocument()
   })
 
   it('has a designed error state with a retry', async () => {
     api.analyses.mockRejectedValueOnce(new ApiError({ status: 500, message: 'x' }))
-    renderWithProviders(<HistoryTable />)
+    renderWithProviders(<HistoryCards />)
     expect(await screen.findByText('Past analyses could not be loaded')).toBeInTheDocument()
     api.analyses.mockResolvedValue(page([row(1)]))
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
-    expect(await screen.findByRole('table')).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /Open/ })).toBeInTheDocument()
   })
 
   it('pages through the history', async () => {
     api.analyses.mockImplementation(async (p) =>
       page([row(p + 1)], { page: p, totalItems: 12, totalPages: 2 }),
     )
-    renderWithProviders(<HistoryTable />)
+    renderWithProviders(<HistoryCards />)
     expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Next page' }))
     expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument()
@@ -192,13 +194,12 @@ describe('CareerPage interests', () => {
   })
 })
 
-describe('HistoryTable delete', () => {
+describe('HistoryCards delete', () => {
   it('deletes a row after confirmation', async () => {
     api.analyses.mockResolvedValue(page([row(1), row(2)]))
     api.deleteAnalysis.mockResolvedValue(undefined)
-    renderWithProviders(<HistoryTable />)
-    const table = await screen.findByRole('table')
-    const first = within(table).getAllByRole('row')[1]!
+    renderWithProviders(<HistoryCards />)
+    const first = (await screen.findAllByRole('listitem'))[0]!
     await userEvent.click(within(first).getByRole('button', { name: /Delete analysis from/ }))
     const dialog = await screen.findByRole('dialog', { name: 'Delete this analysis' })
     await userEvent.click(within(dialog).getByRole('button', { name: 'Delete analysis' }))

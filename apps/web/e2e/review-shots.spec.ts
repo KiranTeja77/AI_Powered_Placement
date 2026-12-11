@@ -120,3 +120,21 @@ test('admin overview', async ({ page, request }) => {
   await page.waitForLoadState('networkidle')
   await page.screenshot({ path: `${dir}/${LABEL}-admin-overview.png`, fullPage: true })
 })
+
+/** The resume input page with the sample pasted, then again after an analysis exists. */
+test('resume input', async ({ page, request }) => {
+  test.setTimeout(240_000)
+  const student = await registerViaApi(request, { ...newStudent(), name: 'Asha Verma' })
+  await signIn(page, student.email, /\/s$/, PASSWORD)
+  await page.goto('/s/resume')
+  await page.getByRole('button', { name: 'Paste sample resume' }).click()
+  await expect(page.getByText('Ready to analyze')).toBeVisible()
+  await page.screenshot({ path: `${dir}/${LABEL}-resume-input.png`, fullPage: true })
+  await page.getByRole('button', { name: 'Analyze resume' }).click()
+  await expect(page).toHaveURL(/\/s\/resume\/[0-9a-f-]{36}$/, { timeout: 90_000 })
+  await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible()
+  await page.screenshot({ path: `${dir}/${LABEL}-resume-report.png`, fullPage: true })
+  await page.goto('/s/resume')
+  await expect(page.getByRole('link', { name: /^Open/ })).toBeVisible()
+  await page.screenshot({ path: `${dir}/${LABEL}-resume-history.png`, fullPage: true })
+})
