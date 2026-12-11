@@ -12,7 +12,9 @@ public record AppProperties(
         @DefaultValue Cookie cookie,
         @DefaultValue Mail mail,
         @DefaultValue Admin admin,
-        @DefaultValue Ai ai) {
+        @DefaultValue Ai ai,
+        /** Creates the demo accounts at startup. For local demos only; refused under a production profile. */
+        @DefaultValue("false") boolean seedDemoAccounts) {
 
     public record Jwt(String secret, @DefaultValue("15m") Duration accessTtl) {}
 

@@ -16,6 +16,8 @@ spring:
     port: ${SMTP_PORT:1025}
 
 app:
+  # Demo accounts for local development (APP_SEED_DEMO_ACCOUNTS). Never enable in production.
+  seed-demo-accounts: ${APP_SEED_DEMO_ACCOUNTS:false}
   web-origin: ${WEB_ORIGIN:http://localhost:5173}
   jwt:
     secret: ${JWT_SECRET:}

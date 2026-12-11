@@ -97,6 +97,8 @@ jobs:
             echo "AI_SERVICE_URL=http://ai-service:8000"
             echo "SMTP_HOST=mailpit"
             echo "SMTP_PORT=1025"
+            # Never seed the public demo accounts in CI.
+            echo "APP_SEED_DEMO_ACCOUNTS=false"
           } > .env
 
       - name: Start the stack
