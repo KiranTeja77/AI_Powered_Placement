@@ -117,3 +117,54 @@ export interface SkillEditsInput {
 export const MIN_TEXT = 200
 export const MAX_TEXT = 20_000
 export const MAX_ROLES = 14
+
+/** How a job description asks for a skill, and how the resume answers it. */
+export type JdLevel = 'must' | 'nice'
+export type JdStatus = 'matched' | 'partial' | 'missing'
+
+export interface JdRequirement {
+  skillId: string
+  name: string
+  category: string
+  level: JdLevel
+  status: JdStatus
+  strength: number
+  /** jdText.slice(start, end) === matchedText */
+  start: number
+  end: number
+  matchedText: string
+  sentence: string
+  sentenceStart: number
+}
+
+export interface JdMatchResult {
+  engineVersion: string
+  taxonomyVersion: string
+  matchPercent: number
+  earned: number
+  maximum: number
+  requirements: JdRequirement[]
+  extra: { skillId: string; name: string }[]
+}
+
+export interface JdMatchSummary {
+  id: string
+  createdAt: string
+  matchPercent: number
+  matched: number
+  partial: number
+  missing: number
+  total: number
+  preview: string
+}
+
+export interface JdMatchDetail {
+  id: string
+  analysisId: string
+  createdAt: string
+  text: string
+  result: JdMatchResult
+}
+
+export const MIN_JD = 200
+export const MAX_JD = 8_000

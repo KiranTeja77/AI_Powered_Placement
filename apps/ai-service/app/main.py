@@ -15,6 +15,7 @@ from fastapi.responses import JSONResponse
 from app.data import load_data
 from app.pipeline.analyze import analyze, compare_skills
 from app.pipeline.compare import UnknownRoleError
+from app.pipeline.jd import match_job_description
 from app.pipeline.revise import InvalidEditsError, revise
 from app.pipeline.skills import default_matcher
 from app.schemas import (
@@ -22,6 +23,8 @@ from app.schemas import (
     AnalyzeResponse,
     CompareRequest,
     CompareResponse,
+    JdMatchRequest,
+    JdMatchResponse,
     ReviseRequest,
     ReviseResponse,
 )
@@ -99,3 +102,9 @@ def revise_analysis(request: ReviseRequest) -> ReviseResponse:
         request.removed_skill_ids,
         request.added_skill_ids,
     )
+
+
+@app.post("/jd-match")
+def jd_match(request: JdMatchRequest) -> JdMatchResponse:
+    """Compare a job description with a resume's skills. The text is not stored or logged."""
+    return match_job_description(request.jd_text, request.skills)

@@ -150,7 +150,9 @@ describe('QualityTab', () => {
     const onLocate = vi.fn()
     render(<QualityTab quality={quality} onLocate={onLocate} />)
     expect(screen.getByRole('img', { name: 'Impact: 50 out of 100' })).toBeInTheDocument()
-    const messages = screen.getAllByText(/^(Name the tool|No bullets found)\.$/).map((e) => e.textContent)
+    const messages = screen
+      .getAllByText(/^(Name the tool|No bullets found)\.$/)
+      .map((e) => e.textContent)
     expect(messages).toEqual(['No bullets found.', 'Name the tool.'])
     // Only the check with a position offers to show it.
     const show = screen.getAllByRole('button', { name: /Show in resume/ })

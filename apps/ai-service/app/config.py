@@ -7,6 +7,10 @@ ENGINE_VERSION = "1.1.0"
 
 MIN_TEXT_CHARS = 200
 MAX_TEXT_CHARS = 20_000
+MAX_JD_CHARS = 8_000
+
+# A must-have is worth twice a nice-to-have when scoring a job description match.
+JD_WEIGHTS = {"must": 2, "nice": 1}
 
 # Fuzzy matches below this RapidFuzz ratio are ignored; at or above it they are "possible" only.
 FUZZY_THRESHOLD = 90.0

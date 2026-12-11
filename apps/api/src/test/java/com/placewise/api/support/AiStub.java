@@ -43,6 +43,7 @@ public final class AiStub implements AutoCloseable {
     private volatile Mode mode = Mode.OK;
     private final List<String> analyzeRequests = new CopyOnWriteArrayList<>();
     private final List<String> reviseRequests = new CopyOnWriteArrayList<>();
+    private final List<String> jdMatchRequests = new CopyOnWriteArrayList<>();
 
     public AiStub() {
         try {
@@ -52,6 +53,7 @@ public final class AiStub implements AutoCloseable {
             server.createContext("/analyze", exchange -> handle(exchange, true));
             server.createContext("/revise", exchange -> handle(exchange, false));
             // Several requests at once: a deliberately slow one must not block the next test's.
+            server.createContext("/jd-match", this::handleJdMatch);
             server.setExecutor(Executors.newCachedThreadPool());
             server.start();
         } catch (IOException e) {
@@ -71,6 +73,12 @@ public final class AiStub implements AutoCloseable {
         mode = Mode.OK;
         analyzeRequests.clear();
         reviseRequests.clear();
+        jdMatchRequests.clear();
+    }
+
+    /** The JSON bodies the API sent to /jd-match. */
+    public List<String> jdMatchRequests() {
+        return new ArrayList<>(jdMatchRequests);
     }
 
     /** The JSON bodies the API sent to /analyze and /revise. */
@@ -84,6 +92,19 @@ public final class AiStub implements AutoCloseable {
 
     public static String sampleResume() {
         return readResource("/ai/sample-resume.txt");
+    }
+
+    /**
+     * /jd-match answers with one canned match: python applied, sql listed, docker missing (all
+     * must-haves) and aws missing (nice to have), for a resume that also has java.
+     */
+    private void handleJdMatch(HttpExchange exchange) throws IOException {
+        jdMatchRequests.add(new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+        switch (mode) {
+            case DROP -> exchange.close();
+            case ERROR_500 -> respond(exchange, 500, "{\"detail\":\"The analysis could not be completed.\"}");
+            default -> respond(exchange, 200, readResource("/ai/jd-match.json"));
+        }
     }
 
     private void handle(HttpExchange exchange, boolean analyze) throws IOException {

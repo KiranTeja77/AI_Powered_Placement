@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from app.config import MAX_TEXT_CHARS, MIN_TEXT_CHARS
+from app.config import MAX_JD_CHARS, MAX_TEXT_CHARS, MIN_TEXT_CHARS
 
 SectionName = Literal[
     "header",
@@ -292,3 +292,57 @@ class ReviseResponse(BaseModel):
     skills: list[EffectiveSkill]
     roles: list[RoleReadiness]
     suggestions: list[Suggestion]
+
+
+# --------------------------------------------------------------------------- job description match
+
+JdLevel = Literal["must", "nice"]
+JdStatus = Literal["matched", "partial", "missing"]
+
+
+class JdRequirement(Frozen):
+    """A skill the job description asks for, how firmly, and the sentence it came from."""
+
+    skill_id: str
+    name: str
+    category: str
+    level: JdLevel
+    status: JdStatus
+    strength: float  # the resume's strength for this skill: 1 applied, 0.5 listed, 0 absent
+    # Where the skill appears in the job description: jd[start:end] == matched_text.
+    start: int
+    end: int
+    matched_text: str
+    sentence: str
+    sentence_start: int
+
+
+class JdExtraSkill(Frozen):
+    skill_id: str
+    name: str
+
+
+class JdMatchRequest(BaseModel):
+    jd_text: str
+    # The resume's skills after the student's edits, as for /compare.
+    skills: list[SkillStrength] = Field(max_length=1000)
+
+    @field_validator("jd_text")
+    @classmethod
+    def check_length(cls, value: str) -> str:
+        if len(value.strip()) < MIN_TEXT_CHARS:
+            raise ValueError(f"Job description must be at least {MIN_TEXT_CHARS} characters")
+        if len(value) > MAX_JD_CHARS:
+            raise ValueError(f"Job description must be at most {MAX_JD_CHARS} characters")
+        return value
+
+
+class JdMatchResponse(BaseModel):
+    engine_version: str
+    taxonomy_version: str
+    text_length: int
+    match_percent: float  # 0-100
+    earned: float
+    maximum: float
+    requirements: list[JdRequirement]
+    extra: list[JdExtraSkill]

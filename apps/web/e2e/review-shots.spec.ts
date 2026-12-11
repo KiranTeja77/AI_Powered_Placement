@@ -134,7 +134,31 @@ test('resume input', async ({ page, request }) => {
   await expect(page).toHaveURL(/\/s\/resume\/[0-9a-f-]{36}$/, { timeout: 90_000 })
   await expect(page.getByRole('region', { name: 'Scores' })).toBeVisible()
   await page.screenshot({ path: `${dir}/${LABEL}-resume-report.png`, fullPage: true })
+  await page.getByRole('tab', { name: 'Job match' }).click()
+  await page.getByLabel('Job description').fill(JD)
+  await page.getByRole('button', { name: 'Match job description' }).click()
+  await expect(page.getByTestId('jd-result')).toBeVisible({ timeout: 30_000 })
+  await page.getByRole('tab', { name: 'Job match' }).scrollIntoViewIfNeeded()
+  await page.screenshot({ path: `${dir}/${LABEL}-resume-jd.png`, fullPage: true })
   await page.goto('/s/resume')
   await expect(page.getByRole('link', { name: /^Open/ })).toBeVisible()
   await page.screenshot({ path: `${dir}/${LABEL}-resume-history.png`, fullPage: true })
 })
+
+const JD = `Backend Developer
+
+About us
+We build payment software for colleges across India and care about quality.
+
+Requirements
+- Strong Python and SQL skills.
+- Hands-on experience with Docker and Git.
+- Experience building REST APIs with Node.js.
+
+Nice to have
+- Redis is a plus.
+- Exposure to AWS.
+
+Benefits
+- Free lunch.
+`

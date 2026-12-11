@@ -13,6 +13,8 @@ import com.placewise.api.resume.ResumeDtos.AnalysisSummary;
 import com.placewise.api.resume.ResumeDtos.AnalyzeRequest;
 import com.placewise.api.resume.ResumeDtos.EffectiveAnalysis;
 import com.placewise.api.resume.ResumeDtos.EffectiveSkill;
+import com.placewise.api.resume.ResumeDtos.JdMatchDetail;
+import com.placewise.api.resume.ResumeDtos.JdMatchSummary;
 import com.placewise.api.common.PageResponse;
 import com.placewise.api.resume.ResumeDtos.SkillEdits;
 import com.placewise.api.resume.ResumeDtos.StoredEdits;
@@ -53,14 +55,16 @@ class ResumeService {
     private static final String SOURCE_DETECTED = "detected";
 
     private final ResumeAnalysisRepository repository;
+    private final JdMatchRepository matches;
     private final AiServiceClient ai;
     private final CatalogueService catalogue;
     private final JsonMapper json;
     private final Clock clock;
 
-    ResumeService(ResumeAnalysisRepository repository, AiServiceClient ai, CatalogueService catalogue,
+    ResumeService(ResumeAnalysisRepository repository, JdMatchRepository matches, AiServiceClient ai, CatalogueService catalogue,
             JsonMapper json, Clock clock) {
         this.repository = repository;
+        this.matches = matches;
         this.ai = ai;
         this.catalogue = catalogue;
         this.json = json;
@@ -136,6 +140,66 @@ class ResumeService {
                 revision.suggestions(), now.toString());
         analysis.applyEdits(write(stored), summarize(revision.roles(), revision.skills().size()), now);
         return detail(repository.save(analysis));
+    }
+
+    // ------------------------------------------------------------------ job description match
+
+    static final int MIN_JD_CHARS = 200;
+    static final int MAX_JD_CHARS = 8_000;
+
+    /** Compares a job description with the skills that count for this analysis and saves the result. */
+    JdMatchDetail matchJobDescription(UUID studentId, UUID analysisId, String text) {
+        ResumeAnalysis analysis = owned(studentId, analysisId);
+        if (text.strip().length() < MIN_JD_CHARS) {
+            throw ApiException.invalid("Some fields are not valid.",
+                    Map.of("text", "Use at least " + MIN_JD_CHARS + " characters"));
+        }
+        List<EffectiveSkill> skills = detail(analysis).effective().skills();
+        JdMatchResult result = whileAvailable(() -> ai.jdMatch(text, skills));
+        JdMatch saved = matches.save(new JdMatch(analysis.getId(), text,
+                BigDecimal.valueOf(result.matchPercent()).setScale(1, RoundingMode.HALF_UP), write(result),
+                clock.instant()));
+        return jdDetail(saved);
+    }
+
+    List<JdMatchSummary> jdMatches(UUID studentId, UUID analysisId) {
+        owned(studentId, analysisId);
+        return matches.findTop50ByAnalysisIdOrderByCreatedAtDescIdDesc(analysisId).stream().map(m -> {
+            JdMatchResult r = read(m.getResult(), JdMatchResult.class);
+            return new JdMatchSummary(m.getId(), m.getCreatedAt(), m.getMatchPercent().doubleValue(),
+                    count(r, "matched"), count(r, "partial"), count(r, "missing"), r.requirements().size(),
+                    preview(m.getJdText()));
+        }).toList();
+    }
+
+    JdMatchDetail jdMatch(UUID studentId, UUID analysisId, UUID matchId) {
+        owned(studentId, analysisId);
+        return jdDetail(ownedMatch(analysisId, matchId));
+    }
+
+    void deleteJdMatch(UUID studentId, UUID analysisId, UUID matchId) {
+        owned(studentId, analysisId);
+        matches.delete(ownedMatch(analysisId, matchId));
+    }
+
+    private JdMatch ownedMatch(UUID analysisId, UUID matchId) {
+        return matches.findByIdAndAnalysisId(matchId, analysisId)
+                .orElseThrow(() -> ApiException.notFound("This job match does not exist."));
+    }
+
+    private JdMatchDetail jdDetail(JdMatch match) {
+        return new JdMatchDetail(match.getId(), match.getAnalysisId(), match.getCreatedAt(), match.getJdText(),
+                read(match.getResult(), JdMatchResult.class));
+    }
+
+    private static int count(JdMatchResult result, String status) {
+        return (int) result.requirements().stream().filter(r -> status.equals(r.status())).count();
+    }
+
+    /** The first line of the job description, usually the job title, for the history list. */
+    private static String preview(String text) {
+        String first = text.strip().lines().findFirst().orElse("").strip();
+        return first.length() > 80 ? first.substring(0, 80) + "…" : first;
     }
 
     /** Permanently deletes one of the student's own analyses, including the resume text stored with it. */
