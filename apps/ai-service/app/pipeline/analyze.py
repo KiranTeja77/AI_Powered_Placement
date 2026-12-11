@@ -15,6 +15,7 @@ from app.pipeline.compare import compare_roles
 from app.pipeline.evidence import grade_evidence
 from app.pipeline.fields import extract_fields
 from app.pipeline.normalize import normalize
+from app.pipeline.quality import assess_quality
 from app.pipeline.segment import segment_sections
 from app.pipeline.skills import SkillMatcher, default_matcher, find_mentions
 from app.pipeline.suggestions import build_suggestions
@@ -84,6 +85,7 @@ def analyze(
         skills=reading.skills,
         roles=roles,
         suggestions=suggestions,
+        quality=assess_quality(reading.text, reading.sections, reading.fields, reading.skills),
     )
 
 

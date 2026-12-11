@@ -3,7 +3,7 @@
 from pathlib import Path
 
 # Bump when the pipeline's behaviour changes, so stored results can be told apart.
-ENGINE_VERSION = "1.0.0"
+ENGINE_VERSION = "1.1.0"
 
 MIN_TEXT_CHARS = 200
 MAX_TEXT_CHARS = 20_000
