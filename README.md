@@ -114,15 +114,28 @@ Each service restarts by itself unless you stop it. To run an app outside Docker
 (`./mvnw spring-boot:run` in `apps/api`, `uv run uvicorn app.main:app --port 8000` in
 `apps/ai-service`), start only the infrastructure with `docker compose up -d postgres mailpit`.
 
-Create one demo account per role, ready for a walkthrough:
+### Demo accounts
 
-```sh
-node scripts/create-demo-users
-```
+With `APP_SEED_DEMO_ACCOUNTS=true` (the default in `docker-compose.yml` and `.env.example`) the API
+creates these accounts at startup, active and ready to sign in. All use the password `Test@123`.
 
-It uses the admin API, so the accounts are real, and prints how to sign in to each. No scores,
-drives or other records are created. A step-by-step review script is in
-[docs/demo-script.md](docs/demo-script.md).
+| Email | Role | Details | Lands on |
+| --- | --- | --- | --- |
+| student@place.com | Student | Demo Student, roll no DEMO0001, CSE, class of 2027 | /s |
+| student2@place.com | Student | Demo Student Two, roll no DEMO0002, ECE, class of 2027 | /s |
+| faculty@place.com | Faculty | Demo Faculty, CSE | /f |
+| tp@place.com | T&P head | Demo T&P Head | /tp |
+| recruiter@place.com | Recruiter | Demo Recruiter | /r |
+| admin@place.com | Admin | Demo Admin | /admin |
+
+> **For local demos only.** The password is public. The seeder skips accounts that already exist,
+> never changes a password, and creates accounts only (no scores, drives or other records). The API
+> refuses to start if `APP_SEED_DEMO_ACCOUNTS` is true under a `prod` or `production` profile. CI
+> sets it to false. To turn it off locally, set `APP_SEED_DEMO_ACCOUNTS=false` in `.env`.
+
+The older script `node scripts/create-demo-users` still works if you want accounts with random
+passwords created through the admin API (staff set theirs from a Mailpit email). A step-by-step
+review script is in [docs/demo-script.md](docs/demo-script.md).
 
 ## Tests
 
@@ -155,6 +168,7 @@ Set these in `.env` (copied from `.env.example`). Docker Compose passes them to 
 | `WEB_ORIGIN` | api | The web address allowed to call the API (CORS) and used in emailed links. |
 | `AI_SERVICE_URL` | api | Where the analyzer is, for example `http://ai-service:8000`. |
 | `SMTP_HOST`, `SMTP_PORT` | api | Mail server. Mailpit in development. |
+| `APP_SEED_DEMO_ACCOUNTS` | api | `true` creates the demo accounts at startup. Default `false` outside Compose. |
 
 Optional settings (Spring Boot maps `APP_AUTH_REFRESH_GRACE` to `app.auth.refresh-grace`, and so on):
 

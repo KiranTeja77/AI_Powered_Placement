@@ -56,6 +56,8 @@ services:
       ADMIN_EMAIL: ${ADMIN_EMAIL}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
       WEB_ORIGIN: ${WEB_ORIGIN}
+      # Local demo accounts (docs: README, "Demo accounts"). Set to false in .env to turn them off.
+      APP_SEED_DEMO_ACCOUNTS: ${APP_SEED_DEMO_ACCOUNTS:-true}
     ports:
       - "8080:8080"
     networks: [backend, internal]

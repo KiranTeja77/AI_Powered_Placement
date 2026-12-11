@@ -9,8 +9,18 @@ time.
 ```sh
 docker compose up -d --build        # postgres, mailpit, api, ai-service
 cd apps/web && pnpm dev             # http://localhost:5173
-node scripts/create-demo-users      # prints a sign-in for each role (run once)
 ```
+
+The API creates the demo accounts at startup (`APP_SEED_DEMO_ACCOUNTS=true`, the default in Compose).
+All use the password `Test@123`, and they are for local demos only:
+
+| Account | Role | Home |
+| --- | --- | --- |
+| student@place.com (roll no DEMO0001), student2@place.com (DEMO0002) | Student | /s |
+| faculty@place.com | Faculty | /f |
+| tp@place.com | T&P head | /tp |
+| recruiter@place.com | Recruiter | /r |
+| admin@place.com | Admin | /admin |
 
 Open three tabs: the app (http://localhost:5173), Mailpit (http://localhost:8025), and the API
 documentation (http://localhost:8080/swagger-ui.html) if you want to show the endpoints.
@@ -23,6 +33,9 @@ Use a fresh browser profile or a private window for each role so sessions do not
 ---
 
 ## 1. A student registers (real)
+
+This registers a new student to show the sign-up flow. To skip it, sign in as `student@place.com`
+(password `Test@123`) and go to step 2.
 
 1. Go to **/register**. Enter a name, a college email, a roll number such as `22CS101`, choose a
    department, a graduation year and a password (8 or more characters, a letter and a number).
@@ -139,7 +152,7 @@ Be clear that scoring and event logging are not built (see the status document).
 
 ## 7. Faculty (UI only)
 
-Sign in with the faculty account the script printed. It lands on **/f**.
+Sign in as `faculty@place.com`. It lands on **/f**.
 
 - **Students**, **Mentoring**: empty tables with working filters and an "Add note" form that
   validates and then says "Saving isn't available yet".
@@ -153,7 +166,7 @@ Sign in with the faculty account the script printed. It lands on **/f**.
 
 ## 8. T&P (UI only, with real parts)
 
-Sign in with the T&P account. It lands on **/tp**.
+Sign in as `tp@place.com`. It lands on **/tp**.
 
 - **Drives → New drive** (**/tp/drives/new**): the form checks every field. The **required skills**
   picker lists real skills from the API, and the departments come from the real department list.
@@ -185,9 +198,10 @@ Reg No,CGPA,Active Backlogs,Passout Year,Name
 
 ## 9. Administrator (real)
 
-Sign in with the administrator from `.env` (`ADMIN_EMAIL`, `ADMIN_PASSWORD`). It lands on **/admin**.
+Sign in as `admin@place.com`. It lands on **/admin**. (The administrator from `.env` works too.)
 
-1. **Overview** shows real counts: users by role, active and inactive, and invites pending.
+1. **Overview** shows real counts and charts: users by role, active and inactive, invites pending,
+   new accounts per week and sign-in activity (which fills in as people sign in).
 2. **Users → Create user.** Name, email, role *Faculty*, a department. There is no password field.
    Create it.
 3. The new row shows **Invite pending**. Open **Mailpit** (http://localhost:8025): the email with the
@@ -203,7 +217,7 @@ Sign in with the administrator from `.env` (`ADMIN_EMAIL`, `ADMIN_PASSWORD`). It
 
 ## 10. Recruiter and notifications (UI only)
 
-Sign in with the recruiter. **/r** shows assigned drives (none yet). The approved-candidates page
+Sign in as `recruiter@place.com`. **/r** shows assigned drives (none yet). The approved-candidates page
 states that only profiles the placement team approved, and whose owners agreed to share them, can
 appear. The bell in the top bar opens **/notifications**, with All and Unread tabs.
 
