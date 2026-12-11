@@ -52,6 +52,7 @@ export function makeDetail(overrides: Partial<AnalysisDetail> = {}): AnalysisDet
     updatedAt: '2026-11-11T05:30:00Z',
     targetRoles: [{ slug: 'backend-developer', name: 'Backend Developer' }],
     edits: null,
+    text: `PROJECTS\n${SNIPPET}\nLanguages: Java, Python, Kubernets`,
     result: {
       engineVersion: '1.0.0',
       taxonomyVersion: '1.0.0',
@@ -139,6 +140,7 @@ export function makeDetail(overrides: Partial<AnalysisDetail> = {}): AnalysisDet
         },
       ],
       roles: [],
+      quality: null,
       suggestions: [
         {
           id: 'missing-core-rest-api',

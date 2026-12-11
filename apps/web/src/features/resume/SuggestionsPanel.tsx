@@ -23,11 +23,11 @@ export function SuggestionsPanel({
         </p>
       </div>
       {suggestions.length === 0 ? (
-        <p className="max-w-4xl rounded-md border border-border bg-surface px-4 py-6 text-base text-text-muted">
+        <p className="rounded-md border border-border bg-surface px-4 py-6 text-base text-text-muted">
           No suggestions. Nothing in this resume triggered a rule.
         </p>
       ) : (
-        <ul className="max-w-4xl divide-y divide-border rounded-md border border-border bg-surface">
+        <ul className="divide-y divide-border rounded-md border border-border bg-surface">
           {suggestions.map((s) => {
             const priority = PRIORITY[s.priority as Priority]
             return (

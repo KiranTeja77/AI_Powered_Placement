@@ -16,6 +16,10 @@ vi.mock('@/lib/api/resume-api', () => ({
   },
 }))
 
+vi.mock('@/features/auth/auth-context', () => ({
+  useCurrentUser: () => ({ fullName: 'Asha Verma' }),
+}))
+
 const api = vi.mocked(resumeApi)
 const ID = '0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b'
 
@@ -26,7 +30,11 @@ function renderPage() {
 beforeEach(() => {
   vi.resetAllMocks()
   api.analysis.mockResolvedValue(makeDetail())
+  api.analyses.mockResolvedValue({ items: [], page: 0, size: 10, totalItems: 0, totalPages: 0 })
 })
+
+const openTab = (name: string) => userEvent.click(screen.getByRole('tab', { name }))
+const loaded = () => screen.findByRole('tab', { name: 'Skills' })
 
 describe('AnalysisPage results', () => {
   it('shows a loading state first', () => {
@@ -35,12 +43,14 @@ describe('AnalysisPage results', () => {
     expect(screen.getByRole('status', { name: 'Loading analysis' })).toBeInTheDocument()
   })
 
-  it('shows readiness as a percentage with the breakdown behind it, never the number alone', async () => {
+  it('shows a readiness ring with a verdict, and the breakdown behind it under Gaps', async () => {
     renderPage()
+    await loaded()
+    expect(
+      screen.getByRole('img', { name: 'Backend Developer readiness: 31 out of 100, early stage' }),
+    ).toBeInTheDocument()
+    await openTab('Gaps')
     const role = await screen.findByRole('article', { name: 'Backend Developer' })
-    expect(within(role).getByText('30.8%')).toBeInTheDocument()
-    expect(within(role).getByText('8 of 26 points available')).toBeInTheDocument()
-
     const table = within(role).getByRole('table', { name: 'Breakdown for Backend Developer' })
     expect(within(table).getByRole('row', { name: /Core/ })).toHaveTextContent('0 of 3')
     expect(within(table).getByRole('row', { name: /Important/ })).toHaveTextContent('2 of 4')
@@ -54,11 +64,14 @@ describe('AnalysisPage results', () => {
 
   it('explains how the score is worked out', async () => {
     renderPage()
+    await loaded()
+    await openTab('Gaps')
     expect(await screen.findByText(/A core skill is worth 3\s+points/)).toBeInTheDocument()
   })
 
   it('lists each skill with its grade and the evidence highlighted', async () => {
     renderPage()
+    await loaded()
     const skills = await screen.findByRole('region', { name: 'Skills in your resume' })
 
     const docker = within(skills)
@@ -96,6 +109,8 @@ describe('AnalysisPage results', () => {
 
   it('shows every suggestion with its priority and reason', async () => {
     renderPage()
+    await loaded()
+    await openTab('Suggestions')
     expect(await screen.findByText('Learn REST API and show it in a project.')).toBeInTheDocument()
     expect(screen.getByText('High priority')).toBeInTheDocument()
     expect(screen.getByText('Low priority')).toBeInTheDocument()
@@ -105,7 +120,7 @@ describe('AnalysisPage results', () => {
 
   it('lists the facts that were read from the resume', async () => {
     renderPage()
-    await screen.findByRole('article', { name: 'Backend Developer' })
+    await loaded()
     await userEvent.click(screen.getByText('What was read from your resume'))
     expect(screen.getByText('kiran@x.test')).toBeInTheDocument()
     expect(screen.getByText('8.5 out of 10')).toBeInTheDocument()
@@ -128,14 +143,14 @@ describe('AnalysisPage results', () => {
     expect(await screen.findByText('This analysis could not be loaded')).toBeInTheDocument()
     api.analysis.mockResolvedValue(makeDetail())
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
-    expect(await screen.findByRole('article', { name: 'Backend Developer' })).toBeInTheDocument()
+    expect(await loaded()).toBeInTheDocument()
   })
 })
 
 describe('AnalysisPage editing', () => {
   it('has no edit bar until something changes', async () => {
     renderPage()
-    await screen.findByRole('article', { name: 'Backend Developer' })
+    await loaded()
     expect(screen.queryByRole('button', { name: 'Save changes' })).not.toBeInTheDocument()
   })
 
@@ -176,11 +191,14 @@ describe('AnalysisPage editing', () => {
     })
 
     // The page now shows the saved state and the new score.
-    expect(await screen.findByText('24.5%')).toBeInTheDocument()
+    expect(
+      await screen.findByRole('img', { name: /Backend Developer readiness: 25 out of 100/ }),
+    ).toBeInTheDocument()
     expect(screen.getByText(/Recalculated with your changes/)).toBeInTheDocument()
     expect(screen.getByText('Removed by you')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Reset to analyzer result' })).toBeInTheDocument()
     // Suggestions are rebuilt from the edited list, so the note about them being stale is gone.
+    await openTab('Suggestions')
     expect(screen.getByText('Show Docker in a project.')).toBeInTheDocument()
     expect(screen.queryByText(/Suggestions follow the analyzer/)).not.toBeInTheDocument()
   })

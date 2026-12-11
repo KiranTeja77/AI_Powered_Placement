@@ -9,6 +9,7 @@ import type { SkillEditing } from './useSkillEdits'
 interface SkillsPanelProps {
   skills: ResumeSkill[]
   editing: SkillEditing
+  onLocate?: (start: number, end: number) => void
 }
 
 function byCategory(skills: ResumeSkill[]): [string, ResumeSkill[]][] {
@@ -29,14 +30,14 @@ function byCategory(skills: ResumeSkill[]): [string, ResumeSkill[]][] {
 }
 
 /** Every skill found, grouped by category, with the words it came from and edit actions. */
-export function SkillsPanel({ skills, editing }: SkillsPanelProps) {
+export function SkillsPanel({ skills, editing, onLocate }: SkillsPanelProps) {
   const found = skills.filter((s) => s.status === 'detected').length
   const possible = skills.length - found
   const taken = new Set([...skills.map((s) => s.id), ...editing.state.added.map((a) => a.slug)])
 
   return (
     <section aria-labelledby="skills-heading" className="space-y-3">
-      <div className="flex max-w-4xl flex-wrap items-end justify-between gap-2">
+      <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h2 id="skills-heading" className="text-md font-semibold text-text">
             Skills in your resume
@@ -60,7 +61,7 @@ export function SkillsPanel({ skills, editing }: SkillsPanelProps) {
       )}
 
       {(editing.state.added.length > 0 || skills.length > 0) && (
-        <div className="max-w-4xl divide-y divide-border rounded-md border border-border bg-surface">
+        <div className="divide-y divide-border rounded-md border border-border bg-surface">
           {editing.state.added.length > 0 && (
             <div>
               <h3 className="bg-surface-muted px-4 py-1.5 text-sm font-medium text-text-muted">
@@ -113,6 +114,7 @@ export function SkillsPanel({ skills, editing }: SkillsPanelProps) {
                     confirmedSaved={editing.saved.confirmed.includes(skill.id)}
                     onToggleRemove={() => editing.toggleRemove(skill.id)}
                     onToggleConfirm={() => editing.toggleConfirm(skill.id)}
+                    onLocate={onLocate}
                   />
                 ))}
               </ul>

@@ -28,10 +28,41 @@ export type ResumeSkill = Omit<Strict<Schemas['AnalysisSkill']>, 'similarity' | 
   similarity: number | null
 }
 
+export type QualityGroup = 'structure' | 'impact' | 'evidence' | 'contact'
+
+export interface QualityCheck {
+  id: string
+  group: QualityGroup
+  passed: boolean
+  severity: Priority
+  message: string
+  /** Where in the resume text the check points, when it does (resume.slice(start, end)). */
+  start: number | null
+  end: number | null
+}
+
+export interface QualityScore {
+  group: QualityGroup
+  label: string
+  /** 0 to 100. */
+  score: number
+  /** Share of the overall score, 0 to 1. */
+  weight: number
+}
+
+export interface Quality {
+  /** 0 to 100. */
+  score: number
+  scores: QualityScore[]
+  checks: QualityCheck[]
+}
+
 export type ResumeResult = Omit<
   Strict<Schemas['AnalysisResult']>,
-  'skills' | 'sections' | 'fields'
+  'skills' | 'sections' | 'fields' | 'quality'
 > & {
+  /** Null on analyses made before the quality checks existed. */
+  quality: Quality | null
   skills: ResumeSkill[]
   sections: { name: string; heading: string | null; start: number; end: number }[]
   fields: Omit<Strict<Schemas['AnalysisFields']>, 'cgpa'> & {
@@ -39,7 +70,12 @@ export type ResumeResult = Omit<
   }
 }
 
-export type AnalysisDetail = Omit<Strict<Schemas['AnalysisDetail']>, 'result' | 'edits'> & {
+export type AnalysisDetail = Omit<
+  Strict<Schemas['AnalysisDetail']>,
+  'result' | 'edits' | 'text'
+> & {
+  /** The resume text as submitted. */
+  text: string
   result: ResumeResult
   /** Null until the student confirms, removes or adds a skill. */
   edits: SkillEdits | null

@@ -237,7 +237,7 @@ test.describe('resume screens', () => {
         await chooseRole(page, 'Backend Developer')
         await page.getByRole('button', { name: 'Analyze resume' }).click()
         // The analyzer is CPU-bound; several analyses at once on one machine take a while.
-        await expect(page.getByRole('heading', { name: 'Readiness by role' })).toBeVisible({
+        await expect(page.getByRole('region', { name: 'Scores' })).toBeVisible({
           timeout: 60_000,
         })
         await shot('resume-results')

@@ -1,5 +1,6 @@
 import { FileX } from 'lucide-react'
-import { useState } from 'react'
+import { Printer } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
 import { EmptyState } from '@/components/EmptyState'
@@ -9,13 +10,17 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ApiError, describeError } from '@/lib/api/errors'
 import type { AnalysisDetail } from '@/lib/api/resume-types'
+import { useCurrentUser } from '@/features/auth/auth-context'
 import { DeleteAnalysisDialog } from './DeleteAnalysisDialog'
 import { EditBar } from './EditBar'
 import { FoundFacts } from './FoundFacts'
 import { formatDateTime, formatPercent } from './format'
-import { ReadinessPanel } from './ReadinessPanel'
-import { SkillsPanel } from './SkillsPanel'
-import { SuggestionsPanel } from './SuggestionsPanel'
+import { PrintReport } from './report/PrintReport'
+import { ReportTabs } from './report/ReportTabs'
+import { ResumePanel } from './report/ResumePanel'
+import type { Focus } from './report/ResumeViewer'
+import { ScoreHeader } from './report/ScoreHeader'
+import { useProgress } from './report/useProgress'
 import { useAnalysis, useUpdateSkills } from './queries'
 import { useSkillEdits } from './useSkillEdits'
 
@@ -28,10 +33,12 @@ const CRUMBS = [
 
 function AnalysisSkeleton() {
   return (
-    <div role="status" aria-label="Loading analysis" className="max-w-4xl space-y-4">
-      <Skeleton className="h-40 w-full" />
-      <Skeleton className="h-24 w-full" />
-      <Skeleton className="h-64 w-full" />
+    <div role="status" aria-label="Loading analysis" className="space-y-4">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Skeleton className="h-32 w-full" />
+        <Skeleton className="h-32 w-full" />
+      </div>
+      <Skeleton className="h-96 w-full" />
     </div>
   )
 }
@@ -41,8 +48,23 @@ function AnalysisView({ detail }: { detail: AnalysisDetail }) {
   const editing = useSkillEdits(detail)
   const update = useUpdateSkills(detail.id)
   const navigate = useNavigate()
+  const me = useCurrentUser()
+  const progress = useProgress(detail)
   const [error, setError] = useState<string | null>(null)
-  const edited = detail.edits !== null
+  const [focus, setFocus] = useState<Focus | null>(null)
+  const [panelOpen, setPanelOpen] = useState(false)
+  const removed = useMemo(() => new Set(editing.state.removed), [editing.state.removed])
+
+  // The highlighted place fades after a moment.
+  useEffect(() => {
+    if (!focus) return
+    const timer = setTimeout(() => setFocus(null), 1600)
+    return () => clearTimeout(timer)
+  }, [focus])
+  const locate = (start: number, end: number) => {
+    setPanelOpen(true)
+    setFocus({ start, end, nonce: Date.now() })
+  }
 
   const save = async (payload = editing.payload) => {
     setError(null)
@@ -61,17 +83,38 @@ function AnalysisView({ detail }: { detail: AnalysisDetail }) {
   return (
     <>
       <PageHeader
+        wide
         breadcrumbs={[...CRUMBS, { label: 'Analysis' }]}
         title="Resume analysis"
         description={`Analyzed ${formatDateTime(detail.createdAt)}, ${result.textLength.toLocaleString('en-US')} characters, analyzer version ${result.engineVersion}.`}
-        action={<DeleteAnalysisDialog id={detail.id} onDeleted={() => navigate('/s/resume')} />}
+        action={
+          <div className="flex items-center gap-2">
+            <Button variant="secondary" onClick={() => window.print()}>
+              <Printer /> Download report
+            </Button>
+            <DeleteAnalysisDialog id={detail.id} onDeleted={() => navigate('/s/resume')} />
+          </div>
+        }
       />
-      <div className="space-y-8 pb-4">
-        <ReadinessPanel roles={detail.effective.roles} edited={edited} />
-        <SuggestionsPanel suggestions={detail.effective.suggestions} edited={edited} />
-        <SkillsPanel skills={result.skills} editing={editing} />
+      <div className="space-y-6 pb-4 print:hidden">
+        {detail.edits !== null && (
+          <p className="text-base text-text-muted">Recalculated with your changes.</p>
+        )}
+        <ScoreHeader roles={detail.effective.roles} quality={result.quality} progress={progress} />
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <ResumePanel
+            text={detail.text}
+            skills={result.skills}
+            removed={removed}
+            focus={focus}
+            open={panelOpen}
+            onToggle={() => setPanelOpen((o) => !o)}
+          />
+          <ReportTabs detail={detail} editing={editing} removed={removed} onLocate={locate} />
+        </div>
         <FoundFacts fields={result.fields} sections={result.sections} />
       </div>
+      <PrintReport detail={detail} studentName={me.fullName} />
       <EditBar
         dirty={editing.dirty}
         hasSavedEdits={editing.hasSavedEdits}

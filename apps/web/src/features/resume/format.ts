@@ -17,3 +17,10 @@ export function formatPoints(points: number): string {
 export function pluralize(count: number, singular: string, plural = `${singular}s`): string {
   return `${count} ${count === 1 ? singular : plural}`
 }
+
+const day = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' })
+
+/** "3 Dec". */
+export function formatDay(iso: string): string {
+  return day.format(new Date(iso))
+}

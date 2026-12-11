@@ -365,3 +365,18 @@ The analyzer's own code never logs the text. In the API, the request, the outgoi
 response all print only a summary if a framework logs them, and Hibernate's entity logging is held
 at INFO so debug logging cannot print a stored resume. A test turns on DEBUG for everything, runs
 success and failure paths, and checks that a unique marker never appears in any log line.
+
+## Resume quality (engine 1.1.0)
+
+Alongside readiness, every analysis carries a quality score from 0 to 100: the weighted sum of four
+sub-scores, each with the checks behind it (`app/pipeline/quality.py`). Fixed rules only.
+
+| Group | Weight | What is checked |
+| --- | --- | --- |
+| Structure | 25% | Education, skills, projects or experience sections; summary and certifications (small weight); length of 150 to 900 words |
+| Impact | 35% | Per bullet in projects and experience: starts with an action verb (40), has a number that is not just a year (30), names a tool found in the text (30) |
+| Skills evidence | 25% | Share of counted skills that are applied rather than only listed |
+| Contact and links | 15% | Email (30), phone (25), LinkedIn (25), GitHub (20) |
+
+Each check has a severity, a message and, where it points at text, the character range
+`resume[start:end]`. The report uses those ranges to scroll to and highlight the place.
