@@ -121,6 +121,21 @@ test('admin overview', async ({ page, request }) => {
   await page.screenshot({ path: `${dir}/${LABEL}-admin-overview.png`, fullPage: true })
 })
 
+test('login', async ({ page }) => {
+  await page.goto('/login')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  await page.screenshot({ path: `${dir}/${LABEL}-login.png` })
+})
+
+test('tp overview', async ({ page, request }) => {
+  const tp = await registerAs(request, 'TP_HEAD')
+  await signIn(page, tp.email, tp.home)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  await page.screenshot({ path: `${dir}/${LABEL}-tp-overview.png`, fullPage: true })
+})
+
 /** The resume input page with the sample pasted, then again after an analysis exists. */
 test('resume input', async ({ page, request }) => {
   test.setTimeout(240_000)
