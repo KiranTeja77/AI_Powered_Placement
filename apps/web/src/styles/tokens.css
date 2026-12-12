@@ -10,6 +10,8 @@
   --primary: #1e63c9;
   --primary-hover: #174d9c;
   --primary-subtle: #eaf1fc;
+  /* Primary as words on --primary-subtle (avatar initials, chips): AA in both themes. */
+  --primary-text: #1e63c9;
   --primary-foreground: #ffffff;
   --primary-button-text: #ffffff;
   --brand-panel: #eaf1fc;
@@ -68,6 +70,7 @@
 
   --primary: #5b9bea;
   --primary-hover: #7db1f0;
+  --primary-text: #9cc2f3;
   --primary-foreground: #0e1726;
   --primary-button-text: #0e1726;
 

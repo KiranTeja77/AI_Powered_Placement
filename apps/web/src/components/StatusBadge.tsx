@@ -15,7 +15,7 @@ const tint: Record<StatusTone, string> = {
   success: 'bg-success-subtle text-success-text',
   warning: 'bg-warning-subtle text-warning-text',
   danger: 'bg-danger-subtle text-danger-text',
-  info: 'bg-primary-subtle text-primary',
+  info: 'bg-primary-subtle text-primary-text',
   neutral: 'bg-surface-muted text-text-muted',
 }
 

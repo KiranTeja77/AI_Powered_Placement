@@ -3,7 +3,7 @@ export type Tone = 'primary' | 'accent' | 'teal' | 'violet' | 'success' | 'dange
 
 /** Tinted background with the matching text colour, for icon chips. */
 export const CHIP: Record<Tone, string> = {
-  primary: 'bg-primary-subtle text-primary',
+  primary: 'bg-primary-subtle text-primary-text',
   accent: 'bg-accent-subtle text-accent-text',
   teal: 'bg-teal-subtle text-teal-text',
   violet: 'bg-violet-subtle text-violet-text',

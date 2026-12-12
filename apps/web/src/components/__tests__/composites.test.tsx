@@ -1,3 +1,4 @@
+import { Award } from 'lucide-react'
 import type { ColumnDef } from '@tanstack/react-table'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -18,13 +19,13 @@ const empty = <EmptyState icon={Inbox} title="Nothing here" description="Records
 
 describe('StatCard', () => {
   it('shows an em dash without a value', () => {
-    render(<StatCard label="Placed" />)
+    render(<StatCard label="Placed" icon={Award} tone="success" />)
     expect(screen.getByText('—')).toBeInTheDocument()
     expect(screen.queryByText('0')).not.toBeInTheDocument()
   })
 
   it('shows the value when present', () => {
-    render(<StatCard label="Placed" value={12} />)
+    render(<StatCard label="Placed" icon={Award} tone="success" value={12} />)
     expect(screen.getByText('12')).toBeInTheDocument()
   })
 })
