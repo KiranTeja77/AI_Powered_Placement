@@ -1,4 +1,4 @@
-import { Briefcase } from 'lucide-react'
+import { Briefcase, Handshake, UserCheck } from 'lucide-react'
 import { Link } from 'react-router'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
@@ -17,10 +17,12 @@ export default function RecruiterOverviewPage() {
       <div className="mb-6 grid max-w-4xl gap-3 sm:grid-cols-3">
         <StatCard
           label="Assigned drives"
+          icon={Briefcase}
+          tone="violet"
           value={drives.data.length === 0 ? null : drives.data.length}
         />
-        <StatCard label="Approved candidates" value={null} />
-        <StatCard label="Offers made" value={null} />
+        <StatCard label="Approved candidates" icon={UserCheck} tone="success" value={null} />
+        <StatCard label="Offers made" icon={Handshake} tone="violet" value={null} />
       </div>
       <div className="max-w-4xl">
         <Section title="Assigned drives">

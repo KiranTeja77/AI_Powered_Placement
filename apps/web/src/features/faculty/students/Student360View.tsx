@@ -1,4 +1,11 @@
-import { ChartNoAxesColumn, ClipboardCheck, FileText, NotebookPen } from 'lucide-react'
+import {
+  ChartNoAxesColumn,
+  ClipboardCheck,
+  FileText,
+  IdCard,
+  NotebookPen,
+  Target,
+} from 'lucide-react'
 import { EmptyState } from '@/components/EmptyState'
 import { Progress } from '@/components/ui/progress'
 import { PageHeader } from '@/components/PageHeader'
@@ -26,12 +33,19 @@ export function Student360View({ data }: { data: Student360 }) {
       />
       <div className="max-w-5xl space-y-6">
         <div className="grid gap-3 sm:grid-cols-3">
-          <StatCard label="Roll number" value={student.rollNo} />
+          <StatCard label="Roll number" icon={IdCard} tone="primary" value={student.rollNo} />
           <StatCard
             label="Latest score"
+            icon={ClipboardCheck}
+            tone="teal"
             value={student.latestScorePercent === null ? null : `${student.latestScorePercent}%`}
           />
-          <StatCard label="Weakest topic" value={student.weakestTopic} />
+          <StatCard
+            label="Weakest topic"
+            icon={Target}
+            tone="accent"
+            value={student.weakestTopic}
+          />
         </div>
 
         <Section title="Test history">

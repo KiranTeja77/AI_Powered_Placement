@@ -6,7 +6,7 @@ const STYLE: Record<CriterionResult, { label: string; icon: typeof Check; classN
   met: {
     label: 'Met',
     icon: Check,
-    className: 'border-solid border-success text-success',
+    className: 'border-solid border-success text-success-text',
   },
   not_met: {
     label: 'Not met',
@@ -18,7 +18,7 @@ const STYLE: Record<CriterionResult, { label: string; icon: typeof Check; classN
   unknown: {
     label: 'Unknown',
     icon: CircleHelp,
-    className: 'border-dashed border-warning text-warning',
+    className: 'border-dashed border-warning text-warning-text',
   },
 }
 

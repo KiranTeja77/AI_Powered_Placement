@@ -48,7 +48,7 @@ export function QuestionPalette({ ids, current, answered, flagged, onGo }: Quest
                 {isFlagged && (
                   <Flag
                     aria-hidden="true"
-                    className="absolute -top-1 -right-1 size-3.5 fill-warning text-warning"
+                    className="absolute -top-1 -right-1 size-3.5 fill-warning text-warning-text"
                   />
                 )}
               </button>
@@ -65,7 +65,7 @@ export function QuestionPalette({ ids, current, answered, flagged, onGo }: Quest
         </li>
         <li className="flex items-center gap-2">
           <span className="flex size-5 items-center justify-center rounded-sm border border-border bg-surface">
-            <Flag className="size-3 fill-warning text-warning" aria-hidden="true" />
+            <Flag className="size-3 fill-warning text-warning-text" aria-hidden="true" />
           </span>
           Marked for review
         </li>

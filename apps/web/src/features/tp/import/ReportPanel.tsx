@@ -1,4 +1,4 @@
-import { CircleCheck } from 'lucide-react'
+import { CircleCheck, CircleCheckBig, FileSpreadsheet, FileX, TriangleAlert } from 'lucide-react'
 import { Section } from '@/components/Section'
 import { StatCard } from '@/components/StatCard'
 import {
@@ -19,10 +19,30 @@ export function ReportPanel({ report }: { report: ValidationReport }) {
   return (
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-4">
-        <StatCard label="Rows in file" value={report.totalRows} />
-        <StatCard label="Valid rows" value={report.validRows} />
-        <StatCard label="Rows with errors" value={rowsWithIssues} />
-        <StatCard label="Invalid format" value={report.invalidFormat.length} />
+        <StatCard
+          label="Rows in file"
+          icon={FileSpreadsheet}
+          tone="primary"
+          value={report.totalRows}
+        />
+        <StatCard
+          label="Valid rows"
+          icon={CircleCheckBig}
+          tone="success"
+          value={report.validRows}
+        />
+        <StatCard
+          label="Rows with errors"
+          icon={TriangleAlert}
+          tone="accent"
+          value={rowsWithIssues}
+        />
+        <StatCard
+          label="Invalid format"
+          icon={FileX}
+          tone="danger"
+          value={report.invalidFormat.length}
+        />
       </div>
       <p className="text-sm text-text-muted">
         These checks use the file alone. Whether a roll number belongs to a registered student is
@@ -37,7 +57,7 @@ export function ReportPanel({ report }: { report: ValidationReport }) {
       >
         {report.issues.length === 0 ? (
           <p className="flex items-center gap-2 px-4 py-4 text-base text-text">
-            <CircleCheck className="size-4 text-success" aria-hidden="true" />
+            <CircleCheck className="size-4 text-success-text" aria-hidden="true" />
             No errors found in this file.
           </p>
         ) : (

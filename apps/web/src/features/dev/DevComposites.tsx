@@ -1,5 +1,5 @@
 import type { ColumnDef } from '@tanstack/react-table'
-import { ClipboardList } from 'lucide-react'
+import { ClipboardCheck, ClipboardList, Clock, Gauge } from 'lucide-react'
 import { useState } from 'react'
 import { ChartCard } from '@/components/ChartCard'
 import { DataTable } from '@/components/DataTable'
@@ -58,9 +58,15 @@ export function DevComposites() {
           <StatusBadge tone="neutral" label="Unknown" />
         </DevRow>
         <div className="grid gap-3 sm:grid-cols-3">
-          <StatCard label="No value" />
-          <StatCard label="Loading" loading />
-          <StatCard label="With value (sample)" value={42} hint="Layout sample" />
+          <StatCard label="No value" icon={Gauge} tone="primary" />
+          <StatCard label="Loading" icon={Clock} tone="accent" loading />
+          <StatCard
+            label="With value (sample)"
+            icon={ClipboardCheck}
+            tone="teal"
+            value={42}
+            hint="Layout sample"
+          />
         </div>
       </DevSection>
 

@@ -57,7 +57,7 @@ export function PreviewDialog({
           <Row label="Microphone" value={yes(values.microphoneRequired)} />
         </dl>
         {values.questions.length === 0 && (
-          <p className="text-sm text-warning">This assessment has no questions yet.</p>
+          <p className="text-sm text-warning-text">This assessment has no questions yet.</p>
         )}
         <DialogFooter>
           <DialogClose asChild>

@@ -83,7 +83,7 @@ export function QualityTab({
           <ul className="mt-2 space-y-1">
             {passed.map((c) => (
               <li key={c.id} className="flex items-start gap-2 text-sm text-text-muted">
-                <Check className="mt-0.5 size-3.5 shrink-0 text-success" aria-hidden="true" />
+                <Check className="mt-0.5 size-3.5 shrink-0 text-success-text" aria-hidden="true" />
                 {c.message}
               </li>
             ))}

@@ -15,7 +15,7 @@ function Trend({ points }: { points: number | null }) {
   const Icon = up ? TrendingUp : TrendingDown
   return (
     <span className="inline-flex items-center gap-1.5">
-      <Icon className={up ? 'size-4 text-success' : 'size-4 text-danger'} aria-hidden="true" />
+      <Icon className={up ? 'size-4 text-success-text' : 'size-4 text-danger'} aria-hidden="true" />
       {up ? 'Up' : 'Down'} {Math.abs(points)} points
     </span>
   )

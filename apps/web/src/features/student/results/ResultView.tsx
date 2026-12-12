@@ -1,3 +1,4 @@
+import { ClipboardCheck, Clock, Target } from 'lucide-react'
 import { Link } from 'react-router'
 import { PageHeader } from '@/components/PageHeader'
 import { StatCard } from '@/components/StatCard'
@@ -26,13 +27,25 @@ export function ResultView({ result }: { result: AttemptResult }) {
       />
       <div className="max-w-4xl space-y-6">
         <div className="grid gap-3 sm:grid-cols-3">
-          <StatCard label="Score" value={`${result.score} of ${result.maxScore}`} />
+          <StatCard
+            label="Score"
+            icon={ClipboardCheck}
+            tone="teal"
+            value={`${result.score} of ${result.maxScore}`}
+          />
           <StatCard
             label="Accuracy"
+            icon={Target}
+            tone="primary"
             value={accuracy === null ? null : `${accuracy}%`}
             hint="Of the questions you answered"
           />
-          <StatCard label="Time taken" value={formatClock(result.timeSpentSeconds)} />
+          <StatCard
+            label="Time taken"
+            icon={Clock}
+            tone="accent"
+            value={formatClock(result.timeSpentSeconds)}
+          />
         </div>
 
         <Section title="Accuracy by topic">

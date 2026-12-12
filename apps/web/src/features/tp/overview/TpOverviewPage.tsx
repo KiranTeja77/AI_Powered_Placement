@@ -1,4 +1,12 @@
-import { Building2, CalendarClock, UsersRound } from 'lucide-react'
+import {
+  Award,
+  Briefcase,
+  Building2,
+  CalendarClock,
+  Gauge,
+  GraduationCap,
+  UsersRound,
+} from 'lucide-react'
 import { Link } from 'react-router'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
@@ -108,10 +116,10 @@ export default function TpOverviewPage() {
     <>
       <PageHeader wide title="Overview" description={`Signed in as ${user.fullName}.`} />
       <div className="mb-6 grid gap-3 sm:grid-cols-4">
-        <StatCard label="Registered students" value={null} />
-        <StatCard label="Average readiness" value={null} />
-        <StatCard label="Open drives" value={null} />
-        <StatCard label="Placed so far" value={null} />
+        <StatCard label="Registered students" icon={GraduationCap} tone="primary" value={null} />
+        <StatCard label="Average readiness" icon={Gauge} tone="primary" value={null} />
+        <StatCard label="Open drives" icon={Briefcase} tone="violet" value={null} />
+        <StatCard label="Placed so far" icon={Award} tone="success" value={null} />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-6">

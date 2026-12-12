@@ -1,3 +1,4 @@
+import { MailPlus, UserCheck, UserMinus, Users } from 'lucide-react'
 import { ErrorState } from '@/components/ErrorState'
 import { PageHeader } from '@/components/PageHeader'
 import { StatCard } from '@/components/StatCard'
@@ -27,11 +28,31 @@ export default function AdminOverviewPage() {
           </div>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <StatCard label="Users" value={o?.totalUsers} loading={overview.isLoading} />
-            <StatCard label="Active" value={o?.activeUsers} loading={overview.isLoading} />
-            <StatCard label="Inactive" value={o?.inactiveUsers} loading={overview.isLoading} />
+            <StatCard
+              label="Users"
+              icon={Users}
+              tone="primary"
+              value={o?.totalUsers}
+              loading={overview.isLoading}
+            />
+            <StatCard
+              label="Active"
+              icon={UserCheck}
+              tone="teal"
+              value={o?.activeUsers}
+              loading={overview.isLoading}
+            />
+            <StatCard
+              label="Inactive"
+              icon={UserMinus}
+              tone="accent"
+              value={o?.inactiveUsers}
+              loading={overview.isLoading}
+            />
             <StatCard
               label="Invites pending"
+              icon={MailPlus}
+              tone="accent"
               value={o?.pendingInvites}
               hint="Staff who have not chosen a password"
               loading={overview.isLoading}

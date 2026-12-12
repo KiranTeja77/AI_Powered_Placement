@@ -1,4 +1,4 @@
-import { CalendarClock, ClipboardCheck, ListTodo } from 'lucide-react'
+import { CalendarClock, CircleCheckBig, ClipboardCheck, ListChecks, ListTodo } from 'lucide-react'
 import { Link } from 'react-router'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
@@ -108,12 +108,26 @@ export default function OverviewPage() {
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
         <StatCard
           label="Profile completeness"
+          icon={ListChecks}
+          tone="primary"
           value={loading ? null : `${complete} of ${total}`}
           loading={loading}
           hint="Steps complete"
         />
-        <StatCard label="Latest score" value={null} hint="After your first assessment" />
-        <StatCard label="Tasks done this week" value={null} hint="Once a plan exists" />
+        <StatCard
+          label="Latest score"
+          icon={ClipboardCheck}
+          tone="teal"
+          value={null}
+          hint="After your first assessment"
+        />
+        <StatCard
+          label="Tasks done this week"
+          icon={CircleCheckBig}
+          tone="success"
+          value={null}
+          hint="Once a plan exists"
+        />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-6">

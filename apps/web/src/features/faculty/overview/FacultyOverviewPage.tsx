@@ -1,4 +1,4 @@
-import { AlarmClock, ClipboardCheck, UserRoundSearch } from 'lucide-react'
+import { AlarmClock, ClipboardCheck, ShieldAlert, UserRoundSearch, Users } from 'lucide-react'
 import { Link } from 'react-router'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
@@ -114,11 +114,25 @@ export default function FacultyOverviewPage() {
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
         <StatCard
           label="Assigned students"
+          icon={Users}
+          tone="primary"
           value={students.data.length === 0 ? null : students.data.length}
           hint="Students you mentor"
         />
-        <StatCard label="Average latest score" value={null} hint="Across your students" />
-        <StatCard label="Awaiting review" value={null} hint="Proctoring alerts" />
+        <StatCard
+          label="Average latest score"
+          icon={ClipboardCheck}
+          tone="teal"
+          value={null}
+          hint="Across your students"
+        />
+        <StatCard
+          label="Awaiting review"
+          icon={ShieldAlert}
+          tone="accent"
+          value={null}
+          hint="Proctoring alerts"
+        />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-6">

@@ -25,8 +25,8 @@ export function FullscreenWarning({ onReturn }: { onReturn: () => void }) {
       className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-warning bg-surface px-3 py-2 text-base text-text"
     >
       <span>
-        <span className="font-medium text-warning">You left full screen.</span> This may be flagged
-        for review. Return to full screen to continue.
+        <span className="font-medium text-warning-text">You left full screen.</span> This may be
+        flagged for review. Return to full screen to continue.
       </span>
       <Button size="sm" onClick={onReturn}>
         <Maximize /> Return to full screen
