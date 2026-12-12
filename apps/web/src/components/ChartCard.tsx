@@ -3,6 +3,9 @@ import type { ReactNode } from 'react'
 import { EmptyState } from '@/components/EmptyState'
 import { ErrorState } from '@/components/ErrorState'
 import { Skeleton } from '@/components/ui/skeleton'
+import type { LucideIcon } from 'lucide-react'
+import { IconChip } from './IconChip'
+import type { Tone } from './tone'
 
 export interface LegendItem {
   label: string
@@ -12,6 +15,9 @@ export interface LegendItem {
 
 interface ChartCardProps {
   title: string
+  /** A small tinted chip before the title. */
+  icon?: LucideIcon
+  tone?: Tone
   /** One muted line under the title. */
   description?: string
   /** Top right, e.g. "Last 12 weeks". */
@@ -31,6 +37,8 @@ interface ChartCardProps {
 /** The one frame every chart sits in: 260 px tall on desktop, 200 px on mobile. */
 export function ChartCard({
   title,
+  icon,
+  tone = 'primary',
   description,
   period,
   dataCount,
@@ -76,9 +84,12 @@ export function ChartCard({
   return (
     <section className="rounded-md border border-border bg-surface">
       <div className="flex items-start justify-between gap-3 px-4 pt-4">
-        <div className="min-w-0">
-          <h2 className="text-base font-semibold text-text">{title}</h2>
-          {description && <p className="mt-0.5 text-sm text-text-muted">{description}</p>}
+        <div className="flex min-w-0 items-start gap-2.5">
+          {icon && <IconChip icon={icon} tone={tone} size="sm" className="mt-0.5" />}
+          <div className="min-w-0">
+            <h2 className="text-base font-semibold text-text">{title}</h2>
+            {description && <p className="mt-0.5 text-sm text-text-muted">{description}</p>}
+          </div>
         </div>
         {period && <p className="shrink-0 text-sm text-text-muted">{period}</p>}
       </div>
