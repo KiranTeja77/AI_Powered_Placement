@@ -1,52 +1,108 @@
-/* Design tokens. Components use these only; no hard-coded colours. */
+/* Design tokens: "Ocean blue + navy sidebar". Components use these only; no hard-coded colours. */
 :root {
-  --bg: #f6f7f9;
+  --bg: #eef2f8;
   --surface: #ffffff;
-  --surface-muted: #f4f4f2;
-  --border: #e6e5e1;
-  --text: #1a1a18;
-  --text-muted: #6b6a65;
-  --primary: #1f5a7a;
-  --primary-hover: #184963;
-  --primary-subtle: #e8f1f6;
+  --surface-muted: #f5f8fc;
+  --border: #dde4ee;
+  --text: #12233d;
+  --text-muted: #5b6b82;
+
+  --primary: #1e63c9;
+  --primary-hover: #174d9c;
+  --primary-subtle: #eaf1fc;
   --primary-foreground: #ffffff;
   --primary-button-text: #ffffff;
-  --brand-panel: #eef4f8;
-  --success: #1e7a4c;
-  --warning: #a85b0a;
-  --danger: #b42318;
-  --chart-1: #1f5a7a;
-  --chart-2: #4c8f6b;
-  --chart-3: #c98a3a;
-  --chart-4: #7d8530;
-  --chart-5: #b5524a;
+  --brand-panel: #eaf1fc;
+
+  /* Second highlight: badges, key callouts, the second chart series. */
+  --accent: #e8901c;
+  --accent-subtle: #fdf2e3;
+  --accent-text: #9a5a0a;
+  /* Third and fourth category colours. Never for buttons, links or page backgrounds. */
+  --teal: #1f9e8f;
+  --teal-subtle: #e3f5f2;
+  --teal-text: #136b61;
+  --violet: #7a56d6;
+  --violet-subtle: #f0ebfc;
+  --violet-text: #5b3dae;
+
+  /* Status. The base colour is for fills and dots; the -text colour is for words (AA on white and on the subtle tint). */
+  --success: #1e8a55;
+  --success-subtle: #e4f4eb;
+  --success-text: #14683f;
+  --warning: #e8901c;
+  --warning-subtle: #fdf2e3;
+  --warning-text: #9a5a0a;
+  --danger: #c2362f;
+  --danger-subtle: #fbe9e8;
+  --danger-text: #a82c26;
+
+  --chart-1: #1e63c9;
+  --chart-2: #e8901c;
+  --chart-3: #1f9e8f;
+  --chart-4: #7a56d6;
+  --chart-5: #d6407a;
   --chart-6: #6a7a8c;
+
+  --sidebar-bg: #0f2747;
+  --sidebar-text: #c9d6ea;
+  --sidebar-text-strong: #ffffff;
+  --sidebar-section-label: #8da2c2;
+  --sidebar-hover: rgb(255 255 255 / 0.06);
+  --sidebar-active-bg: #1e63c9;
+  --sidebar-active-text: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 0.08);
+
+  --focus-ring: color-mix(in srgb, var(--primary) 40%, transparent);
   --popover-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
   color-scheme: light;
 }
 
 :root.dark {
-  --bg: #111210;
-  --surface: #1a1b19;
-  --surface-muted: #222320;
-  --border: #2c2d2a;
-  --text: #ecece9;
-  --text-muted: #9c9b95;
-  --primary: #5fa3c7;
-  --primary-hover: #7ab6d6;
-  --primary-subtle: #16303d;
-  --primary-foreground: #111210;
-  --primary-button-text: #111210;
-  --brand-panel: #16222a;
+  --bg: #0e1726;
+  --surface: #152238;
+  --surface-muted: #1b2a44;
+  --border: #24344f;
+  --text: #e6ecf5;
+  --text-muted: #93a3bc;
+
+  --primary: #5b9bea;
+  --primary-hover: #7db1f0;
+  --primary-foreground: #0e1726;
+  --primary-button-text: #0e1726;
+
+  --accent: #f0a445;
+  --accent-text: #f4bd72;
+  --teal: #3dbfae;
+  --teal-text: #62d4c5;
+  --violet: #9b7de8;
+  --violet-text: #b9a3f1;
+
   --success: #4fbf86;
-  --warning: #e0a24a;
+  --success-text: #6fd0a0;
+  --warning: #f0a445;
+  --warning-text: #f4bd72;
   --danger: #f07167;
-  --chart-1: #4a7fa0;
-  --chart-2: #6fb08c;
-  --chart-3: #e0a85a;
-  --chart-4: #a9b04f;
-  --chart-5: #d0726a;
-  --chart-6: #8a9aac;
+  --danger-text: #f58f87;
+
+  /* Tints are the hue at 16% over the surface. */
+  --primary-subtle: color-mix(in srgb, var(--primary) 16%, var(--surface));
+  --brand-panel: var(--primary-subtle);
+  --accent-subtle: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  --teal-subtle: color-mix(in srgb, var(--teal) 16%, var(--surface));
+  --violet-subtle: color-mix(in srgb, var(--violet) 16%, var(--surface));
+  --success-subtle: color-mix(in srgb, var(--success) 16%, var(--surface));
+  --warning-subtle: color-mix(in srgb, var(--warning) 16%, var(--surface));
+  --danger-subtle: color-mix(in srgb, var(--danger) 16%, var(--surface));
+
+  --chart-1: #5b9bea;
+  --chart-2: #f0a445;
+  --chart-3: #3dbfae;
+  --chart-4: #9b7de8;
+  --chart-5: #e5679a;
+  --chart-6: #8a9bb2;
+
+  --sidebar-bg: #0a1a30;
   --popover-shadow: 0 4px 16px rgb(0 0 0 / 0.4);
   color-scheme: dark;
 }
