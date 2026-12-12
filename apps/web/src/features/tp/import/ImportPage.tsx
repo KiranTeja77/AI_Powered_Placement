@@ -1,3 +1,4 @@
+import { Columns3, FileSpreadsheet } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { PageHeader } from '@/components/PageHeader'
 import { Section } from '@/components/Section'
@@ -76,6 +77,8 @@ export default function ImportPage() {
           <>
             <Section
               title="File"
+              icon={FileSpreadsheet}
+              tone="primary"
               action={
                 <Button
                   variant="secondary"
@@ -97,6 +100,8 @@ export default function ImportPage() {
 
             <Section
               title="Match columns"
+              icon={Columns3}
+              tone="primary"
               description="Choose which column holds each value. Obvious matches are filled in."
             >
               <div className="grid gap-4 p-4 sm:grid-cols-2">

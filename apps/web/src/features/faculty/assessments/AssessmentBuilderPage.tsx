@@ -1,3 +1,4 @@
+import { CircleHelp, FileText, LayoutList, ShieldCheck } from 'lucide-react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
@@ -74,7 +75,7 @@ export default function AssessmentBuilderPage() {
         onSubmit={handleSubmit(notifyUnavailable)}
         className="max-w-4xl space-y-6"
       >
-        <Section title="Details">
+        <Section title="Details" icon={FileText} tone="primary">
           <div className="grid gap-4 p-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <TextField label="Title" error={errors.title?.message} {...register('title')} />
@@ -135,7 +136,12 @@ export default function AssessmentBuilderPage() {
           </div>
         </Section>
 
-        <Section title="Sections" description="Students meet the sections in this order.">
+        <Section
+          title="Sections"
+          icon={LayoutList}
+          tone="primary"
+          description="Students meet the sections in this order."
+        >
           <div className="p-4">
             <SectionsEditor
               control={control}
@@ -152,7 +158,12 @@ export default function AssessmentBuilderPage() {
           </div>
         </Section>
 
-        <Section title="Questions" description="Pick from the question bank.">
+        <Section
+          title="Questions"
+          icon={CircleHelp}
+          tone="teal"
+          description="Pick from the question bank."
+        >
           <div className="p-4">
             <QuestionPicker
               bank={bank.data}
@@ -172,7 +183,7 @@ export default function AssessmentBuilderPage() {
           </div>
         </Section>
 
-        <Section title="Proctoring">
+        <Section title="Proctoring" icon={ShieldCheck} tone="teal">
           <div className="p-4">
             <ProctoringFields control={control} register={register} errors={errors} />
           </div>

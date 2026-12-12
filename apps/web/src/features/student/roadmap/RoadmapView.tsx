@@ -1,4 +1,4 @@
-import { Route } from 'lucide-react'
+import { CalendarDays, Route } from 'lucide-react'
 import { EmptyState } from '@/components/EmptyState'
 import { ErrorState } from '@/components/ErrorState'
 import { StatusBadge, type StatusTone } from '@/components/StatusBadge'
@@ -91,6 +91,8 @@ export function RoadmapView({ tasks, loading, error, onRetry, onToggle }: Roadma
   return (
     <Section
       title="This week"
+      icon={CalendarDays}
+      tone="primary"
       description={
         tasks.length > 0
           ? `${done} of ${tasks.length} done, about ${formatMinutes(minutes)} left`

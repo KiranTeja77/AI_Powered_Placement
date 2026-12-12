@@ -1,4 +1,13 @@
-import { Building2, CalendarClock, UsersRound } from 'lucide-react'
+import {
+  Award,
+  Briefcase,
+  Building2,
+  CalendarClock,
+  ClipboardCheck,
+  Gauge,
+  GraduationCap,
+  UsersRound,
+} from 'lucide-react'
 import { Link } from 'react-router'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
@@ -16,7 +25,12 @@ import { formatDate, percent } from '@/lib/format'
 function ReadinessSection() {
   const readiness = useDepartmentReadiness()
   return (
-    <Section title="Department readiness" description="Average readiness of assessed students.">
+    <Section
+      title="Department readiness"
+      icon={Gauge}
+      tone="primary"
+      description="Average readiness of assessed students."
+    >
       {readiness.data.length === 0 ? (
         <EmptyState
           icon={Building2}
@@ -46,7 +60,7 @@ function ReadinessSection() {
 function ParticipationSection() {
   const rows = useTestParticipation()
   return (
-    <Section title="Test participation">
+    <Section title="Test participation" icon={ClipboardCheck} tone="teal">
       {rows.data.length === 0 ? (
         <EmptyState
           icon={UsersRound}
@@ -74,6 +88,8 @@ function UpcomingSection() {
   return (
     <Section
       title="Upcoming drives"
+      icon={Briefcase}
+      tone="violet"
       action={
         <Link to="/tp/drives" className="text-base text-primary hover:underline">
           All drives
@@ -108,10 +124,10 @@ export default function TpOverviewPage() {
     <>
       <PageHeader wide title="Overview" description={`Signed in as ${user.fullName}.`} />
       <div className="mb-6 grid gap-3 sm:grid-cols-4">
-        <StatCard label="Registered students" value={null} />
-        <StatCard label="Average readiness" value={null} />
-        <StatCard label="Open drives" value={null} />
-        <StatCard label="Placed so far" value={null} />
+        <StatCard label="Registered students" icon={GraduationCap} tone="primary" value={null} />
+        <StatCard label="Average readiness" icon={Gauge} tone="primary" value={null} />
+        <StatCard label="Open drives" icon={Briefcase} tone="violet" value={null} />
+        <StatCard label="Placed so far" icon={Award} tone="success" value={null} />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-6">

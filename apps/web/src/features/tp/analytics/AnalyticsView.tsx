@@ -1,4 +1,4 @@
-import { ChartNoAxesColumn } from 'lucide-react'
+import { ChartNoAxesColumn, Target, TrendingUp } from 'lucide-react'
 import { ChartCard } from '@/components/ChartCard'
 import { EmptyState } from '@/components/EmptyState'
 import { ErrorState } from '@/components/ErrorState'
@@ -22,6 +22,8 @@ export function AnalyticsView({ cells, trend, loading, error, onRetry }: Analyti
     <div className="space-y-6">
       <Section
         title="Topic gaps by department"
+        icon={Target}
+        tone="accent"
         description="Average score for each topic. Lower scores are bigger gaps."
       >
         {loading ? (
@@ -44,6 +46,8 @@ export function AnalyticsView({ cells, trend, loading, error, onRetry }: Analyti
       </Section>
       <ChartCard
         title="Average score by semester"
+        icon={TrendingUp}
+        tone="teal"
         description="How scores are moving over time."
         dataCount={trend.length}
         loading={loading}

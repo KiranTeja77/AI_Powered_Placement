@@ -60,9 +60,12 @@ export function AppShell() {
           onToggle={toggle}
         />
         <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-          <SheetContent side="left" className="gap-0 p-0 md:hidden">
-            <SheetTitle className="flex h-[56px] items-center border-b border-border px-4">
-              <Logo />
+          <SheetContent
+            side="left"
+            className="gap-0 border-sidebar-border bg-sidebar p-0 text-sidebar-text md:hidden [&>button]:text-sidebar-text"
+          >
+            <SheetTitle className="flex h-[56px] items-center border-b border-sidebar-border px-4">
+              <Logo onDark />
             </SheetTitle>
             <SheetDescription className="sr-only">Navigation</SheetDescription>
             <TooltipProvider>

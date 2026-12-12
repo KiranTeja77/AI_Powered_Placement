@@ -1,4 +1,4 @@
-import { Check, Circle } from 'lucide-react'
+import { Check, Circle, ListChecks } from 'lucide-react'
 import { Link } from 'react-router'
 import { Progress } from '@/components/ui/progress'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -11,6 +11,8 @@ export function ChecklistPanel() {
   return (
     <Section
       title="Profile completeness"
+      icon={ListChecks}
+      tone="primary"
       description={loading ? undefined : `${complete} of ${total} complete`}
     >
       {loading ? (
@@ -31,7 +33,7 @@ export function ChecklistPanel() {
             {items.map((item) => (
               <li key={item.id} className="flex items-start gap-3 px-4 py-3">
                 {item.done ? (
-                  <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
+                  <Check className="mt-0.5 size-4 shrink-0 text-success-text" aria-hidden="true" />
                 ) : (
                   <Circle className="mt-0.5 size-4 shrink-0 text-text-muted" aria-hidden="true" />
                 )}

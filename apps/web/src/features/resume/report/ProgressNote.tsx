@@ -10,7 +10,7 @@ export function ProgressNote({ progress, roleId }: { progress: Progress | null; 
     <div className="mt-2 text-sm text-text-muted">
       <p
         className={
-          delta > 0 ? 'font-medium text-success' : delta < 0 ? 'font-medium text-danger' : ''
+          delta > 0 ? 'font-medium text-success-text' : delta < 0 ? 'font-medium text-danger' : ''
         }
       >
         {delta === 0

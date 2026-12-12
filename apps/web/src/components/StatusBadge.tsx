@@ -10,13 +10,13 @@ const dot: Record<StatusTone, string> = {
   neutral: 'bg-text-muted',
 }
 
-/** A soft tint of the status colour (10%). The label stays in the text colour for contrast. */
+/** A tinted pill: the subtle background, the matching -text colour (AA on that tint) and a dot. */
 const tint: Record<StatusTone, string> = {
-  success: 'bg-success/10',
-  warning: 'bg-warning/10',
-  danger: 'bg-danger/10',
-  info: 'bg-primary/10',
-  neutral: 'bg-text-muted/10',
+  success: 'bg-success-subtle text-success-text',
+  warning: 'bg-warning-subtle text-warning-text',
+  danger: 'bg-danger-subtle text-danger-text',
+  info: 'bg-primary-subtle text-primary-text',
+  neutral: 'bg-surface-muted text-text-muted',
 }
 
 interface StatusBadgeProps {
@@ -30,7 +30,7 @@ export function StatusBadge({ tone, label, className }: StatusBadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm px-2 py-[2px] text-xs font-medium text-text',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm px-2 py-[2px] text-xs font-medium',
         tint[tone],
         className,
       )}

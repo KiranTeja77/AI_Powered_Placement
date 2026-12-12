@@ -5,8 +5,8 @@ export const ROLE_SERIES: { role: Role; label: string; color: string }[] = [
   { role: 'STUDENT', label: 'Student', color: 'var(--chart-1)' },
   { role: 'FACULTY', label: 'Faculty', color: 'var(--chart-2)' },
   { role: 'TP_HEAD', label: 'T&P', color: 'var(--chart-3)' },
-  { role: 'RECRUITER', label: 'Recruiter', color: 'var(--chart-5)' },
-  { role: 'ADMIN', label: 'Admin', color: 'var(--chart-6)' },
+  { role: 'RECRUITER', label: 'Recruiter', color: 'var(--chart-4)' },
+  { role: 'ADMIN', label: 'Admin', color: 'var(--chart-5)' },
 ]
 
 const day = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' })

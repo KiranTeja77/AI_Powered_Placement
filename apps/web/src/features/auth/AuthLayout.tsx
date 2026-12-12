@@ -67,7 +67,7 @@ function BrandPanel() {
  */
 export function AuthLayout({ title, description, children, footer }: AuthLayoutProps) {
   return (
-    <div className="min-h-screen bg-surface lg:grid lg:grid-cols-12">
+    <div data-auth-layout className="min-h-screen bg-surface lg:grid lg:grid-cols-12">
       <BrandPanel />
       <header className="flex h-[56px] items-center border-b border-border bg-brand-panel px-4 lg:hidden">
         <Link to="/" aria-label="PlaceWise home">

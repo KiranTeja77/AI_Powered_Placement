@@ -11,8 +11,8 @@ const LABEL: Record<JdStatus, string> = {
   missing: 'Not in your resume',
 }
 const TONE: Record<JdStatus, string> = {
-  matched: 'border-success/30 bg-success/10 text-success',
-  partial: 'border-warning/30 bg-warning/10 text-warning',
+  matched: 'border-success/30 bg-success/10 text-success-text',
+  partial: 'border-warning/30 bg-warning/10 text-warning-text',
   missing: 'border-danger/30 bg-danger/10 text-danger',
 }
 

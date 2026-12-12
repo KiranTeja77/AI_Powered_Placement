@@ -1,3 +1,4 @@
+import { Users } from 'lucide-react'
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import { ChartCard } from '@/components/ChartCard'
 import { ChartTooltip } from '@/components/chart/ChartTooltip'
@@ -28,6 +29,8 @@ export function RoleDonut({
   return (
     <ChartCard
       title="Users by role"
+      icon={Users}
+      tone="primary"
       description="Every account, whether active or not."
       dataCount={total}
       loading={loading}

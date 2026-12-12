@@ -1,4 +1,4 @@
-import { FileCode, FlaskConical } from 'lucide-react'
+import { Code, FileCode, FlaskConical } from 'lucide-react'
 import { lazy, Suspense, useState } from 'react'
 import { useParams } from 'react-router'
 import { EmptyState } from '@/components/EmptyState'
@@ -65,6 +65,8 @@ export default function CodingPage() {
       <div className="grid max-w-6xl gap-6 lg:grid-cols-2">
         <Section
           title="Problem"
+          icon={Code}
+          tone="primary"
           action={
             problem && (
               <StatusBadge
@@ -136,7 +138,12 @@ export default function CodingPage() {
             </p>
           </section>
 
-          <Section title="Sample tests" description="Run checks your code against these.">
+          <Section
+            title="Sample tests"
+            icon={FlaskConical}
+            tone="teal"
+            description="Run checks your code against these."
+          >
             {problem && problem.sampleTests.length > 0 ? (
               <ul className="divide-y divide-border">
                 {problem.sampleTests.map((t, i) => (

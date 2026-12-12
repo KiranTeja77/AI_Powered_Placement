@@ -27,8 +27,8 @@ export function SidebarNav({ items, collapsed, onNavigate }: SidebarNavProps) {
                   'relative flex h-[36px] items-center gap-3 rounded-md px-2.5 text-base font-medium',
                   collapsed && 'justify-center px-0',
                   isActive
-                    ? 'bg-primary-subtle text-primary before:absolute before:inset-y-1.5 before:left-0 before:w-[2px] before:rounded-full before:bg-primary'
-                    : 'text-text-muted hover:bg-surface-muted hover:text-text',
+                    ? 'bg-sidebar-active text-sidebar-active-text'
+                    : 'text-sidebar-text hover:bg-sidebar-hover hover:text-sidebar-strong',
                 )
               }
             >
@@ -39,11 +39,13 @@ export function SidebarNav({ items, collapsed, onNavigate }: SidebarNavProps) {
           return (
             <Fragment key={item.to}>
               {item.group && !collapsed && (
-                <li className="px-2.5 pt-4 pb-1 text-2xs font-medium text-text-muted">
+                <li className="px-2.5 pt-4 pb-1 text-2xs font-medium text-sidebar-label">
                   {item.group}
                 </li>
               )}
-              {item.group && collapsed && <li aria-hidden="true" className="my-2 h-px bg-border" />}
+              {item.group && collapsed && (
+                <li aria-hidden="true" className="my-2 h-px bg-sidebar-border" />
+              )}
               <li>
                 {collapsed ? (
                   <Tooltip>

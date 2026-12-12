@@ -1,4 +1,4 @@
-import { UserPlus, LogIn } from 'lucide-react'
+import { LogIn, UserPlus } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { EmptyState } from '@/components/EmptyState'
 import { ErrorState } from '@/components/ErrorState'
@@ -43,7 +43,12 @@ export function RecentlyAdded() {
   const q = useAdminUsers(FIRST_FIVE)
   const items = q.data?.items ?? []
   return (
-    <Section title="Recently added" description="The newest accounts.">
+    <Section
+      title="Recently added"
+      icon={UserPlus}
+      tone="primary"
+      description="The newest accounts."
+    >
       <Rows
         loading={q.isLoading}
         error={q.isError}
@@ -77,7 +82,12 @@ export function RecentSignIns() {
   const q = useRecentSignIns()
   const items = q.data ?? []
   return (
-    <Section title="Recent sign-ins" description="The last time each person signed in.">
+    <Section
+      title="Recent sign-ins"
+      icon={LogIn}
+      tone="teal"
+      description="The last time each person signed in."
+    >
       <Rows
         loading={q.isLoading}
         error={q.isError}

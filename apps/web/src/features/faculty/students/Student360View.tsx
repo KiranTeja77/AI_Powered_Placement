@@ -1,4 +1,12 @@
-import { ChartNoAxesColumn, ClipboardCheck, FileText, NotebookPen } from 'lucide-react'
+import {
+  ChartNoAxesColumn,
+  ClipboardCheck,
+  FileSearch,
+  FileText,
+  IdCard,
+  NotebookPen,
+  Target,
+} from 'lucide-react'
 import { EmptyState } from '@/components/EmptyState'
 import { Progress } from '@/components/ui/progress'
 import { PageHeader } from '@/components/PageHeader'
@@ -26,15 +34,22 @@ export function Student360View({ data }: { data: Student360 }) {
       />
       <div className="max-w-5xl space-y-6">
         <div className="grid gap-3 sm:grid-cols-3">
-          <StatCard label="Roll number" value={student.rollNo} />
+          <StatCard label="Roll number" icon={IdCard} tone="primary" value={student.rollNo} />
           <StatCard
             label="Latest score"
+            icon={ClipboardCheck}
+            tone="teal"
             value={student.latestScorePercent === null ? null : `${student.latestScorePercent}%`}
           />
-          <StatCard label="Weakest topic" value={student.weakestTopic} />
+          <StatCard
+            label="Weakest topic"
+            icon={Target}
+            tone="accent"
+            value={student.weakestTopic}
+          />
         </div>
 
-        <Section title="Test history">
+        <Section title="Test history" icon={ClipboardCheck} tone="teal">
           {data.tests.length === 0 && (
             <EmptyState
               icon={ClipboardCheck}
@@ -55,7 +70,7 @@ export function Student360View({ data }: { data: Student360 }) {
           </ul>
         </Section>
 
-        <Section title="Topic gaps" description="Lowest scores first.">
+        <Section title="Topic gaps" icon={Target} tone="accent" description="Lowest scores first.">
           {data.gaps.length === 0 && (
             <EmptyState
               icon={ChartNoAxesColumn}
@@ -77,7 +92,7 @@ export function Student360View({ data }: { data: Student360 }) {
           </ul>
         </Section>
 
-        <Section title="Resume analysis">
+        <Section title="Resume analysis" icon={FileSearch} tone="primary">
           {!resume && (
             <EmptyState
               icon={FileText}
@@ -93,7 +108,12 @@ export function Student360View({ data }: { data: Student360 }) {
           )}
         </Section>
 
-        <Section title="Mentoring notes" action={<AddNoteDialog rollNo={student.rollNo} />}>
+        <Section
+          title="Mentoring notes"
+          icon={NotebookPen}
+          tone="violet"
+          action={<AddNoteDialog rollNo={student.rollNo} />}
+        >
           {data.notes.length === 0 && (
             <EmptyState
               icon={NotebookPen}

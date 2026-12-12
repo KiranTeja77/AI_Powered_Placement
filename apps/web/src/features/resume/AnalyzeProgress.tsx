@@ -40,7 +40,7 @@ export function AnalyzeProgress() {
             )}
           >
             {done ? (
-              <Check className="size-4 text-success" aria-hidden="true" />
+              <Check className="size-4 text-success-text" aria-hidden="true" />
             ) : current ? (
               <Loader2 className="size-4 animate-spin text-primary" aria-hidden="true" />
             ) : (

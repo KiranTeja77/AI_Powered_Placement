@@ -1,4 +1,12 @@
-import { AlarmClock, ClipboardCheck, UserRoundSearch } from 'lucide-react'
+import {
+  AlarmClock,
+  CalendarClock,
+  ClipboardCheck,
+  ShieldAlert,
+  TriangleAlert,
+  UserRoundSearch,
+  Users,
+} from 'lucide-react'
 import { Link } from 'react-router'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
@@ -18,6 +26,8 @@ function AttentionSection() {
   return (
     <Section
       title="Students needing attention"
+      icon={TriangleAlert}
+      tone="accent"
       action={
         <Link to="/f/students" className="text-base text-primary hover:underline">
           All students
@@ -49,7 +59,7 @@ function AttentionSection() {
 function ResultsSection() {
   const results = useRecentResults()
   return (
-    <Section title="Recent results">
+    <Section title="Recent results" icon={ClipboardCheck} tone="teal">
       {results.data.length === 0 ? (
         <EmptyState
           icon={ClipboardCheck}
@@ -77,6 +87,8 @@ function FollowUpsSection() {
   return (
     <Section
       title="Follow-ups due"
+      icon={CalendarClock}
+      tone="accent"
       action={
         <Link to="/f/mentoring" className="text-base text-primary hover:underline">
           Mentoring log
@@ -114,11 +126,25 @@ export default function FacultyOverviewPage() {
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
         <StatCard
           label="Assigned students"
+          icon={Users}
+          tone="primary"
           value={students.data.length === 0 ? null : students.data.length}
           hint="Students you mentor"
         />
-        <StatCard label="Average latest score" value={null} hint="Across your students" />
-        <StatCard label="Awaiting review" value={null} hint="Proctoring alerts" />
+        <StatCard
+          label="Average latest score"
+          icon={ClipboardCheck}
+          tone="teal"
+          value={null}
+          hint="Across your students"
+        />
+        <StatCard
+          label="Awaiting review"
+          icon={ShieldAlert}
+          tone="accent"
+          value={null}
+          hint="Proctoring alerts"
+        />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-6">

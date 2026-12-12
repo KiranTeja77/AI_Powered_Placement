@@ -24,7 +24,7 @@ export function SectionChips({ text }: { text: string }) {
             className={cn(
               'inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-sm',
               has
-                ? 'border-success/30 bg-success/10 text-success'
+                ? 'border-success/30 bg-success/10 text-success-text'
                 : 'border-border bg-surface text-text-muted',
             )}
           >

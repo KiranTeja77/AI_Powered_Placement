@@ -1,4 +1,4 @@
-import { FileSpreadsheet, FileText, UsersRound } from 'lucide-react'
+import { FileSpreadsheet, FileText, Users, UsersRound } from 'lucide-react'
 import { useState } from 'react'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
@@ -72,7 +72,7 @@ export function ShortlistView({ report }: { report: ShortlistReport }) {
             </Button>
           </div>
         </div>
-        <Section title="Eligible students">
+        <Section title="Eligible students" icon={Users} tone="primary">
           {report.candidates.length === 0 ? (
             <EmptyState
               icon={UsersRound}

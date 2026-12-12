@@ -1,4 +1,4 @@
-import { Maximize } from 'lucide-react'
+import { ClipboardList, ListChecks, Maximize, ShieldCheck, Video } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { PageHeader } from '@/components/PageHeader'
@@ -62,7 +62,7 @@ export default function StartPage() {
         description="Finish these steps to begin. They take about two minutes."
       />
       <div className="max-w-3xl space-y-6">
-        <Section title="Assessment">
+        <Section title="Assessment" icon={ClipboardList} tone="teal">
           <dl className="grid gap-3 p-4 sm:grid-cols-3">
             <Detail
               label="Duration"
@@ -73,7 +73,12 @@ export default function StartPage() {
           </dl>
         </Section>
 
-        <Section title="1. Rules" description="Read these before you begin.">
+        <Section
+          title="1. Rules"
+          icon={ListChecks}
+          tone="primary"
+          description="Read these before you begin."
+        >
           <ul className="list-disc space-y-1 py-4 pr-4 pl-9 text-base text-text">
             {RULES.map((rule) => (
               <li key={rule}>{rule}</li>
@@ -81,15 +86,30 @@ export default function StartPage() {
           </ul>
         </Section>
 
-        <Section title="2. Monitoring" action={<Done done={consented} />}>
+        <Section
+          title="2. Monitoring"
+          icon={ShieldCheck}
+          tone="teal"
+          action={<Done done={consented} />}
+        >
           <MonitoringDisclosure consented={consented} onConsentChange={setConsented} />
         </Section>
 
-        <Section title="3. Camera and microphone" action={<Done done={devicesDone} />}>
+        <Section
+          title="3. Camera and microphone"
+          icon={Video}
+          tone="primary"
+          action={<Done done={devicesDone} />}
+        >
           <DeviceCheck check={media} />
         </Section>
 
-        <Section title="4. Full screen" action={<Done done={fullscreen.active} />}>
+        <Section
+          title="4. Full screen"
+          icon={Maximize}
+          tone="primary"
+          action={<Done done={fullscreen.active} />}
+        >
           <div className="space-y-3 p-4">
             <p className="text-base text-text">
               The assessment runs in full screen. Leaving it shows a warning and may raise an alert

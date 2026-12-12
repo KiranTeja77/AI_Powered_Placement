@@ -47,7 +47,12 @@ export function TrackView({ groups, kind, loading, error, onRetry }: TrackViewPr
           <Label htmlFor="topic-search">Search topics</Label>
           <Input id="topic-search" disabled />
         </div>
-        <Section title="Topics" description="Grouped by area, with your progress in each.">
+        <Section
+          title="Topics"
+          icon={BookOpen}
+          tone="primary"
+          description="Grouped by area, with your progress in each."
+        >
           <EmptyState
             icon={BookOpen}
             title="No training yet"

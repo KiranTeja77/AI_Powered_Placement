@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { MousePointerClick, ShieldCheck } from 'lucide-react'
+import { History, MessageSquare, MousePointerClick, ShieldCheck } from 'lucide-react'
 import { Controller, useForm } from 'react-hook-form'
 import { EmptyState } from '@/components/EmptyState'
 import { Section } from '@/components/Section'
@@ -109,10 +109,10 @@ export function ReviewPanel({ attempt, events }: ReviewPanelProps) {
           <span className="font-mono">{attempt.rollNo}</span>, {attempt.assessmentTitle}
         </p>
       </div>
-      <Section title="Event timeline">
+      <Section title="Event timeline" icon={History} tone="teal">
         <Timeline events={events} />
       </Section>
-      <Section title="Your review">
+      <Section title="Your review" icon={MessageSquare} tone="primary">
         <ReviewForm key={attempt.id} />
       </Section>
     </div>

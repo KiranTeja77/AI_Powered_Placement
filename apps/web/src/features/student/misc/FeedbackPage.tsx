@@ -52,7 +52,9 @@ export default function FeedbackPage() {
         description="Guidance from the faculty member assigned to mentor you."
       />
       <div className="max-w-4xl">
-        <Section title="From your mentor">{body}</Section>
+        <Section title="From your mentor" icon={MessageSquare} tone="primary">
+          {body}
+        </Section>
       </div>
     </>
   )

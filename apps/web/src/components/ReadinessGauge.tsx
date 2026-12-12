@@ -4,13 +4,13 @@ import { bandFor, type Band } from '@/lib/band'
 
 const STROKE: Record<Band, string> = {
   danger: 'stroke-danger',
-  warning: 'stroke-warning',
+  warning: 'stroke-accent',
   success: 'stroke-success',
 }
 const TEXT: Record<Band, string> = {
   danger: 'text-danger',
-  warning: 'text-warning',
-  success: 'text-success',
+  warning: 'text-accent-text',
+  success: 'text-success-text',
 }
 const BAND_LABEL: Record<Band, string> = {
   danger: 'Early stage',

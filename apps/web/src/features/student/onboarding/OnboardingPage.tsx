@@ -29,7 +29,7 @@ function Stepper({ current }: { current: number }) {
               className={cn(
                 'flex size-6 items-center justify-center rounded-full border text-sm tabular-nums',
                 state === 'current' && 'border-primary bg-primary text-primary-foreground',
-                state === 'done' && 'border-success text-success',
+                state === 'done' && 'border-success text-success-text',
                 state === 'todo' && 'border-border',
               )}
             >

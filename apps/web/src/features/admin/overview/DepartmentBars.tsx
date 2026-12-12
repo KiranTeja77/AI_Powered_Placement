@@ -1,4 +1,14 @@
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Building2 } from 'lucide-react'
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
 import { ChartCard } from '@/components/ChartCard'
 import { ChartTooltip } from '@/components/chart/ChartTooltip'
 import { AXIS_LINE, AXIS_TICK, GRID_STROKE, MAX_Y_TICKS } from '@/components/chart/chart-style'
@@ -17,6 +27,8 @@ export function DepartmentBars() {
   return (
     <ChartCard
       title="Students by department"
+      icon={Building2}
+      tone="teal"
       description="Registered students, most first."
       dataCount={rows.length}
       loading={q.isLoading}
@@ -72,7 +84,12 @@ export function DepartmentBars() {
               radius={[0, 4, 4, 0]}
               barSize={14}
               isAnimationActive={false}
-            />
+            >
+              {/* The largest department is the highlighted bar. */}
+              {rows.map((row, i) => (
+                <Cell key={row.name} fill={i === 0 ? 'var(--accent)' : 'var(--chart-1)'} />
+              ))}
+            </Bar>
           </BarChart>
         </ResponsiveContainer>
       </div>

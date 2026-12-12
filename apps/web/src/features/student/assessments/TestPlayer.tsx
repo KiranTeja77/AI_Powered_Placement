@@ -118,7 +118,7 @@ export function TestPlayer({
             </RadioGroup>
             <div className="flex flex-wrap gap-2">
               <Button variant="secondary" size="sm" aria-pressed={isFlagged} onClick={toggleFlag}>
-                <Flag className={isFlagged ? 'fill-warning text-warning' : undefined} />
+                <Flag className={isFlagged ? 'fill-warning text-warning-text' : undefined} />
                 {isFlagged ? 'Marked for review' : 'Mark for review'}
               </Button>
               {answers[question.id] !== undefined && (

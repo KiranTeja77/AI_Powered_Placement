@@ -1,4 +1,11 @@
-import { CalendarClock, ClipboardCheck, ListTodo } from 'lucide-react'
+import {
+  Briefcase,
+  CalendarClock,
+  CircleCheckBig,
+  ClipboardCheck,
+  ListChecks,
+  ListTodo,
+} from 'lucide-react'
 import { Link } from 'react-router'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
@@ -16,6 +23,8 @@ function TasksSection() {
   return (
     <Section
       title="This week's tasks"
+      icon={ListChecks}
+      tone="primary"
       action={
         <Link to="/s/roadmap" className="text-base text-primary hover:underline">
           Open roadmap
@@ -45,7 +54,7 @@ function TasksSection() {
 function ScoresSection() {
   const scores = useLatestScores()
   return (
-    <Section title="Latest scores">
+    <Section title="Latest scores" icon={ClipboardCheck} tone="teal">
       {scores.data.length === 0 ? (
         <EmptyState
           icon={ClipboardCheck}
@@ -71,6 +80,8 @@ function DrivesSection() {
   return (
     <Section
       title="Upcoming drives"
+      icon={Briefcase}
+      tone="violet"
       action={
         <Link to="/s/drives" className="text-base text-primary hover:underline">
           All drives
@@ -108,12 +119,26 @@ export default function OverviewPage() {
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
         <StatCard
           label="Profile completeness"
+          icon={ListChecks}
+          tone="primary"
           value={loading ? null : `${complete} of ${total}`}
           loading={loading}
           hint="Steps complete"
         />
-        <StatCard label="Latest score" value={null} hint="After your first assessment" />
-        <StatCard label="Tasks done this week" value={null} hint="Once a plan exists" />
+        <StatCard
+          label="Latest score"
+          icon={ClipboardCheck}
+          tone="teal"
+          value={null}
+          hint="After your first assessment"
+        />
+        <StatCard
+          label="Tasks done this week"
+          icon={CircleCheckBig}
+          tone="success"
+          value={null}
+          hint="Once a plan exists"
+        />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-6">

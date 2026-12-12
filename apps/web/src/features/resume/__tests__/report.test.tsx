@@ -44,8 +44,8 @@ describe('verdictFor', () => {
 describe('ReadinessGauge', () => {
   it.each([
     [49, 'early stage', 'stroke-danger'],
-    [50, 'getting there', 'stroke-warning'],
-    [74, 'getting there', 'stroke-warning'],
+    [50, 'getting there', 'stroke-accent'],
+    [74, 'getting there', 'stroke-accent'],
     [75, 'ready', 'stroke-success'],
   ])('colours %i by its band and says the band in words', (value, word, cls) => {
     const { container } = render(<ReadinessGauge value={value} label="Backend readiness" />)

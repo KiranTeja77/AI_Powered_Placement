@@ -123,7 +123,7 @@ export function ResumeForm() {
             <p
               className={cn(
                 'text-sm',
-                length.tone === 'warning' && 'text-warning',
+                length.tone === 'warning' && 'text-warning-text',
                 length.tone === 'danger' && 'text-danger',
                 length.tone === 'neutral' && 'text-text-muted',
               )}

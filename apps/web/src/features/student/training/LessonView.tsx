@@ -1,4 +1,4 @@
-import { Lightbulb } from 'lucide-react'
+import { CircleHelp, Lightbulb } from 'lucide-react'
 import { useId, useState } from 'react'
 import { PageHeader } from '@/components/PageHeader'
 import { Button } from '@/components/ui/button'
@@ -81,7 +81,12 @@ export function LessonView({ lesson, trackPath }: { lesson: Lesson; trackPath: s
             </section>
           ))}
         </article>
-        <Section title="Practice questions" description="Answers are not checked in this version.">
+        <Section
+          title="Practice questions"
+          icon={CircleHelp}
+          tone="teal"
+          description="Answers are not checked in this version."
+        >
           {lesson.practice.length === 0 ? (
             <p className="px-4 py-6 text-base text-text-muted">
               This lesson has no practice questions.

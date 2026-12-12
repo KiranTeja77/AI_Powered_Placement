@@ -41,7 +41,9 @@ export function SubmitDialog({
           <li>
             {answered} of {total} questions answered
           </li>
-          <li className={unanswered > 0 ? 'text-warning' : undefined}>{unanswered} not answered</li>
+          <li className={unanswered > 0 ? 'text-warning-text' : undefined}>
+            {unanswered} not answered
+          </li>
           <li>{flagged} marked for review</li>
         </ul>
         <DialogFooter>
