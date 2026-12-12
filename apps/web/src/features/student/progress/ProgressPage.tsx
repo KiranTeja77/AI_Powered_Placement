@@ -78,7 +78,7 @@ export default function ProgressPage() {
             }
           />
         </section>
-        <Section title="Recent activity">
+        <Section title="Recent activity" icon={Activity} tone="teal">
           {recent.length === 0 ? (
             <EmptyState
               icon={Activity}

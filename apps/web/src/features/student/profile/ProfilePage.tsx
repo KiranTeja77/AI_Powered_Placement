@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { GraduationCap } from 'lucide-react'
+import { GraduationCap, User } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
@@ -35,6 +35,8 @@ function ProfileForm() {
   return (
     <Section
       title="Personal details"
+      icon={User}
+      tone="primary"
       description="Keep these current. Recruiters see them only after you consent to share."
     >
       <form
@@ -104,6 +106,8 @@ function AcademicRecord() {
   return (
     <Section
       title="Academic record"
+      icon={GraduationCap}
+      tone="primary"
       description="Marks and CGPA are imported by your college, not typed in by you."
       action={<StatusBadge tone="neutral" label="Not verified" />}
     >

@@ -51,6 +51,8 @@ export function ReportPanel({ report }: { report: ValidationReport }) {
 
       <Section
         title="Errors"
+        icon={TriangleAlert}
+        tone="danger"
         description={
           report.issues.length > SHOWN ? `First ${SHOWN} of ${report.issues.length}` : undefined
         }
@@ -87,6 +89,8 @@ export function ReportPanel({ report }: { report: ValidationReport }) {
       {report.invalidFormat.length > 0 && (
         <Section
           title="Invalid format"
+          icon={FileX}
+          tone="danger"
           description="These roll numbers do not look like a roll number."
         >
           <ul className="flex flex-wrap gap-x-4 gap-y-1 px-4 py-3 font-mono text-sm text-text">

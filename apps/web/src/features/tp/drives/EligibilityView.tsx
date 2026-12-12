@@ -1,4 +1,4 @@
-import { ChevronRight, UsersRound } from 'lucide-react'
+import { ChevronRight, Users, UsersRound } from 'lucide-react'
 import { Fragment, useState } from 'react'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
@@ -82,7 +82,7 @@ export function EligibilityView({ report }: { report: EligibilityReport }) {
         <p className="text-sm text-text-muted">
           Unknown means a record needed for the check is missing. It is not the same as not met.
         </p>
-        <Section title="Students">
+        <Section title="Students" icon={Users} tone="primary">
           {report.students.length === 0 ? (
             <EmptyState
               icon={UsersRound}

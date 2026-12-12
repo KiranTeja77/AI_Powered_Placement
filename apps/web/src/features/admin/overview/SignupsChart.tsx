@@ -1,3 +1,4 @@
+import { UserPlus } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { ChartCard } from '@/components/ChartCard'
 import { ChartTooltip } from '@/components/chart/ChartTooltip'
@@ -39,6 +40,8 @@ export function SignupsChart() {
   return (
     <ChartCard
       title="New accounts"
+      icon={UserPlus}
+      tone="primary"
       description="Accounts created each week, by role."
       period={`Last ${SIGNUP_WEEKS} weeks`}
       dataCount={total}

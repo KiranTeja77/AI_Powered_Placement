@@ -1,6 +1,7 @@
 import {
   ChartNoAxesColumn,
   ClipboardCheck,
+  FileSearch,
   FileText,
   IdCard,
   NotebookPen,
@@ -48,7 +49,7 @@ export function Student360View({ data }: { data: Student360 }) {
           />
         </div>
 
-        <Section title="Test history">
+        <Section title="Test history" icon={ClipboardCheck} tone="teal">
           {data.tests.length === 0 && (
             <EmptyState
               icon={ClipboardCheck}
@@ -69,7 +70,7 @@ export function Student360View({ data }: { data: Student360 }) {
           </ul>
         </Section>
 
-        <Section title="Topic gaps" description="Lowest scores first.">
+        <Section title="Topic gaps" icon={Target} tone="accent" description="Lowest scores first.">
           {data.gaps.length === 0 && (
             <EmptyState
               icon={ChartNoAxesColumn}
@@ -91,7 +92,7 @@ export function Student360View({ data }: { data: Student360 }) {
           </ul>
         </Section>
 
-        <Section title="Resume analysis">
+        <Section title="Resume analysis" icon={FileSearch} tone="primary">
           {!resume && (
             <EmptyState
               icon={FileText}
@@ -107,7 +108,12 @@ export function Student360View({ data }: { data: Student360 }) {
           )}
         </Section>
 
-        <Section title="Mentoring notes" action={<AddNoteDialog rollNo={student.rollNo} />}>
+        <Section
+          title="Mentoring notes"
+          icon={NotebookPen}
+          tone="violet"
+          action={<AddNoteDialog rollNo={student.rollNo} />}
+        >
           {data.notes.length === 0 && (
             <EmptyState
               icon={NotebookPen}

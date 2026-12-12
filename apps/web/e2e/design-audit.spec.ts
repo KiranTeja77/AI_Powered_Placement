@@ -29,9 +29,32 @@ export async function audit(page: Page): Promise<Violation[]> {
       const text = (el.textContent ?? '').trim().slice(0, 30)
       return `<${el.tagName.toLowerCase()} class="${String(el.getAttribute('class') ?? '').slice(0, 60)}"> ${text}`
     }
+    // Token colours as the browser resolves them, for the ocean palette rules below.
+    const resolve = (token: string) => {
+      const probe = document.createElement('span')
+      probe.style.color = `var(${token})`
+      document.body.appendChild(probe)
+      const value = getComputedStyle(probe).color
+      probe.remove()
+      return value
+    }
+    const sidebarBg = resolve('--sidebar-bg')
+    const violets = new Set(['--violet', '--violet-subtle', '--violet-text'].map(resolve))
+    const onAuthPage = document.querySelector('[data-auth-layout]') !== null
     for (const el of Array.from(document.body.querySelectorAll('*'))) {
       const cs = getComputedStyle(el)
       if (cs.display === 'none') continue
+      // Navy belongs to the app sidebar only. The auth pages stay light.
+      if (onAuthPage && cs.backgroundColor === sidebarBg) {
+        found.push({ rule: 'no navy on auth pages', where: describe(el), value: cs.backgroundColor })
+      }
+      // Violet is the fourth category colour: icon chips and charts, never buttons or links.
+      if (
+        el.matches('button, a, [role="button"], [role="link"]') &&
+        (violets.has(cs.backgroundColor) || violets.has(cs.color))
+      ) {
+        found.push({ rule: 'no violet buttons or links', where: describe(el), value: cs.color })
+      }
       // Toasts are popovers: they carry the popover shadow and sonner's own enter animation.
       if (el.closest('[data-sonner-toaster]')) continue
       // The code editor is a third-party widget (cursor blink, hover widgets); its theme comes
@@ -398,7 +421,7 @@ test.describe('theme default', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect(page.locator('html')).not.toHaveClass(/dark/)
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe(
-      'rgb(17, 18, 16)',
+      'rgb(14, 23, 38)',
     )
     await page.evaluate(() => localStorage.setItem('theme', 'dark'))
     await page.reload()

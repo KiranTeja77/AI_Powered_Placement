@@ -1,4 +1,11 @@
-import { CalendarClock, CircleCheckBig, ClipboardCheck, ListChecks, ListTodo } from 'lucide-react'
+import {
+  Briefcase,
+  CalendarClock,
+  CircleCheckBig,
+  ClipboardCheck,
+  ListChecks,
+  ListTodo,
+} from 'lucide-react'
 import { Link } from 'react-router'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
@@ -16,6 +23,8 @@ function TasksSection() {
   return (
     <Section
       title="This week's tasks"
+      icon={ListChecks}
+      tone="primary"
       action={
         <Link to="/s/roadmap" className="text-base text-primary hover:underline">
           Open roadmap
@@ -45,7 +54,7 @@ function TasksSection() {
 function ScoresSection() {
   const scores = useLatestScores()
   return (
-    <Section title="Latest scores">
+    <Section title="Latest scores" icon={ClipboardCheck} tone="teal">
       {scores.data.length === 0 ? (
         <EmptyState
           icon={ClipboardCheck}
@@ -71,6 +80,8 @@ function DrivesSection() {
   return (
     <Section
       title="Upcoming drives"
+      icon={Briefcase}
+      tone="violet"
       action={
         <Link to="/s/drives" className="text-base text-primary hover:underline">
           All drives

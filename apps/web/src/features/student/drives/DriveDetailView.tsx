@@ -1,3 +1,4 @@
+import { ListChecks, Share2 } from 'lucide-react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm, useWatch } from 'react-hook-form'
 import { z } from 'zod'
@@ -86,6 +87,8 @@ export function DriveDetailView({ drive }: { drive: Drive }) {
 
         <Section
           title="Eligibility"
+          icon={ListChecks}
+          tone="violet"
           description="Each criterion is checked against your profile and college record."
           action={<StatusBadge tone={status.tone} label={status.label} />}
         >
@@ -113,7 +116,7 @@ export function DriveDetailView({ drive }: { drive: Drive }) {
           </p>
         </Section>
 
-        <Section title="Share your profile">
+        <Section title="Share your profile" icon={Share2} tone="violet">
           <ConsentForm company={drive.company} />
         </Section>
       </div>

@@ -1,3 +1,4 @@
+import { Briefcase, ListChecks, ListOrdered } from 'lucide-react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
 import { Link } from 'react-router'
@@ -53,7 +54,7 @@ export default function DriveFormPage() {
         description="Enter what the company asked for. The criteria are checked against each student's record."
       />
       <form noValidate onSubmit={handleSubmit(notifyUnavailable)} className="max-w-4xl space-y-6">
-        <Section title="The role">
+        <Section title="The role" icon={Briefcase} tone="violet">
           <div className="grid gap-4 p-4 sm:grid-cols-2">
             <TextField label="Company" error={errors.company?.message} {...register('company')} />
             <TextField label="Role" error={errors.role?.message} {...register('role')} />
@@ -84,7 +85,7 @@ export default function DriveFormPage() {
           </div>
         </Section>
 
-        <Section title="Eligibility criteria">
+        <Section title="Eligibility criteria" icon={ListChecks} tone="violet">
           <div className="grid gap-4 p-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <Controller
@@ -162,7 +163,7 @@ export default function DriveFormPage() {
           </div>
         </Section>
 
-        <Section title="Recruitment stages">
+        <Section title="Recruitment stages" icon={ListOrdered} tone="violet">
           <div className="p-4">
             <StagesEditor control={control} register={register} errors={errors} />
           </div>

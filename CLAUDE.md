@@ -77,38 +77,53 @@ docker-compose.yml   postgres:18, mailpit, api, ai-service
 ## Design system — mandatory
 
 The product must look like a professional enterprise tool (reference feel: Linear, Stripe
-Dashboard, GitHub, Atlassian). It must NOT look AI-generated.
+Dashboard, GitHub, Atlassian). It must NOT look AI-generated. The direction is "Ocean blue + navy
+sidebar": a light blue-grey canvas, white cards, a navy sidebar, one blue primary, one amber accent,
+and teal and violet to tell categories apart.
 
 ### Banned
 
 - Gradients of any kind, gradient text, glassmorphism, glows, blurred blobs, background patterns
-- Purple/indigo/violet anywhere; Tailwind's default palette classes (`indigo-500`, `slate-*`, etc.)
+- Violet only as the 4th category colour (`--violet`), never for buttons, links or backgrounds; no purple or indigo otherwise. Tailwind's default palette classes (`indigo-500`, `slate-*`, etc.)
 - Emoji in UI; sparkle icons for "AI"; "Welcome back! 👋" style greetings; exclamation marks in UI copy
 - Heavy shadows; `rounded-2xl`/`rounded-3xl`; wrapping every section in its own card
-- Hero banners inside the app; centred dashboard layouts. The only large brand-tinted area allowed is the left panel of the split auth layout (see Layout)
+- Hero banners inside the app; centred dashboard layouts. The only large brand-tinted areas allowed are the left panel of the split auth layout (light, see Layout) and the navy app sidebar
 - Marketing copy ("Unlock your potential", "Supercharge", "Seamless", "Revolutionize")
 - Animated counters, bouncing/pulsing elements, transitions over 200 ms
 - Hard-coded hex colours in components — **use the tokens below only**
+- Navy on auth pages; colour used for decoration only (a tone must mean something: see Components)
 
 ### Tokens (`apps/web/src/styles/tokens.css`, mapped into Tailwind v4 `@theme`)
 
-| Token                   | Light                                           | Dark           | Use                                            |
-| ----------------------- | ----------------------------------------------- | -------------- | ---------------------------------------------- |
-| `--bg`                  | #F6F7F9                                         | #111210        | Page background                                |
-| `--surface`             | #FFFFFF                                         | #1A1B19        | Cards, tables, sidebar                         |
-| `--surface-muted`       | #F4F4F2                                         | #222320        | Table header, hover row                        |
-| `--border`              | #E6E5E1                                         | #2C2D2A        | All dividers and outlines                      |
-| `--text`                | #1A1A18                                         | #ECECE9        | Primary text                                   |
-| `--text-muted`          | #6B6A65                                         | #9C9B95        | Secondary text                                 |
-| `--primary`             | #1F5A7A                                         | #5FA3C7        | Primary buttons, links, active nav, focus ring |
-| `--primary-hover`       | #184963                                         | #7AB6D6        | Hover                                          |
-| `--primary-subtle`      | #E8F1F6                                         | #16303D        | Active nav background, selected rows           |
-| `--primary-button-text` | #FFFFFF                                         | #111210        | Text on solid primary buttons (AA contrast)    |
-| `--brand-panel`         | #EEF4F8                                         | #16222A        | Auth brand panel and mobile brand bar only     |
-| `--success`             | #1E7A4C                                         | #4FBF86        | Eligible, matched, passed                      |
-| `--warning`             | #A85B0A                                         | #E0A24A        | Partial, needs review, unknown                 |
-| `--danger`              | #B42318                                         | #F07167        | Missing, not eligible, errors                  |
-| `--chart-1..6`          | #1F5A7A #4C8F6B #C98A3A #7D8530 #B5524A #6A7A8C | +10% lightness | Max 6 series                                   |
+| Token                                    | Light                                           | Dark                                | Use                                                        |
+| ---------------------------------------- | ----------------------------------------------- | ----------------------------------- | ---------------------------------------------------------- |
+| `--bg`                                   | #EEF2F8                                         | #0E1726                             | Page canvas (light blue-grey, not white)                   |
+| `--surface`                              | #FFFFFF                                         | #152238                             | Cards, tables, top bar, dialogs                            |
+| `--surface-muted`                        | #F5F8FC                                         | #1B2A44                             | Table header, hover rows                                   |
+| `--border`                               | #DDE4EE                                         | #24344F                             | All borders                                                |
+| `--text`                                 | #12233D                                         | #E6ECF5                             | Primary text                                               |
+| `--text-muted`                           | #5B6B82                                         | #93A3BC                             | Secondary text                                             |
+| `--primary`                              | #1E63C9                                         | #5B9BEA                             | Primary buttons, links, focus, main chart series           |
+| `--primary-hover`                        | #174D9C                                         | #7DB1F0                             | Hover                                                      |
+| `--primary-subtle`                       | #EAF1FC                                         | primary 16% over surface            | Selected rows, tinted chips, auth brand panel              |
+| `--primary-button-text`                  | #FFFFFF                                         | #0E1726                             | Text on solid primary buttons (AA contrast)                |
+| `--brand-panel`                          | #EAF1FC                                         | primary 16% over surface            | Auth brand panel and mobile brand bar only                 |
+| `--accent` / `-subtle` / `-text`         | #E8901C / #FDF2E3 / #9A5A0A                     | #F0A445 / 16% / #F4BD72             | Second highlight: badges, key callouts, 2nd chart series   |
+| `--teal` / `-subtle` / `-text`           | #1F9E8F / #E3F5F2 / #136B61                     | #3DBFAE / 16% / #62D4C5             | Third category colour (activity, tests)                    |
+| `--violet` / `-subtle` / `-text`         | #7A56D6 / #F0EBFC / #5B3DAE                     | #9B7DE8 / 16% / #B9A3F1             | Fourth category colour (drives, companies); never for buttons or links |
+| `--success` / `-subtle` / `-text`        | #1E8A55 / #E4F4EB / #14683F                     | #4FBF86 / 16% / #6FD0A0             | Eligible, matched, passed                                  |
+| `--warning` / `-subtle` / `-text`        | #E8901C / #FDF2E3 / #9A5A0A                     | #F0A445 / 16% / #F4BD72             | Partial, needs review, unknown                             |
+| `--danger` / `-subtle` / `-text`         | #C2362F / #FBE9E8 / #A82C26                     | #F07167 / 16% / #F58F87             | Missing, not eligible, errors                              |
+| `--chart-1..6`                           | #1E63C9 #E8901C #1F9E8F #7A56D6 #D6407A #6A7A8C | lighter variants                    | Chart series, in this order; the highlighted bar uses `--accent` |
+| `--sidebar-bg`                           | #0F2747                                         | #0A1A30                             | Sidebar                                                    |
+| `--sidebar-text` / `-text-strong`        | #C9D6EA / #FFFFFF                               | same                                | Nav items / wordmark and hovered items                     |
+| `--sidebar-section-label`                | #8DA2C2                                         | same                                | 11 px section labels                                       |
+| `--sidebar-hover` / `-border`            | rgb(255 255 255 / 0.06) / rgb(255 255 255 / 0.08) | same                              | Hover fill / dividers                                      |
+| `--sidebar-active-bg` / `-active-text`   | #1E63C9 / #FFFFFF                               | same                                | Active nav pill                                            |
+
+The base status colours (`--success`, `--warning`, `--danger`, `--accent`) are for fills, dots and
+rings. Words use the matching `-text` colour so contrast stays AA on white and on the subtle tint.
+Focus ring: 2 px `--primary` at 40%.
 
 ### Theme
 
@@ -126,10 +141,16 @@ Dashboard, GitHub, Atlassian). It must NOT look AI-generated.
 
 ### Layout
 
-- App shell: 240 px left sidebar (role-specific nav, collapsible to 64 px icons), 56 px top bar
-  (global search, notifications, theme toggle, account menu).
+- App shell: 240 px navy sidebar (`--sidebar-bg`; role-specific nav, collapsible to 64 px icons; the
+  mobile sheet uses the same navy), 56 px white top bar with a bottom border (global search,
+  notifications, theme toggle, account menu; avatar in `--primary-subtle` with `--primary` initials).
+  The logo mark in the sidebar is a white square with a navy "P" and a white wordmark. Nav items are
+  `--sidebar-text` with icons, hover `--sidebar-hover`, active a 6 px-radius `--sidebar-active-bg` pill
+  with white text and icon; section labels are 11 px `--sidebar-section-label`. The page canvas is
+  `--bg`; cards are white with a `--border`, so they stand out.
 - Auth pages (`/login`, `/register`, `/forgot-password`, `/reset-password`, `/set-password`): from
-  1024 px two columns. Left 5/12: `--brand-panel` with a 1 px `--border` on its right edge, logo mark
+  1024 px two columns. Auth pages stay light, no navy. Left 5/12: `--brand-panel` (`--primary-subtle`)
+  with navy text and a 1 px `--border` on its right edge, the blue logo mark
   and wordmark at the top, a 28 px headline with three icon points in the middle, a muted
   audience line at the bottom. Right 7/12: `--surface`, form centred, max width 400 px, title 24 px.
   No gradient, pattern or image. Below 1024 px: a 56 px `--brand-panel` bar with the logo, then the
@@ -150,11 +171,20 @@ Dashboard, GitHub, Atlassian). It must NOT look AI-generated.
 - Restyle shadcn primitives to the tokens; keep them in `components/ui`.
 - Shared composites in `components/`: `PageHeader`, `DataTable`, `StatCard`, `FilterBar`,
   `EmptyState`, `ErrorState`, `ChartCard`, `StatusBadge`, `SectionTabs`.
-- Status = `StatusBadge` (small dot + sentence-case label). Never colour alone — always a label.
+- Status = `StatusBadge`: a tinted pill (subtle background, matching `-text` colour, small dot,
+  sentence-case label). Never colour alone — always a label.
+- Colour does work, and it means something. `StatCard` takes an `icon` and a `tone` (a 32 px
+  rounded-square chip, top-left): `primary` for readiness and users, `accent` for pending or
+  attention items, `teal` for activity and tests, `violet` for drives and companies, `success` and
+  `danger` for outcomes. `Section` and `ChartCard` take an optional `icon` and `tone` for a small chip
+  before the title. Charts use `--chart-1..6` in order, and the highlighted bar or segment uses
+  `--accent`. Score gauges: below 50 `--danger`, 50 to 74 `--accent`, 75 and up `--success`.
+- Buttons: primary is solid `--primary` with white text, secondary is white with a `--border`,
+  destructive is `--danger`. Links are `--primary`.
 - Every data view has three designed states: loading (skeleton matching layout), empty, error.
-- `EmptyState`: a 20 px lucide icon in `--text-muted`, a short title ("No assessments yet"), one
+- `EmptyState`: a 20 px lucide icon in `--primary` inside a 40 px `--primary-subtle` circle, a short title ("No assessments yet"), one
   plain sentence on what will appear here, and an action button only if the user can act now.
-- Accessibility: visible focus ring (`--primary`, 2 px), labels on every input, keyboard-navigable
+- Accessibility: visible focus ring (`--primary` at 40%, 2 px), labels on every input, keyboard-navigable
   menus and dialogs, contrast AA.
 
 ### Copy

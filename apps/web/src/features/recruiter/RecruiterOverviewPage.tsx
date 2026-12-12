@@ -25,7 +25,7 @@ export default function RecruiterOverviewPage() {
         <StatCard label="Offers made" icon={Handshake} tone="violet" value={null} />
       </div>
       <div className="max-w-4xl">
-        <Section title="Assigned drives">
+        <Section title="Assigned drives" icon={Briefcase} tone="violet">
           {drives.data.length === 0 ? (
             <EmptyState
               icon={Briefcase}

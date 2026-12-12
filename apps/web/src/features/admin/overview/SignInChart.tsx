@@ -1,3 +1,4 @@
+import { Activity } from 'lucide-react'
 import {
   CartesianGrid,
   Line,
@@ -21,6 +22,8 @@ export function SignInChart() {
   return (
     <ChartCard
       title="Sign-in activity"
+      icon={Activity}
+      tone="teal"
       description="Different people who signed in each day."
       period={`Last ${SIGN_IN_DAYS} days`}
       dataCount={total}

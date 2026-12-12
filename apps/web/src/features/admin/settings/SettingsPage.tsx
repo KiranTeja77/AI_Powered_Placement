@@ -1,3 +1,4 @@
+import { Database, KeyRound, ShieldCheck } from 'lucide-react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
 import { PageHeader } from '@/components/PageHeader'
@@ -64,6 +65,8 @@ export default function SettingsPage() {
       >
         <Section
           title="Data retention"
+          icon={Database}
+          tone="primary"
           description="How long records are kept before they are deleted. Current values are not available yet."
         >
           <div className="grid gap-4 p-4 sm:grid-cols-3">
@@ -88,7 +91,7 @@ export default function SettingsPage() {
           </div>
         </Section>
 
-        <Section title="Proctoring defaults">
+        <Section title="Proctoring defaults" icon={ShieldCheck} tone="teal">
           <div className="divide-y divide-border px-4">
             {SWITCHES.map(([name, label, help]) => (
               <div key={name} className="flex items-start justify-between gap-4 py-3">
@@ -119,6 +122,8 @@ export default function SettingsPage() {
 
         <Section
           title="Password policy"
+          icon={KeyRound}
+          tone="accent"
           description="Set in the platform and shown here for reference. It cannot be changed from this screen."
         >
           <ul className="list-disc space-y-1 py-4 pr-4 pl-9 text-base text-text">

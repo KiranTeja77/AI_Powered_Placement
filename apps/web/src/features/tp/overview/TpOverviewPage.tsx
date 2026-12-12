@@ -3,6 +3,7 @@ import {
   Briefcase,
   Building2,
   CalendarClock,
+  ClipboardCheck,
   Gauge,
   GraduationCap,
   UsersRound,
@@ -24,7 +25,12 @@ import { formatDate, percent } from '@/lib/format'
 function ReadinessSection() {
   const readiness = useDepartmentReadiness()
   return (
-    <Section title="Department readiness" description="Average readiness of assessed students.">
+    <Section
+      title="Department readiness"
+      icon={Gauge}
+      tone="primary"
+      description="Average readiness of assessed students."
+    >
       {readiness.data.length === 0 ? (
         <EmptyState
           icon={Building2}
@@ -54,7 +60,7 @@ function ReadinessSection() {
 function ParticipationSection() {
   const rows = useTestParticipation()
   return (
-    <Section title="Test participation">
+    <Section title="Test participation" icon={ClipboardCheck} tone="teal">
       {rows.data.length === 0 ? (
         <EmptyState
           icon={UsersRound}
@@ -82,6 +88,8 @@ function UpcomingSection() {
   return (
     <Section
       title="Upcoming drives"
+      icon={Briefcase}
+      tone="violet"
       action={
         <Link to="/tp/drives" className="text-base text-primary hover:underline">
           All drives

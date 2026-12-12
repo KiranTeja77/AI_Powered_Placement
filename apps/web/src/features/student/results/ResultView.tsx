@@ -1,4 +1,4 @@
-import { ClipboardCheck, Clock, Target } from 'lucide-react'
+import { BookOpen, ClipboardCheck, Clock, ListChecks, Target } from 'lucide-react'
 import { Link } from 'react-router'
 import { PageHeader } from '@/components/PageHeader'
 import { StatCard } from '@/components/StatCard'
@@ -48,7 +48,7 @@ export function ResultView({ result }: { result: AttemptResult }) {
           />
         </div>
 
-        <Section title="Accuracy by topic">
+        <Section title="Accuracy by topic" icon={Target} tone="primary">
           <ul className="divide-y divide-border">
             {result.topics.map((t) => (
               <li
@@ -65,7 +65,7 @@ export function ResultView({ result }: { result: AttemptResult }) {
           </ul>
         </Section>
 
-        <Section title="Answer review">
+        <Section title="Answer review" icon={ListChecks} tone="teal">
           <ol className="divide-y divide-border">
             {result.answers.map((a, i) => (
               <li key={a.questionId} className="space-y-1.5 px-4 py-3">
@@ -94,7 +94,12 @@ export function ResultView({ result }: { result: AttemptResult }) {
           </ol>
         </Section>
 
-        <Section title="Recommended practice" description="Where more practice would help most.">
+        <Section
+          title="Recommended practice"
+          icon={BookOpen}
+          tone="accent"
+          description="Where more practice would help most."
+        >
           {result.recommended.length === 0 ? (
             <p className="px-4 py-6 text-base text-text-muted">
               No practice is recommended for this attempt.

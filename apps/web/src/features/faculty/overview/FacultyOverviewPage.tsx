@@ -1,4 +1,12 @@
-import { AlarmClock, ClipboardCheck, ShieldAlert, UserRoundSearch, Users } from 'lucide-react'
+import {
+  AlarmClock,
+  CalendarClock,
+  ClipboardCheck,
+  ShieldAlert,
+  TriangleAlert,
+  UserRoundSearch,
+  Users,
+} from 'lucide-react'
 import { Link } from 'react-router'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
@@ -18,6 +26,8 @@ function AttentionSection() {
   return (
     <Section
       title="Students needing attention"
+      icon={TriangleAlert}
+      tone="accent"
       action={
         <Link to="/f/students" className="text-base text-primary hover:underline">
           All students
@@ -49,7 +59,7 @@ function AttentionSection() {
 function ResultsSection() {
   const results = useRecentResults()
   return (
-    <Section title="Recent results">
+    <Section title="Recent results" icon={ClipboardCheck} tone="teal">
       {results.data.length === 0 ? (
         <EmptyState
           icon={ClipboardCheck}
@@ -77,6 +87,8 @@ function FollowUpsSection() {
   return (
     <Section
       title="Follow-ups due"
+      icon={CalendarClock}
+      tone="accent"
       action={
         <Link to="/f/mentoring" className="text-base text-primary hover:underline">
           Mentoring log
