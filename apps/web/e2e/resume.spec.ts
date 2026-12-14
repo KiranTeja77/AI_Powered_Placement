@@ -223,7 +223,9 @@ test('a role marked as an interest is pre-selected when analyzing a resume', asy
   await page.getByLabel('Resume text').fill(sampleResume())
   await page.getByRole('button', { name: 'Analyze resume' }).click()
   await expect(page).toHaveURL(/\/s\/resume\/[0-9a-f-]{36}$/)
-  await expect(page.getByRole('article', { name: 'DevOps Engineer' })).toBeVisible()
+  await expect(
+    page.getByRole('img', { name: /^DevOps Engineer readiness: \d+ out of 100/ }),
+  ).toBeVisible()
 
   // Removing the interest clears it for the next analysis.
   await page.goto('/s/career')

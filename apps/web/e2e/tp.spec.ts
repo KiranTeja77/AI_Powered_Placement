@@ -106,7 +106,7 @@ test.describe('academic import', () => {
 
     // The report: 3 good rows; bad CGPA, a repeat, an unknown roll number and bad backlogs.
     const stat = (label: string) =>
-      page.getByText(label, { exact: true }).first().locator('xpath=..')
+      page.getByText(label, { exact: true }).first().locator('xpath=../..')
     await expect(stat('Rows in file')).toContainText('7')
     await expect(stat('Valid rows')).toContainText('3')
     await expect(stat('Rows with errors')).toContainText('4')

@@ -23,5 +23,23 @@ export function toHex(css: string): string {
     }
     return `#${channel(rgb[1]!)}${channel(rgb[2]!)}${channel(rgb[3]!)}${alpha}`
   }
+  // A mix such as color-mix(in srgb, ...) resolves to "color(srgb r g b / a)" with channels from 0 to 1.
+  const srgb = /^color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+%?))?\s*\)$/.exec(
+    value,
+  )
+  if (srgb) {
+    const unit = (n: string) =>
+      Math.round(Math.min(1, Number(n)) * 255)
+        .toString(16)
+        .padStart(2, '0')
+    let alpha = ''
+    if (srgb[4] !== undefined) {
+      const a = srgb[4].endsWith('%') ? Number.parseFloat(srgb[4]) / 100 : Number(srgb[4])
+      alpha = Math.round(Math.min(1, a) * 255)
+        .toString(16)
+        .padStart(2, '0')
+    }
+    return `#${unit(srgb[1]!)}${unit(srgb[2]!)}${unit(srgb[3]!)}${alpha}`
+  }
   throw new Error(`Cannot turn "${css}" into a hex colour`)
 }
