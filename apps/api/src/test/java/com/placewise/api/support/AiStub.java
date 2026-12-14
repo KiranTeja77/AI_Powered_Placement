@@ -41,6 +41,8 @@ public final class AiStub implements AutoCloseable {
     private final String analyzeResponse;
     private final JsonNode analysis;
     private volatile Mode mode = Mode.OK;
+    /** What /health reports as the engine version; the canned analysis says 1.0.0. */
+    private volatile String engineVersion = "1.0.0";
     private final List<String> analyzeRequests = new CopyOnWriteArrayList<>();
     private final List<String> reviseRequests = new CopyOnWriteArrayList<>();
     private final List<String> jdMatchRequests = new CopyOnWriteArrayList<>();
@@ -50,6 +52,13 @@ public final class AiStub implements AutoCloseable {
             analyzeResponse = readResource("/ai/analyze-backend.json");
             analysis = MAPPER.readTree(analyzeResponse);
             server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
+            server.createContext("/health", exchange -> {
+                if (mode == Mode.DROP) {
+                    exchange.close();
+                    return;
+                }
+                respond(exchange, 200, "{\"status\":\"ok\",\"engine_version\":\"" + engineVersion + "\"}");
+            });
             server.createContext("/analyze", exchange -> handle(exchange, true));
             server.createContext("/revise", exchange -> handle(exchange, false));
             // Several requests at once: a deliberately slow one must not block the next test's.
@@ -69,8 +78,14 @@ public final class AiStub implements AutoCloseable {
         this.mode = mode;
     }
 
+    /** Makes /health report another engine version, as after the analyzer was upgraded. */
+    public void engineVersion(String version) {
+        this.engineVersion = version;
+    }
+
     public void reset() {
         mode = Mode.OK;
+        engineVersion = "1.0.0";
         analyzeRequests.clear();
         reviseRequests.clear();
         jdMatchRequests.clear();

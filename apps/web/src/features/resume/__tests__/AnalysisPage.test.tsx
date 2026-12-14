@@ -13,6 +13,7 @@ vi.mock('@/lib/api/resume-api', () => ({
     skills: vi.fn(),
     deleteAnalysis: vi.fn(),
     analyses: vi.fn(),
+    analyze: vi.fn(),
   },
 }))
 
@@ -317,5 +318,59 @@ describe('AnalysisPage delete', () => {
     const dialog = await screen.findByRole('dialog')
     await userEvent.click(within(dialog).getByRole('button', { name: 'Delete analysis' }))
     expect(await within(dialog).findByRole('alert')).toBeInTheDocument()
+  })
+})
+
+describe('an analysis made by an older analyzer', () => {
+  const NEW_ID = '0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a99'
+
+  it('shows no notice for a current analysis', async () => {
+    renderPage()
+    await loaded()
+    expect(screen.queryByText(/older version of the analyzer/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Re-run analysis' })).not.toBeInTheDocument()
+  })
+
+  it('says so, and re-runs from the stored text and roles into a new analysis', async () => {
+    const old = makeDetail({ outdated: true })
+    api.analysis.mockImplementation(async (id: string) =>
+      id === NEW_ID ? makeDetail({ id: NEW_ID }) : old,
+    )
+    api.analyze.mockResolvedValue(makeDetail({ id: NEW_ID }))
+    const user = userEvent.setup()
+    renderPage()
+    await loaded()
+    expect(
+      screen.getByText(
+        'This analysis was made with an older version of the analyzer. Re-run it to edit skills.',
+      ),
+    ).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Re-run analysis' }))
+    await waitFor(() =>
+      expect(api.analyze).toHaveBeenCalledWith({
+        text: old.text,
+        targetRoles: ['backend-developer'],
+      }),
+    )
+    // the new analysis opens, and nothing was deleted
+    await waitFor(() => expect(api.analysis).toHaveBeenCalledWith(NEW_ID))
+    expect(api.deleteAnalysis).not.toHaveBeenCalled()
+    await waitFor(() =>
+      expect(screen.queryByText(/older version of the analyzer/)).not.toBeInTheDocument(),
+    )
+  })
+
+  it('keeps the notice and shows why when the analyzer is unavailable', async () => {
+    api.analysis.mockResolvedValue(makeDetail({ outdated: true }))
+    api.analyze.mockRejectedValue(
+      new ApiError({ status: 503, code: 'analysis_unavailable', message: 'x' }),
+    )
+    const user = userEvent.setup()
+    renderPage()
+    await loaded()
+    await user.click(screen.getByRole('button', { name: 'Re-run analysis' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('temporarily unavailable')
+    expect(screen.getByRole('button', { name: 'Re-run analysis' })).toBeEnabled()
   })
 })

@@ -256,7 +256,13 @@ class ResumeService {
         SkillEdits edits = stored == null ? null : new SkillEdits(stored.confirmedSkillIds(),
                 stored.removedSkillIds(), stored.addedSkillIds(), Instant.parse(stored.updatedAt()));
         return new AnalysisDetail(analysis.getId(), analysis.getCreatedAt(), analysis.getUpdatedAt(),
-                targetRoles(readRoles(analysis)), result, edits, effective, analysis.getRawText());
+                targetRoles(readRoles(analysis)), result, edits, effective, analysis.getRawText(), isOutdated(analysis));
+    }
+
+    /** Older than the analyzer running now. Unknown (analyzer unreachable) counts as current. */
+    private boolean isOutdated(ResumeAnalysis analysis) {
+        String current = ai.engineVersion();
+        return current != null && analysis.getEngineVersion() != null && !current.equals(analysis.getEngineVersion());
     }
 
     private AnalysisSummary summary(SummaryRow row) {

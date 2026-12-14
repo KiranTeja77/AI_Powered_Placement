@@ -14,6 +14,7 @@ import { useCurrentUser } from '@/features/auth/auth-context'
 import { DeleteAnalysisDialog } from './DeleteAnalysisDialog'
 import { EditBar } from './EditBar'
 import { FoundFacts } from './FoundFacts'
+import { OutdatedNotice } from './OutdatedNotice'
 import { formatDateTime, formatPercent } from './format'
 import { PrintReport } from './report/PrintReport'
 import { ReportTabs } from './report/ReportTabs'
@@ -108,6 +109,7 @@ function AnalysisView({ detail }: { detail: AnalysisDetail }) {
         }
       />
       <div className="space-y-6 pb-4 print:hidden">
+        {detail.outdated && <OutdatedNotice detail={detail} />}
         {detail.edits !== null && (
           <p className="text-base text-text-muted">Recalculated with your changes.</p>
         )}

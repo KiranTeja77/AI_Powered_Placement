@@ -37,6 +37,7 @@ class ResumeControllerIntegrationTest extends IntegrationTestBase {
     private static final String UNAVAILABLE = "Resume analysis is temporarily unavailable.";
 
     @Autowired JsonMapper mapper;
+    @Autowired AiServiceClient aiClient;
 
     // ------------------------------------------------------------------ helpers
 
@@ -386,6 +387,27 @@ class ResumeControllerIntegrationTest extends IntegrationTestBase {
                 .andExpect(jsonPath("$.detail").value(org.hamcrest.Matchers.containsString("Analyze the resume again")));
         AiStub.SHARED.mode(Mode.OK);
         fetch(token, id).andExpect(jsonPath("$.edits").doesNotExist());
+    }
+
+    @Test
+    void anAnalysisFromAnOlderEngineIsFlaggedOutdatedAndStaysReadable() throws Exception {
+        String token = student("stale@college.edu", "21CS921");
+        String id = analyzeOk(token, "backend-developer");
+        aiClient.forgetUnreadable();
+        fetch(token, id).andExpect(jsonPath("$.outdated").value(false));
+
+        AiStub.SHARED.engineVersion("9.9.9");
+        fetch(token, id).andExpect(status().isOk())
+                .andExpect(jsonPath("$.outdated").value(true))
+                .andExpect(jsonPath("$.result.engineVersion").value("1.0.0"))
+                .andExpect(jsonPath("$.text").value(SAMPLE));
+
+        // an analyzer that cannot be reached never marks anything outdated
+        AiStub.SHARED.mode(Mode.DROP);
+        AiStub.SHARED.engineVersion("1.0.0");
+        aiClient.forgetUnreadable();
+        fetch(token, id).andExpect(jsonPath("$.outdated").value(false));
+        aiClient.forgetUnreadable();
     }
 
     // ------------------------------------------------------------------ deleting

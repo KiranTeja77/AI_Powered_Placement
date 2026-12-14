@@ -98,8 +98,10 @@ export type ResumeResult = Omit<
 
 export type AnalysisDetail = Omit<
   Strict<Schemas['AnalysisDetail']>,
-  'result' | 'edits' | 'text'
+  'result' | 'edits' | 'text' | 'outdated'
 > & {
+  /** True when the analyzer is newer than the one that made this analysis. Absent on older API builds. */
+  outdated?: boolean
   /** The resume text as submitted. */
   text: string
   result: ResumeResult
