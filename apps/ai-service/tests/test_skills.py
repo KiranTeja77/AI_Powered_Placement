@@ -149,3 +149,25 @@ def test_a_maximum_size_resume_is_analysed_quickly(repeat: int) -> None:
     elapsed = time.perf_counter() - started
     assert found
     assert elapsed < 5.0
+
+
+def test_a_profile_link_in_the_contact_line_is_not_the_github_skill() -> None:
+    text = (
+        "Imran Sheikh\nimran@example.com\n"
+        "Phone: +91 91234 56789 | GitHub: github.com/imransheikh\n\n"
+        "EDUCATION\nB.Tech Computer Science\n"
+    )
+    assert "github" not in ids(text)
+
+
+def test_a_profile_url_in_a_later_section_is_not_the_github_skill() -> None:
+    text = "PROJECTS\nShop app\nSource: https://github.com/asha/shop-app\nBuilt with React.\n"
+    assert "github" not in ids(text)
+
+
+def test_github_is_still_found_in_skills_projects_and_experience() -> None:
+    assert "github" in ids("SKILLS\nGit, GitHub, Docker\n")
+    assert "github" in ids(
+        "PROJECTS\nShop app\nHosted the code on GitHub and reviewed pull requests.\n"
+    )
+    assert "github" in ids("EXPERIENCE\nIntern\nManaged branches on GitHub for a team of four.\n")
