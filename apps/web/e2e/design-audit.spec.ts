@@ -46,7 +46,11 @@ export async function audit(page: Page): Promise<Violation[]> {
       if (cs.display === 'none') continue
       // Navy belongs to the app sidebar only. The auth pages stay light.
       if (onAuthPage && cs.backgroundColor === sidebarBg) {
-        found.push({ rule: 'no navy on auth pages', where: describe(el), value: cs.backgroundColor })
+        found.push({
+          rule: 'no navy on auth pages',
+          where: describe(el),
+          value: cs.backgroundColor,
+        })
       }
       // Violet is the fourth category colour: icon chips and charts, never buttons or links.
       if (

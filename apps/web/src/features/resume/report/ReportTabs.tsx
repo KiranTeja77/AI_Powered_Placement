@@ -3,6 +3,7 @@ import type { AnalysisDetail } from '@/lib/api/resume-types'
 import { SkillsPanel } from '../SkillsPanel'
 import { SuggestionsPanel } from '../SuggestionsPanel'
 import type { SkillEditing } from '../useSkillEdits'
+import { AiInsightsTab } from './AiInsightsTab'
 import { CategoryBars } from './CategoryBars'
 import { GapsTab } from './GapsTab'
 import { JdMatchTab } from './JdMatchTab'
@@ -13,9 +14,11 @@ export function ReportTabs({
   detail,
   editing,
   removed,
+  fits,
   onLocate,
 }: {
   detail: AnalysisDetail
+  fits: ReadonlyMap<string, number>
   editing: SkillEditing
   removed: ReadonlySet<string>
   onLocate: (start: number, end: number) => void
@@ -30,6 +33,7 @@ export function ReportTabs({
         <TabsTrigger value="quality">Quality</TabsTrigger>
         <TabsTrigger value="suggestions">Suggestions</TabsTrigger>
         <TabsTrigger value="job">Job match</TabsTrigger>
+        <TabsTrigger value="ai">AI insights</TabsTrigger>
       </TabsList>
       <TabsContent value="skills" className="space-y-6">
         <CategoryBars skills={result.skills} removed={removed} />
@@ -46,6 +50,9 @@ export function ReportTabs({
       </TabsContent>
       <TabsContent value="job">
         <JdMatchTab analysisId={detail.id} />
+      </TabsContent>
+      <TabsContent value="ai">
+        <AiInsightsTab prediction={result.predictedCategory} roles={effective.roles} fits={fits} />
       </TabsContent>
     </Tabs>
   )

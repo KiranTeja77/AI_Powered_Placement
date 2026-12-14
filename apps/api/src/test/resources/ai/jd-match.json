@@ -1,7 +1,93 @@
-{"engine_version":"1.1.0","taxonomy_version":"test","text_length":300,"match_percent":40.0,"earned":4.0,"maximum":10.0,
-"requirements":[
-{"skill_id":"docker","name":"Docker","category":"DevOps","level":"must","status":"missing","strength":0.0,"start":10,"end":16,"matched_text":"Docker","sentence":"Hands-on experience with Docker.","sentence_start":2},
-{"skill_id":"sql","name":"SQL","category":"Databases","level":"must","status":"partial","strength":0.5,"start":30,"end":33,"matched_text":"SQL","sentence":"Strong SQL skills.","sentence_start":20},
-{"skill_id":"python","name":"Python","category":"Languages","level":"must","status":"matched","strength":1.0,"start":40,"end":46,"matched_text":"Python","sentence":"Strong Python.","sentence_start":35},
-{"skill_id":"aws","name":"AWS","category":"Cloud","level":"nice","status":"missing","strength":0.0,"start":60,"end":63,"matched_text":"AWS","sentence":"Exposure to AWS.","sentence_start":50}],
-"extra":[{"skill_id":"java","name":"Java"}]}
+{
+  "engine_version": "1.1.0",
+  "taxonomy_version": "test",
+  "text_length": 300,
+  "match_percent": 40.0,
+  "earned": 4.0,
+  "maximum": 10.0,
+  "requirements": [
+    {
+      "skill_id": "docker",
+      "name": "Docker",
+      "category": "DevOps",
+      "level": "must",
+      "status": "missing",
+      "strength": 0.0,
+      "start": 10,
+      "end": 16,
+      "matched_text": "Docker",
+      "sentence": "Hands-on experience with Docker.",
+      "sentence_start": 2,
+      "semantic_best": {
+        "sentence": "Packaged the service with Docker and wrote unit tests.",
+        "start": 430,
+        "end": 484,
+        "similarity": 0.4857
+      }
+    },
+    {
+      "skill_id": "sql",
+      "name": "SQL",
+      "category": "Databases",
+      "level": "must",
+      "status": "partial",
+      "strength": 0.5,
+      "start": 30,
+      "end": 33,
+      "matched_text": "SQL",
+      "sentence": "Strong SQL skills.",
+      "sentence_start": 20,
+      "semantic_best": {
+        "sentence": "Wrote SQL reports and used Git for code reviews with the team.",
+        "start": 550,
+        "end": 612,
+        "similarity": 0.4131
+      }
+    },
+    {
+      "skill_id": "python",
+      "name": "Python",
+      "category": "Languages",
+      "level": "must",
+      "status": "matched",
+      "strength": 1.0,
+      "start": 40,
+      "end": 46,
+      "matched_text": "Python",
+      "sentence": "Strong Python.",
+      "sentence_start": 35,
+      "semantic_best": {
+        "sentence": "Python, Java, SQL, Git, Docker, Kubernets, Communication skills",
+        "start": 220,
+        "end": 283,
+        "similarity": 0.3711
+      }
+    },
+    {
+      "skill_id": "aws",
+      "name": "AWS",
+      "category": "Cloud",
+      "level": "nice",
+      "status": "missing",
+      "strength": 0.0,
+      "start": 60,
+      "end": 63,
+      "matched_text": "AWS",
+      "sentence": "Exposure to AWS.",
+      "sentence_start": 50,
+      "semantic_best": {
+        "sentence": "Python, Java, SQL, Git, Docker, Kubernets, Communication skills",
+        "start": 220,
+        "end": 283,
+        "similarity": 0.3446
+      }
+    }
+  ],
+  "extra": [
+    {
+      "skill_id": "java",
+      "name": "Java"
+    }
+  ],
+  "semantic_similarity": 0.6025
+}

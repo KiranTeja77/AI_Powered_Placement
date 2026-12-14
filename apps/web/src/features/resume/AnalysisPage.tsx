@@ -54,6 +54,17 @@ function AnalysisView({ detail }: { detail: AnalysisDetail }) {
   const [focus, setFocus] = useState<Focus | null>(null)
   const [panelOpen, setPanelOpen] = useState(false)
   const removed = useMemo(() => new Set(editing.state.removed), [editing.state.removed])
+  // Fit does not depend on the skills, so it is read from the analyzer's own answer: the
+  // recalculated roles after an edit do not carry it.
+  const fits = useMemo(
+    () =>
+      new Map(
+        detail.result.roles.flatMap((r) =>
+          typeof r.semanticFit === 'number' ? [[r.roleId, r.semanticFit] as const] : [],
+        ),
+      ),
+    [detail.result.roles],
+  )
 
   // The highlighted place fades after a moment.
   useEffect(() => {
@@ -100,7 +111,12 @@ function AnalysisView({ detail }: { detail: AnalysisDetail }) {
         {detail.edits !== null && (
           <p className="text-base text-text-muted">Recalculated with your changes.</p>
         )}
-        <ScoreHeader roles={detail.effective.roles} quality={result.quality} progress={progress} />
+        <ScoreHeader
+          roles={detail.effective.roles}
+          quality={result.quality}
+          progress={progress}
+          fits={fits}
+        />
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <ResumePanel
             text={detail.text}
@@ -110,7 +126,13 @@ function AnalysisView({ detail }: { detail: AnalysisDetail }) {
             open={panelOpen}
             onToggle={() => setPanelOpen((o) => !o)}
           />
-          <ReportTabs detail={detail} editing={editing} removed={removed} onLocate={locate} />
+          <ReportTabs
+            detail={detail}
+            editing={editing}
+            removed={removed}
+            fits={fits}
+            onLocate={locate}
+          />
         </div>
         <FoundFacts fields={result.fields} sections={result.sections} />
       </div>

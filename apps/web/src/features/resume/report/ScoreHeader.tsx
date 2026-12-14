@@ -9,8 +9,10 @@ export function ScoreHeader({
   roles,
   quality,
   progress,
+  fits,
 }: {
   roles: RoleReadiness[]
+  fits: ReadonlyMap<string, number>
   quality: Quality | null
   progress: Progress | null
 }) {
@@ -30,6 +32,14 @@ export function ScoreHeader({
             <p className="text-sm text-text-muted">Readiness</p>
             <h2 className="text-md font-semibold text-text">{role.name}</h2>
             <p className="mt-1 text-base text-text">{verdictFor(role)}</p>
+            {fits.has(role.roleId) && (
+              <p className="mt-1 text-sm text-text-muted">
+                Meaning-level fit{' '}
+                <span className="font-medium text-text tabular-nums">
+                  {fits.get(role.roleId)!.toFixed(2)}
+                </span>
+              </p>
+            )}
             <ProgressNote progress={progress} roleId={role.roleId} />
           </div>
         </div>

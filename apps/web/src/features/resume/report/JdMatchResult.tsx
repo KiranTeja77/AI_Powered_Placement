@@ -11,9 +11,9 @@ const LABEL: Record<JdStatus, string> = {
   missing: 'Not in your resume',
 }
 const TONE: Record<JdStatus, string> = {
-  matched: 'border-success/30 bg-success/10 text-success-text',
-  partial: 'border-warning/30 bg-warning/10 text-warning-text',
-  missing: 'border-danger/30 bg-danger/10 text-danger',
+  matched: 'border-success/30 bg-success-subtle text-success-text',
+  partial: 'border-warning/30 bg-warning-subtle text-warning-text',
+  missing: 'border-danger/30 bg-danger-subtle text-danger-text',
 }
 
 function Requirements({ title, items }: { title: string; items: JdRequirement[] }) {
@@ -42,6 +42,13 @@ function Requirements({ title, items }: { title: string; items: JdRequirement[] 
                 <span className="sr-only">From the job description: </span>“
                 {req.sentence.replace(/^[-•*]\s*/, '')}”
               </p>
+              {req.semanticBest && (
+                <p className="text-sm text-text-muted" data-testid="closest-sentence">
+                  <span className="font-medium text-text">Closest in your resume</span> (
+                  {req.semanticBest.similarity.toFixed(2)}): “
+                  {req.semanticBest.sentence.replace(/^[-•*]\s*/, '')}”
+                </p>
+              )}
             </li>
           )
         })}
@@ -79,6 +86,15 @@ export function JdMatchResult({ match }: { match: JdMatchDetail }) {
             A must-have counts 2 points and a nice-to-have 1. Skills used in your projects count in
             full, listed ones half.
           </p>
+          {typeof result.semanticSimilarity === 'number' && (
+            <p className="text-sm text-text-muted" data-testid="jd-similarity">
+              Meaning-level similarity of the whole resume and this job description:{' '}
+              <span className="font-medium text-text tabular-nums">
+                {result.semanticSimilarity.toFixed(2)}
+              </span>{' '}
+              (0 to 1). It is shown beside the match, not in it.
+            </p>
+          )}
         </div>
       </div>
       <Requirements title="Must have" items={must} />

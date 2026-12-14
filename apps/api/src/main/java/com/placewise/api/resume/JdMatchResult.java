@@ -10,7 +10,9 @@ public record JdMatchResult(
         double earned,
         double maximum,
         List<Requirement> requirements,
-        List<Extra> extra) {
+        List<Extra> extra,
+        /** Meaning-level similarity (0 to 1) of the whole resume and the whole job description. */
+        Double semanticSimilarity) {
 
     /** A skill the job description asks for, with the sentence it came from. */
     public record Requirement(
@@ -24,7 +26,11 @@ public record JdMatchResult(
             int end,
             String matchedText,
             String sentence,
-            int sentenceStart) {}
+            int sentenceStart,
+            /** The resume sentence most similar to {@code sentence}. Absent when that layer is off. */
+            SemanticSentence semanticBest) {}
+
+    public record SemanticSentence(String sentence, int start, int end, double similarity) {}
 
     public record Extra(String skillId, String name) {}
 }

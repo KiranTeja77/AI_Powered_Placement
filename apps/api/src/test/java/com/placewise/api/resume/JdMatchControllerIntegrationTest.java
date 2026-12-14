@@ -63,12 +63,16 @@ class JdMatchControllerIntegrationTest extends IntegrationTestBase {
                 .andExpect(jsonPath("$.result.requirements[0].skillId").value("docker"))
                 .andExpect(jsonPath("$.result.requirements[0].sentence").value("Hands-on experience with Docker."))
                 .andExpect(jsonPath("$.result.extra[0].name").value("Java"))
+                .andExpect(jsonPath("$.result.semanticSimilarity").value(0.6025))
+                .andExpect(jsonPath("$.result.requirements[0].semanticBest.similarity").isNumber())
+                .andExpect(jsonPath("$.result.requirements[0].semanticBest.sentence").isNotEmpty())
                 .andReturn().getResponse().getContentAsString();
         String matchId = JsonPath.read(created, "$.id");
 
         // the analyzer is sent the skills that count and the text, nothing else
         assertThat(AiStub.SHARED.jdMatchRequests()).singleElement().satisfies(sent -> {
-            assertThat(sent).contains("\"jd_text\":").contains("\"skills\":[").contains("\"skill_id\":");
+            assertThat(sent).contains("\"jd_text\":").contains("\"skills\":[").contains("\"skill_id\":")
+                    .contains("\"resume_text\":");
         });
 
         mvc.perform(auth(get("/api/v1/resumes/analyses/" + id + "/jd-matches"), token))

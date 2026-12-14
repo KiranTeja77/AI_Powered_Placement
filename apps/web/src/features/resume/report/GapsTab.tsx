@@ -10,10 +10,10 @@ import { useRoles } from '../queries'
 const ORDER: Importance[] = ['core', 'important', 'bonus']
 const ICON = { matched: Check, partial: Minus, possible: CircleHelp, missing: X } as const
 const TONE: Record<GapStatus, string> = {
-  matched: 'border-success/30 bg-success/10 text-success-text',
-  partial: 'border-warning/30 bg-warning/10 text-warning-text',
-  possible: 'border-warning/30 bg-warning/10 text-warning-text',
-  missing: 'border-danger/30 bg-danger/10 text-danger',
+  matched: 'border-success/30 bg-success-subtle text-success-text',
+  partial: 'border-warning/30 bg-warning-subtle text-warning-text',
+  possible: 'border-warning/30 bg-warning-subtle text-warning-text',
+  missing: 'border-danger/30 bg-danger-subtle text-danger-text',
 }
 
 /** Where a missing skill is taught: professional skills in the non-technical track, the rest in the technical one. */
