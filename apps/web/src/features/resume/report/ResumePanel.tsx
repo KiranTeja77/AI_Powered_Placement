@@ -58,6 +58,9 @@ export function ResumePanel({
       </div>
       <div
         id={id}
+        role="region"
+        aria-label="Resume text"
+        tabIndex={0}
         className={cn(
           'max-h-[70vh] overflow-y-auto p-4 lg:block lg:max-h-[calc(100vh-9rem)]',
           open ? 'block' : 'hidden',

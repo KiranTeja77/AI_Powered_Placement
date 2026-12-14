@@ -110,20 +110,22 @@ export function JdMatchTab({ analysisId }: { analysisId: string }) {
                   m.id === openId && 'bg-primary-subtle',
                 )}
               >
-                <button
-                  type="button"
-                  onClick={() => setOpenId(m.id)}
-                  className="min-w-0 flex-1 text-left"
-                  aria-label={`Open match: ${m.preview || 'Job description'}`}
-                >
-                  <span className="block truncate text-base text-text">
-                    {m.preview || 'Job description'}
-                  </span>
-                  <span className="block text-sm text-text-muted">
+                <div className="min-w-0 flex-1">
+                  <button
+                    type="button"
+                    onClick={() => setOpenId(m.id)}
+                    className="block w-full text-left"
+                    aria-label={`Open match: ${m.preview || 'Job description'}`}
+                  >
+                    <span className="block truncate text-base text-text">
+                      {m.preview || 'Job description'}
+                    </span>
+                  </button>
+                  <p className="text-sm text-text-muted">
                     {formatPercent(m.matchPercent)} match · {m.matched} matched, {m.partial}{' '}
                     partial, {m.missing} missing · {formatRelative(m.createdAt)}
-                  </span>
-                </button>
+                  </p>
+                </div>
                 <Button
                   type="button"
                   variant="ghost"
