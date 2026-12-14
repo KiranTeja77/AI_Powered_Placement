@@ -67,7 +67,9 @@ public final class ResumeDtos {
             SkillEdits edits,
             EffectiveAnalysis effective,
             /** The resume text as submitted, for the owner only. Never logged. */
-            String text) {
+            String text,
+            /** True when the analyzer is now a newer version than the one that made this analysis. */
+            boolean outdated) {
 
         /** Evidence snippets and contact details come from the resume, so they are not printed. */
         @Override

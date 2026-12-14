@@ -66,6 +66,32 @@ public class AiServiceClient {
                 .build();
     }
 
+    private static final java.time.Duration BACKOFF = java.time.Duration.ofSeconds(15);
+    private volatile java.time.Instant unreadableUntil = java.time.Instant.MIN;
+
+    /**
+     * The analyzer's current engine version, or null when it cannot be read. After a failure it is
+     * not asked again for a few seconds, so a slow or stopped analyzer cannot stall every page view.
+     */
+    public String engineVersion() {
+        if (java.time.Instant.now().isBefore(unreadableUntil)) {
+            return null;
+        }
+        try {
+            String body = client.get().uri("/health").retrieve().body(String.class);
+            var version = body == null ? null : snakeCase.readTree(body).get("engine_version");
+            return version == null || version.isNull() ? null : version.asString();
+        } catch (RuntimeException e) {
+            unreadableUntil = java.time.Instant.now().plus(BACKOFF);
+            return null;
+        }
+    }
+
+    /** Forgets an earlier failure to read the version (used by tests that stop the analyzer). */
+    void forgetUnreadable() {
+        unreadableUntil = java.time.Instant.MIN;
+    }
+
     public AnalysisResult analyze(String text, List<String> targetRoles) {
         String body = post("/analyze", new AnalyzeCall(text, targetRoles));
         return parse(body, AnalysisResult.class);
