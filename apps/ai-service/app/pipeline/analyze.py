@@ -11,10 +11,12 @@ from dataclasses import dataclass
 
 from app.config import ENGINE_VERSION, semantic_enabled, semantic_similarity_enabled
 from app.data import load_data
+from app.pipeline import ner as ner_layer
 from app.pipeline.category import CategoryModel, active_model
 from app.pipeline.compare import compare_roles
 from app.pipeline.evidence import grade_evidence
 from app.pipeline.fields import extract_fields
+from app.pipeline.ner import NerModel
 from app.pipeline.normalize import normalize
 from app.pipeline.quality import assess_quality
 from app.pipeline.segment import segment_sections
@@ -67,6 +69,7 @@ def analyze(
     matcher: SkillMatcher | None = None,
     semantic: SemanticIndex | None = None,
     classifier: CategoryModel | None = None,
+    ner: NerModel | None = None,
 ) -> AnalyzeResponse:
     if taxonomy is None or catalogue is None:
         taxonomy, catalogue = load_data()
@@ -91,6 +94,16 @@ def analyze(
         if semantic is not None or semantic_similarity_enabled():
             roles = with_role_fit(roles, index, reading.text, reading.sections)
 
+    # The trained skill NER model: suggestions to confirm, and phrases for the team to review.
+    ner_model = ner or ner_layer.active_model()
+    ner_suggestions: list = []
+    skill_candidates: list = []
+    if ner_model is not None:
+        hits = ner_model.read(reading.text, reading.sections)
+        known = {s.id for s in reading.skills}
+        ner_suggestions = ner_layer.suggestions(hits, reading.text, taxonomy, known)
+        skill_candidates = ner_layer.candidates(hits, reading.text)
+
     # The trained category classifier: a separate, read-only signal that touches no score.
     model = classifier or active_model()
     predicted_category = model.predict(reading.text) if model is not None else None
@@ -106,6 +119,8 @@ def analyze(
         suggestions=suggestions,
         quality=assess_quality(reading.text, reading.sections, reading.fields, reading.skills),
         semantic_suggestions=semantic_suggestions,
+        ner_suggestions=ner_suggestions,
+        skill_candidates=skill_candidates,
         predicted_category=predicted_category,
     )
 

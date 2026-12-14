@@ -38,6 +38,8 @@ services:
       ML_SEMANTIC_SIMILARITY_ENABLED: ${ML_SEMANTIC_SIMILARITY_ENABLED:-true}
       # Trained resume category classifier (adds about 7 ms). On here; the code default is off.
       ML_CLASSIFIER_ENABLED: ${ML_CLASSIFIER_ENABLED:-true}
+      # Trained skill NER model: AI suggestions to confirm, and new-skill candidates. Off by default.
+      ML_NER_ENABLED: ${ML_NER_ENABLED:-false}
       # Torch uses every logical CPU by default, which oversubscribes the cores inside Docker's VM.
       # Set this to the number of physical cores.
       OMP_NUM_THREADS: ${OMP_NUM_THREADS:-4}

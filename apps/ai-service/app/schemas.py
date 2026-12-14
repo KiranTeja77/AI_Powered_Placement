@@ -243,6 +243,46 @@ class SemanticSuggestion(Frozen):
     source: Literal["semantic"] = "semantic"
 
 
+class NerSuggestion(Frozen):
+    """A taxonomy skill the trained NER model marked and the rules did not find.
+
+    It is a suggestion only: it counts toward no score until the student confirms it. `mention` is
+    the words the model marked (resume[mention_start:mention_end] == mention); `sentence` is the
+    line around it (resume[start:end] == sentence). `via` says how the mention was matched to the
+    skill: "exact" (same words as a name or alias) or "fuzzy" (a close spelling).
+    """
+
+    skill_id: str
+    name: str
+    category: str
+    confidence: float  # 0 to 1: the share of the model's candidate readings that agree
+    grade: Grade
+    section: SectionName
+    mention: str
+    mention_start: int
+    mention_end: int
+    sentence: str
+    start: int
+    end: int
+    via: Literal["exact", "fuzzy"]
+    source: Literal["ner"] = "ner"
+
+
+class SkillCandidate(Frozen):
+    """A skill-shaped phrase the NER model marked that is not in the taxonomy at all.
+
+    For the team to review and, if right, add to the taxonomy. It is never scored automatically.
+    """
+
+    text: str
+    confidence: float
+    section: SectionName
+    sentence: str
+    start: int
+    end: int
+    count: int  # how many times the phrase was marked in this resume
+
+
 class AnalyzeRequest(BaseModel):
     text: str
     target_roles: list[str] = Field(default_factory=list, max_length=14)
@@ -294,6 +334,9 @@ class AnalyzeResponse(BaseModel):
     quality: Quality
     # Empty unless the semantic layer is on (ML_SEMANTIC_ENABLED).
     semantic_suggestions: list[SemanticSuggestion] = []
+    # Empty unless the NER layer is on (ML_NER_ENABLED).
+    ner_suggestions: list[NerSuggestion] = []
+    skill_candidates: list[SkillCandidate] = []
     predicted_category: PredictedCategory | None = Field(
         default=None,
         description="The trained classifier's guess at the resume's field. Only when "
