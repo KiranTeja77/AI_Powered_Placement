@@ -97,6 +97,37 @@ A skill counts as found when the rule engine reports it as `detected`. Skills th
 
 These findings are the hypothesis Phase 2 to 4 test: a layer that understands meaning should raise recall on paraphrased skills without lowering precision.
 
+### Rules v1.1: taxonomy 1.1.0 (engine 1.2.0)
+
+Phase 4's candidate list (section 4) showed gaps in the skill dictionary. Taxonomy 1.1.0 closes the ones
+a person reviewed and judged to be real skills. The rule code did not change.
+
+| Change | Count | What |
+| --- | --- | --- |
+| Aliases on existing skills | 25 | 13 SAP modules and editions on `SAP` (SAP PM, ABAP, SD, BI, HCM, CRM, SRM, ECC, R/3, NetWeaver, B1, S/4, S/4HANA, SuccessFactors), `asp.net core mvc`, `python language`, `oops principles`, `interpersonal abilities`, `autocad solid modeling`, `database management` (DBMS), `time series`, `cloud platform` |
+| New skills | 4 | Vulnerability Management, Process Engineering, Structural Drawings, Construction Inspection (each with a description and aliases) |
+| Totals | 457 skills (was 453), 967 aliases (was 937) | |
+
+Two of the six "plausible new skills" in the review turned out not to be new: `time series` and `cloud platform`
+were already covered by Time Series Analysis and Cloud Computing under other spellings, so they became
+aliases; `database management` likewise became an alias of the existing DBMS skill. Two proposed aliases
+(`vulnerability assessment`, `site inspection`) already belong to other skills, which the data validation
+refused, and were dropped.
+
+| Rules | Skills | Eval P | Eval R | Eval F1 | Dev F1 | Paraphrase recall (eval) |
+| --- | --- | --- | --- | --- | --- | --- |
+| v1.0 (engine 1.1.0, taxonomy 1.0.0) | 453 | 0.977 | 0.865 | 0.917 | 0.880 | 0.532 |
+| **v1.1 (engine 1.2.0, taxonomy 1.1.0)** | 457 | 0.977 | 0.865 | **0.917** | 0.880 | 0.532 |
+
+**The held-out numbers did not move, and they could not.** The evaluation and development resumes were written
+before the changes and contain none of the added terms, and the additions came from ResumeAtlas, not from
+them, so the set was not tuned on. What v1.1 is worth is shown on the public resumes instead, descriptively
+(not as accuracy): on 800 ResumeAtlas validation resumes the rules find 7,767 skills in v1.1 against 7,702
+in v1.0, and **65 resumes (8%) gain at least one skill** (Process Engineering 21, DBMS 14, SAP 14,
+Vulnerability Management 5, Interpersonal Skills 4, Structural Drawings 3, Construction Inspection 3).
+Whether those extra detections are right was not hand-checked beyond the reviewed candidate list.
+`apps/ai-service/ml/ner/candidates.json` keeps the reviewed list with a column saying which entries v1.1 added.
+
 ### Known rule-engine issue (not fixed on purpose)
 
 The rule engine reads `GitHub` as a skill when it only appears in the contact line, for example
@@ -951,7 +982,7 @@ What this says:
 
 Run over 800 ResumeAtlas validation resumes: 475 distinct phrases (665 mentions) were marked that match no
 taxonomy name or alias. The 60 most frequent were reviewed by hand
-(`ml/ner/results/skill_candidates.json`):
+(`ml/ner/candidates.json`):
 
 | Review | Count | Examples |
 | --- | --- | --- |

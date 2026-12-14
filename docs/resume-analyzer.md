@@ -198,7 +198,7 @@ skill list the suggestions are rebuilt from the edited list: a skill they remove
 
 ## The data files
 
-`skills_taxonomy.json`: 453 skills across 17 categories (programming languages, web, databases,
+`skills_taxonomy.json`: 457 skills across 17 categories (programming languages, web, databases,
 cloud and DevOps, data, machine learning, software engineering, testing, computer science
 fundamentals, embedded and electronics, VLSI, communication systems, electrical, mechanical, civil,
 business, and professional skills). Each skill has:
