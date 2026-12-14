@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { MemoryRouter, Route, Routes } from 'react-router'
+import { TooltipProvider } from '@/components/ui/tooltip'
 import type { AnalysisDetail, RoleDefinition } from '@/lib/api/resume-types'
 
 /** Renders a component with a fresh query client and a router, as the app does. */
@@ -9,13 +10,15 @@ export function renderWithProviders(ui: ReactElement, { route = '/', path = '*' 
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   return render(
     <QueryClientProvider client={client}>
-      <MemoryRouter initialEntries={[route]}>
-        <Routes>
-          <Route path={path} element={ui} />
-          <Route path="/s/resume/:id" element={<p>analysis page</p>} />
-          <Route path="/s/resume" element={<p>/s/resume reached</p>} />
-        </Routes>
-      </MemoryRouter>
+      <TooltipProvider>
+        <MemoryRouter initialEntries={[route]}>
+          <Routes>
+            <Route path={path} element={ui} />
+            <Route path="/s/resume/:id" element={<p>analysis page</p>} />
+            <Route path="/s/resume" element={<p>/s/resume reached</p>} />
+          </Routes>
+        </MemoryRouter>
+      </TooltipProvider>
     </QueryClientProvider>,
   )
 }

@@ -13,6 +13,7 @@ import type { AnalysisDetail } from '@/lib/api/resume-types'
 import { useCurrentUser } from '@/features/auth/auth-context'
 import { DeleteAnalysisDialog } from './DeleteAnalysisDialog'
 import { EditBar } from './EditBar'
+import { EditLockContext } from './editLock'
 import { FoundFacts } from './FoundFacts'
 import { OutdatedNotice } from './OutdatedNotice'
 import { formatDateTime, formatPercent } from './format'
@@ -93,7 +94,7 @@ function AnalysisView({ detail }: { detail: AnalysisDetail }) {
 
   const { result } = detail
   return (
-    <>
+    <EditLockContext value={detail.outdated === true}>
       <PageHeader
         wide
         breadcrumbs={[...CRUMBS, { label: 'Analysis' }]}
@@ -151,7 +152,7 @@ function AnalysisView({ detail }: { detail: AnalysisDetail }) {
         }}
         onReset={() => void save({ confirmedSkillIds: [], removedSkillIds: [], addedSkillIds: [] })}
       />
-    </>
+    </EditLockContext>
   )
 }
 

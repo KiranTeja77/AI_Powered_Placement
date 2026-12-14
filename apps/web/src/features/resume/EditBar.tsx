@@ -1,4 +1,6 @@
 import { Button } from '@/components/ui/button'
+import { useEditLocked } from './editLock'
+import { LockedTip } from './LockedTip'
 
 interface EditBarProps {
   dirty: boolean
@@ -20,6 +22,7 @@ export function EditBar({
   onDiscard,
   onReset,
 }: EditBarProps) {
+  const locked = useEditLocked()
   if (!dirty && !hasSavedEdits && !error) return null
   return (
     <div className="sticky bottom-0 -mx-4 border-t border-border bg-surface px-4 py-3 sm:-mx-6 sm:px-6">
@@ -33,12 +36,16 @@ export function EditBar({
           <>
             <p className="text-base text-text">You have unsaved changes to the skill list.</p>
             <div className="ml-auto flex gap-2">
-              <Button variant="secondary" onClick={onDiscard} disabled={saving}>
-                Discard changes
-              </Button>
-              <Button onClick={onSave} disabled={saving}>
-                {saving ? 'Saving' : 'Save changes'}
-              </Button>
+              <LockedTip>
+                <Button variant="secondary" onClick={onDiscard} disabled={saving || locked}>
+                  Discard changes
+                </Button>
+              </LockedTip>
+              <LockedTip>
+                <Button onClick={onSave} disabled={saving || locked}>
+                  {saving ? 'Saving' : 'Save changes'}
+                </Button>
+              </LockedTip>
             </div>
           </>
         ) : (
@@ -47,9 +54,13 @@ export function EditBar({
               <p className="text-base text-text-muted">
                 The scores above include your saved changes.
               </p>
-              <Button variant="secondary" className="ml-auto" onClick={onReset} disabled={saving}>
-                {saving ? 'Resetting' : 'Reset to analyzer result'}
-              </Button>
+              <span className="ml-auto">
+                <LockedTip>
+                  <Button variant="secondary" onClick={onReset} disabled={saving || locked}>
+                    {saving ? 'Resetting' : 'Reset to analyzer result'}
+                  </Button>
+                </LockedTip>
+              </span>
             </>
           )
         )}
