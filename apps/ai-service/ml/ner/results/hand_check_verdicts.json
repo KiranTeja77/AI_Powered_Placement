@@ -1,0 +1,314 @@
+{
+ "1": {
+  "verdict": "correct"
+ },
+ "2": {
+  "verdict": "correct"
+ },
+ "3": {
+  "verdict": "correct"
+ },
+ "4": {
+  "verdict": "correct"
+ },
+ "5": {
+  "verdict": "incorrect",
+  "why": "job title (site engineer)"
+ },
+ "6": {
+  "verdict": "correct"
+ },
+ "7": {
+  "verdict": "correct"
+ },
+ "8": {
+  "verdict": "incorrect",
+  "why": "job title (ERP consultants)"
+ },
+ "9": {
+  "verdict": "correct"
+ },
+ "10": {
+  "verdict": "correct"
+ },
+ "11": {
+  "verdict": "correct"
+ },
+ "12": {
+  "verdict": "correct"
+ },
+ "13": {
+  "verdict": "correct"
+ },
+ "14": {
+  "verdict": "incorrect",
+  "why": "degree field, not a skill claim"
+ },
+ "15": {
+  "verdict": "incorrect",
+  "why": "job title (business analyst)"
+ },
+ "16": {
+  "verdict": "correct"
+ },
+ "17": {
+  "verdict": "correct"
+ },
+ "18": {
+  "verdict": "incorrect",
+  "why": "degree field, not a skill claim"
+ },
+ "19": {
+  "verdict": "correct"
+ },
+ "20": {
+  "verdict": "correct"
+ },
+ "21": {
+  "verdict": "correct"
+ },
+ "22": {
+  "verdict": "correct"
+ },
+ "23": {
+  "verdict": "correct"
+ },
+ "24": {
+  "verdict": "correct"
+ },
+ "25": {
+  "verdict": "correct"
+ },
+ "26": {
+  "verdict": "correct"
+ },
+ "27": {
+  "verdict": "incorrect",
+  "why": "a document (financial statements), not a skill"
+ },
+ "28": {
+  "verdict": "correct"
+ },
+ "29": {
+  "verdict": "correct"
+ },
+ "30": {
+  "verdict": "incorrect",
+  "why": "loan documentation, not the skill"
+ },
+ "31": {
+  "verdict": "correct"
+ },
+ "32": {
+  "verdict": "correct"
+ },
+ "33": {
+  "verdict": "correct"
+ },
+ "34": {
+  "verdict": "correct"
+ },
+ "35": {
+  "verdict": "correct"
+ },
+ "36": {
+  "verdict": "correct"
+ },
+ "37": {
+  "verdict": "correct"
+ },
+ "38": {
+  "verdict": "correct"
+ },
+ "39": {
+  "verdict": "correct"
+ },
+ "40": {
+  "verdict": "correct"
+ },
+ "41": {
+  "verdict": "correct"
+ },
+ "42": {
+  "verdict": "correct"
+ },
+ "43": {
+  "verdict": "correct"
+ },
+ "44": {
+  "verdict": "correct"
+ },
+ "45": {
+  "verdict": "correct"
+ },
+ "46": {
+  "verdict": "correct"
+ },
+ "47": {
+  "verdict": "correct"
+ },
+ "48": {
+  "verdict": "correct"
+ },
+ "49": {
+  "verdict": "correct"
+ },
+ "50": {
+  "verdict": "correct"
+ },
+ "51": {
+  "verdict": "correct"
+ },
+ "52": {
+  "verdict": "correct"
+ },
+ "53": {
+  "verdict": "correct"
+ },
+ "54": {
+  "verdict": "correct"
+ },
+ "55": {
+  "verdict": "correct"
+ },
+ "56": {
+  "verdict": "correct"
+ },
+ "57": {
+  "verdict": "correct"
+ },
+ "58": {
+  "verdict": "correct"
+ },
+ "59": {
+  "verdict": "incorrect",
+  "why": "job title (accounting assistant)"
+ },
+ "60": {
+  "verdict": "correct"
+ },
+ "61": {
+  "verdict": "correct"
+ },
+ "62": {
+  "verdict": "correct"
+ },
+ "63": {
+  "verdict": "correct"
+ },
+ "64": {
+  "verdict": "correct"
+ },
+ "65": {
+  "verdict": "correct"
+ },
+ "66": {
+  "verdict": "correct"
+ },
+ "67": {
+  "verdict": "incorrect",
+  "why": "hobby, not a skill"
+ },
+ "68": {
+  "verdict": "correct"
+ },
+ "69": {
+  "verdict": "correct"
+ },
+ "70": {
+  "verdict": "correct"
+ },
+ "71": {
+  "verdict": "correct"
+ },
+ "72": {
+  "verdict": "correct"
+ },
+ "73": {
+  "verdict": "correct"
+ },
+ "74": {
+  "verdict": "correct"
+ },
+ "75": {
+  "verdict": "incorrect",
+  "why": "job title (customer service representative)"
+ },
+ "76": {
+  "verdict": "correct"
+ },
+ "77": {
+  "verdict": "correct"
+ },
+ "78": {
+  "verdict": "correct"
+ },
+ "79": {
+  "verdict": "incorrect",
+  "why": "bed rails, not Rails"
+ },
+ "80": {
+  "verdict": "correct"
+ },
+ "81": {
+  "verdict": "correct"
+ },
+ "82": {
+  "verdict": "correct"
+ },
+ "83": {
+  "verdict": "correct"
+ },
+ "84": {
+  "verdict": "correct"
+ },
+ "85": {
+  "verdict": "correct"
+ },
+ "86": {
+  "verdict": "correct"
+ },
+ "87": {
+  "verdict": "correct"
+ },
+ "88": {
+  "verdict": "correct"
+ },
+ "89": {
+  "verdict": "correct"
+ },
+ "90": {
+  "verdict": "correct"
+ },
+ "91": {
+  "verdict": "correct"
+ },
+ "92": {
+  "verdict": "correct"
+ },
+ "93": {
+  "verdict": "correct"
+ },
+ "94": {
+  "verdict": "correct"
+ },
+ "95": {
+  "verdict": "correct"
+ },
+ "96": {
+  "verdict": "correct"
+ },
+ "97": {
+  "verdict": "correct"
+ },
+ "98": {
+  "verdict": "incorrect",
+  "why": "job title (business analyst)"
+ },
+ "99": {
+  "verdict": "correct"
+ },
+ "100": {
+  "verdict": "correct"
+ }
+}

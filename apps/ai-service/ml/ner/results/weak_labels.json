@@ -1,0 +1,147 @@
+{
+  "seed": 42,
+  "window_words": 50,
+  "keep_empty_windows": 0.25,
+  "train": {
+    "resumes": 8211,
+    "words": 3710636,
+    "windows": 55474,
+    "windows_with_skill": 47896,
+    "entities": 145378,
+    "missing_spans": 3706,
+    "distinct_skills_labelled": 430,
+    "top_skills": [
+      [
+        "customer-service",
+        5399
+      ],
+      [
+        "leadership",
+        4947
+      ],
+      [
+        "sql",
+        4074
+      ],
+      [
+        "accounting",
+        3944
+      ],
+      [
+        "sql-server",
+        3783
+      ],
+      [
+        "documentation",
+        3643
+      ],
+      [
+        "project-management",
+        3367
+      ],
+      [
+        "java",
+        3085
+      ],
+      [
+        "debugging",
+        3004
+      ],
+      [
+        "communication-skills",
+        2605
+      ],
+      [
+        "problem-solving",
+        2472
+      ],
+      [
+        "linux",
+        2271
+      ],
+      [
+        "aws",
+        2163
+      ],
+      [
+        "html",
+        2122
+      ],
+      [
+        "agile",
+        2111
+      ]
+    ]
+  },
+  "dev": {
+    "resumes": 600,
+    "words": 268220,
+    "windows": 4071,
+    "windows_with_skill": 3560,
+    "entities": 11756,
+    "missing_spans": 309,
+    "distinct_skills_labelled": 324,
+    "top_skills": [
+      [
+        "customer-service",
+        382
+      ],
+      [
+        "sql-server",
+        370
+      ],
+      [
+        "sql",
+        366
+      ],
+      [
+        "leadership",
+        337
+      ],
+      [
+        "java",
+        250
+      ],
+      [
+        "documentation",
+        237
+      ],
+      [
+        "project-management",
+        236
+      ],
+      [
+        "debugging",
+        227
+      ],
+      [
+        "javascript",
+        208
+      ],
+      [
+        "css",
+        205
+      ],
+      [
+        "problem-solving",
+        203
+      ],
+      [
+        "accounting",
+        201
+      ],
+      [
+        "html",
+        201
+      ],
+      [
+        "linux",
+        192
+      ],
+      [
+        "aws",
+        187
+      ]
+    ]
+  }
+}
