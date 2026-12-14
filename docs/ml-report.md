@@ -1,6 +1,6 @@
 # PlaceWise hybrid AI: evaluation report
 
-Status: **Phase 2 of 7 complete** (held-out evaluation set, rule baseline, semantic layer). Semantic *skill suggestions* are a documented negative result and stay off; semantic *similarity scores* (role fit, job description match) are kept and on by default. This document grows with each phase. Sections for later phases are listed in the contents and marked "not started" until they have results.
+Status: **Phase 3 of 7 complete** (classifier added; Phase 2 summary below). Earlier: **Phase 2 of 7 complete** (held-out evaluation set, rule baseline, semantic layer). Semantic *skill suggestions* are a documented negative result and stay off; semantic *similarity scores* (role fit, job description match) are kept and on by default. This document grows with each phase. Sections for later phases are listed in the contents and marked "not started" until they have results.
 
 ## Panel summary
 
@@ -11,7 +11,7 @@ Status: **Phase 2 of 7 complete** (held-out evaluation set, rule baseline, seman
 | Rule engine | Finds skills with regular expressions, dictionary phrase matching and fuzzy string matching; grades evidence; scores readiness | Rules (no learning) | Built, in use |
 | Semantic skill suggestions | Proposes skills the rules missed from sentence similarity | Pre-trained deep learning (sentence embeddings) | Built, **off**: negative result with three models (sections 2 and 2b) |
 | Semantic similarity scores | Role fit, resume to job description similarity, best matching resume sentence per requirement | Pre-trained deep learning (sentence embeddings) | Built, **on by default** (`ML_SEMANTIC_SIMILARITY_ENABLED`) |
-| Resume category classifier | Predicts a career category from the whole resume | Trained classic ML and embedding features | Not started (Phase 3) |
+| Resume category classifier | Predicts a field (top three, with the words behind it) from the whole resume | Trained classic ML (TF-IDF + linear SVM) | Built, off by default (`ML_CLASSIFIER_ENABLED`); test accuracy 0.835, macro F1 0.837 |
 | Skill NER model | Finds skill mentions the rules missed | Trained ML (spaCy NER, weak supervision) | Not started (Phase 4) |
 | LLM feedback | Rewrites weak bullets and writes a summary from the analysis | Generative AI (Claude API) | Not started (Phase 5) |
 
@@ -22,7 +22,7 @@ Headline number so far: the rule engine scores **precision 0.977, recall 0.865, 
 1. Phase 1: the held-out evaluation set and the rule baseline (this document, below)
 2. Phase 2: semantic skill matching (below)
    - 2b. Phase 2b: two stronger embedding models (below)
-3. Phase 3: resume category classifier (not started)
+3. Phase 3: resume category classifier (below)
 4. Phase 4: skill NER via weak supervision (not started)
 5. Phase 5: LLM features (not started). Part 5a, before the rewrite: **LLM skill extraction** (see "Planned: Phase 5a" at the end). Part 5b: bullet rewrite and feedback
 6. Phase 6 and 7: product integration, final comparison, limitations (not started)
@@ -443,6 +443,253 @@ each other and not with the earlier host figures): MiniLM p50 73 ms, bge-small 1
   larger general-purpose embedding.
 
 ---
+
+## 3. Phase 3: resume category classifier
+
+### What it is, and what it is not
+
+A **trained** model (the first in this project): it reads the whole resume and says which of 43 job fields
+it reads like, with the top three and the words that led there. It is a separate, read-only signal
+(`predicted_category` in `/analyze`, behind `ML_CLASSIFIER_ENABLED`, off by default). It changes no skill,
+score or readiness figure. Its labels are **US job titles from public resume data and do not map one-to-one
+to our 14 roles**, and every prediction says so.
+
+### Data
+
+- **ResumeAtlas** (`ahmedheakl/resume-atlas`, revision `3f80ca91`): 13,389 resumes, 43 categories.
+- **Licence: MIT**, stated on the dataset card and on the source repository, so academic use is allowed. The
+  card is only two links; the provenance comes from the source README: images scraped from Google Images
+  (3,015), Bing Images (2,722) and LiveCareer (7,652), converted to text by OCR, and the README itself warns
+  the text contains names, phone numbers and e-mail addresses. The MIT statement is the compilers' and does
+  not say who holds rights to the underlying resumes, so the raw data is **not committed** and the saved
+  model contains only words found in at least 5 resumes. Details in `models/classifier/MODEL_CARD.md`.
+- The text is already lowercased with punctuation deleted and stop words removed. Serving applies the same
+  cleaning (`clean_text`) to a student's resume, and training and serving share that one function.
+
+### Cleaning and splitting
+
+| Step | Rows |
+| --- | --- |
+| Downloaded | 13,389 |
+| After dropping resumes under 50 words | 13,369 |
+| Dropped: same first 100 tokens, different labels (ambiguous) | 396 |
+| After keeping one copy of each remaining duplicate | **11,731** |
+
+169 texts in the source carry more than one label (the same resume listed under several searches), so some
+categories overlap by construction. Stratified split with seed 42:
+
+| Split | Resumes |
+| --- | --- |
+| Train | 8,211 |
+| Validation | 1,760 |
+| Test | 1,760 |
+
+Class distribution: 43 classes, from Education (387) and Electrical Engineering (351) down to Food and
+Beverages (140), React Developer (102) and Blockchain (39), a ratio of about 10 to 1. The full per-split
+table is in the appendix at the end of this section.
+
+### Three models, compared on the validation split
+
+All three were fitted on the training split. One value of C per model was chosen by macro F1 on the
+**validation** split. The test split was not read until the single final scoring below.
+
+| Model | C | Validation accuracy | Validation macro F1 |
+| --- | --- | --- | --- |
+| TF-IDF + logistic regression | 3 | 0.796 | 0.793 |
+| TF-IDF + logistic regression | **10** | 0.804 | **0.803** |
+| TF-IDF + logistic regression | 30 | 0.806 | 0.803 |
+| TF-IDF + linear SVM | 0.1 | 0.778 | 0.766 |
+| TF-IDF + linear SVM | 0.3 | 0.806 | 0.799 |
+| TF-IDF + linear SVM | 1 | 0.822 | 0.814 |
+| TF-IDF + linear SVM | **3** | 0.824 | **0.817** |
+| TF-IDF + linear SVM | 10 | 0.821 | 0.815 |
+| MiniLM embeddings + logistic regression | 1 | 0.684 | 0.670 |
+| MiniLM embeddings + logistic regression | **10** | 0.705 | **0.702** |
+| MiniLM embeddings + logistic regression | 100 | 0.684 | 0.681 |
+
+TF-IDF used 1 to 2 word n-grams, English stop words removed, a word in at least 5 resumes, 60,000 features.
+The embedding model embeds up to four 150-word chunks per resume (the first 600 words; the median resume
+has 389) with the pinned MiniLM model and averages them. The SVM grid originally stopped at C = 1 and was
+extended to 3 and 10 because 1 was the best at the edge; it peaked at 3.
+
+**The winner by validation macro F1 is the linear SVM (C = 3).** The embedding model, the "deep learning
+features" option, is the weakest: general-purpose sentence embeddings truncated to the start of a resume
+lose the specific vocabulary (tool and job-title words) that separates these categories, which TF-IDF keeps.
+A DistilBERT fine-tune is a plausible next step and was **not run** (see below).
+
+### Test result (scored once)
+
+The SVM has no probabilities, so sigmoid calibration was fitted on the **validation** split to produce them;
+the numbers below are for the calibrated model as it is deployed.
+
+| Accuracy | Macro F1 | Weighted F1 | Top-3 accuracy |
+| --- | --- | --- | --- |
+| **0.835** | **0.837** | 0.834 | **0.945** |
+
+For scale, always guessing the biggest class would score about 3% and random guessing 2%. Calibration: mean
+confidence 0.73 against accuracy 0.835 (expected calibration error 0.103), so the model is under-confident.
+
+![Confusion matrix on the test split](images/phase3_confusion_matrix.png)
+
+The matrix shows each true category's share predicted as each category. Errors sit between neighbouring
+fields, not at random:
+
+| Most common confusion (true to predicted) | Count (of 1,760) |
+| --- | --- |
+| Arts to Education | 5 |
+| Finance to Accountant | 4 |
+| Management to Banking | 4 |
+| Management to Accountant | 4 |
+| Digital Media to Designing | 4 |
+| Accountant to Finance | 3 |
+| Sales to Apparel | 3 |
+| SAP Developer to Consultant | 3 |
+
+**Strongest** classes: DevOps (F1 0.99), Mechanical Engineer (0.96), Python Developer (0.94), Public
+Relations (0.94), React Developer (0.93). **Weakest**: Management (0.42), BPO (0.68), Arts (0.69), Designing
+(0.70), Consultant (0.71). The weak ones are broad or overlapping labels; the strong ones have distinctive
+vocabulary. The per-class table is in the appendix.
+
+### Explainability
+
+The classifier is linear, so each prediction can be explained exactly: a word's contribution is its weight
+for the predicted class times its TF-IDF value in this resume, and the eight largest positive contributions
+are returned as `top_words`. Real examples from the test split (the true label was predicted in each):
+
+| Predicted (probability) | Words that pushed toward it |
+| --- | --- |
+| Health and Fitness (0.92) | fitness, exercise, health fitness, health, classes, group fitness, wellness, trainer |
+| Information Technology (0.76) | information technology, technology, information, technology technician, network, hardware, security, users |
+| SQL Developer (0.89) | sql, sql server, bi developer, ssis, server bi, developer, experience sql, stored procedures |
+| Agriculture (0.87) | agriculture, crops, harvested, machinery, harvesting, worker, hand, acres |
+
+The words explain the SVM's score, not the calibrated probability. (For the embedding model the planned
+explanation was the resume sentences closest to the class centroid; it was not built because that model
+did not win.)
+
+### How it behaves on our own resumes
+
+An informational run on the 55 synthetic resumes of the evaluation and development sets, which were never
+used to train or tune the classifier (`ml/classifier/synthetic_check.py`, top-1 prediction):
+
+| Branch | Predictions |
+| --- | --- |
+| Civil (8) | Civil Engineer 8 |
+| Mechanical (8) | Mechanical Engineer 6, Operations Manager 1, Automobile 1 |
+| EEE (8) | Electrical Engineering 6, Civil Engineer 1, Python Developer 1 |
+| ECE (8) | Electrical Engineering 4, Python Developer 2, Digital Media 1, Testing 1 |
+| CSE / IT (14) | Data Science 3, Java Developer 2, Python Developer 2, DevOps 1, Testing 1, Management 1, others |
+| Non-technical (9) | spread across Digital Media, Human Resources, Public Relations, Business Analyst, Accountant, Education |
+
+It carries over well for the engineering branches with a clear counterpart, and it has nothing like "software
+engineer" or "front-end" to say for CSE/IT, so those spread over developer categories. This is a sanity
+check on 55 synthetic resumes written by one author, not an accuracy.
+
+### Cost
+
+Prediction takes about 7 ms per resume in process (the model file is 17.4 MB, loaded once at startup). The
+first version took 139 ms because it rebuilt the 60,000-word feature-name array on every call; it is cached
+now. The image gains scikit-learn and SciPy (see "Docker image" below).
+
+### Docker image
+
+| Measure | Phase 2 image | With the classifier |
+| --- | --- | --- |
+| Image size | 2,242 MB | **2,277 MB** (+35 MB: scikit-learn, SciPy and the 17 MB model; still under the 2.5 GB limit) |
+| Build time (cold, this machine) | about 12.5 min | 7.5 min (cached layers) |
+| Start to `/health`, classifier on, similarity off | n/a | 20.5 s |
+| `/analyze` over HTTP in the container, p50 / max | n/a | 20 ms / 29 ms (15 calls) |
+
+Checked in the real container: a backend Java resume came back as Java Developer (0.79) with `java`,
+`spring`, `hibernate`, `boot`, `spring boot`, `junit`, `maven` as the words behind it, and the container log
+held no resume text. The container figures come from a machine that was less loaded than during the
+Phase 2 container run, so they are not comparable with those.
+
+### Limitations
+
+- **Labels are not our roles.** They are US job titles ("Apparel", "BPO", "Advocate" and others) and several
+  overlap (Accountant, Finance, Banking, Management). The prediction is a hint, not a recommendation.
+- **A different population.** Mostly US, OCR'd, professional resumes. Student resumes from Indian engineering
+  colleges are shorter and worded differently, and it has not been tested on real ones.
+- **Noisy ground truth.** The same resume sits under several categories in the source, so a 100% score is not
+  possible and the test accuracy of 0.835 already includes some label noise. Strict de-duplication makes
+  the figure lower, and more honest, than one measured on a split with near-duplicates in both halves.
+- **Data provenance.** Scraped real resumes with personal information; see the model card.
+- **Format drift.** It expects punctuation-free, lowercase text. Tables and symbols in a pasted resume are
+  cleaned the same way, but unusual layouts may drift from what it saw in training.
+- **Under-confident probabilities** (above), and no prediction for resumes under 30 words.
+
+### Optional: DistilBERT on Colab (not run)
+
+`ml/classifier/colab_distilbert.py` fine-tunes `distilbert-base-uncased` on the same splits with a free Colab
+GPU (4 epochs, max length 512, epoch chosen by validation macro F1, test scored once). **It was not run
+here and was written without being executed**, so treat it as a starting point.
+
+1. In Colab choose a T4 GPU runtime and clone the repository.
+2. `pip install transformers accelerate scikit-learn pandas huggingface_hub`
+3. From `apps/ai-service`: `PYTHONPATH=. python -m ml.classifier.prepare` (rebuilds the identical split).
+4. `PYTHONPATH=. python ml/classifier/colab_distilbert.py`, then copy `distilbert_results.json` back.
+
+### Reproduce
+
+```sh
+cd apps/ai-service
+uv run --group ml python -m ml.classifier.prepare          # download, clean, de-duplicate, split
+uv run --group ml python -m ml.classifier.train tfidf      # TF-IDF + LR and SVM, validation scores
+uv run --group ml python -m ml.classifier.train embedding  # MiniLM embeddings + LR, validation scores
+uv run --group ml python -m ml.classifier.final            # pick on validation, score test once, save
+uv run python -m ml.classifier.synthetic_check             # predictions on our own 55 resumes
+```
+
+`final.py` refuses to run twice (the test result file is the record).
+
+### Appendix: class distribution and per-class test results
+
+| Category | Train | Validation | Test | Precision | Recall | F1 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Accountant | 233 | 50 | 50 | 0.79 | 0.90 | 0.84 |
+| Advocate | 194 | 42 | 41 | 0.77 | 0.90 | 0.83 |
+| Agriculture | 154 | 33 | 33 | 0.84 | 0.82 | 0.83 |
+| Apparel | 216 | 46 | 46 | 0.86 | 0.93 | 0.90 |
+| Architecture | 208 | 45 | 44 | 0.85 | 0.77 | 0.81 |
+| Arts | 174 | 37 | 37 | 0.77 | 0.62 | 0.69 |
+| Automobile | 207 | 45 | 44 | 0.78 | 0.82 | 0.80 |
+| Aviation | 226 | 48 | 49 | 0.83 | 0.90 | 0.86 |
+| BPO | 137 | 29 | 29 | 0.70 | 0.66 | 0.68 |
+| Banking | 202 | 44 | 43 | 0.86 | 0.88 | 0.87 |
+| Blockchain | 27 | 6 | 6 | 1.00 | 0.67 | 0.80 |
+| Building and Construction | 232 | 50 | 49 | 0.77 | 0.84 | 0.80 |
+| Business Analyst | 216 | 46 | 47 | 0.83 | 0.96 | 0.89 |
+| Civil Engineer | 213 | 45 | 46 | 0.82 | 0.87 | 0.84 |
+| Consultant | 236 | 51 | 50 | 0.71 | 0.70 | 0.71 |
+| Data Science | 186 | 40 | 39 | 0.79 | 0.79 | 0.79 |
+| Database | 142 | 30 | 31 | 0.95 | 0.68 | 0.79 |
+| Designing | 164 | 35 | 35 | 0.74 | 0.66 | 0.70 |
+| DevOps | 164 | 35 | 35 | 0.97 | 1.00 | 0.99 |
+| Digital Media | 234 | 51 | 50 | 0.89 | 0.78 | 0.83 |
+| DotNet Developer | 185 | 40 | 39 | 0.94 | 0.82 | 0.88 |
+| ETL Developer | 160 | 35 | 34 | 0.87 | 0.97 | 0.92 |
+| Education | 271 | 58 | 58 | 0.73 | 0.83 | 0.77 |
+| Electrical Engineering | 246 | 52 | 53 | 0.90 | 0.87 | 0.88 |
+| Finance | 227 | 48 | 49 | 0.82 | 0.82 | 0.82 |
+| Food and Beverages | 98 | 21 | 21 | 1.00 | 0.81 | 0.89 |
+| Health and Fitness | 205 | 44 | 44 | 0.95 | 0.91 | 0.93 |
+| Human Resources | 209 | 45 | 45 | 0.83 | 0.89 | 0.86 |
+| Information Technology | 175 | 38 | 37 | 0.82 | 0.86 | 0.84 |
+| Java Developer | 200 | 43 | 42 | 0.95 | 0.90 | 0.93 |
+| Management | 221 | 47 | 48 | 0.47 | 0.38 | 0.42 |
+| Mechanical Engineer | 232 | 49 | 50 | 0.98 | 0.94 | 0.96 |
+| Network Security Engineer | 211 | 45 | 46 | 0.90 | 0.96 | 0.93 |
+| Operations Manager | 225 | 49 | 48 | 0.83 | 0.92 | 0.87 |
+| PMO | 167 | 36 | 36 | 0.89 | 0.94 | 0.92 |
+| Public Relations | 213 | 45 | 46 | 0.92 | 0.96 | 0.94 |
+| Python Developer | 114 | 24 | 25 | 1.00 | 0.88 | 0.94 |
+| React Developer | 71 | 15 | 16 | 1.00 | 0.88 | 0.93 |
+| SAP Developer | 195 | 42 | 42 | 0.94 | 0.81 | 0.87 |
+| SQL Developer | 171 | 37 | 36 | 0.94 | 0.92 | 0.93 |
+| Sales | 239 | 51 | 52 | 0.69 | 0.77 | 0.73 |
+| Testing | 220 | 47 | 48 | 0.81 | 0.79 | 0.80 |
+| Web Designing | 191 | 41 | 41 | 0.76 | 0.78 | 0.77 |
 
 ## Planned: Phase 5a, LLM skill extraction (before the bullet rewrite)
 
