@@ -1,0 +1,12 @@
+{
+  "vocabulary_size": 60000,
+  "pattern_hits": {
+    "email": 0,
+    "link": 22,
+    "5+ digits": 914,
+    "site fragment": 131,
+    "mail provider": 3,
+    "profile link": 22
+  },
+  "entries_with_any_hit": 1060
+}

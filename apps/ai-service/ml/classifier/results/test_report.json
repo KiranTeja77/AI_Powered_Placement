@@ -1,25 +1,25 @@
 {
   "model": "tfidf_svm",
-  "C": 3.0,
+  "C": 10.0,
   "validation": {
-    "accuracy": 0.8239,
-    "macro_f1": 0.8165,
-    "weighted_f1": 0.8186
+    "accuracy": 0.8233,
+    "macro_f1": 0.8158,
+    "weighted_f1": 0.8184
   },
   "test": {
-    "accuracy": 0.8352,
-    "macro_f1": 0.8367,
-    "weighted_f1": 0.8336,
-    "top3_accuracy": 0.9449,
-    "mean_confidence": 0.7322,
-    "expected_calibration_error": 0.1033
+    "accuracy": 0.8324,
+    "macro_f1": 0.8341,
+    "weighted_f1": 0.831,
+    "top3_accuracy": 0.9437,
+    "mean_confidence": 0.734,
+    "expected_calibration_error": 0.0987
   },
   "test_size": 1760,
   "per_class": {
     "Accountant": {
-      "precision": 0.7895,
-      "recall": 0.9,
-      "f1-score": 0.8411,
+      "precision": 0.8148,
+      "recall": 0.88,
+      "f1-score": 0.8462,
       "support": 50.0
     },
     "Advocate": {
@@ -35,45 +35,45 @@
       "support": 33.0
     },
     "Apparel": {
-      "precision": 0.86,
+      "precision": 0.8431,
       "recall": 0.9348,
-      "f1-score": 0.8958,
+      "f1-score": 0.8866,
       "support": 46.0
     },
     "Architecture": {
-      "precision": 0.85,
+      "precision": 0.8718,
       "recall": 0.7727,
-      "f1-score": 0.8095,
+      "f1-score": 0.8193,
       "support": 44.0
     },
     "Arts": {
-      "precision": 0.7667,
+      "precision": 0.7931,
       "recall": 0.6216,
-      "f1-score": 0.6866,
+      "f1-score": 0.697,
       "support": 37.0
     },
     "Automobile": {
-      "precision": 0.7826,
-      "recall": 0.8182,
-      "f1-score": 0.8,
+      "precision": 0.7778,
+      "recall": 0.7955,
+      "f1-score": 0.7865,
       "support": 44.0
     },
     "Aviation": {
-      "precision": 0.8302,
-      "recall": 0.898,
-      "f1-score": 0.8627,
+      "precision": 0.8113,
+      "recall": 0.8776,
+      "f1-score": 0.8431,
       "support": 49.0
     },
     "BPO": {
-      "precision": 0.7037,
+      "precision": 0.6786,
       "recall": 0.6552,
-      "f1-score": 0.6786,
+      "f1-score": 0.6667,
       "support": 29.0
     },
     "Banking": {
-      "precision": 0.8636,
-      "recall": 0.8837,
-      "f1-score": 0.8736,
+      "precision": 0.8667,
+      "recall": 0.907,
+      "f1-score": 0.8864,
       "support": 43.0
     },
     "Blockchain": {
@@ -83,15 +83,15 @@
       "support": 6.0
     },
     "Building and Construction": {
-      "precision": 0.7736,
+      "precision": 0.7455,
       "recall": 0.8367,
-      "f1-score": 0.8039,
+      "f1-score": 0.7885,
       "support": 49.0
     },
     "Business Analyst": {
-      "precision": 0.8333,
-      "recall": 0.9574,
-      "f1-score": 0.8911,
+      "precision": 0.8148,
+      "recall": 0.9362,
+      "f1-score": 0.8713,
       "support": 47.0
     },
     "Civil Engineer": {
@@ -101,27 +101,27 @@
       "support": 46.0
     },
     "Consultant": {
-      "precision": 0.7143,
-      "recall": 0.7,
-      "f1-score": 0.7071,
+      "precision": 0.7115,
+      "recall": 0.74,
+      "f1-score": 0.7255,
       "support": 50.0
     },
     "Data Science": {
-      "precision": 0.7949,
+      "precision": 0.8158,
       "recall": 0.7949,
-      "f1-score": 0.7949,
+      "f1-score": 0.8052,
       "support": 39.0
     },
     "Database": {
-      "precision": 0.9545,
-      "recall": 0.6774,
-      "f1-score": 0.7925,
+      "precision": 0.9565,
+      "recall": 0.7097,
+      "f1-score": 0.8148,
       "support": 31.0
     },
     "Designing": {
-      "precision": 0.7419,
-      "recall": 0.6571,
-      "f1-score": 0.697,
+      "precision": 0.7857,
+      "recall": 0.6286,
+      "f1-score": 0.6984,
       "support": 35.0
     },
     "DevOps": {
@@ -131,9 +131,9 @@
       "support": 35.0
     },
     "Digital Media": {
-      "precision": 0.8864,
-      "recall": 0.78,
-      "f1-score": 0.8298,
+      "precision": 0.8889,
+      "recall": 0.8,
+      "f1-score": 0.8421,
       "support": 50.0
     },
     "DotNet Developer": {
@@ -155,27 +155,27 @@
       "support": 58.0
     },
     "Electrical Engineering": {
-      "precision": 0.902,
-      "recall": 0.8679,
-      "f1-score": 0.8846,
+      "precision": 0.9,
+      "recall": 0.8491,
+      "f1-score": 0.8738,
       "support": 53.0
     },
     "Finance": {
-      "precision": 0.8163,
-      "recall": 0.8163,
-      "f1-score": 0.8163,
+      "precision": 0.7647,
+      "recall": 0.7959,
+      "f1-score": 0.78,
       "support": 49.0
     },
     "Food and Beverages": {
-      "precision": 1.0,
+      "precision": 0.9444,
       "recall": 0.8095,
-      "f1-score": 0.8947,
+      "f1-score": 0.8718,
       "support": 21.0
     },
     "Health and Fitness": {
-      "precision": 0.9524,
-      "recall": 0.9091,
-      "f1-score": 0.9302,
+      "precision": 0.9512,
+      "recall": 0.8864,
+      "f1-score": 0.9176,
       "support": 44.0
     },
     "Human Resources": {
@@ -209,9 +209,9 @@
       "support": 50.0
     },
     "Network Security Engineer": {
-      "precision": 0.898,
-      "recall": 0.9565,
-      "f1-score": 0.9263,
+      "precision": 0.8776,
+      "recall": 0.9348,
+      "f1-score": 0.9053,
       "support": 46.0
     },
     "Operations Manager": {
@@ -221,21 +221,21 @@
       "support": 48.0
     },
     "PMO": {
-      "precision": 0.8947,
-      "recall": 0.9444,
-      "f1-score": 0.9189,
+      "precision": 0.9167,
+      "recall": 0.9167,
+      "f1-score": 0.9167,
       "support": 36.0
     },
     "Public Relations": {
-      "precision": 0.9167,
+      "precision": 0.898,
       "recall": 0.9565,
-      "f1-score": 0.9362,
+      "f1-score": 0.9263,
       "support": 46.0
     },
     "Python Developer": {
-      "precision": 1.0,
+      "precision": 0.9565,
       "recall": 0.88,
-      "f1-score": 0.9362,
+      "f1-score": 0.9167,
       "support": 25.0
     },
     "React Developer": {
@@ -245,9 +245,9 @@
       "support": 16.0
     },
     "SAP Developer": {
-      "precision": 0.9444,
+      "precision": 0.9714,
       "recall": 0.8095,
-      "f1-score": 0.8718,
+      "f1-score": 0.8831,
       "support": 42.0
     },
     "SQL Developer": {
@@ -257,15 +257,15 @@
       "support": 36.0
     },
     "Sales": {
-      "precision": 0.6897,
+      "precision": 0.7018,
       "recall": 0.7692,
-      "f1-score": 0.7273,
+      "f1-score": 0.7339,
       "support": 52.0
     },
     "Testing": {
-      "precision": 0.8085,
+      "precision": 0.7917,
       "recall": 0.7917,
-      "f1-score": 0.8,
+      "f1-score": 0.7917,
       "support": 48.0
     },
     "Web Designing": {
@@ -282,7 +282,7 @@
       "count": 5
     },
     {
-      "true": "Finance",
+      "true": "Management",
       "predicted": "Accountant",
       "count": 4
     },
@@ -292,34 +292,14 @@
       "count": 4
     },
     {
-      "true": "Management",
+      "true": "Finance",
       "predicted": "Accountant",
       "count": 4
     },
     {
-      "true": "Digital Media",
-      "predicted": "Designing",
-      "count": 4
-    },
-    {
-      "true": "Accountant",
-      "predicted": "Finance",
-      "count": 3
-    },
-    {
-      "true": "Sales",
+      "true": "Designing",
       "predicted": "Apparel",
-      "count": 3
-    },
-    {
-      "true": "SAP Developer",
-      "predicted": "Consultant",
-      "count": 3
-    },
-    {
-      "true": "Testing",
-      "predicted": "Education",
-      "count": 3
+      "count": 4
     },
     {
       "true": "DotNet Developer",
@@ -332,8 +312,28 @@
       "count": 3
     },
     {
+      "true": "Testing",
+      "predicted": "Education",
+      "count": 3
+    },
+    {
+      "true": "SAP Developer",
+      "predicted": "Consultant",
+      "count": 3
+    },
+    {
+      "true": "Sales",
+      "predicted": "Apparel",
+      "count": 3
+    },
+    {
       "true": "Management",
       "predicted": "Sales",
+      "count": 3
+    },
+    {
+      "true": "Digital Media",
+      "predicted": "Designing",
       "count": 3
     }
   ],

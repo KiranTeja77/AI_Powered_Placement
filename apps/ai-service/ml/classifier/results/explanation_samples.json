@@ -4,26 +4,26 @@
     "top": [
       [
         "Health and Fitness",
-        0.9211
+        0.9217
       ],
       [
         "Arts",
-        0.0086
+        0.0084
       ],
       [
-        "Web Designing",
-        0.0055
+        "BPO",
+        0.0058
       ]
     ],
     "words": [
       "fitness",
       "exercise",
       "health fitness",
-      "health",
       "classes",
+      "health",
+      "trainer",
       "group fitness",
-      "wellness",
-      "trainer"
+      "wellness"
     ]
   },
   {
@@ -31,15 +31,15 @@
     "top": [
       [
         "Information Technology",
-        0.7577
+        0.7454
       ],
       [
         "Network Security Engineer",
-        0.1072
+        0.1037
       ],
       [
         "Testing",
-        0.0296
+        0.0343
       ]
     ],
     "words": [
@@ -58,23 +58,23 @@
     "top": [
       [
         "SQL Developer",
-        0.8933
+        0.9053
       ],
       [
         "ETL Developer",
-        0.0444
+        0.0311
       ],
       [
         "Management",
-        0.0063
+        0.0082
       ]
     ],
     "words": [
       "sql",
       "sql server",
       "bi developer",
-      "ssis",
       "server bi",
+      "ssis",
       "developer",
       "experience sql",
       "stored procedures"
@@ -85,15 +85,15 @@
     "top": [
       [
         "Agriculture",
-        0.8662
+        0.8695
       ],
       [
         "Testing",
-        0.0103
+        0.0115
       ],
       [
-        "Public Relations",
-        0.0083
+        "Sales",
+        0.0097
       ]
     ],
     "words": [
@@ -104,7 +104,7 @@
       "harvesting",
       "worker",
       "hand",
-      "acres"
+      "ground"
     ]
   },
   {
@@ -112,15 +112,15 @@
     "top": [
       [
         "Digital Media",
-        0.9059
+        0.9052
       ],
       [
         "Education",
-        0.0143
+        0.0158
       ],
       [
         "Management",
-        0.0099
+        0.0084
       ]
     ],
     "words": [
@@ -131,7 +131,7 @@
       "digital marketing",
       "marketer",
       "marketing",
-      "social"
+      "media marketing"
     ]
   },
   {
@@ -139,15 +139,15 @@
     "top": [
       [
         "Consultant",
-        0.4207
+        0.427
       ],
       [
         "Management",
-        0.2373
+        0.2043
       ],
       [
-        "Digital Media",
-        0.0973
+        "Designing",
+        0.1203
       ]
     ],
     "words": [
