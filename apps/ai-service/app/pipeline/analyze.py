@@ -17,6 +17,7 @@ from app.pipeline.fields import extract_fields
 from app.pipeline.normalize import normalize
 from app.pipeline.quality import assess_quality
 from app.pipeline.segment import segment_sections
+from app.pipeline.semantic import SemanticIndex, active_index, suggest, with_role_fit
 from app.pipeline.skills import SkillMatcher, default_matcher, find_mentions
 from app.pipeline.suggestions import build_suggestions
 from app.schemas import (
@@ -63,6 +64,7 @@ def analyze(
     taxonomy: Taxonomy | None = None,
     catalogue: RoleCatalogue | None = None,
     matcher: SkillMatcher | None = None,
+    semantic: SemanticIndex | None = None,
 ) -> AnalyzeResponse:
     if taxonomy is None or catalogue is None:
         taxonomy, catalogue = load_data()
@@ -76,6 +78,14 @@ def analyze(
         reading.text, reading.sections, reading.fields, reading.skills, roles, bool(target_roles)
     )
 
+    # The optional semantic layer. With the flag off there is no index and nothing below runs.
+    index = semantic or active_index()
+    semantic_suggestions = []
+    if index is not None:
+        known = {s.id for s in reading.skills}
+        semantic_suggestions = suggest(index, reading.text, reading.sections, known)
+        roles = with_role_fit(roles, index, reading.text, reading.sections)
+
     return AnalyzeResponse(
         engine_version=ENGINE_VERSION,
         taxonomy_version=taxonomy.version,
@@ -86,6 +96,7 @@ def analyze(
         roles=roles,
         suggestions=suggestions,
         quality=assess_quality(reading.text, reading.sections, reading.fields, reading.skills),
+        semantic_suggestions=semantic_suggestions,
     )
 
 
