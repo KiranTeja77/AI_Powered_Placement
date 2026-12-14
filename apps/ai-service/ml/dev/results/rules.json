@@ -66,8 +66,8 @@
   "n_indirect": 34,
   "grade_agreement": 0.837,
   "latency_ms": {
-    "p50": 4.6,
-    "p95": 6.9
+    "p50": 8.5,
+    "p95": 14.3
   },
   "per_resume": {
     "d01_cse_web_fullstack": {

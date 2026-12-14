@@ -101,3 +101,30 @@ def test_files_are_valid_json_with_aliases_lower_case() -> None:
     assert all(a == a.lower() for s in raw["skills"] for a in s["aliases"])
     assert load_taxonomy().skills
     assert load_roles().roles
+
+
+def test_taxonomy_v1_1_additions_are_found_in_text() -> None:
+    from app.pipeline.analyze import read_resume
+
+    taxonomy, _ = load_data()
+    assert taxonomy.version == "1.1.0"
+    text = (
+        "Maintained SAP PM and SAP ABAP reports. Wrote the python language scripts. "
+        "Explained OOPs principles. Strong interpersonal abilities. Ran vulnerability scanning, "
+        "database management, process engineering and construction inspection work. "
+        "Prepared structural drawings and time series forecasts on a cloud platform."
+    )
+    found = {s.id for s in read_resume(text, taxonomy).skills if s.counts_toward_score}
+    assert {
+        "sap",
+        "python",
+        "object-oriented-programming",
+        "interpersonal-skills",
+        "vulnerability-management",
+        "dbms",
+        "process-engineering",
+        "construction-inspection",
+        "structural-drawings",
+        "time-series-analysis",
+        "cloud-computing",
+    } <= found

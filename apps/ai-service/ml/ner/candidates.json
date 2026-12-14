@@ -1,0 +1,436 @@
+{
+ "source": "800 ResumeAtlas validation resumes, model minimum confidence 0.5, exact mapping only",
+ "distinct_unmapped_phrases": 475,
+ "mentions": 665,
+ "reviewed_top": 60,
+ "counts": {
+  "extends an existing skill": 14,
+  "not a skill": 32,
+  "plausible new skill": 6,
+  "alias of an existing skill": 5,
+  "artefact": 3
+ },
+ "phrases": [
+  {
+   "phrase": "sap pm",
+   "mentions": 13,
+   "resumes": 1,
+   "review": "extends an existing skill (a module or edition of SAP or ASP.NET)",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "sap abap",
+   "mentions": 12,
+   "resumes": 7,
+   "review": "extends an existing skill (a module or edition of SAP or ASP.NET)",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "sap r3",
+   "mentions": 9,
+   "resumes": 5,
+   "review": "extends an existing skill (a module or edition of SAP or ASP.NET)",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "sap sd",
+   "mentions": 8,
+   "resumes": 6,
+   "review": "extends an existing skill (a module or edition of SAP or ASP.NET)",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "sap system",
+   "mentions": 7,
+   "resumes": 4,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "newmont mining",
+   "mentions": 6,
+   "resumes": 1,
+   "review": "not a skill (an employer)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "sap development",
+   "mentions": 6,
+   "resumes": 2,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "sap bi",
+   "mentions": 5,
+   "resumes": 3,
+   "review": "extends an existing skill (a module or edition of SAP or ASP.NET)",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "sap successfactors",
+   "mentions": 5,
+   "resumes": 1,
+   "review": "extends an existing skill (a module or edition of SAP or ASP.NET)",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "electroform",
+   "mentions": 5,
+   "resumes": 1,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "process maintenance",
+   "mentions": 4,
+   "resumes": 1,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "sap processes",
+   "mentions": 4,
+   "resumes": 3,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "sap security",
+   "mentions": 4,
+   "resumes": 1,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "sap consultant",
+   "mentions": 4,
+   "resumes": 2,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "sap data",
+   "mentions": 4,
+   "resumes": 3,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "vulnerability management",
+   "mentions": 4,
+   "resumes": 4,
+   "review": "plausible new skill",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "process engineering",
+   "mentions": 4,
+   "resumes": 2,
+   "review": "plausible new skill",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "sap application",
+   "mentions": 4,
+   "resumes": 1,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "structural drawings",
+   "mentions": 3,
+   "resumes": 3,
+   "review": "plausible new skill",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "sap implementation",
+   "mentions": 3,
+   "resumes": 3,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "data testing",
+   "mentions": 3,
+   "resumes": 3,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "sap ecc",
+   "mentions": 3,
+   "resumes": 2,
+   "review": "extends an existing skill (a module or edition of SAP or ASP.NET)",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "sap regionalbranch",
+   "mentions": 3,
+   "resumes": 1,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "market intelligence",
+   "mentions": 3,
+   "resumes": 3,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "production management",
+   "mentions": 3,
+   "resumes": 3,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "oops principles",
+   "mentions": 3,
+   "resumes": 3,
+   "review": "alias of an existing skill: Object-Oriented Programming",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "sap netweaver",
+   "mentions": 3,
+   "resumes": 2,
+   "review": "extends an existing skill (a module or edition of SAP or ASP.NET)",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "cloud platform",
+   "mentions": 3,
+   "resumes": 2,
+   "review": "plausible new skill",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "defect resolution",
+   "mentions": 3,
+   "resumes": 3,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "presentation planning",
+   "mentions": 3,
+   "resumes": 3,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "interpersonal abilities",
+   "mentions": 3,
+   "resumes": 3,
+   "review": "alias of an existing skill: Interpersonal skills",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "sap b1",
+   "mentions": 3,
+   "resumes": 2,
+   "review": "extends an existing skill (a module or edition of SAP or ASP.NET)",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "sap hcm",
+   "mentions": 3,
+   "resumes": 2,
+   "review": "extends an existing skill (a module or edition of SAP or ASP.NET)",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "sap s4",
+   "mentions": 3,
+   "resumes": 2,
+   "review": "extends an existing skill (a module or edition of SAP or ASP.NET)",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "automotive problems",
+   "mentions": 3,
+   "resumes": 2,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "project engagement",
+   "mentions": 3,
+   "resumes": 1,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "sap transactions",
+   "mentions": 3,
+   "resumes": 2,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "database management",
+   "mentions": 2,
+   "resumes": 2,
+   "review": "alias of an existing skill: database skills (check taxonomy)",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "energy systems",
+   "mentions": 2,
+   "resumes": 2,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "sap finance",
+   "mentions": 2,
+   "resumes": 2,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "time series",
+   "mentions": 2,
+   "resumes": 2,
+   "review": "plausible new skill",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "construction inspection",
+   "mentions": 2,
+   "resumes": 2,
+   "review": "plausible new skill",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "computer devices",
+   "mentions": 2,
+   "resumes": 1,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "sap consultantcoordinator",
+   "mentions": 2,
+   "resumes": 1,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "effective data",
+   "mentions": 2,
+   "resumes": 1,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "product organization",
+   "mentions": 2,
+   "resumes": 2,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "core mvc",
+   "mentions": 2,
+   "resumes": 2,
+   "review": "extends an existing skill (a module or edition of SAP or ASP.NET)",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "version claireontrol",
+   "mentions": 2,
+   "resumes": 1,
+   "review": "artefact: the dataset text has 'r' replaced by 'claire' in places",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "enhanclaireing",
+   "mentions": 2,
+   "resumes": 1,
+   "review": "artefact: the dataset text has 'r' replaced by 'claire' in places",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "net claireore",
+   "mentions": 2,
+   "resumes": 1,
+   "review": "artefact: the dataset text has 'r' replaced by 'claire' in places",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "sap crm",
+   "mentions": 2,
+   "resumes": 2,
+   "review": "extends an existing skill (a module or edition of SAP or ASP.NET)",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "autocad solid modeling",
+   "mentions": 2,
+   "resumes": 1,
+   "review": "alias of an existing skill: AutoCAD",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "c cad",
+   "mentions": 2,
+   "resumes": 1,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "cloud technology",
+   "mentions": 2,
+   "resumes": 2,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "python language",
+   "mentions": 2,
+   "resumes": 2,
+   "review": "alias of an existing skill: Python",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "technical maintenance",
+   "mentions": 2,
+   "resumes": 2,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "market analytics",
+   "mentions": 2,
+   "resumes": 2,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "communication testing",
+   "mentions": 2,
+   "resumes": 1,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  },
+  {
+   "phrase": "sap srm",
+   "mentions": 2,
+   "resumes": 1,
+   "review": "extends an existing skill (a module or edition of SAP or ASP.NET)",
+   "taxonomy_v1_1": "added"
+  },
+  {
+   "phrase": "sap upgrade",
+   "mentions": 2,
+   "resumes": 1,
+   "review": "not a skill (a generic phrase or a job or work description)",
+   "taxonomy_v1_1": "not added"
+  }
+ ],
+ "note": "Reviewed by hand. Nothing here is scored automatically. 'added' means Taxonomy v1.1 (data/skills_taxonomy.json 1.1.0) now contains it as an alias or a skill; the rest were judged not to be skills."
+}

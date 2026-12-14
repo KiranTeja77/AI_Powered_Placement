@@ -5,7 +5,7 @@
 Reads a sample of ResumeAtlas validation resumes (cleaned text, git-ignored), counts the phrases the
 model marks that match no taxonomy name or alias even loosely, and writes the most frequent to
 ml/ner/data/candidates_raw.json for a person to review. Nothing here is scored or added to the
-taxonomy; ml/ner/results/skill_candidates.json holds only the reviewed list.
+taxonomy; ml/ner/candidates.json holds only the reviewed list.
 """
 
 import json

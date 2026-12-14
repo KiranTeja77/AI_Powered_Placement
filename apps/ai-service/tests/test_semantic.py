@@ -82,7 +82,7 @@ def reading(text: str = RESUME):
 
 
 def test_every_skill_has_a_one_line_description() -> None:
-    assert len(TAXONOMY.skills) == 453
+    assert len(TAXONOMY.skills) == 457
     for skill in TAXONOMY.skills:
         assert skill.description, skill.id
         assert "\n" not in skill.description, skill.id
