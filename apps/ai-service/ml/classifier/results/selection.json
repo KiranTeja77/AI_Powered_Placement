@@ -1,0 +1,36 @@
+{
+  "candidates": [
+    {
+      "model": "tfidf_logreg",
+      "C": 10.0,
+      "accuracy": 0.804,
+      "macro_f1": 0.803,
+      "weighted_f1": 0.8013,
+      "fit_s": 149.8
+    },
+    {
+      "model": "tfidf_svm",
+      "C": 3.0,
+      "accuracy": 0.8239,
+      "macro_f1": 0.8165,
+      "weighted_f1": 0.8186,
+      "fit_s": 22.4
+    },
+    {
+      "model": "embedding_logreg",
+      "C": 10.0,
+      "accuracy": 0.7045,
+      "macro_f1": 0.7017,
+      "weighted_f1": 0.7014,
+      "fit_s": 19.2
+    }
+  ],
+  "winner": {
+    "model": "tfidf_svm",
+    "C": 3.0,
+    "accuracy": 0.8239,
+    "macro_f1": 0.8165,
+    "weighted_f1": 0.8186,
+    "fit_s": 22.4
+  }
+}

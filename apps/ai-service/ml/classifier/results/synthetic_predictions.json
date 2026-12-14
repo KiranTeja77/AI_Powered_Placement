@@ -1,0 +1,1047 @@
+[
+  {
+    "set": "eval",
+    "resume": "01_cse_backend_java",
+    "branch": "CSE/IT",
+    "top3": [
+      [
+        "Java Developer",
+        0.7933
+      ],
+      [
+        "Information Technology",
+        0.0768
+      ],
+      [
+        "Architecture",
+        0.0193
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "02_it_frontend_typos",
+    "branch": "CSE/IT",
+    "top3": [
+      [
+        "React Developer",
+        0.7376
+      ],
+      [
+        "Public Relations",
+        0.0304
+      ],
+      [
+        "Management",
+        0.0245
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "03_cse_ml_paraphrase",
+    "branch": "CSE/IT",
+    "top3": [
+      [
+        "Data Science",
+        0.6925
+      ],
+      [
+        "Python Developer",
+        0.1363
+      ],
+      [
+        "Education",
+        0.0272
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "04_cse_devops_pipelines",
+    "branch": "CSE/IT",
+    "top3": [
+      [
+        "DevOps",
+        0.8899
+      ],
+      [
+        "Management",
+        0.011
+      ],
+      [
+        "Testing",
+        0.0071
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "05_cse_qa_testing",
+    "branch": "CSE/IT",
+    "top3": [
+      [
+        "Testing",
+        0.8837
+      ],
+      [
+        "Database",
+        0.0132
+      ],
+      [
+        "Automobile",
+        0.0083
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "06_cse_security_network",
+    "branch": "CSE/IT",
+    "top3": [
+      [
+        "Network Security Engineer",
+        0.6295
+      ],
+      [
+        "Python Developer",
+        0.103
+      ],
+      [
+        "Data Science",
+        0.0275
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "07_cse_data_analyst_excel",
+    "branch": "CSE/IT",
+    "top3": [
+      [
+        "Data Science",
+        0.3756
+      ],
+      [
+        "Business Analyst",
+        0.1154
+      ],
+      [
+        "SQL Developer",
+        0.0836
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "08_cse_android_flutter",
+    "branch": "CSE/IT",
+    "top3": [
+      [
+        "Management",
+        0.1479
+      ],
+      [
+        "Database",
+        0.1123
+      ],
+      [
+        "Architecture",
+        0.0788
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "09_it_cloud_serverless",
+    "branch": "CSE/IT",
+    "top3": [
+      [
+        "Python Developer",
+        0.6429
+      ],
+      [
+        "Information Technology",
+        0.2307
+      ],
+      [
+        "Database",
+        0.01
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "10_cse_single_paragraph",
+    "branch": "CSE/IT",
+    "top3": [
+      [
+        "Python Developer",
+        0.3633
+      ],
+      [
+        "React Developer",
+        0.0693
+      ],
+      [
+        "Arts",
+        0.0617
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "11_ece_embedded_sensors",
+    "branch": "ECE",
+    "top3": [
+      [
+        "Electrical Engineering",
+        0.1684
+      ],
+      [
+        "Civil Engineer",
+        0.1274
+      ],
+      [
+        "Management",
+        0.1013
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "12_ece_vlsi_design",
+    "branch": "ECE",
+    "top3": [
+      [
+        "Electrical Engineering",
+        0.6061
+      ],
+      [
+        "Digital Media",
+        0.0746
+      ],
+      [
+        "Management",
+        0.0608
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "13_ece_wireless_rf",
+    "branch": "ECE",
+    "top3": [
+      [
+        "Testing",
+        0.2057
+      ],
+      [
+        "Electrical Engineering",
+        0.1494
+      ],
+      [
+        "Network Security Engineer",
+        0.148
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "14_ece_dsp_vision",
+    "branch": "ECE",
+    "top3": [
+      [
+        "Python Developer",
+        0.3657
+      ],
+      [
+        "Electrical Engineering",
+        0.0965
+      ],
+      [
+        "Digital Media",
+        0.0749
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "15_ece_iot_pcb",
+    "branch": "ECE",
+    "top3": [
+      [
+        "Electrical Engineering",
+        0.6794
+      ],
+      [
+        "Architecture",
+        0.0589
+      ],
+      [
+        "Python Developer",
+        0.0533
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "16_ece_analog_circuits",
+    "branch": "ECE",
+    "top3": [
+      [
+        "Electrical Engineering",
+        0.6502
+      ],
+      [
+        "Digital Media",
+        0.203
+      ],
+      [
+        "Management",
+        0.0148
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "17_eee_power_systems",
+    "branch": "EEE",
+    "top3": [
+      [
+        "Electrical Engineering",
+        0.8638
+      ],
+      [
+        "Automobile",
+        0.0304
+      ],
+      [
+        "Network Security Engineer",
+        0.0103
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "18_eee_plc_scada",
+    "branch": "EEE",
+    "top3": [
+      [
+        "Electrical Engineering",
+        0.6113
+      ],
+      [
+        "Management",
+        0.0697
+      ],
+      [
+        "Architecture",
+        0.0653
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "19_eee_solar_design",
+    "branch": "EEE",
+    "top3": [
+      [
+        "Civil Engineer",
+        0.1679
+      ],
+      [
+        "Electrical Engineering",
+        0.1643
+      ],
+      [
+        "Sales",
+        0.08
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "20_eee_ev_bms",
+    "branch": "EEE",
+    "top3": [
+      [
+        "Electrical Engineering",
+        0.7475
+      ],
+      [
+        "Automobile",
+        0.1392
+      ],
+      [
+        "Management",
+        0.0173
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "21_eee_control_systems",
+    "branch": "EEE",
+    "top3": [
+      [
+        "Electrical Engineering",
+        0.8269
+      ],
+      [
+        "Testing",
+        0.0589
+      ],
+      [
+        "Python Developer",
+        0.0189
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "22_eee_energy_audit",
+    "branch": "EEE",
+    "top3": [
+      [
+        "Python Developer",
+        0.6246
+      ],
+      [
+        "Data Science",
+        0.0783
+      ],
+      [
+        "Electrical Engineering",
+        0.0393
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "23_mech_cad_design",
+    "branch": "Mechanical",
+    "top3": [
+      [
+        "Mechanical Engineer",
+        0.8835
+      ],
+      [
+        "Architecture",
+        0.0228
+      ],
+      [
+        "Arts",
+        0.0092
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "24_mech_production_lean",
+    "branch": "Mechanical",
+    "top3": [
+      [
+        "Mechanical Engineer",
+        0.8289
+      ],
+      [
+        "Management",
+        0.0242
+      ],
+      [
+        "Automobile",
+        0.0211
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "25_mech_thermal_cfd",
+    "branch": "Mechanical",
+    "top3": [
+      [
+        "Mechanical Engineer",
+        0.7395
+      ],
+      [
+        "Python Developer",
+        0.0389
+      ],
+      [
+        "Management",
+        0.0326
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "26_mech_robotics",
+    "branch": "Mechanical",
+    "top3": [
+      [
+        "Mechanical Engineer",
+        0.7947
+      ],
+      [
+        "Python Developer",
+        0.0602
+      ],
+      [
+        "Arts",
+        0.0164
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "27_mech_automobile_typos",
+    "branch": "Mechanical",
+    "top3": [
+      [
+        "Automobile",
+        0.8653
+      ],
+      [
+        "Management",
+        0.0286
+      ],
+      [
+        "Arts",
+        0.0129
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "28_mech_industrial_supply",
+    "branch": "Mechanical",
+    "top3": [
+      [
+        "Operations Manager",
+        0.5381
+      ],
+      [
+        "Management",
+        0.1756
+      ],
+      [
+        "SAP Developer",
+        0.1043
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "29_civil_structural_staad",
+    "branch": "Civil",
+    "top3": [
+      [
+        "Civil Engineer",
+        0.8448
+      ],
+      [
+        "Architecture",
+        0.0619
+      ],
+      [
+        "Finance",
+        0.0105
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "30_civil_site_supervision",
+    "branch": "Civil",
+    "top3": [
+      [
+        "Civil Engineer",
+        0.8906
+      ],
+      [
+        "Management",
+        0.0187
+      ],
+      [
+        "Electrical Engineering",
+        0.0076
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "31_civil_transport_gis",
+    "branch": "Civil",
+    "top3": [
+      [
+        "Civil Engineer",
+        0.8429
+      ],
+      [
+        "Automobile",
+        0.0447
+      ],
+      [
+        "Python Developer",
+        0.0135
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "32_civil_geotech_water",
+    "branch": "Civil",
+    "top3": [
+      [
+        "Civil Engineer",
+        0.709
+      ],
+      [
+        "Testing",
+        0.1992
+      ],
+      [
+        "Agriculture",
+        0.0131
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "33_civil_bim_planning",
+    "branch": "Civil",
+    "top3": [
+      [
+        "Civil Engineer",
+        0.6794
+      ],
+      [
+        "Architecture",
+        0.2627
+      ],
+      [
+        "Sales",
+        0.0054
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "34_civil_pipe_format",
+    "branch": "Civil",
+    "top3": [
+      [
+        "Civil Engineer",
+        0.7225
+      ],
+      [
+        "Architecture",
+        0.1387
+      ],
+      [
+        "Designing",
+        0.0175
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "35_nt_marketing",
+    "branch": "Non-technical",
+    "top3": [
+      [
+        "Digital Media",
+        0.8768
+      ],
+      [
+        "Business Analyst",
+        0.0109
+      ],
+      [
+        "Sales",
+        0.0086
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "36_nt_finance_accounts",
+    "branch": "Non-technical",
+    "top3": [
+      [
+        "Accountant",
+        0.7234
+      ],
+      [
+        "Management",
+        0.0894
+      ],
+      [
+        "Finance",
+        0.0565
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "37_nt_customer_support",
+    "branch": "Non-technical",
+    "top3": [
+      [
+        "BPO",
+        0.7107
+      ],
+      [
+        "Advocate",
+        0.0586
+      ],
+      [
+        "Finance",
+        0.0224
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "38_nt_events_leadership",
+    "branch": "Non-technical",
+    "top3": [
+      [
+        "Public Relations",
+        0.4253
+      ],
+      [
+        "Education",
+        0.1581
+      ],
+      [
+        "Management",
+        0.0498
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "39_nt_business_analyst",
+    "branch": "Non-technical",
+    "top3": [
+      [
+        "Business Analyst",
+        0.5873
+      ],
+      [
+        "SQL Developer",
+        0.0598
+      ],
+      [
+        "Management",
+        0.0566
+      ]
+    ]
+  },
+  {
+    "set": "eval",
+    "resume": "40_nt_messy_typos",
+    "branch": "Non-technical",
+    "top3": [
+      [
+        "Education",
+        0.3277
+      ],
+      [
+        "Database",
+        0.1279
+      ],
+      [
+        "Java Developer",
+        0.0673
+      ]
+    ]
+  },
+  {
+    "set": "dev",
+    "resume": "d01_cse_web_fullstack",
+    "branch": "CSE/IT",
+    "top3": [
+      [
+        "Web Designing",
+        0.3434
+      ],
+      [
+        "Database",
+        0.1196
+      ],
+      [
+        "React Developer",
+        0.0788
+      ]
+    ]
+  },
+  {
+    "set": "dev",
+    "resume": "d02_cse_vision",
+    "branch": "CSE/IT",
+    "top3": [
+      [
+        "Data Science",
+        0.6986
+      ],
+      [
+        "Python Developer",
+        0.0989
+      ],
+      [
+        "Testing",
+        0.019
+      ]
+    ]
+  },
+  {
+    "set": "dev",
+    "resume": "d03_it_database",
+    "branch": "CSE/IT",
+    "top3": [
+      [
+        "SQL Developer",
+        0.4726
+      ],
+      [
+        "Database",
+        0.1365
+      ],
+      [
+        "Testing",
+        0.0534
+      ]
+    ]
+  },
+  {
+    "set": "dev",
+    "resume": "d04_cse_messy",
+    "branch": "CSE/IT",
+    "top3": [
+      [
+        "Java Developer",
+        0.2443
+      ],
+      [
+        "Public Relations",
+        0.0607
+      ],
+      [
+        "Arts",
+        0.0596
+      ]
+    ]
+  },
+  {
+    "set": "dev",
+    "resume": "d05_ece_lora",
+    "branch": "ECE",
+    "top3": [
+      [
+        "Digital Media",
+        0.1728
+      ],
+      [
+        "Electrical Engineering",
+        0.1072
+      ],
+      [
+        "Network Security Engineer",
+        0.097
+      ]
+    ]
+  },
+  {
+    "set": "dev",
+    "resume": "d06_ece_verification",
+    "branch": "ECE",
+    "top3": [
+      [
+        "Python Developer",
+        0.2717
+      ],
+      [
+        "Testing",
+        0.0994
+      ],
+      [
+        "Electrical Engineering",
+        0.0974
+      ]
+    ]
+  },
+  {
+    "set": "dev",
+    "resume": "d07_eee_substation",
+    "branch": "EEE",
+    "top3": [
+      [
+        "Electrical Engineering",
+        0.8474
+      ],
+      [
+        "Testing",
+        0.0262
+      ],
+      [
+        "Sales",
+        0.0198
+      ]
+    ]
+  },
+  {
+    "set": "dev",
+    "resume": "d08_eee_motor_embedded",
+    "branch": "EEE",
+    "top3": [
+      [
+        "Electrical Engineering",
+        0.8344
+      ],
+      [
+        "Automobile",
+        0.0235
+      ],
+      [
+        "Management",
+        0.0159
+      ]
+    ]
+  },
+  {
+    "set": "dev",
+    "resume": "d09_mech_cnc_workshop",
+    "branch": "Mechanical",
+    "top3": [
+      [
+        "Mechanical Engineer",
+        0.8454
+      ],
+      [
+        "Management",
+        0.0249
+      ],
+      [
+        "Arts",
+        0.0177
+      ]
+    ]
+  },
+  {
+    "set": "dev",
+    "resume": "d10_mech_hvac",
+    "branch": "Mechanical",
+    "top3": [
+      [
+        "Mechanical Engineer",
+        0.4358
+      ],
+      [
+        "Management",
+        0.1368
+      ],
+      [
+        "Sales",
+        0.0403
+      ]
+    ]
+  },
+  {
+    "set": "dev",
+    "resume": "d11_civil_highway",
+    "branch": "Civil",
+    "top3": [
+      [
+        "Civil Engineer",
+        0.9072
+      ],
+      [
+        "Public Relations",
+        0.013
+      ],
+      [
+        "Architecture",
+        0.008
+      ]
+    ]
+  },
+  {
+    "set": "dev",
+    "resume": "d12_civil_seismic",
+    "branch": "Civil",
+    "top3": [
+      [
+        "Civil Engineer",
+        0.1815
+      ],
+      [
+        "Python Developer",
+        0.0862
+      ],
+      [
+        "Arts",
+        0.0613
+      ]
+    ]
+  },
+  {
+    "set": "dev",
+    "resume": "d13_nt_hr",
+    "branch": "Non-technical",
+    "top3": [
+      [
+        "Human Resources",
+        0.8856
+      ],
+      [
+        "Management",
+        0.0129
+      ],
+      [
+        "Web Designing",
+        0.0098
+      ]
+    ]
+  },
+  {
+    "set": "dev",
+    "resume": "d14_nt_sales",
+    "branch": "Non-technical",
+    "top3": [
+      [
+        "Sales",
+        0.6785
+      ],
+      [
+        "BPO",
+        0.0946
+      ],
+      [
+        "Management",
+        0.0903
+      ]
+    ]
+  },
+  {
+    "set": "dev",
+    "resume": "d15_nt_content",
+    "branch": "Non-technical",
+    "top3": [
+      [
+        "Digital Media",
+        0.534
+      ],
+      [
+        "Public Relations",
+        0.0642
+      ],
+      [
+        "Arts",
+        0.0393
+      ]
+    ]
+  }
+]
