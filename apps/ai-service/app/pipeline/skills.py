@@ -25,6 +25,7 @@ from spacy.util import filter_spans
 
 from app.config import FUZZY_THRESHOLD
 from app.data import load_data
+from app.pipeline.fields import extract_links
 from app.pipeline.segment import section_at
 from app.schemas import Section, Taxonomy
 
@@ -257,12 +258,37 @@ def _fuzzy_mentions(
     return sorted(accepted, key=lambda m: m.start)
 
 
+# Skills that are also the name of a website a student links to. "GitHub: github.com/asha" in the
+# contact line is an address, not a claim of skill, so it is not read as one. The same word in the
+# skills, projects or experience sections is still found.
+_PROFILE_SITE_SKILLS = frozenset({"github", "linkedin"})
+
+
+def _without_profile_links(
+    text: str, sections: list[Section], mentions: list[Mention]
+) -> list[Mention]:
+    """Drops a profile-site mention that sits in the header or inside a profile link."""
+    if not any(m.skill_id in _PROFILE_SITE_SKILLS for m in mentions):
+        return mentions
+    links = [(link.start, link.end) for link in extract_links(text)]
+
+    def is_address(m: Mention) -> bool:
+        if m.skill_id not in _PROFILE_SITE_SKILLS:
+            return False
+        if section_at(sections, m.start) == "header":
+            return True
+        return any(start <= m.start and m.end <= end for start, end in links)
+
+    return [m for m in mentions if not is_address(m)]
+
+
 def find_mentions(text: str, sections: list[Section], matcher: SkillMatcher) -> list[Mention]:
     """All skill mentions in the text, sorted by position. Pure: same input, same output."""
     doc = matcher.nlp.make_doc(_for_tokenizer(text))
     exact = _exact_mentions(text, doc, sections, matcher)
     fuzzy = _fuzzy_mentions(text, doc, exact, matcher)
-    return sorted([*exact, *fuzzy], key=lambda m: (m.start, m.end))
+    found = sorted([*exact, *fuzzy], key=lambda m: (m.start, m.end))
+    return _without_profile_links(text, sections, found)
 
 
 __all__ = ["Mention", "SkillMatcher", "default_matcher", "find_mentions"]

@@ -1,5 +1,5 @@
 import { Search } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { CountTabs, type CountTab } from '@/components/CountTabs'
 import { PageHeader } from '@/components/PageHeader'
 import { SelectField } from '@/components/SelectField'
@@ -55,9 +55,14 @@ export default function UsersPage() {
     }
   }
 
-  // Wait for the typing to pause before asking the server, and go back to the first page.
+  // Wait for the typing to pause before asking the server, and go back to the first page. Only when
+  // the text really changed: on first render nothing was typed, so a click on "Next page" in the first
+  // 300 ms must not be undone.
+  const applied = useRef('')
   useEffect(() => {
     const timer = setTimeout(() => {
+      if (applied.current === search) return
+      applied.current = search
       setQ(search)
       setPage(0)
     }, 300)
@@ -78,6 +83,7 @@ export default function UsersPage() {
     setDepartmentId(ALL)
     setStatus(ALL)
     setSearch('')
+    applied.current = ''
     setQ('')
     setPage(0)
   }

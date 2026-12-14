@@ -43,7 +43,7 @@ description similarity, best matching sentence per requirement; `ML_SEMANTIC_SIM
 on) are kept. Thresholds are tuned on `apps/ai-service/ml/dev/` only. The trained resume category classifier (`ML_CLASSIFIER_ENABLED`, default off: TF-IDF + linear SVM on
 ResumeAtlas, MIT, test accuracy 0.832, macro F1 0.834, text cleaned of personal strings and names before training) is built; its labels are US job titles that do not
 map to our roles, so it is a read-only signal that never changes a score. The skill NER layer (`ML_NER_ENABLED`, default off: spaCy NER trained on weak labels from the rule
-dictionary) is built and measured: rules + NER F1 0.919 against 0.917 for the rules, one extra skill, so it is
+dictionary) is built and measured: rules + NER F1 0.919 against 0.917 for the rules (v1.1; rules v1.2 now score 0.919 after the profile-link fix), one extra skill, so it is
 reported as a negative result; it also lists new-skill candidates for the team to review and never scores
 anything. The product integration is done: the report has an "AI insights" tab (predicted field with its top words, meaning-level fit beside the rule readiness, how the layers work) and the job match shows semantic similarity and the closest resume sentence per requirement. The final comparison and the negative results are in `docs/ml-report.md`. The LLM layer is not built and is future work; LLM skill extraction (verbatim-evidence check) comes first in that phase. The API waits
 10 s for the analyzer, or `AI_SERVICE_TIMEOUT` (20 s whenever an ML or LLM flag is on).
