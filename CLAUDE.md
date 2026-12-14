@@ -36,10 +36,13 @@ evidence and confidence that counts toward scores only after the student confirm
 loaded once at startup and baked into the image; training code lives in `apps/ai-service/ml/`; and
 `apps/ai-service/ml/eval/` is a held-out evaluation set that no model or rule is ever tuned on.
 
-Status: the semantic layer (pre-trained `all-MiniLM-L6-v2`, flag `ML_SEMANTIC_ENABLED`, default off) is
-built and measured; as tuned on `apps/ai-service/ml/dev/` it does not beat the rules on the held-out set,
-so it stays off by default and is reported as such. Thresholds are tuned on `ml/dev/` only. The classifier,
-NER and LLM layers are not built yet.
+Status: the semantic layer (pre-trained `all-MiniLM-L6-v2`) is built and measured. Its skill suggestions
+(`ML_SEMANTIC_ENABLED`, default off) did not beat the rules on the held-out set with MiniLM, bge-small or
+e5-small, so they stay off and are reported as a negative result. Its meaning-level scores (role fit, job
+description similarity, best matching sentence per requirement; `ML_SEMANTIC_SIMILARITY_ENABLED`, default
+on) are kept. Thresholds are tuned on `apps/ai-service/ml/dev/` only. The classifier, NER and LLM layers are
+not built yet; LLM skill extraction (verbatim-evidence check) comes first in the LLM phase. The API waits
+10 s for the analyzer, or `AI_SERVICE_TIMEOUT` (20 s whenever an ML or LLM flag is on).
 
 Out of scope now: PDF/image resume upload and OCR, question bank logic, scoring, proctoring logic,
 eligibility engine, exports, recruiter access control, notifications delivery.

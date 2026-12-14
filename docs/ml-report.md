@@ -1,6 +1,6 @@
 # PlaceWise hybrid AI: evaluation report
 
-Status: **Phase 2 of 7 complete** (held-out evaluation set, rule baseline, semantic layer). This document grows with each phase. Sections for later phases are listed in the contents and marked "not started" until they have results.
+Status: **Phase 2 of 7 complete** (held-out evaluation set, rule baseline, semantic layer). Semantic *skill suggestions* are a documented negative result and stay off; semantic *similarity scores* (role fit, job description match) are kept and on by default. This document grows with each phase. Sections for later phases are listed in the contents and marked "not started" until they have results.
 
 ## Panel summary
 
@@ -9,7 +9,8 @@ Status: **Phase 2 of 7 complete** (held-out evaluation set, rule baseline, seman
 | Layer | What it does | Type of AI | Status |
 | --- | --- | --- | --- |
 | Rule engine | Finds skills with regular expressions, dictionary phrase matching and fuzzy string matching; grades evidence; scores readiness | Rules (no learning) | Built, in use |
-| Semantic matching | Finds skills the rules missed by comparing sentence meaning | Pre-trained deep learning (sentence embeddings) | Built, off by default; lowers F1 as tuned (section 2) |
+| Semantic skill suggestions | Proposes skills the rules missed from sentence similarity | Pre-trained deep learning (sentence embeddings) | Built, **off**: negative result with three models (sections 2 and 2b) |
+| Semantic similarity scores | Role fit, resume to job description similarity, best matching resume sentence per requirement | Pre-trained deep learning (sentence embeddings) | Built, **on by default** (`ML_SEMANTIC_SIMILARITY_ENABLED`) |
 | Resume category classifier | Predicts a career category from the whole resume | Trained classic ML and embedding features | Not started (Phase 3) |
 | Skill NER model | Finds skill mentions the rules missed | Trained ML (spaCy NER, weak supervision) | Not started (Phase 4) |
 | LLM feedback | Rewrites weak bullets and writes a summary from the analysis | Generative AI (Claude API) | Not started (Phase 5) |
@@ -20,9 +21,10 @@ Headline number so far: the rule engine scores **precision 0.977, recall 0.865, 
 
 1. Phase 1: the held-out evaluation set and the rule baseline (this document, below)
 2. Phase 2: semantic skill matching (below)
+   - 2b. Phase 2b: two stronger embedding models (below)
 3. Phase 3: resume category classifier (not started)
 4. Phase 4: skill NER via weak supervision (not started)
-5. Phase 5: LLM feedback (not started)
+5. Phase 5: LLM features (not started). Part 5a, before the rewrite: **LLM skill extraction** (see "Planned: Phase 5a" at the end). Part 5b: bullet rewrite and feedback
 6. Phase 6 and 7: product integration, final comparison, limitations (not started)
 
 ---
@@ -120,7 +122,13 @@ badly calibrated.
 ### What was built
 
 A pre-trained sentence-embedding model, `sentence-transformers/all-MiniLM-L6-v2` (Apache-2.0, 384
-dimensions, pinned to revision `1110a243`), behind `ML_SEMANTIC_ENABLED` (default **off**). No model is
+dimensions, pinned to revision `1110a243`), behind two flags after the Phase 2 review:
+
+- `ML_SEMANTIC_ENABLED` (default **off**): skill suggestions. Negative result, see below.
+- `ML_SEMANTIC_SIMILARITY_ENABLED` (default **on**): role fit, job description similarity and the best
+  matching resume sentence per requirement. These compare meaning, which is what embeddings are suited to.
+
+The model is loaded when either flag is on and not at all when both are off. No model is
 trained in this phase. Full details are in `apps/ai-service/models/semantic/MODEL_CARD.md`.
 
 - All 453 taxonomy skills gained a one-line `description`. At startup each skill is embedded as
@@ -179,10 +187,22 @@ Plain versus paraphrased skills (recall):
 | Rules only | 0.963 | 0.532 |
 | Rules + semantic | 0.966 | 0.557 |
 
-**Honest reading.** As tuned, the semantic layer does **not** improve the engine. It found 3 correct
+**Honest reading (negative result for skill suggestions).** As tuned, the semantic layer does **not** improve the engine. It found 3 correct
 skills the rules missed and proposed 12 wrong ones, so precision fell by 3.6 points while recall rose by 0.8.
 Paraphrase recall moved from 0.532 to 0.557, far short of closing the gap. The layer is therefore shipped
 **off by default**, and as a suggestion the student can dismiss rather than as a scorer.
+
+**Why it fails.** A general-purpose embedding model places tools of the same family close together:
+Matplotlib and Seaborn, AutoCAD and AutoCAD Electrical, Jenkins and GitHub Actions. It measures how
+related two ideas are, not whether the resume claims a specific one, and no threshold separates "names the
+skill" from "names something next to it". Of the 12 false positives, 7 are this neighbour confusion (one of
+them arguable) and 5 are related activities the student did not claim. A filter that required the sentence to contain the skill
+or an alias would remove most of them, but it would also reduce the layer to the rule engine, so it was
+not added.
+
+**Decision.** Skill suggestions stay off by default. Role fit, job description similarity and the best
+matching sentence per requirement are kept and have their own flag, because comparing overall meaning is a
+job embeddings do well.
 
 ### The 15 suggestions at the chosen setting (all of them)
 
@@ -280,9 +300,8 @@ Image `placewise-ai-service`, built with CPU-only torch and the model baked in (
 | Image size | 659 MB | **2.24 GB** (under the 2.5 GB limit, so no ONNX alternative is needed yet) |
 | Build time (cold, this machine) | not recorded | about 12.5 minutes |
 
-The same code measured in the Docker container on this development machine (Windows, Docker Desktop with
-WSL2, 8 CPUs, 8 GB) is far slower than on the host. This is the environment, not the layer: with the flag
-**off** the container is also about 15 times slower than the host.
+Measured in the Docker container on this development machine, the same code is far slower than on the
+host. The cause is the machine's load, not Docker or the layer (investigation below):
 
 | Measure, in the container | Flag off | Flag on |
 | --- | --- | --- |
@@ -291,12 +310,29 @@ WSL2, 8 CPUs, 8 GB) is far slower than on the host. This is the environment, not
 | Slowest of 120 requests | 227.4 ms | 7,184 ms |
 | Start to `/health` | 71 s | 187 s and 193 s (two runs) |
 
-The host numbers above show what the layer costs on a normal machine (about 90 ms more per analysis). The
-container numbers show what this particular laptop does under Docker. On this machine the slowest request
-with the flag on (7.2 s) is close to the Spring API's 10 s timeout to the analyzer, so **the timeout would
-need to rise to 20 s if the flag is switched on here**. It was left at 10 s because the flag is off by default
-and nothing measured with it off needs more.
+These were taken while the host CPU was saturated, so they overstate the cost. The host numbers above
+(about 90 ms more per analysis) are what the layer costs on an idle machine.
 
+**Why the container was slow (time-boxed investigation, nothing in the app changed).**
+
+| Question | Finding |
+| --- | --- |
+| Is the repo on the Windows filesystem and bind-mounted into containers? | The repo is on the Windows disk, but the analyzer container mounts nothing: its code, data and model are baked into the image, and the only volume in `docker-compose.yml` is the Postgres data volume. Not the cause. |
+| Docker Desktop limits | No `.wslconfig`, so WSL2 defaults apply: 8 logical CPUs and 7.6 GiB for a 4-core / 8-thread i5-1155G7 laptop with 15.8 GB. Not the limiting factor by itself. |
+| Is anything emulated? | No. Image and engine are both native amd64. |
+| CPU load on the host | Host CPU read 98 to 99% before any test ran. Two containers were crash-looping, each restart starting a Spring Boot JVM: `task_flow-backend-1` (another project, 91 restarts, 400 to 500% CPU) and `placewise-api-e2e-1` (this project's test API, 85 restarts, left running after its database and analyzer were stopped). A game was also running. |
+| Is the container slower than the host? | No. Importing `spacy` took 14.0 s on the host and 13.9 s in the container, at the same moment. The earlier 5.9 s host start-up was taken on an idle machine. |
+| Does torch's thread count matter? | Yes. Torch defaults to 8 threads, which oversubscribes 4 physical cores inside the VM. A 1500x1500 matrix multiply took 443 ms at 8 threads and 103 ms at 4 threads in the container. With `OMP_NUM_THREADS=4` it was 59 ms at 4 and 111 ms at 8; with the other containers quieter, 66 ms at 4 and 183 ms at 8. |
+
+After the leftover test container was stopped, host CPU fell to 34 to 42% between restarts of the other
+project's container, which keeps it near saturation. I did not stop that container because it belongs to
+another project, so there is no clean re-measurement.
+
+**What to change.** (1) Stop or fix the `task_flow` containers while working on PlaceWise: the crash loop
+is the largest cost on this machine. (2) Leave `placewise-api-e2e-1` stopped unless running the end-to-end
+tests (it restarts itself, `unless-stopped`). (3) Optional: set `OMP_NUM_THREADS=4` on the `ai-service`
+container. It is only measured on a micro-benchmark, not end to end, so it was not applied. No Docker Desktop
+setting needs changing; a `.wslconfig` with `processors=4` would only help if other containers stay busy.
 
 ### Limitations of this layer
 
@@ -320,6 +356,107 @@ uv run python ml/eval/evaluate.py --engine rules+semantic
 uv run python ml/semantic/findings.py                  # lists every suggestion on the evaluation set
 uv run python ml/semantic/http_latency.py http://localhost:8000   # /analyze latency over HTTP (analyzer must be running)
 ```
+
+## 2b. Phase 2b: two stronger embedding models (time-boxed experiment)
+
+**Question.** Is MiniLM the problem? The Phase 2 skill-suggestion setup was repeated, unchanged, with two
+stronger small models, to see whether either makes rules plus semantic beat rules alone.
+
+| Model | Licence (checked on the model page) | Layers | Weights | Revision |
+| --- | --- | --- | --- | --- |
+| `sentence-transformers/all-MiniLM-L6-v2` (Phase 2) | Apache-2.0 | 6 | 91 MB | `1110a243` |
+| `BAAI/bge-small-en-v1.5` | MIT | 12 | 133 MB | `5c38ec7c` |
+| `intfloat/e5-small-v2` | MIT | 12 | 133 MB | `ffb93f3b` |
+
+**Method.** Same skill text, same sentences (projects, experience, summary), same grid over minimum words
+(3 to 6) and suggestions per sentence (1 to 3). The threshold range was widened to 0.25 to 0.95 because
+these models give higher similarities. The setting was chosen on the **development set only** and then
+scored **once** on the held-out set. e5 gets the `query: ` prefix its model card prescribes for symmetric
+comparison; bge gets none, because its retrieval instruction is meant for short queries against passages.
+Script: `ml/semantic/compare_models.py`, results in `ml/dev/results/` and `ml/eval/results/semantic_models.json`.
+Total compute for the three models: about 3.3 minutes.
+
+**Development set (where the setting was chosen).**
+
+| Model | Chosen setting | Added (correct) | Precision | Recall | F1 |
+| --- | --- | --- | --- | --- | --- |
+| Rules only | n/a | 0 | 0.968 | 0.807 | 0.880 |
+| MiniLM | 4 words, 1 per sentence, 0.475 | 7 (5) | 0.951 | 0.851 | 0.898 |
+| bge-small | 3 words, 1 per sentence, 0.750 | 1 (1) | 0.969 | 0.816 | 0.886 |
+| e5-small | 3 words, 1 per sentence, 0.875 | 3 (3) | 0.969 | 0.833 | 0.896 |
+
+**Held-out evaluation set (reported once, never used to choose).**
+
+| Engine | Precision | Recall | F1 | TP | FP | FN | Added (correct) | Plain recall | Paraphrase recall |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Rules only | 0.977 | 0.865 | **0.917** | 300 | 7 | 47 | 0 | 0.963 | 0.532 |
+| + MiniLM | 0.941 | 0.873 | 0.906 | 303 | 19 | 44 | 15 (3) | 0.966 | 0.557 |
+| + bge-small | 0.965 | 0.865 | 0.912 | 300 | 11 | 47 | 4 (0) | 0.963 | 0.532 |
+| + e5-small | 0.971 | 0.873 | **0.920** | 303 | 9 | 44 | 5 (3) | 0.963 | 0.570 |
+
+Per branch (F1):
+
+| Branch | Rules only | + MiniLM | + bge-small | + e5-small |
+| --- | --- | --- | --- | --- |
+| CSE / IT | 0.904 | 0.897 | 0.900 | 0.910 |
+| ECE | 0.947 | 0.923 | 0.931 | 0.931 |
+| EEE | 0.909 | 0.899 | 0.909 | 0.909 |
+| Mechanical | 0.945 | 0.915 | 0.945 | 0.957 |
+| Civil | 0.929 | 0.918 | 0.918 | 0.929 |
+| Non-technical | 0.876 | 0.889 | 0.876 | 0.889 |
+
+In-process time per resume (rules plus semantic, measured on a loaded machine, so compare the models with
+each other and not with the earlier host figures): MiniLM p50 73 ms, bge-small 117 ms, e5-small 172 ms.
+
+**Every suggestion the two new models made on the held-out set.**
+
+| Model | Resume | Suggested skill | Similarity | Sentence | Correct |
+| --- | --- | --- | --- | --- | --- |
+| bge-small | 04 DevOps | Ansible | 0.752 | "Wrote shell scripts to automate server backups..." | No |
+| bge-small | 12 VLSI | VHDL | 0.788 | "Coursework: Digital Electronics, Analog IC Design, Low Power VLSI" | No |
+| bge-small | 15 IoT | Smart Grid | 0.757 | "Smart Energy Meter" | No |
+| bge-small | 31 civil transport | ETABS | 0.753 | "Designed horizontal and vertical alignment in Civil 3D..." | No |
+| e5-small | 03 ML | Natural Language Processing | 0.879 | "Processed raw text by tokenising and removing stop words." | Yes |
+| e5-small | 24 production | Root Cause Analysis | 0.876 | "Used a Pareto chart and 5-why analysis to find the cause of recurring..." | Yes |
+| e5-small | 35 marketing | Content Writing | 0.892 | "Wrote product descriptions and blog posts" | Yes |
+| e5-small | 12 VLSI | Analog Electronics | 0.890 | "Coursework: Digital Electronics, Analog IC Design, Low Power VLSI" | No |
+| e5-small | 13 wireless | Microwave Engineering | 0.893 | "To work in wireless communication and RF design." | No |
+
+**Result.**
+
+- **bge-small: negative.** Its dev-chosen threshold (0.75) made 4 suggestions on the held-out set and none was
+  correct. F1 0.912 is below the rules at 0.917.
+- **e5-small: above rules by 0.002 F1, which is not evidence of an improvement.** It made 5 suggestions, 3
+  right and 2 wrong, so 3 more true positives and 2 more false positives than rules alone. Precision fell
+  (0.977 to 0.971) and recall rose (0.865 to 0.873); F1 moves by 0.002 when one extra skill is right or
+  wrong. Its threshold (0.875) was selected on 3 development-set suggestions. One of its two errors,
+  Microwave Engineering from a career objective, is the same one MiniLM made.
+- **Decision.** The agreed rule was to adopt a model only if rules plus semantic beats rules alone on F1. e5
+  clears the letter of that rule by a margin of one skill, which is a necessary condition, not a reason to
+  adopt. It was **not** adopted: the gain is within the noise of a 347-skill set, it costs about 2.4 times
+  MiniLM's time per resume and 42 MB more weights, and the role fit and job similarity scores that run on
+  the model have not been evaluated with it. The flag stays off. Switching is a change to the pinned model
+  and one prefix if you want to pursue it; the next step would be a larger development set, not a different
+  model.
+- **What did not change.** Paraphrase recall is 0.53 to 0.57 with every model. Closing that gap needs a
+  model that is trained on the task (Phase 4) or one that reads the sentence in context (Phase 5a), not a
+  larger general-purpose embedding.
+
+---
+
+## Planned: Phase 5a, LLM skill extraction (before the bullet rewrite)
+
+Not built. Agreed design, so the later phases are measured against it:
+
+- Claude receives the resume text and the list of taxonomy skill ids and names, and returns only skills from
+  that list, each with the exact evidence sentence copied from the resume.
+- Code then checks that every evidence sentence appears **verbatim** in the resume and that every skill id
+  exists. Anything that fails is dropped.
+- Results are AI suggestions (they count only after the student confirms), like the other layers.
+- Evaluated on `ml/eval`: precision, recall, F1 and, above all, **paraphrased-skill recall against the rules
+  alone** (0.532). Cost per resume and latency are reported.
+- Prompt changes are tested on `ml/dev` only, never on `ml/eval`.
+- The API timeout (`AI_SERVICE_TIMEOUT`) is 20 s whenever any ML or LLM flag is on.
 
 ---
 
