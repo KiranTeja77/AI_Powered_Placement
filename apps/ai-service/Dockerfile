@@ -14,6 +14,8 @@ COPY data data
 # The trained category classifier (17 MB), saved by ml/classifier/final.py and loaded only when
 # ML_CLASSIFIER_ENABLED is on.
 COPY models/classifier models/classifier
+# The trained skill NER pipeline, saved by ml/ner/train.py and loaded only when ML_NER_ENABLED is on.
+COPY models/ner models/ner
 ENV PATH="/app/.venv/bin:$PATH" \
     HF_HUB_OFFLINE=1 \
     TRANSFORMERS_OFFLINE=1

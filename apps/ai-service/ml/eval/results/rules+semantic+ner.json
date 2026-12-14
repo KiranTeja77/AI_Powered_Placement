@@ -1,0 +1,377 @@
+{
+  "engine": "rules+semantic+ner",
+  "resumes": 40,
+  "labelled_skills": 347,
+  "overall": {
+    "precision": 0.9412,
+    "recall": 0.8761,
+    "f1": 0.9075,
+    "tp": 304,
+    "fp": 19,
+    "fn": 43
+  },
+  "per_branch": {
+    "CSE/IT": {
+      "precision": 0.9462,
+      "recall": 0.8627,
+      "f1": 0.9026,
+      "tp": 88,
+      "fp": 5,
+      "fn": 14
+    },
+    "ECE": {
+      "precision": 0.9474,
+      "recall": 0.9,
+      "f1": 0.9231,
+      "tp": 54,
+      "fp": 3,
+      "fn": 6
+    },
+    "EEE": {
+      "precision": 0.9524,
+      "recall": 0.8511,
+      "f1": 0.8989,
+      "tp": 40,
+      "fp": 2,
+      "fn": 7
+    },
+    "Mechanical": {
+      "precision": 0.8958,
+      "recall": 0.9348,
+      "f1": 0.9149,
+      "tp": 43,
+      "fp": 5,
+      "fn": 3
+    },
+    "Civil": {
+      "precision": 0.9286,
+      "recall": 0.907,
+      "f1": 0.9176,
+      "tp": 39,
+      "fp": 3,
+      "fn": 4
+    },
+    "Non-technical": {
+      "precision": 0.9756,
+      "recall": 0.8163,
+      "f1": 0.8889,
+      "tp": 40,
+      "fp": 1,
+      "fn": 9
+    }
+  },
+  "recall_explicit": 0.9701,
+  "recall_indirect": 0.557,
+  "n_explicit": 268,
+  "n_indirect": 79,
+  "grade_agreement": 0.8586,
+  "latency_ms": {
+    "p50": 140.5,
+    "p95": 183.5
+  },
+  "per_resume": {
+    "01_cse_backend_java": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "Agile",
+        "REST API"
+      ]
+    },
+    "02_it_frontend_typos": {
+      "branch": "CSE/IT",
+      "extra": [
+        "React Native"
+      ],
+      "missed": [
+        "JavaScript",
+        "Responsive Design"
+      ]
+    },
+    "03_cse_ml_paraphrase": {
+      "branch": "CSE/IT",
+      "extra": [
+        "Seaborn"
+      ],
+      "missed": [
+        "Data Cleaning",
+        "Neural Networks"
+      ]
+    },
+    "04_cse_devops_pipelines": {
+      "branch": "CSE/IT",
+      "extra": [
+        "GitHub Actions"
+      ],
+      "missed": [
+        "CI/CD"
+      ]
+    },
+    "05_cse_qa_testing": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "API Testing",
+        "Bug Tracking",
+        "Regression Testing"
+      ]
+    },
+    "06_cse_security_network": {
+      "branch": "CSE/IT",
+      "extra": [
+        "GitHub"
+      ],
+      "missed": []
+    },
+    "07_cse_data_analyst_excel": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "Data Cleaning",
+        "Hypothesis Testing"
+      ]
+    },
+    "08_cse_android_flutter": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": []
+    },
+    "09_it_cloud_serverless": {
+      "branch": "CSE/IT",
+      "extra": [
+        "GitHub"
+      ],
+      "missed": [
+        "CI/CD"
+      ]
+    },
+    "10_cse_single_paragraph": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "C"
+      ]
+    },
+    "11_ece_embedded_sensors": {
+      "branch": "ECE",
+      "extra": [],
+      "missed": [
+        "Sensor Interfacing"
+      ]
+    },
+    "12_ece_vlsi_design": {
+      "branch": "ECE",
+      "extra": [],
+      "missed": [
+        "IC Layout",
+        "Logic Synthesis",
+        "Low Power Design",
+        "Static Timing Analysis"
+      ]
+    },
+    "13_ece_wireless_rf": {
+      "branch": "ECE",
+      "extra": [
+        "Microwave Engineering"
+      ],
+      "missed": []
+    },
+    "14_ece_dsp_vision": {
+      "branch": "ECE",
+      "extra": [],
+      "missed": []
+    },
+    "15_ece_iot_pcb": {
+      "branch": "ECE",
+      "extra": [
+        "Debugging",
+        "Embedded C"
+      ],
+      "missed": []
+    },
+    "16_ece_analog_circuits": {
+      "branch": "ECE",
+      "extra": [],
+      "missed": [
+        "Event Management"
+      ]
+    },
+    "17_eee_power_systems": {
+      "branch": "EEE",
+      "extra": [],
+      "missed": [
+        "Fault Analysis",
+        "Load Flow Analysis",
+        "Switchgear and Protection",
+        "Transformers (Electrical)"
+      ]
+    },
+    "18_eee_plc_scada": {
+      "branch": "EEE",
+      "extra": [],
+      "missed": []
+    },
+    "19_eee_solar_design": {
+      "branch": "EEE",
+      "extra": [
+        "AutoCAD Electrical"
+      ],
+      "missed": [
+        "Cable Sizing",
+        "Power Electronics"
+      ]
+    },
+    "20_eee_ev_bms": {
+      "branch": "EEE",
+      "extra": [
+        "Semiconductor Devices"
+      ],
+      "missed": [
+        "Battery Management Systems"
+      ]
+    },
+    "21_eee_control_systems": {
+      "branch": "EEE",
+      "extra": [],
+      "missed": []
+    },
+    "22_eee_energy_audit": {
+      "branch": "EEE",
+      "extra": [],
+      "missed": []
+    },
+    "23_mech_cad_design": {
+      "branch": "Mechanical",
+      "extra": [
+        "AutoCAD Electrical",
+        "Machine Design",
+        "Structural Analysis"
+      ],
+      "missed": [
+        "Finite Element Analysis"
+      ]
+    },
+    "24_mech_production_lean": {
+      "branch": "Mechanical",
+      "extra": [
+        "Manufacturing Processes"
+      ],
+      "missed": [
+        "Root Cause Analysis"
+      ]
+    },
+    "25_mech_thermal_cfd": {
+      "branch": "Mechanical",
+      "extra": [],
+      "missed": []
+    },
+    "26_mech_robotics": {
+      "branch": "Mechanical",
+      "extra": [],
+      "missed": []
+    },
+    "27_mech_automobile_typos": {
+      "branch": "Mechanical",
+      "extra": [
+        "Maintenance Engineering"
+      ],
+      "missed": []
+    },
+    "28_mech_industrial_supply": {
+      "branch": "Mechanical",
+      "extra": [],
+      "missed": [
+        "Communication Skills"
+      ]
+    },
+    "29_civil_structural_staad": {
+      "branch": "Civil",
+      "extra": [],
+      "missed": [
+        "Structural Analysis",
+        "Structural Design"
+      ]
+    },
+    "30_civil_site_supervision": {
+      "branch": "Civil",
+      "extra": [],
+      "missed": []
+    },
+    "31_civil_transport_gis": {
+      "branch": "Civil",
+      "extra": [],
+      "missed": [
+        "GIS"
+      ]
+    },
+    "32_civil_geotech_water": {
+      "branch": "Civil",
+      "extra": [
+        "Water Resources Engineering"
+      ],
+      "missed": []
+    },
+    "33_civil_bim_planning": {
+      "branch": "Civil",
+      "extra": [
+        "ETABS",
+        "Project Management"
+      ],
+      "missed": []
+    },
+    "34_civil_pipe_format": {
+      "branch": "Civil",
+      "extra": [],
+      "missed": [
+        "Building Codes"
+      ]
+    },
+    "35_nt_marketing": {
+      "branch": "Non-technical",
+      "extra": [],
+      "missed": [
+        "Communication Skills"
+      ]
+    },
+    "36_nt_finance_accounts": {
+      "branch": "Non-technical",
+      "extra": [],
+      "missed": [
+        "ERP"
+      ]
+    },
+    "37_nt_customer_support": {
+      "branch": "Non-technical",
+      "extra": [],
+      "missed": [
+        "Mentoring"
+      ]
+    },
+    "38_nt_events_leadership": {
+      "branch": "Non-technical",
+      "extra": [],
+      "missed": [
+        "Budgeting"
+      ]
+    },
+    "39_nt_business_analyst": {
+      "branch": "Non-technical",
+      "extra": [],
+      "missed": [
+        "Data Cleaning",
+        "Reporting and Dashboards"
+      ]
+    },
+    "40_nt_messy_typos": {
+      "branch": "Non-technical",
+      "extra": [
+        "Java"
+      ],
+      "missed": [
+        "Communication Skills",
+        "JavaScript",
+        "Python"
+      ]
+    }
+  }
+}

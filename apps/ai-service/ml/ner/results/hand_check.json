@@ -1,0 +1,621 @@
+{
+ "summary": {
+  "checked": 100,
+  "correct": 88,
+  "label_precision": 0.88
+ },
+ "spans": [
+  {
+   "left": "maintaining inventory logistics materials exel",
+   "span": "multitasking",
+   "right": "personnel processes quality control real",
+   "verdict": "correct"
+  },
+  {
+   "left": "processes environment <person> <person> ##g##g",
+   "span": "plsql",
+   "right": "sql loader oracle streams ##g",
+   "verdict": "correct"
+  },
+  {
+   "left": "work team player understanding role",
+   "span": "team player",
+   "right": "asoistant secretary waukegan public school",
+   "verdict": "correct"
+  },
+  {
+   "left": "social media blog content including",
+   "span": "copywriting",
+   "right": "content development keyword optimization editorial",
+   "verdict": "correct"
+  },
+  {
+   "left": "#### aug #### destination location",
+   "span": "site engineer",
+   "right": "chennai project handled g# independent",
+   "verdict": "incorrect",
+   "why": "job title (site engineer)"
+  },
+  {
+   "left": "project management business artifacts documentation",
+   "span": "competitive analysis",
+   "right": "conflict resolution release planning quality",
+   "verdict": "correct"
+  },
+  {
+   "left": "crossfunctional multiplatform applications systems enforcing",
+   "span": "python",
+   "right": "best practices provide guidance making",
+   "verdict": "correct"
+  },
+  {
+   "left": "direct reports comprised senior managers",
+   "span": "erp",
+   "right": "consultants agile coaches delivery managers",
+   "verdict": "incorrect",
+   "why": "job title (ERP consultants)"
+  },
+  {
+   "left": "recovery utilized maven build tool",
+   "span": "jenkins",
+   "right": "cicd spring <person> <person> <person>",
+   "verdict": "correct"
+  },
+  {
+   "left": "microsoft office microsoft excel expert",
+   "span": "risk management",
+   "right": "expertise financial statement analysis general",
+   "verdict": "correct"
+  },
+  {
+   "left": "sumo logic ops octopus <person>",
+   "span": "git",
+   "right": "python git prometheus",
+   "verdict": "correct"
+  },
+  {
+   "left": "application designer microsoft tools powerpoint",
+   "span": "project management",
+   "right": "excel word sap bi consultant",
+   "verdict": "correct"
+  },
+  {
+   "left": "correct business requirement information strong",
+   "span": "interpersonal skills",
+   "right": "working range business",
+   "verdict": "correct"
+  },
+  {
+   "left": "training bachelor business administration management",
+   "span": "accounting",
+   "right": "#### university michigan mi accomplishments",
+   "verdict": "incorrect",
+   "why": "degree field, not a skill claim"
+  },
+  {
+   "left": "cyberthink technical",
+   "span": "business analyst",
+   "right": "<person> ## <person> <person> <person>",
+   "verdict": "incorrect",
+   "why": "job title (business analyst)"
+  },
+  {
+   "left": "knowledge cloudbased services like gcs",
+   "span": "microsoft azure",
+   "right": "knowledge using build automation tools",
+   "verdict": "correct"
+  },
+  {
+   "left": "expense trends business plan development",
+   "span": "budgeting",
+   "right": "cost accounting project accounting areas",
+   "verdict": "correct"
+  },
+  {
+   "left": "pa accounting bachelor science degree",
+   "span": "accounting",
+   "right": "university kerala accounting education training",
+   "verdict": "incorrect",
+   "why": "degree field, not a skill claim"
+  },
+  {
+   "left": "maintaining sql server database versions",
+   "span": "sql server",
+   "right": "#### #### #### <person> <person>",
+   "verdict": "correct"
+  },
+  {
+   "left": "cisco devops engineer primarily focused",
+   "span": "continuous integration",
+   "right": "using jenkins maven set projects",
+   "verdict": "correct"
+  },
+  {
+   "left": "deadlines pressure detail oriented exceptional",
+   "span": "communication skills",
+   "right": "verbal written education <person> <person>",
+   "verdict": "correct"
+  },
+  {
+   "left": "queries data statistics reports working",
+   "span": "agile methodology",
+   "right": "using tools like <person> <person>",
+   "verdict": "correct"
+  },
+  {
+   "left": "basis calculate check figures areas",
+   "span": "accounting",
+   "right": "systems reconciled company accounts month",
+   "verdict": "correct"
+  },
+  {
+   "left": "typescript jquery deployment application using",
+   "span": "maven",
+   "right": "wrote unit test cases using",
+   "verdict": "correct"
+  },
+  {
+   "left": "power bi google analytics postgresql",
+   "span": "mysql",
+   "right": "gurobi salesforce capital iq marketing",
+   "verdict": "correct"
+  },
+  {
+   "left": "performed analysis related",
+   "span": "quality assurance",
+   "right": "risk management accounting operations bank",
+   "verdict": "correct"
+  },
+  {
+   "left": "standards gaas responsible determining entitys",
+   "span": "financial statements",
+   "right": "materially fairly stated compliance gaap",
+   "verdict": "incorrect",
+   "why": "a document (financial statements), not a skill"
+  },
+  {
+   "left": "direct supervision warehouse management skills",
+   "span": "problem solving skills",
+   "right": "warehouse staff management customer service",
+   "verdict": "correct"
+  },
+  {
+   "left": "defined new defined new html#",
+   "span": "css#",
+   "right": "html# css# angularjs form field",
+   "verdict": "correct"
+  },
+  {
+   "left": "waived capitalized research analyze loan",
+   "span": "documentation",
+   "right": "limited underwriting worksheets proof claims",
+   "verdict": "incorrect",
+   "why": "loan documentation, not the skill"
+  },
+  {
+   "left": "<person> <person> <person> <person> deployment",
+   "span": "github",
+   "right": "jenkins ide eclipse android studio",
+   "verdict": "correct"
+  },
+  {
+   "left": "endto end automation includes azure",
+   "span": "amazon web services",
+   "right": "jenkins maven github ant sonarqube",
+   "verdict": "correct"
+  },
+  {
+   "left": "mentoring junior developers web developer",
+   "span": "net",
+   "right": "developer capital group ltd",
+   "verdict": "correct"
+  },
+  {
+   "left": "process mapping optimize departmental structures",
+   "span": "leadership",
+   "right": "facilitated transition paper electronic time",
+   "verdict": "correct"
+  },
+  {
+   "left": "entrepreneur financial financial planning functional",
+   "span": "leadership",
+   "right": "team development team lead leadership",
+   "verdict": "correct"
+  },
+  {
+   "left": "microsoft excel #### seminar advanced",
+   "span": "microsoft excel",
+   "right": "livecycles es designing forms roundpeg",
+   "verdict": "correct"
+  },
+  {
+   "left": "created custom scripts using php",
+   "span": "javascript",
+   "right": "mysql order handle backend",
+   "verdict": "correct"
+  },
+  {
+   "left": "managerlead fitness instructor pittsburg ca",
+   "span": "critical thinking",
+   "right": "problem solving effective time management",
+   "verdict": "correct"
+  },
+  {
+   "left": "node js team forge jeera",
+   "span": "uml",
+   "right": "environment <person> ##",
+   "verdict": "correct"
+  },
+  {
+   "left": "environments configured monitored kubernetes cluster",
+   "span": "prometheus",
+   "right": "grafana strong analytical problemsolving skills",
+   "verdict": "correct"
+  },
+  {
+   "left": "problemsolving great organizational skills leadership",
+   "span": "event management",
+   "right": "optimistic attitude creative mind innovative",
+   "verdict": "correct"
+  },
+  {
+   "left": "ability handle challenging work excellent",
+   "span": "time management",
+   "right": "skills ambitious careerfocused job seeker",
+   "verdict": "correct"
+  },
+  {
+   "left": "setting compliance assessment decision making",
+   "span": "data analysis",
+   "right": "financial planning experience finance director",
+   "verdict": "correct"
+  },
+  {
+   "left": "classroom management progress evaluations verbal",
+   "span": "written communication",
+   "right": "classroom management parent student communication",
+   "verdict": "correct"
+  },
+  {
+   "left": "professional program certificate data science",
+   "span": "gcp",
+   "right": "google certified professional data engineer",
+   "verdict": "correct"
+  },
+  {
+   "left": "<person> <person> mockito karmajasmine selenium",
+   "span": "integration testing",
+   "right": "smoke testing system testing handson",
+   "verdict": "correct"
+  },
+  {
+   "left": "module developed architectural design secure",
+   "span": "net",
+   "right": "payment gateways inventory status tracking",
+   "verdict": "correct"
+  },
+  {
+   "left": "<gpe> oh designed developed implemented",
+   "span": "etl",
+   "right": "solutions read transform data mainframe",
+   "verdict": "correct"
+  },
+  {
+   "left": "arabic skills photoshop advertising arabic",
+   "span": "autocad",
+   "right": "business operations com clients customer",
+   "verdict": "correct"
+  },
+  {
+   "left": "<person> <person> maven <person> <person>",
+   "span": "jenkins",
+   "right": "test automation engineer systems involved",
+   "verdict": "correct"
+  },
+  {
+   "left": "using mvc# aspnet c <person>",
+   "span": "jquery",
+   "right": "<person> technical planning process architecture",
+   "verdict": "correct"
+  },
+  {
+   "left": "areas expertise financial project management",
+   "span": "financial accounting",
+   "right": "strategic business reviews cash flow",
+   "verdict": "correct"
+  },
+  {
+   "left": "ejbsjessicasitemindeclaireiexpeclaireienced developing uml diagclaireams staclaire",
+   "span": "uml",
+   "right": "claireational claireose diffeclaireent ides claireaintellijse",
+   "verdict": "correct"
+  },
+  {
+   "left": "management portfolio management productivity improvement",
+   "span": "process improvement",
+   "right": "budgeting forecasting strategic planning",
+   "verdict": "correct"
+  },
+  {
+   "left": "system upgrades technical analysis excellent",
+   "span": "customer service",
+   "right": "communication skills proficient microsoft office",
+   "verdict": "correct"
+  },
+  {
+   "left": "competencies skills web development knowledge",
+   "span": "php",
+   "right": "html css javascriptjquery familiar word",
+   "verdict": "correct"
+  },
+  {
+   "left": "hard work strengths consist organized",
+   "span": "meeting deadlines",
+   "right": "creative way thinking wellread wellspoken",
+   "verdict": "correct"
+  },
+  {
+   "left": "competitive analysis microsoft office suite",
+   "span": "supply chain",
+   "right": "knowledge freight invoice reconciliation system",
+   "verdict": "correct"
+  },
+  {
+   "left": "procedure development safety practices experience",
+   "span": "accounting",
+   "right": "assistant pitfire los angeles ca",
+   "verdict": "incorrect",
+   "why": "job title (accounting assistant)"
+  },
+  {
+   "left": "skills working knowledge mrs office",
+   "span": "autocad",
+   "right": "vision sty functional concepts",
+   "verdict": "correct"
+  },
+  {
+   "left": "good mechanical aptitude work ethic",
+   "span": "customer service",
+   "right": "relationship building team building reliable",
+   "verdict": "correct"
+  },
+  {
+   "left": "azure blob storage installation setup",
+   "span": "mongodb",
+   "right": "ops manager <person> <person> ###",
+   "verdict": "correct"
+  },
+  {
+   "left": "coached agents daily basis performance",
+   "span": "quality assurance",
+   "right": "adherence sales conversion rate etc",
+   "verdict": "correct"
+  },
+  {
+   "left": "models proficient numerous statistical machine",
+   "span": "deep learning",
+   "right": "algorithms linear regression decision trees",
+   "verdict": "correct"
+  },
+  {
+   "left": "skills proven experience skills supervising",
+   "span": "mentoring",
+   "right": "small professional specialised team excellent",
+   "verdict": "correct"
+  },
+  {
+   "left": "encourage active student participation involvement",
+   "span": "team work",
+   "right": "advisor <person> <person> focus fostering",
+   "verdict": "correct"
+  },
+  {
+   "left": "us service bluebird fine pottery",
+   "span": "volunteering",
+   "right": "weekly soup kitchen #### present",
+   "verdict": "incorrect",
+   "why": "hobby, not a skill"
+  },
+  {
+   "left": "#### used principles incorporated toyota",
+   "span": "lean manufacturing",
+   "right": "cokeacola",
+   "verdict": "correct"
+  },
+  {
+   "left": "used angularjs connecting apis using",
+   "span": "angularjs",
+   "right": "http service designed dynamic",
+   "verdict": "correct"
+  },
+  {
+   "left": "raising code reliability ## freelance",
+   "span": "java",
+   "right": "developer built working calorieburn counter",
+   "verdict": "correct"
+  },
+  {
+   "left": "reportreconciliation general ledger function prepared",
+   "span": "documentation",
+   "right": "audit process generated monthly quarterly",
+   "verdict": "correct"
+  },
+  {
+   "left": "improvement inventory management logistics coordination",
+   "span": "team leadership",
+   "right": "performance evaluation customer service cost",
+   "verdict": "correct"
+  },
+  {
+   "left": "team quality assurance analysts standardized",
+   "span": "test plan",
+   "right": "test case templates wrote formal",
+   "verdict": "correct"
+  },
+  {
+   "left": "communications professional customer interactions excellent",
+   "span": "communication skills",
+   "right": "",
+   "verdict": "correct"
+  },
+  {
+   "left": "inventory count team additional experience",
+   "span": "customer service",
+   "right": "representative bju cleaners <person> <person>",
+   "verdict": "incorrect",
+   "why": "job title (customer service representative)"
+  },
+  {
+   "left": "user interface using tag libraries",
+   "span": "javascript",
+   "right": "simplify complexities application used angular",
+   "verdict": "correct"
+  },
+  {
+   "left": "using web technologies angularjs html",
+   "span": "jquery",
+   "right": "css # years experience developing",
+   "verdict": "correct"
+  },
+  {
+   "left": "languages sql shell scripting bash",
+   "span": "java",
+   "right": "c python database tools postgresqlmariadb",
+   "verdict": "correct"
+  },
+  {
+   "left": "patient comfort safety adjusting bed",
+   "span": "rails",
+   "right": "equipment offered immediate assistance emergency",
+   "verdict": "incorrect",
+   "why": "bed rails, not Rails"
+  },
+  {
+   "left": "adaptability collaboration strong work ethic",
+   "span": "time management",
+   "right": "critical thinking selfconfidence handling pressure",
+   "verdict": "correct"
+  },
+  {
+   "left": "<person> <person> <person> red hat",
+   "span": "linux",
+   "right": "reporting requirement research safety sales",
+   "verdict": "correct"
+  },
+  {
+   "left": "oversight project development consultation research",
+   "span": "documentation",
+   "right": "submission approval design scheduling construction",
+   "verdict": "correct"
+  },
+  {
+   "left": "environment skills microsoft word excel",
+   "span": "powerpoint",
+   "right": "access outlook active directory",
+   "verdict": "correct"
+  },
+  {
+   "left": "ssis sql profiler activity monitor",
+   "span": "sql",
+   "right": "agents notification services sql server",
+   "verdict": "correct"
+  },
+  {
+   "left": "discrete dedicated team player exceptional",
+   "span": "customer service",
+   "right": "attention <person> <person> strong focus",
+   "verdict": "correct"
+  },
+  {
+   "left": "automated configuration management chef puppet",
+   "span": "ansible",
+   "right": "ensure servers consistently configured standards",
+   "verdict": "correct"
+  },
+  {
+   "left": "manage service life cycle",
+   "span": "sdlc",
+   "right": "comprehensive service level management capabilities",
+   "verdict": "correct"
+  },
+  {
+   "left": "incidents skills database design expert",
+   "span": "java",
+   "right": "<person> perl python ruby proficient",
+   "verdict": "correct"
+  },
+  {
+   "left": "response time implemented containerization using",
+   "span": "docker",
+   "right": "improving application deployment scalability powered",
+   "verdict": "correct"
+  },
+  {
+   "left": "stored procedures reports wrote test",
+   "span": "sql queries",
+   "right": "joins unions group functions source",
+   "verdict": "correct"
+  },
+  {
+   "left": "work effectively independently hands experience",
+   "span": "bash",
+   "right": "shell scripting ubuntu linux environment",
+   "verdict": "correct"
+  },
+  {
+   "left": "<person> <person> various automation controls",
+   "span": "plc",
+   "right": "hmi programs ab ccw rslogix###",
+   "verdict": "correct"
+  },
+  {
+   "left": "planning data mapping forecasting planning",
+   "span": "conflict resolution",
+   "right": "operational assessments database recordkeeping data",
+   "verdict": "correct"
+  },
+  {
+   "left": "api rest soap clientside frameworks",
+   "span": "javascript",
+   "right": "<person> <person> <person> <person> js",
+   "verdict": "correct"
+  },
+  {
+   "left": "sent api call implemented rest",
+   "span": "microservices",
+   "right": "using spring boot generated metrics",
+   "verdict": "correct"
+  },
+  {
+   "left": "media marketing skilled html javascript",
+   "span": "css",
+   "right": "well jsonld",
+   "verdict": "correct"
+  },
+  {
+   "left": "performance business requirement documentation design",
+   "span": "documentation",
+   "right": "use cases created managed performance",
+   "verdict": "correct"
+  },
+  {
+   "left": "business management gpa #### assistant",
+   "span": "business analyst",
+   "right": "king seattle wa january ####",
+   "verdict": "incorrect",
+   "why": "job title (business analyst)"
+  },
+  {
+   "left": "plsql sql obiee tableau intapp",
+   "span": "spring boot",
+   "right": "angular js unix html css",
+   "verdict": "correct"
+  },
+  {
+   "left": "handles part process ease collaborative",
+   "span": "team player",
+   "right": "excellent technical abilities offering #",
+   "verdict": "correct"
+  }
+ ]
+}

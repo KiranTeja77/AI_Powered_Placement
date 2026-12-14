@@ -14,7 +14,9 @@ from fastapi.responses import JSONResponse
 
 from app.config import (
     CLASSIFIER_PATH,
+    NER_PATH,
     classifier_enabled,
+    ner_enabled,
     semantic_model_needed,
     semantic_similarity_enabled,
 )
@@ -23,6 +25,8 @@ from app.pipeline.analyze import analyze, compare_skills
 from app.pipeline.category import load_model, set_active_model
 from app.pipeline.compare import UnknownRoleError
 from app.pipeline.jd import match_job_description
+from app.pipeline.ner import load_model as load_ner
+from app.pipeline.ner import set_active_model as set_active_ner
 from app.pipeline.revise import InvalidEditsError, revise
 from app.pipeline.semantic import (
     active_index,
@@ -57,9 +61,13 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     if classifier_enabled():
         # Loaded once, here. A missing file stops the service from starting.
         set_active_model(load_model(CLASSIFIER_PATH))
+    if ner_enabled():
+        # Loaded once, here. A missing model stops the service from starting.
+        set_active_ner(load_ner(NER_PATH, taxonomy))
     yield
     set_active_index(None)
     set_active_model(None)
+    set_active_ner(None)
 
 
 app = FastAPI(title="PlaceWise AI service", docs_url=None, redoc_url=None, lifespan=lifespan)

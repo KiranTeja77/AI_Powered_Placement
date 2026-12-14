@@ -50,6 +50,11 @@ def classifier_enabled() -> bool:
     return flag("ML_CLASSIFIER_ENABLED")
 
 
+def ner_enabled() -> bool:
+    """The trained skill NER model (Phase 4). Off unless switched on."""
+    return flag("ML_NER_ENABLED")
+
+
 def torch_threads() -> int | None:
     """Thread count for torch, from OMP_NUM_THREADS, or None to leave torch's default.
 
@@ -69,6 +74,13 @@ CLASSIFIER_PATH = Path(
     os.environ.get(
         "CLASSIFIER_PATH",
         str(Path(__file__).resolve().parent.parent / "models" / "classifier" / "classifier.joblib"),
+    )
+)
+
+# The trained skill NER pipeline, saved by ml/ner/train.py and baked into the image.
+NER_PATH = Path(
+    os.environ.get(
+        "NER_PATH", str(Path(__file__).resolve().parent.parent / "models" / "ner" / "model-best")
     )
 )
 

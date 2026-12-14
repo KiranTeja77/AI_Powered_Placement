@@ -1,0 +1,419 @@
+{
+  "engine": "ner",
+  "resumes": 40,
+  "labelled_skills": 347,
+  "overall": {
+    "precision": 0.9767,
+    "recall": 0.7233,
+    "f1": 0.8311,
+    "tp": 251,
+    "fp": 6,
+    "fn": 96
+  },
+  "per_branch": {
+    "CSE/IT": {
+      "precision": 0.9872,
+      "recall": 0.7549,
+      "f1": 0.8556,
+      "tp": 77,
+      "fp": 1,
+      "fn": 25
+    },
+    "ECE": {
+      "precision": 1.0,
+      "recall": 0.6333,
+      "f1": 0.7755,
+      "tp": 38,
+      "fp": 0,
+      "fn": 22
+    },
+    "EEE": {
+      "precision": 1.0,
+      "recall": 0.6809,
+      "f1": 0.8101,
+      "tp": 32,
+      "fp": 0,
+      "fn": 15
+    },
+    "Mechanical": {
+      "precision": 0.9459,
+      "recall": 0.7609,
+      "f1": 0.8434,
+      "tp": 35,
+      "fp": 2,
+      "fn": 11
+    },
+    "Civil": {
+      "precision": 0.9429,
+      "recall": 0.7674,
+      "f1": 0.8462,
+      "tp": 33,
+      "fp": 2,
+      "fn": 10
+    },
+    "Non-technical": {
+      "precision": 0.973,
+      "recall": 0.7347,
+      "f1": 0.8372,
+      "tp": 36,
+      "fp": 1,
+      "fn": 13
+    }
+  },
+  "recall_explicit": 0.8284,
+  "recall_indirect": 0.3671,
+  "n_explicit": 268,
+  "n_indirect": 79,
+  "grade_agreement": 0.8167,
+  "latency_ms": {
+    "p50": 47.1,
+    "p95": 64.9
+  },
+  "per_resume": {
+    "01_cse_backend_java": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "Agile",
+        "REST API"
+      ]
+    },
+    "02_it_frontend_typos": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "JavaScript",
+        "React",
+        "Responsive Design",
+        "Tailwind CSS"
+      ]
+    },
+    "03_cse_ml_paraphrase": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "Data Cleaning",
+        "Model Evaluation",
+        "Natural Language Processing",
+        "Neural Networks",
+        "Regression Analysis"
+      ]
+    },
+    "04_cse_devops_pipelines": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "CI/CD"
+      ]
+    },
+    "05_cse_qa_testing": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "API Testing",
+        "Bug Tracking",
+        "Regression Testing"
+      ]
+    },
+    "06_cse_security_network": {
+      "branch": "CSE/IT",
+      "extra": [
+        "GitHub"
+      ],
+      "missed": []
+    },
+    "07_cse_data_analyst_excel": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "Data Cleaning",
+        "Hypothesis Testing",
+        "Reporting and Dashboards"
+      ]
+    },
+    "08_cse_android_flutter": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "Dart"
+      ]
+    },
+    "09_it_cloud_serverless": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "AWS",
+        "CI/CD",
+        "Express"
+      ]
+    },
+    "10_cse_single_paragraph": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "C",
+        "C++",
+        "Competitive Programming"
+      ]
+    },
+    "11_ece_embedded_sensors": {
+      "branch": "ECE",
+      "extra": [],
+      "missed": [
+        "SPI",
+        "STM32",
+        "Sensor Interfacing"
+      ]
+    },
+    "12_ece_vlsi_design": {
+      "branch": "ECE",
+      "extra": [],
+      "missed": [
+        "CMOS Design",
+        "Cadence Virtuoso",
+        "IC Layout",
+        "Logic Synthesis",
+        "Low Power Design",
+        "ModelSim",
+        "Static Timing Analysis",
+        "SystemVerilog",
+        "TCL Scripting"
+      ]
+    },
+    "13_ece_wireless_rf": {
+      "branch": "ECE",
+      "extra": [],
+      "missed": [
+        "Digital Communication",
+        "Signals and Systems",
+        "Wireless Communication"
+      ]
+    },
+    "14_ece_dsp_vision": {
+      "branch": "ECE",
+      "extra": [],
+      "missed": [
+        "C"
+      ]
+    },
+    "15_ece_iot_pcb": {
+      "branch": "ECE",
+      "extra": [],
+      "missed": [
+        "C",
+        "ESP32",
+        "KiCad",
+        "MQTT"
+      ]
+    },
+    "16_ece_analog_circuits": {
+      "branch": "ECE",
+      "extra": [],
+      "missed": [
+        "Event Management",
+        "Operational Amplifiers"
+      ]
+    },
+    "17_eee_power_systems": {
+      "branch": "EEE",
+      "extra": [],
+      "missed": [
+        "Fault Analysis",
+        "Load Flow Analysis",
+        "Switchgear and Protection",
+        "Transformers (Electrical)"
+      ]
+    },
+    "18_eee_plc_scada": {
+      "branch": "EEE",
+      "extra": [],
+      "missed": [
+        "Siemens TIA Portal"
+      ]
+    },
+    "19_eee_solar_design": {
+      "branch": "EEE",
+      "extra": [],
+      "missed": [
+        "Cable Sizing",
+        "Microsoft Excel",
+        "Power Electronics"
+      ]
+    },
+    "20_eee_ev_bms": {
+      "branch": "EEE",
+      "extra": [],
+      "missed": [
+        "Battery Management Systems",
+        "C",
+        "Electric Vehicles",
+        "STM32"
+      ]
+    },
+    "21_eee_control_systems": {
+      "branch": "EEE",
+      "extra": [],
+      "missed": []
+    },
+    "22_eee_energy_audit": {
+      "branch": "EEE",
+      "extra": [],
+      "missed": [
+        "Energy Auditing",
+        "Microsoft Excel",
+        "Regression Analysis"
+      ]
+    },
+    "23_mech_cad_design": {
+      "branch": "Mechanical",
+      "extra": [
+        "Structural Analysis"
+      ],
+      "missed": [
+        "Bill of Materials",
+        "Engineering Drawing",
+        "Finite Element Analysis"
+      ]
+    },
+    "24_mech_production_lean": {
+      "branch": "Mechanical",
+      "extra": [
+        "Manufacturing Processes"
+      ],
+      "missed": [
+        "Root Cause Analysis"
+      ]
+    },
+    "25_mech_thermal_cfd": {
+      "branch": "Mechanical",
+      "extra": [],
+      "missed": [
+        "Computational Fluid Dynamics"
+      ]
+    },
+    "26_mech_robotics": {
+      "branch": "Mechanical",
+      "extra": [],
+      "missed": [
+        "Fusion 360"
+      ]
+    },
+    "27_mech_automobile_typos": {
+      "branch": "Mechanical",
+      "extra": [],
+      "missed": [
+        "Automotive Engineering",
+        "Internal Combustion Engines",
+        "Microsoft Excel"
+      ]
+    },
+    "28_mech_industrial_supply": {
+      "branch": "Mechanical",
+      "extra": [],
+      "missed": [
+        "Communication Skills",
+        "Microsoft Excel"
+      ]
+    },
+    "29_civil_structural_staad": {
+      "branch": "Civil",
+      "extra": [],
+      "missed": [
+        "Building Codes",
+        "Microsoft Excel",
+        "Structural Analysis",
+        "Structural Design"
+      ]
+    },
+    "30_civil_site_supervision": {
+      "branch": "Civil",
+      "extra": [],
+      "missed": [
+        "Quantity Surveying",
+        "Surveying"
+      ]
+    },
+    "31_civil_transport_gis": {
+      "branch": "Civil",
+      "extra": [],
+      "missed": [
+        "GIS"
+      ]
+    },
+    "32_civil_geotech_water": {
+      "branch": "Civil",
+      "extra": [
+        "Water Resources Engineering"
+      ],
+      "missed": []
+    },
+    "33_civil_bim_planning": {
+      "branch": "Civil",
+      "extra": [
+        "Project Management"
+      ],
+      "missed": [
+        "Project Scheduling"
+      ]
+    },
+    "34_civil_pipe_format": {
+      "branch": "Civil",
+      "extra": [],
+      "missed": [
+        "Building Codes",
+        "Concrete Technology"
+      ]
+    },
+    "35_nt_marketing": {
+      "branch": "Non-technical",
+      "extra": [],
+      "missed": [
+        "Communication Skills",
+        "Content Writing",
+        "Microsoft Excel"
+      ]
+    },
+    "36_nt_finance_accounts": {
+      "branch": "Non-technical",
+      "extra": [],
+      "missed": [
+        "ERP"
+      ]
+    },
+    "37_nt_customer_support": {
+      "branch": "Non-technical",
+      "extra": [],
+      "missed": [
+        "CRM",
+        "Mentoring"
+      ]
+    },
+    "38_nt_events_leadership": {
+      "branch": "Non-technical",
+      "extra": [],
+      "missed": [
+        "Budgeting"
+      ]
+    },
+    "39_nt_business_analyst": {
+      "branch": "Non-technical",
+      "extra": [],
+      "missed": [
+        "Business Requirements Document",
+        "Data Cleaning",
+        "Reporting and Dashboards"
+      ]
+    },
+    "40_nt_messy_typos": {
+      "branch": "Non-technical",
+      "extra": [
+        "Java"
+      ],
+      "missed": [
+        "Communication Skills",
+        "JavaScript",
+        "Python"
+      ]
+    }
+  }
+}
