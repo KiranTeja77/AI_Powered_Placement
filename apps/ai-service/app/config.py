@@ -27,12 +27,26 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 # as the rule engine alone.
 
 
-def flag(name: str) -> bool:
-    return os.environ.get(name, "").strip().lower() in {"1", "true", "yes", "on"}
+def flag(name: str, default: bool = False) -> bool:
+    raw = os.environ.get(name)
+    if raw is None or not raw.strip():
+        return default
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
 
 
 def semantic_enabled() -> bool:
+    """Skill suggestions from sentence similarity. Off: they lowered F1 (ml-report, section 2)."""
     return flag("ML_SEMANTIC_ENABLED")
+
+
+def semantic_similarity_enabled() -> bool:
+    """Meaning-level scores: role fit, job description similarity and best-matching sentence per
+    requirement. On by default. They sit beside the rule-based numbers and never replace them."""
+    return flag("ML_SEMANTIC_SIMILARITY_ENABLED", default=True)
+
+
+def semantic_model_needed() -> bool:
+    return semantic_enabled() or semantic_similarity_enabled()
 
 
 # Pre-trained sentence embedding model (Apache-2.0, 384 dimensions), pinned in app/model_pin.py and

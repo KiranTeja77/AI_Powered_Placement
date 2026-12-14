@@ -9,7 +9,14 @@
 | Trained in this project | **No.** Used as published; no fine-tuning |
 | Size | about 88 MB of files (not committed; fetched at image build by `scripts/fetch_semantic_model.py`) |
 | Loaded | once at startup from `models/hf/all-MiniLM-L6-v2`, with `HF_HUB_OFFLINE=1`; no download at runtime |
-| Feature flag | `ML_SEMANTIC_ENABLED` (default `false`) |
+| Feature flags | `ML_SEMANTIC_ENABLED` (skill suggestions, default `false`); `ML_SEMANTIC_SIMILARITY_ENABLED` (role fit, job similarity, default `true`) |
+
+## Status after review
+
+Skill suggestions are a **negative result** and stay off. With this model and with two stronger ones
+(`bge-small-en-v1.5`, `e5-small-v2`) they did not improve on the rules in a way that can be told from noise
+(`docs/ml-report.md`, sections 2 and 2b). The meaning-level scores, role fit and job description similarity,
+are kept and on by default.
 
 ## What it does here
 

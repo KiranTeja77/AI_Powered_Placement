@@ -1,0 +1,403 @@
+{
+  "minilm": {
+    "model": "minilm",
+    "repo": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "licence": "Apache-2.0",
+    "prefix": "",
+    "index_build_seconds": 28.9,
+    "total_seconds": 39.7,
+    "dev": {
+      "reference_rules_only": {
+        "min_words": 3,
+        "per_sentence": 1,
+        "threshold": 0.575,
+        "precision": 0.9684,
+        "recall": 0.807,
+        "f1": 0.8804,
+        "tp": 92,
+        "fp": 3,
+        "fn": 22,
+        "added": 0,
+        "added_correct": 0,
+        "added_precision": null
+      },
+      "chosen": {
+        "min_words": 4,
+        "per_sentence": 1,
+        "threshold": 0.475,
+        "precision": 0.951,
+        "recall": 0.8509,
+        "f1": 0.8981,
+        "tp": 97,
+        "fp": 5,
+        "fn": 17,
+        "added": 7,
+        "added_correct": 5,
+        "added_precision": 0.7143
+      }
+    },
+    "eval": {
+      "overall": {
+        "precision": 0.941,
+        "recall": 0.8732,
+        "f1": 0.9058,
+        "tp": 303,
+        "fp": 19,
+        "fn": 44
+      },
+      "per_branch_f1": {
+        "CSE/IT": 0.8969,
+        "ECE": 0.9231,
+        "EEE": 0.8989,
+        "Mechanical": 0.9149,
+        "Civil": 0.9176,
+        "Non-technical": 0.8889
+      },
+      "recall_plain": 0.9664,
+      "recall_paraphrased": 0.557,
+      "latency_ms": {
+        "p50": 72.6,
+        "p95": 153.5
+      },
+      "suggestions": 15,
+      "correct": 3,
+      "wrong": 12,
+      "correct_items": [
+        {
+          "skill": "Natural Language Processing",
+          "skill_id": "natural-language-processing",
+          "similarity": 0.5202,
+          "sentence": "Processed raw text by tokenising and removing stop words.",
+          "resume": "03_cse_ml_paraphrase",
+          "correct": true
+        },
+        {
+          "skill": "Reporting and Dashboards",
+          "skill_id": "reporting-and-dashboards",
+          "similarity": 0.5032,
+          "sentence": "Built a Power BI dashboard showing weekly sales by store for the management team",
+          "resume": "07_cse_data_analyst_excel",
+          "correct": true
+        },
+        {
+          "skill": "Content Writing",
+          "skill_id": "content-writing",
+          "similarity": 0.6195,
+          "sentence": "Wrote product descriptions and blog posts",
+          "resume": "35_nt_marketing",
+          "correct": true
+        }
+      ],
+      "wrong_items": [
+        {
+          "skill": "React Native",
+          "skill_id": "react-native",
+          "similarity": 0.5016,
+          "sentence": "Built a responsive single page app in React with Typescript.",
+          "resume": "02_it_frontend_typos",
+          "correct": false
+        },
+        {
+          "skill": "Seaborn",
+          "skill_id": "seaborn",
+          "similarity": 0.5665,
+          "sentence": "Created charts of price trends with Matplotlib.",
+          "resume": "03_cse_ml_paraphrase",
+          "correct": false
+        },
+        {
+          "skill": "GitHub Actions",
+          "skill_id": "github-actions",
+          "similarity": 0.589,
+          "sentence": "Set up a Jenkins pipeline that builds and tests code on every commit",
+          "resume": "04_cse_devops_pipelines",
+          "correct": false
+        },
+        {
+          "skill": "GitHub",
+          "skill_id": "github",
+          "similarity": 0.4999,
+          "sentence": "Set up automatic deployment with GitHub Actions.",
+          "resume": "09_it_cloud_serverless",
+          "correct": false
+        },
+        {
+          "skill": "Microwave Engineering",
+          "skill_id": "microwave-engineering",
+          "similarity": 0.5556,
+          "sentence": "To work in wireless communication and RF design.",
+          "resume": "13_ece_wireless_rf",
+          "correct": false
+        },
+        {
+          "skill": "Embedded C",
+          "skill_id": "embedded-c",
+          "similarity": 0.4984,
+          "sentence": "Wrote the firmware in C.",
+          "resume": "15_ece_iot_pcb",
+          "correct": false
+        },
+        {
+          "skill": "Debugging",
+          "skill_id": "debugging",
+          "similarity": 0.4793,
+          "sentence": "Hardware Intern, Example Electronics (6 weeks): soldered and tested prototype boards, used a multimeter and os",
+          "resume": "15_ece_iot_pcb",
+          "correct": false
+        },
+        {
+          "skill": "AutoCAD Electrical",
+          "skill_id": "autocad-electrical",
+          "similarity": 0.6101,
+          "sentence": "Made the single line diagram in AutoCAD.",
+          "resume": "19_eee_solar_design",
+          "correct": false
+        },
+        {
+          "skill": "AutoCAD Electrical",
+          "skill_id": "autocad-electrical",
+          "similarity": 0.6334,
+          "sentence": "Design Intern, Example Auto Components (4 weeks): prepared 2D drawings in AutoCAD and learnt about bill of mat",
+          "resume": "23_mech_cad_design",
+          "correct": false
+        },
+        {
+          "skill": "Machine Design",
+          "skill_id": "machine-design",
+          "similarity": 0.4811,
+          "sentence": "Modelled the housing and gears in SolidWorks, prepared drawings with GD&T and checked stress using ANSYS stati",
+          "resume": "23_mech_cad_design",
+          "correct": false
+        },
+        {
+          "skill": "Maintenance Engineering",
+          "skill_id": "maintenance-engineering",
+          "similarity": 0.5133,
+          "sentence": "Maintainence Trainee, Example Motors: periodic servicing of engines and brakes, reading service manuals, FMEA ",
+          "resume": "27_mech_automobile_typos",
+          "correct": false
+        },
+        {
+          "skill": "ETABS",
+          "skill_id": "etabs",
+          "similarity": 0.487,
+          "sentence": "Built the architectural and structural model in Revit, generated schedules and sections, and checked clashes i",
+          "resume": "33_civil_bim_planning",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "bge-small": {
+    "model": "bge-small",
+    "repo": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "licence": "MIT",
+    "prefix": "",
+    "index_build_seconds": 11.7,
+    "total_seconds": 77.0,
+    "dev": {
+      "reference_rules_only": {
+        "min_words": 3,
+        "per_sentence": 1,
+        "threshold": 0.775,
+        "precision": 0.9684,
+        "recall": 0.807,
+        "f1": 0.8804,
+        "tp": 92,
+        "fp": 3,
+        "fn": 22,
+        "added": 0,
+        "added_correct": 0,
+        "added_precision": null
+      },
+      "chosen": {
+        "min_words": 3,
+        "per_sentence": 1,
+        "threshold": 0.75,
+        "precision": 0.9688,
+        "recall": 0.8158,
+        "f1": 0.8857,
+        "tp": 93,
+        "fp": 3,
+        "fn": 21,
+        "added": 1,
+        "added_correct": 1,
+        "added_precision": 1.0
+      }
+    },
+    "eval": {
+      "overall": {
+        "precision": 0.9646,
+        "recall": 0.8646,
+        "f1": 0.9119,
+        "tp": 300,
+        "fp": 11,
+        "fn": 47
+      },
+      "per_branch_f1": {
+        "CSE/IT": 0.8995,
+        "ECE": 0.931,
+        "EEE": 0.9091,
+        "Mechanical": 0.9451,
+        "Civil": 0.9176,
+        "Non-technical": 0.8764
+      },
+      "recall_plain": 0.9627,
+      "recall_paraphrased": 0.5316,
+      "latency_ms": {
+        "p50": 117.4,
+        "p95": 185.7
+      },
+      "suggestions": 4,
+      "correct": 0,
+      "wrong": 4,
+      "correct_items": [],
+      "wrong_items": [
+        {
+          "skill": "Ansible",
+          "skill_id": "ansible",
+          "similarity": 0.7523,
+          "sentence": "Wrote shell scripts to automate server backups on Ubuntu machines",
+          "resume": "04_cse_devops_pipelines",
+          "correct": false
+        },
+        {
+          "skill": "VHDL",
+          "skill_id": "vhdl",
+          "similarity": 0.7882,
+          "sentence": "Coursework: Digital Electronics, Analog IC Design, Low Power VLSI",
+          "resume": "12_ece_vlsi_design",
+          "correct": false
+        },
+        {
+          "skill": "Smart Grid",
+          "skill_id": "smart-grid",
+          "similarity": 0.7567,
+          "sentence": "Smart Energy Meter",
+          "resume": "15_ece_iot_pcb",
+          "correct": false
+        },
+        {
+          "skill": "ETABS",
+          "skill_id": "etabs",
+          "similarity": 0.7527,
+          "sentence": "Designed horizontal and vertical alignment in Civil 3D following IRC guidelines.",
+          "resume": "31_civil_transport_gis",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "e5-small": {
+    "model": "e5-small",
+    "repo": "intfloat/e5-small-v2",
+    "revision": "ffb93f3bd4047442299a41ebb6fa998a38507c52",
+    "licence": "MIT",
+    "prefix": "query: ",
+    "index_build_seconds": 12.2,
+    "total_seconds": 80.8,
+    "dev": {
+      "reference_rules_only": {
+        "min_words": 3,
+        "per_sentence": 1,
+        "threshold": 0.9,
+        "precision": 0.9684,
+        "recall": 0.807,
+        "f1": 0.8804,
+        "tp": 92,
+        "fp": 3,
+        "fn": 22,
+        "added": 0,
+        "added_correct": 0,
+        "added_precision": null
+      },
+      "chosen": {
+        "min_words": 3,
+        "per_sentence": 1,
+        "threshold": 0.875,
+        "precision": 0.9694,
+        "recall": 0.8333,
+        "f1": 0.8962,
+        "tp": 95,
+        "fp": 3,
+        "fn": 19,
+        "added": 3,
+        "added_correct": 3,
+        "added_precision": 1.0
+      }
+    },
+    "eval": {
+      "overall": {
+        "precision": 0.9712,
+        "recall": 0.8732,
+        "f1": 0.9196,
+        "tp": 303,
+        "fp": 9,
+        "fn": 44
+      },
+      "per_branch_f1": {
+        "CSE/IT": 0.9101,
+        "ECE": 0.931,
+        "EEE": 0.9091,
+        "Mechanical": 0.9565,
+        "Civil": 0.9286,
+        "Non-technical": 0.8889
+      },
+      "recall_plain": 0.9627,
+      "recall_paraphrased": 0.5696,
+      "latency_ms": {
+        "p50": 171.7,
+        "p95": 252.5
+      },
+      "suggestions": 5,
+      "correct": 3,
+      "wrong": 2,
+      "correct_items": [
+        {
+          "skill": "Natural Language Processing",
+          "skill_id": "natural-language-processing",
+          "similarity": 0.8787,
+          "sentence": "Processed raw text by tokenising and removing stop words.",
+          "resume": "03_cse_ml_paraphrase",
+          "correct": true
+        },
+        {
+          "skill": "Root Cause Analysis",
+          "skill_id": "root-cause-analysis",
+          "similarity": 0.8757,
+          "sentence": "Used a Pareto chart and 5-why analysis to find the cause of recurring shaft rejection",
+          "resume": "24_mech_production_lean",
+          "correct": true
+        },
+        {
+          "skill": "Content Writing",
+          "skill_id": "content-writing",
+          "similarity": 0.8922,
+          "sentence": "Wrote product descriptions and blog posts",
+          "resume": "35_nt_marketing",
+          "correct": true
+        }
+      ],
+      "wrong_items": [
+        {
+          "skill": "Analog Electronics",
+          "skill_id": "analog-electronics",
+          "similarity": 0.8904,
+          "sentence": "Coursework: Digital Electronics, Analog IC Design, Low Power VLSI",
+          "resume": "12_ece_vlsi_design",
+          "correct": false
+        },
+        {
+          "skill": "Microwave Engineering",
+          "skill_id": "microwave-engineering",
+          "similarity": 0.8934,
+          "sentence": "To work in wireless communication and RF design.",
+          "resume": "13_ece_wireless_rf",
+          "correct": false
+        }
+      ]
+    }
+  }
+}

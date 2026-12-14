@@ -9,7 +9,7 @@ Nothing here logs, stores or sends the resume anywhere; the text lives only for 
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from app.config import ENGINE_VERSION
+from app.config import ENGINE_VERSION, semantic_enabled, semantic_similarity_enabled
 from app.data import load_data
 from app.pipeline.compare import compare_roles
 from app.pipeline.evidence import grade_evidence
@@ -78,13 +78,16 @@ def analyze(
         reading.text, reading.sections, reading.fields, reading.skills, roles, bool(target_roles)
     )
 
-    # The optional semantic layer. With the flag off there is no index and nothing below runs.
+    # The optional semantic layer. With both flags off there is no index and nothing below runs. An
+    # index passed in explicitly (tests, the evaluation scripts) turns on both parts.
     index = semantic or active_index()
     semantic_suggestions = []
     if index is not None:
-        known = {s.id for s in reading.skills}
-        semantic_suggestions = suggest(index, reading.text, reading.sections, known)
-        roles = with_role_fit(roles, index, reading.text, reading.sections)
+        if semantic is not None or semantic_enabled():
+            known = {s.id for s in reading.skills}
+            semantic_suggestions = suggest(index, reading.text, reading.sections, known)
+        if semantic is not None or semantic_similarity_enabled():
+            roles = with_role_fit(roles, index, reading.text, reading.sections)
 
     return AnalyzeResponse(
         engine_version=ENGINE_VERSION,

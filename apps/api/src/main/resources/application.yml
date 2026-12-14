@@ -23,7 +23,8 @@ app:
     secret: ${JWT_SECRET:}
   ai:
     base-url: ${AI_SERVICE_URL:http://localhost:8000}
-    timeout: 10s
+    # 10s while no ML or LLM layer is on; 20s when one is (set AI_SERVICE_TIMEOUT=20s).
+    timeout: ${AI_SERVICE_TIMEOUT:10s}
   admin:
     email: ${ADMIN_EMAIL:}
     password: ${ADMIN_PASSWORD:}

@@ -12,7 +12,7 @@ import json
 from dataclasses import replace
 
 from app.pipeline.analyze import read_resume
-from app.pipeline.semantic import CANDIDATE_FLOOR, candidates, select
+from app.pipeline.semantic import CANDIDATE_FLOOR, SemanticIndex, candidates, select
 from ml.eval.engines import semantic_index
 from ml.eval.evaluate import SETS, expected_of, load_labels, prf
 
@@ -22,13 +22,13 @@ MIN_WORDS = [3, 4, 5, 6]
 PER_SENTENCE = [1, 2, 3]
 
 
-def main() -> None:
+def grid(base: SemanticIndex, thresholds: list[float] = THRESHOLDS) -> list[dict]:
+    """Score every (min words, per sentence, threshold) setting on the development set."""
     from app.data import load_data
 
     taxonomy, _ = load_data()
     id_by_name = {s.name: s.id for s in taxonomy.skills}
     labels = load_labels(DEV)
-    base = semantic_index()
     rows = []
     cache: dict[tuple[int, str], list] = {}
     readings = {}
@@ -46,7 +46,7 @@ def main() -> None:
 
     for min_words in MIN_WORDS:
         for per_sentence in PER_SENTENCE:
-            for threshold in THRESHOLDS:
+            for threshold in thresholds:
                 tp = fp = fn = added_tp = added = 0
                 for key, reading in readings.items():
                     expected, _ = expected_of(labels[key], id_by_name)
@@ -71,7 +71,16 @@ def main() -> None:
                         "added_precision": round(added_tp / added, 4) if added else None,
                     }
                 )
-    best = max(rows, key=lambda r: (r["f1"], r["threshold"], -r["added"]))
+    return rows
+
+
+def best_of(rows: list[dict]) -> dict:
+    return max(rows, key=lambda r: (r["f1"], r["threshold"], -r["added"]))
+
+
+def main() -> None:
+    rows = grid(semantic_index())
+    best = best_of(rows)
     # The rule baseline on the same set, for reference: no suggestions at all.
     base_row = min(rows, key=lambda r: r["added"])
     out = {"chosen": best, "rules_only_reference": base_row, "grid": rows}
