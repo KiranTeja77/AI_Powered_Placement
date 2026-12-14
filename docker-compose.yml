@@ -31,8 +31,11 @@ services:
     restart: unless-stopped
     build: ./apps/ai-service
     environment:
-      # Optional ML layers, off by default. With every flag off the analyzer is the rule engine alone.
+      # Optional ML layers. Skill suggestions from sentence similarity are off (they lowered F1, see
+      # docs/ml-report.md). Meaning-level scores (role fit, job description similarity) are on. With both
+      # off the analyzer is the rule engine alone.
       ML_SEMANTIC_ENABLED: ${ML_SEMANTIC_ENABLED:-false}
+      ML_SEMANTIC_SIMILARITY_ENABLED: ${ML_SEMANTIC_SIMILARITY_ENABLED:-true}
     # No published ports: reachable only from the api container on the internal network.
     expose:
       - "8000"
@@ -55,6 +58,8 @@ services:
       SMTP_HOST: mailpit
       SMTP_PORT: "1025"
       AI_SERVICE_URL: http://ai-service:8000
+      # 20s because the semantic similarity layer is on by default; use 10s if every ML flag is off.
+      AI_SERVICE_TIMEOUT: ${AI_SERVICE_TIMEOUT:-20s}
       JWT_SECRET: ${JWT_SECRET}
       ADMIN_EMAIL: ${ADMIN_EMAIL}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
@@ -78,6 +83,8 @@ services:
       SMTP_HOST: mailpit
       SMTP_PORT: "1025"
       AI_SERVICE_URL: http://ai-service:8000
+      # 20s because the semantic similarity layer is on by default; use 10s if every ML flag is off.
+      AI_SERVICE_TIMEOUT: ${AI_SERVICE_TIMEOUT:-20s}
       JWT_SECRET: ${JWT_SECRET}
       ADMIN_EMAIL: ${ADMIN_EMAIL}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
