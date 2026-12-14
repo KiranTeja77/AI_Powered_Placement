@@ -371,7 +371,7 @@ Re-reads the stored text, then applies the student's edits: **confirm** works on
 | `GET /roles`, `GET /skills` | signed in | catalogue |
 | `POST /resumes/analyze` | STUDENT | analyze text, returns 201 |
 | `GET /resumes/analyses?page&size` | STUDENT | own history (default size 10, cap 50) |
-| `GET /resumes/analyses/{id}` | STUDENT (owner) | full analysis |
+| `GET /resumes/analyses/{id}` | STUDENT (owner) | full analysis; `outdated` is true when the analyzer's engine version (read from its `/health`, not asked again for 15 s after a failure) differs from the one stored with the analysis |
 | `PATCH /resumes/analyses/{id}/skills` | STUDENT (owner) | confirm, remove, add skills |
 | `DELETE /resumes/analyses/{id}` | STUDENT (owner) | delete analysis and its matches |
 | `POST /resumes/analyses/{id}/jd-matches` | STUDENT (owner) | create match, 201 |
@@ -390,7 +390,7 @@ Re-reads the stored text, then applies the student's edits: **confirm** works on
 
 | Method and path | Summary |
 | --- | --- |
-| `GET /health` | health |
+| `GET /health` | health, with the analyzer's `engine_version` |
 | `POST /analyze` | full analysis of text for optional role ids; adds `semantic_fit` per role and `predicted_category` when those layers are on |
 | `POST /compare` | role readiness from a list of skills and strengths |
 | `POST /revise` | re-read text and apply skill edits |
