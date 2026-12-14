@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse
 
 from app.config import (
     CLASSIFIER_PATH,
+    ENGINE_VERSION,
     NER_PATH,
     classifier_enabled,
     ner_enabled,
@@ -110,7 +111,8 @@ async def unexpected_error(_: Request, exc: Exception) -> JSONResponse:
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok"}
+    # The engine version lets the API tell a student that an analysis came from an older analyzer.
+    return {"status": "ok", "engine_version": ENGINE_VERSION}
 
 
 @app.post("/analyze")
