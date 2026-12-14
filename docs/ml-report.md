@@ -972,6 +972,8 @@ Nothing was added to the taxonomy; that is a decision for the team.
 | `/analyze` over HTTP, host, no Docker, other layers off | p50 12.1 ms, p95 17.1 ms with the layer off; **p50 31.5 ms, p95 49.0 ms** with it on |
 | In-process per resume, evaluation set | rules 10 ms, rules + NER 42 ms, rules + semantic + NER 141 ms |
 | Start to `/health`, host | 11 s off, 12 s on |
+| Docker image | 2,182 MB with the NER model (2,171 MB without; under the 2.5 GB limit) |
+| In the container, `OMP_NUM_THREADS=4`, similarity, classifier and NER all on | start to `/health` 40 s; `/analyze` p50 98 ms, p95 152 ms, slowest 181 ms (browser, editor and game client open on the host, so not an idle-machine figure) |
 
 ### Limitations
 
