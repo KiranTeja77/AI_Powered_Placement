@@ -1,6 +1,6 @@
 # PlaceWise: project inventory
 
-Snapshot of the repository at commit `52e4c40` on `main` (branch `feat/docs-inventory` adds only this file). Everything below was read from the code, configs, migrations, data files and tests. Where something was not found, it says "not found". Nothing here describes a plan unless it is in section 14.
+Snapshot of the repository as of the hybrid AI program (Phases 1 to 4, 6 and 7 of `docs/ml-report.md`) on `main`; sections 2, 3, 5.14, 7, 10, 11 and 14 were updated for it. The rest was written at commit `52e4c40`. Everything below was read from the code, configs, migrations, data files and tests. Where something was not found, it says "not found". Nothing here describes a plan unless it is in section 14.
 
 ---
 
@@ -89,7 +89,13 @@ Snapshot of the repository at commit `52e4c40` on `main` (branch `feat/docs-inve
 | Starlette | 1.10.0 | FastAPI dependency |
 | Pydantic | 2.14.3 | request and response schemas |
 | uvicorn[standard] | 0.54.0 | ASGI server |
-| spaCy | 3.8.18 | tokenizer and `PhraseMatcher` only (blank English pipeline, no model) |
+| spaCy | 3.8.18 | tokenizer and `PhraseMatcher` for the rules (blank English pipeline); also loads the trained skill NER model when `ML_NER_ENABLED` is on |
+| torch | 2.15.0 (CPU build, `+cpu`) | runs the sentence-embedding model |
+| sentence-transformers | 6.3.0 | loads `all-MiniLM-L6-v2` (pre-trained, revision pinned, baked into the image) for similarity scores |
+| scikit-learn | 1.10.0 | the trained category classifier (TF-IDF + calibrated linear SVM) |
+| joblib | 1.6.0 | loads the classifier file |
+| numpy | 2.5.4 | vector maths for similarity |
+| pandas, matplotlib | in the `ml` dependency group only | training and report figures; not in the image |
 | RapidFuzz | 3.14.6 | fuzzy matching of possible skills |
 | uv (image `ghcr.io/astral-sh/uv:latest`) | latest tag (exact version not found) | dependency install |
 | hatchling | build backend | packaging |
@@ -137,8 +143,32 @@ Snapshot of the repository at commit `52e4c40` on `main` (branch `feat/docs-inve
 
 ## 3. AI / NLP classification
 
+The analyzer is a **hybrid**: a deterministic rule engine that produces every score, plus ML layers around it, each behind its own flag. Full evidence, metrics and the negative results are in `docs/ml-report.md`.
+
 | Question | Answer | Evidence |
 | --- | --- | --- |
+| Is any machine learning model trained in this project? | **Yes, two.** (1) a resume **category classifier**: TF-IDF + calibrated linear SVM trained on the public ResumeAtlas dataset (43 classes; test accuracy 0.832, macro F1 0.834). (2) a **skill NER model**: a spaCy tok2vec NER trained on weak labels produced by the rule dictionary over the same cleaned public text (negative result, off). Neither is trained on student data | `apps/ai-service/ml/classifier/`, `ml/ner/`, artifacts and model cards in `apps/ai-service/models/classifier/` and `models/ner/` |
+| Is any pre-trained ML/statistical model loaded? | **Yes.** `sentence-transformers/all-MiniLM-L6-v2` (Apache-2.0, 384 dimensions, pinned revision, baked into the image) is loaded at startup for meaning-level similarity. spaCy `en_core_web_sm` is used **only during training-data preparation** (to find and remove person names) and is not in the runtime image path. The rules still use `spacy.blank("en")` | `app/pipeline/semantic.py`, `models/hf/all-MiniLM-L6-v2`, `ml/classifier/` preprocessing |
+| Are neural networks or deep learning used? | **Yes, in a limited way.** The MiniLM sentence encoder is a pre-trained transformer, run on CPU through PyTorch. The trained NER model is a small spaCy tok2vec neural network. The classifier is linear, not a neural network. No neural network was trained from scratch on student data | `pyproject.toml` (torch, sentence-transformers), `app/pipeline/semantic.py`, `models/ner/` |
+| Is any LLM / generative AI used? | **No.** The Claude bullet rewrite and LLM feedback (Phase 5) were not built: no `anthropic` package, no `ANTHROPIC_API_KEY` or `ANTHROPIC_MODEL` in code or config. The key-missing behaviour therefore does not apply | grep over `apps`, `docs`, `README.md` finds no reference outside `CLAUDE.md` and the docs |
+| Which techniques are used? | **Rules (base layer):** text normalisation; heading-synonym section segmentation; regular expressions for contact, links, degrees, CGPA, projects; spaCy `PhraseMatcher` (`attr="LOWER"`) over a taxonomy of **457 skills and 967 aliases** (version 1.1.0); RapidFuzz `fuzz.ratio` with `process.extractOne`, cutoff **90**, candidates of at least 8 characters, up to 3 tokens, same first letter and word count, marked `possible` and not scored; evidence grading (applied 1.0, listed 0.5); weighted scoring (core 3, important 2, bonus 1). **ML layers:** sentence embeddings with cosine similarity (role fit, job description similarity, closest sentence per requirement); TF-IDF + linear SVM with Platt-style probability calibration (category and top words); spaCy NER | `apps/ai-service/app/pipeline/*.py`, `ml/` |
+
+**Feature flags (ai-service) and defaults**
+
+| Flag | Code default | docker-compose default | What it controls | Counts toward scores |
+| --- | --- | --- | --- | --- |
+| `ML_SEMANTIC_SIMILARITY_ENABLED` | on | on | role fit, job description similarity, best matching sentence | No (shown beside the scores) |
+| `ML_CLASSIFIER_ENABLED` | off | on | `predicted_category` (top three and words) | No |
+| `ML_SEMANTIC_ENABLED` | off | off | semantic skill suggestions (negative result) | Only if a student confirms; off |
+| `ML_NER_ENABLED` | off | off | NER suggestions and new-skill candidates (negative result) | Only if a student confirms; off |
+
+With all flags off the analyzer behaves as the rule engine alone. `AI_SERVICE_TIMEOUT` is 10 s with the ML flags off and 20 s in docker-compose.
+
+**Headline measurements** (held-out set of 40 synthetic resumes, 347 labelled skills, never tuned on): rules F1 0.917 (precision 0.977, recall 0.865, paraphrase recall 0.532); rules + semantic suggestions 0.906; rules + NER 0.919 (one extra skill). Classifier: accuracy 0.832, macro F1 0.834 on 1,760 public resumes it never saw. Both skill-finding layers are reported as negative results.
+
+**One sentence for a review panel:** "PlaceWise is a hybrid system: a deterministic rule engine (regular expressions, dictionary phrase matching, fuzzy matching, weighted scoring) produces every score and skill, while a pre-trained sentence-embedding model adds meaning-level role fit and job-match similarity and a classifier trained on public resumes adds a rough field prediction, all as clearly labelled signals beside the scores; a skill-suggesting embedding layer and a trained skill tagger were built and measured as no better than the rules, so they are switched off, and no generative AI is used yet."
+
+--- | --- | --- |
 | Is any machine learning model trained in this project? | **No** | no training code, dataset or model artifact anywhere; `apps/ai-service/app/pipeline/*` is all rules and word lists |
 | Is any pre-trained ML/statistical model loaded? | **No.** spaCy is used as `spacy.blank("en")`, a tokenizer with no statistical model. `en_core_web_sm` or similar is not installed or referenced | `apps/ai-service/app/pipeline/skills.py` (comment: "tokenizer only; no statistical model is loaded"), `pyproject.toml` lists only `spacy`, no model package |
 | Are neural networks or deep learning used? | **No** | no torch, tensorflow, transformers or similar in `pyproject.toml` or `uv.lock` direct dependencies |
@@ -289,7 +319,13 @@ Re-reads the stored text, then applies the student's edits: **confirm** works on
 - **Limitation:** only skills in the taxonomy count as requirements.
 
 ### 5.13 AI rewrite
-**Not found.** No endpoint, code or dependency.
+**Not found.** No endpoint, code or dependency (Phase 5 was skipped).
+
+### 5.14 ML layers (`semantic.py`, `classifier.py`, `ner.py`, flags above)
+- **Semantic similarity** (on): embeds sentences with MiniLM once at startup (all 457 skill descriptions) and per request; outputs `semantic_fit` per role (resume against role summary), `semantic_similarity` for a job description, and `semantic_best` (closest resume sentence, with offsets and similarity) per requirement. Needs the resume text in `/jd-match` (`resume_text`, sent by the API). Never changes a score.
+- **Category classifier** (on in compose): cleans the text (links, emails, phone numbers, 5+ digit tokens, address patterns), predicts one of 43 US-style labels, returns the top three with calibrated probabilities and the top words from the linear weights, with a note that labels do not map to PlaceWise roles. About 7 ms per resume.
+- **Semantic skill suggestions and NER** (off): return suggestions with evidence sentence and confidence that would count only after confirmation; measured as not better than the rules.
+- **Limitations:** see `docs/ml-report.md` section 7.
 
 ---
 
@@ -355,10 +391,10 @@ Re-reads the stored text, then applies the student's edits: **confirm** works on
 | Method and path | Summary |
 | --- | --- |
 | `GET /health` | health |
-| `POST /analyze` | full analysis of text for optional role ids |
+| `POST /analyze` | full analysis of text for optional role ids; adds `semantic_fit` per role and `predicted_category` when those layers are on |
 | `POST /compare` | role readiness from a list of skills and strengths |
 | `POST /revise` | re-read text and apply skill edits |
-| `POST /jd-match` | match a job description to a resume's skills |
+| `POST /jd-match` | match a job description to a resume's skills; optional `resume_text` adds `semantic_similarity` and `semantic_best` per requirement |
 
 Not found: authentication on the ai-service itself (it relies on the internal network). Its 422 handler removes the echoed input; unexpected errors log only the exception type and return 500 "The analysis could not be completed."
 
@@ -423,7 +459,7 @@ Auth (public): `/login`, `/register`, `/forgot-password`, `/reset-password`, `/s
 | | `/s/onboarding` | choose career interests | Real | `GET/PUT /me/career-interests`, `GET /roles` |
 | | `/s/profile` | profile and checklist | Real read of the user and departments | `GET /me`, `GET /departments` |
 | | `/s/resume` | analyzer input and history | Real | `/resumes/*`, `/roles` |
-| | `/s/resume/:id` | report with Skills, Gaps, Quality, Suggestions and Job match | Real | `/resumes/analyses/{id}`, skills PATCH, `/jd-matches` |
+| | `/s/resume/:id` | report with Skills, Gaps, Quality, Suggestions, Job match and AI insights (predicted field, meaning-level fit, how the layers work) | Real | `/resumes/analyses/{id}`, skills PATCH, `/jd-matches` |
 | | `/s/career` | roles and interests | Real | `/roles`, `/me/career-interests` |
 | | `/s/roadmap`, `/s/training/technical`, `/s/training/non-technical`, `/s/training/:topic/:lesson`, `/s/practice/coding/:id`, `/s/assessments`, `/s/assessments/:id/start`, `/s/assessments/:id/take`, `/s/results/:attemptId`, `/s/progress`, `/s/interviews`, `/s/drives`, `/s/drives/:id`, `/s/feedback` | learning, tests, drives | UI only | none (pending hooks) |
 | Faculty `/f` | `/f`, `/f/students`, `/f/students/:id`, `/f/mentoring`, `/f/assessments/new`, `/f/proctoring`, `/f/questions`, `/f/questions/new`, `/f/questions/:id` | mentoring, question bank, proctoring review | UI only | none |
@@ -457,7 +493,7 @@ Unknown paths under each role render a role placeholder page.
 | --- | --- | --- |
 | Web unit (Vitest) | **278 tests in 28 files**, all passing at the last full run | components, auth session and guards, schemas, API client, pending hooks, resume report and job match, admin screens |
 | API (JUnit, Testcontainers PostgreSQL) | about **170** `@Test` methods in 23 test files (a text count; it also matches 3 non-test annotation lines) plus 3 parameterized tests | one integration test class per controller (auth login, registration, refresh/logout, password reset, admin users, admin stats, permissions, resumes 20 tests, JD match 7, catalogue, career interests, me, security, seeders) and unit tests for tokens, password policy and the analyzer client |
-| ai-service (pytest) | **276 tests**, all passing | each pipeline stage, API, data validation, JD match, accuracy |
+| ai-service (pytest) | **330 tests**, all passing at the last run | each pipeline stage, API, data validation, JD match, accuracy |
 | End-to-end (Playwright) | **60** `test(` declarations in 12 spec files (a text count; some specs generate more by looping over routes and roles) | auth, student, faculty, T&P, admin, resume (including job match), keyboard navigation, accessibility (axe), design audit at 375, 768 and 1280 px in light and dark, screenshots |
 
 **Analyzer accuracy (`apps/ai-service/tests/test_accuracy.py`):** 15 hand-labelled synthetic resumes (CSE/IT 4, ECE 2, EEE 2, Mechanical 2, Civil 2, Non-technical 2, Edge cases 1), 298 labelled skills, **precision 1.0 and recall 1.0** overall and per branch, 6 labelled `possible` skills. Test thresholds: at least 0.9 overall and per branch, 0.85 per resume, 95 percent evidence-grade agreement. **Why the number is optimistic:** the resumes and the labels were written by the same people who wrote the engine, and aliases were tuned while labelling. It is a regression check, not a measure of accuracy on real resumes. No evaluation on real student resumes was found.
@@ -538,7 +574,8 @@ Input: synthetic fixture `apps/ai-service/tests/fixtures/resumes/01_cse_fullstac
 **Current limitations (found in the repo)**
 - Text input only: no PDF or image upload and no OCR.
 - Skills outside the 457-skill taxonomy and role needs outside the 14 roles cannot be reported. Only the project team edits both files.
-- No trained model: the analyzer cannot understand meaning, only match words and apply rules. A skill mentioned in a project section counts as applied even if the sentence says otherwise.
+- The rules only match words: they do not understand meaning. The ML layers add meaning-level comparison, but the two that look for skills (semantic suggestions and NER) did not beat the rules and are off. A skill mentioned in a project section counts as applied even if the sentence says otherwise.
+- The classifier and NER model are trained on public, mostly US resumes; the category labels do not map to our 14 roles. No ML layer has been evaluated on real student resumes.
 - The accuracy figure (1.0 precision and recall) is on synthetic, self-labelled resumes and should not be quoted as real-world accuracy. No test on real resumes was found.
 - Contact and CGPA extraction rely on regular expressions and miss unusual formats.
 - Only the admin and resume areas are real. Faculty, T&P, recruiter, assessments, training, drives, proctoring, notifications, audit log and settings have no backend and show empty states; their forms say saving is not available.
@@ -554,4 +591,6 @@ Input: synthetic fixture `apps/ai-service/tests/fixtures/resumes/01_cse_fullstac
 - Real-data student overview and a demo mode with labelled sample data.
 - PDF and image resume upload with OCR.
 - Question bank, assessments and scoring, secure proctoring logic, the eligibility engine and shortlists, drives, exports, recruiter access control, notification delivery, and the personalised roadmap.
-- Any model training or learning from outcomes: no plan found beyond "continuous updates" listed as future.
+- LLM layer (Phase 5 of `docs/ml-report.md`): skill extraction with verbatim evidence checks, bullet rewrite and analysis summary.
+- Evaluating all layers on real student resumes with consent; growing the taxonomy from reviewed NER candidates.
+- Learning from placement outcomes: no plan found beyond "continuous updates" listed as future.
