@@ -1,0 +1,11 @@
+Priya Nair | priya.nair@example.com | +91 98450 55667
+
+Summary: QA fresher with hands-on manual and automation testing practice.
+
+Education
+MCA, Example University, 2023-2025 (CGPA 8.3/10)
+
+Skills: Manual Testing, Selenium WebDriver, TestNG, Java, JIRA, SQL, Postman
+
+Academic Project: Online Shopping Test Suite
+Wrote 60 test cases covering login, cart and payment. Automated the regression flow using Selenium and TestNG in Java. Logged defects in JIRA with screenshots and steps to reproduce. Verified API responses with Postman.

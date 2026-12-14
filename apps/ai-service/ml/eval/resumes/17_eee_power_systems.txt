@@ -1,0 +1,15 @@
+Gokul Raj
+gokul.raj@example.com | +91 94441 23456
+
+EDUCATION
+B.E. Electrical and Electronics Engineering, Example College, 2021 - 2025, CGPA 8.0
+
+SKILLS
+ETAP, MATLAB, Simulink, AutoCAD Electrical, Power system analysis, MS Excel
+
+PROJECT
+Load Flow Study of a 14-Bus System
+Modelled the IEEE 14-bus network in ETAP, ran Newton-Raphson load flow and checked voltage profiles. Repeated the study in MATLAB to compare results. Also ran a short circuit study to size protection settings.
+
+INTERNSHIP
+State Electricity Board substation visit programme (10 days): learnt about transformers, circuit breakers, relays and earthing.

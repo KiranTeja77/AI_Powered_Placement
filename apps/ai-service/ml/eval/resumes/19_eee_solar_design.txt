@@ -1,0 +1,18 @@
+Lakshmi Prasad
+lakshmi.p@example.com | +91 98765 12345
+
+Education
+B.Tech EEE | Example University | 2022-2026 | 8.3 CGPA
+
+Skills
+PVsyst, AutoCAD, MATLAB, Solar PV design, Excel
+
+Projects
+Rooftop Solar Plant Design for Our Hostel
+Estimated the roof area and electricity demand, chose panels and inverter, sized the cables and calculated the payback period. Modelled energy output in PVsyst. Made the single line diagram in AutoCAD.
+
+Battery Charger Using Buck Converter
+Designed and simulated a DC-DC converter in MATLAB Simulink and tested it with a small solar panel and battery.
+
+Certifications
+NPTEL: Solar Energy Engineering and Technology

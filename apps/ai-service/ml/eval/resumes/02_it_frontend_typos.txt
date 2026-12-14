@@ -1,0 +1,19 @@
+Sneha Rao
+sneha.rao@example.com | 9876501234 | github.com/snehrao
+
+Education
+B.Tech in IT, Example Institute of Technology (2021-2025), CGPA 8.6
+
+Technical Skills
+Javscript, Typescript, React, HTML5, CSS3, Tailwind
+Git and Github, Figma
+
+Projects
+Recipe Finder
+Built a responsive single page app in React with Typescript. Used Redux for state and called a public REST API for recipe data. Deployed on Vercel.
+
+Portfolio Website
+Designed in Figma and coded with HTML and CSS. Added dark mode and made the layout work on phones.
+
+Achievements
+Won college hackathon 2024

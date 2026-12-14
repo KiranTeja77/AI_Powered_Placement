@@ -1,0 +1,15 @@
+Karan Malhotra
+karan.malhotra@example.com | +91 98110 22211 | github.com/karanmalhotra
+
+EDUCATION
+B.Tech Mechanical Engineering (Mechatronics minor), Example University, 2022-2026, 8.0 CGPA
+
+PROJECTS
+6-DOF Robotic Arm
+Designed the links in Fusion 360, 3D printed them in PLA and controlled the servos with an Arduino and Python. Added inverse kinematics code to pick small objects.
+
+Line Following Robot
+Built with IR sensors and a motor driver; won second place in the college robotics contest.
+
+SKILLS
+Fusion 360, 3D printing, Arduino, Python, ROS (basic), Robotics, MATLAB

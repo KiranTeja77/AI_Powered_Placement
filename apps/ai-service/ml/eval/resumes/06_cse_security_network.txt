@@ -1,0 +1,20 @@
+Imran Sheikh
+imran.sheikh@example.com
+Phone: +91 91234 56789 | GitHub: github.com/imransheikh
+
+EDUCATION
+B.Tech Computer Science (Cyber Security), Example Institute, 2022-2026
+CGPA - 8.0
+
+SKILLS
+Kali Linux, Wireshark, Nmap, Python, Linux, TCP/IP, Cryptography
+
+PROJECTS
+Home Lab Network Scan
+Scanned a small network with Nmap, studied packets in Wireshark and wrote a report on open ports and weak passwords.
+
+Encrypted Chat App
+Implemented AES encryption for messages in Python and stored keys safely. Learned how public key cryptography works.
+
+CERTIFICATIONS
+CEH v12 (in progress)

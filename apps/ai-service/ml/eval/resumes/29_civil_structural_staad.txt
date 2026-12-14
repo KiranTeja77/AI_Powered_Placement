@@ -1,0 +1,15 @@
+BHARATH KUMAR
+bharath.k@example.com | +91 98660 77889 | linkedin.com/in/bharath-kumar-civil
+
+EDUCATION
+B.Tech Civil Engineering, Example Institute of Technology, 2021-2025, CGPA 8.0
+
+SKILLS
+STAAD.Pro, ETABS, AutoCAD, Revit, IS 456, IS 800, Excel
+
+PROJECT
+Analysis and Design of a G+4 Residential Building
+Modelled the frame in STAAD.Pro, applied dead, live and wind loads as per IS 875 and designed beams, columns and slabs in RCC. Drew the reinforcement details in AutoCAD.
+
+INTERNSHIP
+Site Intern, Example Constructions (1 month): observed concreting, curing and bar bending at a residential site.

@@ -1,0 +1,15 @@
+Pooja Verma | pooja.verma@example.com | +91 99887 66554
+
+EDUCATION
+B.Tech ECE, Example University, 2021-2025. CGPA 8.4/10. Class rank 5.
+
+SKILLS
+LTspice, Multisim, Analog circuit design, Op-amps, Digital electronics, Proteus
+
+MINI PROJECTS
+Active Band-Pass Filter: designed with operational amplifiers, simulated in LTspice and built on a breadboard.
+Traffic Light Controller: used digital logic gates and counters, tested in Multisim.
+FM Transmitter: built a low power transmitter and measured range.
+
+ACTIVITIES
+IEEE student branch volunteer; organised two workshops.

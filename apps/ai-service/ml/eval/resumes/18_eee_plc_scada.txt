@@ -1,0 +1,16 @@
+Mohammed Faizan
+faizan.m@example.com | 9000099999 | linkedin.com/in/faizan-m
+
+Education: Diploma in EEE (2018-2021), B.Tech EEE lateral entry (2021-2024), CGPA 7.6
+
+Technical skills
+PLC programming (Siemens S7-1200, ladder logic), TIA Portal, SCADA, HMI design, AutoCAD
+
+Experience
+Automation Trainee, Example Packaging Industries (6 months)
+- Programmed a Siemens PLC in ladder logic to run a bottle filling line
+- Built HMI screens in TIA Portal for operators
+- Monitored the line through a SCADA system and reduced downtime by 12%
+- Followed lock-out tag-out and other electrical safety rules
+
+Project: Conveyor sorting using proximity sensors and a PLC.

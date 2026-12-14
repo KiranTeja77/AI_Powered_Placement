@@ -1,0 +1,15 @@
+Anjali Deshmukh
+anjali.d@example.com | +91 98230 55443
+
+EDUCATION
+M.Tech Thermal Engineering, Example Institute of Technology, 2023-2025, CGPA 8.9
+
+SKILLS
+ANSYS Fluent, MATLAB, Python, Heat transfer, Thermodynamics, Fluid mechanics, HVAC
+
+THESIS PROJECT
+CFD analysis of heat sink with different fin shapes
+Created the geometry in SolidWorks, meshed it in ANSYS and ran simulations in Fluent to compare temperature drop and pressure loss. Validated the results against a published experiment.
+
+MINI PROJECT
+Cooling load calculation of a seminar hall using HVAC design standards.

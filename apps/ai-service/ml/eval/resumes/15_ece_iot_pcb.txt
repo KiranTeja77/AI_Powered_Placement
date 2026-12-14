@@ -1,0 +1,17 @@
+Sahana Hegde
+sahana.hegde@example.com | +91 98440 99887 | linkedin.com/in/sahana-hegde
+
+EDUCATION
+B.Tech Electronics and Communication Engineering | Example College | 2022 - 2026 | CGPA 8.0
+
+SKILLS: ESP32, MQTT, KiCad, PCB design, C, Python, Altium (learning)
+
+PROJECTS
+Smart Energy Meter
+Designed the PCB in KiCad for an ESP32 board with a current sensor. Sent power readings to a dashboard using MQTT. Wrote the firmware in C.
+
+Home Automation
+Controlled lights from a phone through an ESP32 and a relay board.
+
+EXPERIENCE
+Hardware Intern, Example Electronics (6 weeks): soldered and tested prototype boards, used a multimeter and oscilloscope to find faults.

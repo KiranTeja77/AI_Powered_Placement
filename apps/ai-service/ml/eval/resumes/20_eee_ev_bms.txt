@@ -1,0 +1,15 @@
+NIKHIL SHARMA
+nikhil.sharma@example.com +91 98100 45678 github.com/nikhilsharma-ev
+
+EDUCATION
+B.Tech Electrical Engineering, Example Institute of Technology, 2021-2025, CGPA 8.1
+
+PROJECTS
+Battery Management System for an E-bike
+Measured cell voltages and temperatures with an STM32 and balanced a 4-cell lithium pack. Wrote the code in C and tested charging and discharging in the lab.
+
+BLDC Motor Speed Control
+Controlled a BLDC motor drive with PWM from an Arduino and a MOSFET driver and tracked speed with a hall sensor.
+
+SKILLS
+C, Arduino, STM32, MATLAB, Electric vehicles, Motor drives

@@ -1,0 +1,15 @@
+Imran Pasha
+imran.pasha@example.com | 9886 112233
+
+EDUCATION
+B.Tech Civil Engineering, Example College, 2022-2026. CGPA 7.9
+
+SKILLS
+Soil mechanics, Foundation engineering, Hydrology, EPANET, AutoCAD, MS Word, MS Excel
+
+LAB WORK AND PROJECTS
+Soil Testing Lab: performed sieve analysis, Atterberg limits and standard Proctor compaction tests on soil samples and wrote the lab reports.
+Water Distribution Design for a Village: designed pipe network in EPANET and checked pressures at nodes.
+Rainwater Harvesting Plan for Campus: estimated roof catchment and storage tank size.
+
+CERTIFICATION: Basics of Environmental Engineering (NPTEL)

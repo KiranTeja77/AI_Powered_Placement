@@ -1,0 +1,18 @@
+MADHURI RAO
+madhuri.rao@example.com | +91 99000 23232
+
+EDUCATION
+M.Tech Transportation Engineering, Example University, 2023-2025, CGPA 8.7
+
+SKILLS
+QGIS, ArcGIS, Civil 3D, Python, Traffic engineering, Highway design
+
+PROJECTS
+Accident Black Spot Analysis
+Mapped accident locations on a 15 km highway stretch using QGIS, found the top five black spots and suggested design changes.
+
+Geometric Design of a Bypass
+Designed horizontal and vertical alignment in Civil 3D following IRC guidelines.
+
+Traffic Volume Survey
+Counted vehicles at three junctions and calculated peak hour flow.

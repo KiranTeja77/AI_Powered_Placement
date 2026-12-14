@@ -1,0 +1,7 @@
+Name: Farhan Sheikh | Email: farhan.sheikh@example.com | Phone: +91 91111 22222
+Degree: B.Tech (Civil) | College: Example Engineering College | Year: 2022-2026 | CGPA: 8.2
+Skills | AutoCAD | SketchUp | Surveying | Environmental engineering | Concrete technology | QGIS
+Project 1 | Effluent Treatment Plant Design | Designed a small sewage treatment plant for 1000 people with flow calculations and a layout drawn in AutoCAD.
+Project 2 | Concrete Mix Design | Prepared an M30 mix as per IS 10262, cast cubes and recorded 28 day compressive strength.
+Project 3 | 3D Model of a College Gate | Built in SketchUp for a design contest.
+Training | Surveying camp with theodolite and dumpy level, 10 days

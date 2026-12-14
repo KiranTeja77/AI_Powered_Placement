@@ -1,0 +1,16 @@
+Deepa Krishnan
+deepa.krishnan@example.com | +91 98450 13579
+
+Education
+B.E. Industrial Engineering, Example College, 2021 - 2025, CGPA 8.2
+
+Experience
+Operations Intern, Example Logistics (2 months)
+- Analysed warehouse picking times and proposed a new shelf layout that cut walking distance by 20%
+- Maintained inventory sheets in Excel and prepared a weekly report for the manager
+- Coordinated with the procurement team on supplier delivery schedules
+
+Projects
+Inventory Model for a Small Retailer — applied ABC analysis and reorder point calculation, built in Excel.
+
+Skills: Supply chain management, Excel, SAP (basic), Six Sigma, Communication, Teamwork

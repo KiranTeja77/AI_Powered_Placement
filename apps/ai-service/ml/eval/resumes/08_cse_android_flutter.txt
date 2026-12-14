@@ -1,0 +1,15 @@
+Neha Gupta
+neha.gupta@example.com • +91 95555 12121 • linkedin.com/in/nehagupta-dev • github.com/nehagupta
+
+EDUCATION
+B.Tech CSE, Example University, 2021-2025. CGPA 8.4
+
+TECH STACK
+Dart, Flutter, Firebase, Kotlin, Android Studio, Git
+
+PROJECTS
+Campus Bus Tracker (Flutter)
+Cross-platform app that shows live bus locations. Used Firebase for login and the database, and pushed notifications to students. Published the beta on Play Store.
+
+Step Counter (Android, Kotlin)
+Read phone sensor data and stored daily steps locally with SQLite.

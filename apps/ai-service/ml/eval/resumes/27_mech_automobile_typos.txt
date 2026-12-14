@@ -1,0 +1,15 @@
+Rajesh Yadav
+rajesh.yadav@example.com Mobile 9845612345
+
+Educaton
+B.Tech Automobile Engineering, Example Institute, 2021-2025, CGPA 7.7
+
+Skills
+Catia, Hypermesh, Ansys, Internal Combustion Engines, Vehicle dynamics, MS-Excel
+
+Projects
+Crash analysis of a car bumper - used Hypermesh for meshing and Ansys for impact simulation to compare two bumper materials.
+Fuel economy improvement - tested a 4 stroke petrol engine on a dynamometer and studied the effect of spark timing.
+
+Internship
+Maintainence Trainee, Example Motors: periodic servicing of engines and brakes, reading service manuals, FMEA of a clutch assembly (as a group exercise).
