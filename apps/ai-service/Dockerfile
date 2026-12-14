@@ -11,6 +11,9 @@ COPY scripts scripts
 RUN PYTHONPATH=/app /app/.venv/bin/python scripts/fetch_semantic_model.py
 COPY app app
 COPY data data
+# The trained category classifier (17 MB), saved by ml/classifier/final.py and loaded only when
+# ML_CLASSIFIER_ENABLED is on.
+COPY models/classifier models/classifier
 ENV PATH="/app/.venv/bin:$PATH" \
     HF_HUB_OFFLINE=1 \
     TRANSFORMERS_OFFLINE=1

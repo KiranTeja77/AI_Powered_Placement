@@ -11,6 +11,7 @@ from dataclasses import dataclass
 
 from app.config import ENGINE_VERSION, semantic_enabled, semantic_similarity_enabled
 from app.data import load_data
+from app.pipeline.category import CategoryModel, active_model
 from app.pipeline.compare import compare_roles
 from app.pipeline.evidence import grade_evidence
 from app.pipeline.fields import extract_fields
@@ -65,6 +66,7 @@ def analyze(
     catalogue: RoleCatalogue | None = None,
     matcher: SkillMatcher | None = None,
     semantic: SemanticIndex | None = None,
+    classifier: CategoryModel | None = None,
 ) -> AnalyzeResponse:
     if taxonomy is None or catalogue is None:
         taxonomy, catalogue = load_data()
@@ -89,6 +91,10 @@ def analyze(
         if semantic is not None or semantic_similarity_enabled():
             roles = with_role_fit(roles, index, reading.text, reading.sections)
 
+    # The trained category classifier: a separate, read-only signal that touches no score.
+    model = classifier or active_model()
+    predicted_category = model.predict(reading.text) if model is not None else None
+
     return AnalyzeResponse(
         engine_version=ENGINE_VERSION,
         taxonomy_version=taxonomy.version,
@@ -100,6 +106,7 @@ def analyze(
         suggestions=suggestions,
         quality=assess_quality(reading.text, reading.sections, reading.fields, reading.skills),
         semantic_suggestions=semantic_suggestions,
+        predicted_category=predicted_category,
     )
 
 

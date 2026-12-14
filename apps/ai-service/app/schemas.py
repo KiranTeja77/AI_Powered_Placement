@@ -257,6 +257,31 @@ class AnalyzeRequest(BaseModel):
         return value
 
 
+class CategoryScore(BaseModel):
+    label: str
+    probability: float = Field(ge=0.0, le=1.0)
+
+
+class CategoryWord(BaseModel):
+    """A word of the resume and how strongly it pushed toward the predicted category."""
+
+    word: str
+    weight: float
+
+
+class PredictedCategory(BaseModel):
+    """The trained classifier's guess at the resume's field, with the words behind it.
+
+    Trained on public resume data whose labels do not map one-to-one to our roles, so it is shown
+    as a rough signal. It never changes a skill, a score or a readiness figure.
+    """
+
+    categories: list[CategoryScore] = Field(description="The top three, most likely first.")
+    top_words: list[CategoryWord]
+    note: str
+    model: str
+
+
 class AnalyzeResponse(BaseModel):
     engine_version: str
     taxonomy_version: str
@@ -269,6 +294,11 @@ class AnalyzeResponse(BaseModel):
     quality: Quality
     # Empty unless the semantic layer is on (ML_SEMANTIC_ENABLED).
     semantic_suggestions: list[SemanticSuggestion] = []
+    predicted_category: PredictedCategory | None = Field(
+        default=None,
+        description="The trained classifier's guess at the resume's field. Only when "
+        "ML_CLASSIFIER_ENABLED is on and the text is long enough. Never affects scores.",
+    )
 
 
 class SkillStrength(BaseModel):

@@ -45,9 +45,22 @@ def semantic_similarity_enabled() -> bool:
     return flag("ML_SEMANTIC_SIMILARITY_ENABLED", default=True)
 
 
+def classifier_enabled() -> bool:
+    """The trained resume category classifier (Phase 3). Off unless switched on."""
+    return flag("ML_CLASSIFIER_ENABLED")
+
+
 def semantic_model_needed() -> bool:
     return semantic_enabled() or semantic_similarity_enabled()
 
+
+# The trained category classifier, saved by ml/classifier/final.py and baked into the image.
+CLASSIFIER_PATH = Path(
+    os.environ.get(
+        "CLASSIFIER_PATH",
+        str(Path(__file__).resolve().parent.parent / "models" / "classifier" / "classifier.joblib"),
+    )
+)
 
 # Pre-trained sentence embedding model (Apache-2.0, 384 dimensions), pinned in app/model_pin.py and
 # baked into the image at build time by scripts/fetch_semantic_model.py: nothing is downloaded at
