@@ -2,7 +2,9 @@ import { StatusBadge } from '@/components/StatusBadge'
 import { Button } from '@/components/ui/button'
 import type { ResumeSkill } from '@/lib/api/resume-types'
 import { AddSkillPicker } from './AddSkillPicker'
+import { useEditLocked } from './editLock'
 import { pluralize } from './format'
+import { LockedTip } from './LockedTip'
 import { SkillRow } from './SkillRow'
 import type { SkillEditing } from './useSkillEdits'
 
@@ -31,6 +33,7 @@ function byCategory(skills: ResumeSkill[]): [string, ResumeSkill[]][] {
 
 /** Every skill found, grouped by category, with the words it came from and edit actions. */
 export function SkillsPanel({ skills, editing, onLocate }: SkillsPanelProps) {
+  const locked = useEditLocked()
   const found = skills.filter((s) => s.status === 'detected').length
   const possible = skills.length - found
   const taken = new Set([...skills.map((s) => s.id), ...editing.state.added.map((a) => a.slug)])
@@ -85,14 +88,18 @@ export function SkillsPanel({ skills, editing, onLocate }: SkillsPanelProps) {
                     <span className="text-sm text-text-muted">
                       Counts as listed: no evidence in the text
                     </span>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="ml-auto"
-                      onClick={() => editing.removeAdded(skill.slug)}
-                    >
-                      Undo<span className="sr-only"> adding {skill.name}</span>
-                    </Button>
+                    <span className="ml-auto">
+                      <LockedTip>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          disabled={locked}
+                          onClick={() => editing.removeAdded(skill.slug)}
+                        >
+                          Undo<span className="sr-only"> adding {skill.name}</span>
+                        </Button>
+                      </LockedTip>
+                    </span>
                   </li>
                 ))}
               </ul>

@@ -11,6 +11,8 @@ import {
 } from '@/components/ui/command'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import type { SkillDefinition } from '@/lib/api/resume-types'
+import { useEditLocked } from './editLock'
+import { LockedTip } from './LockedTip'
 import { useSkillCatalogue } from './queries'
 import type { AddedSkill } from './useSkillEdits'
 
@@ -29,17 +31,20 @@ function groupByCategory(skills: SkillDefinition[]): [string, SkillDefinition[]]
 
 /** Search the skill list and add a skill the analyzer did not find. */
 export function AddSkillPicker({ taken, onAdd }: AddSkillPickerProps) {
+  const locked = useEditLocked()
   const [open, setOpen] = useState(false)
   const catalogue = useSkillCatalogue(open)
   const available = (catalogue.data ?? []).filter((s) => !taken.has(s.slug))
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button variant="secondary" size="sm">
-          <Plus /> Add a skill
-        </Button>
-      </PopoverTrigger>
+    <Popover open={open && !locked} onOpenChange={setOpen}>
+      <LockedTip>
+        <PopoverTrigger asChild>
+          <Button variant="secondary" size="sm" disabled={locked}>
+            <Plus /> Add a skill
+          </Button>
+        </PopoverTrigger>
+      </LockedTip>
       <PopoverContent align="start" className="w-[min(26rem,calc(100vw-2rem))] p-0">
         <Command>
           <CommandInput placeholder="Search skills" aria-label="Search skills" />

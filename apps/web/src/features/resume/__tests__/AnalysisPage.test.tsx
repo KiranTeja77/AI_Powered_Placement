@@ -373,4 +373,50 @@ describe('an analysis made by an older analyzer', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('temporarily unavailable')
     expect(screen.getByRole('button', { name: 'Re-run analysis' })).toBeEnabled()
   })
+
+  it('locks every skill edit control with a reason, so the 409 cannot be reached', async () => {
+    api.analysis.mockResolvedValue(makeDetail({ outdated: true }))
+    const user = userEvent.setup({ pointerEventsCheck: 0 })
+    renderPage()
+    await loaded()
+
+    for (const name of ['Confirm Kubernetes', 'Remove Python', 'Add a skill'])
+      expect(screen.getByRole('button', { name })).toBeDisabled()
+    // clicking a locked control changes nothing and never calls the API
+    await user.click(screen.getByRole('button', { name: 'Remove Python' }))
+    expect(screen.queryByText('Removed, not saved')).not.toBeInTheDocument()
+    expect(api.updateSkills).not.toHaveBeenCalled()
+
+    // the reason is on the control for keyboard and screen reader users, and on hover
+    const groups = screen.getAllByRole('group', { name: 'Re-run the analysis to edit skills' })
+    expect(groups.length).toBeGreaterThanOrEqual(3)
+    await user.hover(groups[0]!)
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(
+      'Re-run the analysis to edit skills',
+    )
+  })
+
+  it('locks saving and resetting when earlier edits exist on an outdated analysis', async () => {
+    const detail = makeDetail({ outdated: true })
+    api.analysis.mockResolvedValue({
+      ...detail,
+      edits: {
+        confirmedSkillIds: [],
+        removedSkillIds: ['python'],
+        addedSkillIds: [],
+        updatedAt: '2026-11-11T06:00:00Z',
+      },
+    })
+    renderPage()
+    await loaded()
+    expect(screen.getByRole('button', { name: 'Reset to analyzer result' })).toBeDisabled()
+  })
+
+  it('leaves every edit control working on a current analysis', async () => {
+    renderPage()
+    await loaded()
+    for (const name of ['Confirm Kubernetes', 'Remove Python', 'Add a skill'])
+      expect(screen.getByRole('button', { name })).toBeEnabled()
+    expect(screen.queryByRole('group', { name: /Re-run the analysis/ })).not.toBeInTheDocument()
+  })
 })

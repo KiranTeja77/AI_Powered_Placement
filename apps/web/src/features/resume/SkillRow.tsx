@@ -4,7 +4,9 @@ import { Button } from '@/components/ui/button'
 import type { ResumeSkill, SkillGrade } from '@/lib/api/resume-types'
 import { EvidenceSnippet } from './EvidenceSnippet'
 import { pluralize } from './format'
+import { useEditLocked } from './editLock'
 import { GRADE } from './labels'
+import { LockedTip } from './LockedTip'
 
 interface SkillRowProps {
   skill: ResumeSkill
@@ -33,6 +35,7 @@ export function SkillRow({
   onToggleConfirm,
   onLocate,
 }: SkillRowProps) {
+  const locked = useEditLocked()
   const possible = skill.status === 'possible'
   const [first, ...rest] = skill.evidence
 
@@ -67,22 +70,31 @@ export function SkillRow({
           <Badge variant="outline">{pluralize(skill.mentionCount, 'mention')}</Badge>
         )}
         <div className="ml-auto">
-          {possible ? (
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={onToggleConfirm}
-              aria-pressed={confirmed}
-            >
-              {confirmed ? 'Undo' : 'Confirm'}
-              <span className="sr-only"> {skill.name}</span>
-            </Button>
-          ) : (
-            <Button variant="ghost" size="sm" onClick={onToggleRemove} aria-pressed={removed}>
-              {removed ? 'Undo' : 'Remove'}
-              <span className="sr-only"> {skill.name}</span>
-            </Button>
-          )}
+          <LockedTip>
+            {possible ? (
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={onToggleConfirm}
+                aria-pressed={confirmed}
+                disabled={locked}
+              >
+                {confirmed ? 'Undo' : 'Confirm'}
+                <span className="sr-only"> {skill.name}</span>
+              </Button>
+            ) : (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onToggleRemove}
+                aria-pressed={removed}
+                disabled={locked}
+              >
+                {removed ? 'Undo' : 'Remove'}
+                <span className="sr-only"> {skill.name}</span>
+              </Button>
+            )}
+          </LockedTip>
         </div>
       </div>
       {first && (
