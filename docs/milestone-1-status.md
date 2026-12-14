@@ -50,7 +50,7 @@ will protect does not exist yet for faculty, T&P and recruiters.
 | Profile | Part real | Account details come from registration. Education and contact edits are UI only. |
 | Resume, typed text | Done (real) | Paste text; the analyzer returns sections, contact details, education, CGPA and project titles. |
 | Resume, uploaded files and OCR | Future | PDF and image upload, scanned pages. |
-| Extract skills, with the words they came from | Done (real) | 453 skills; every skill points to the exact sentence and offsets. Close spellings are "possible" until confirmed. |
+| Extract skills, with the words they came from | Done (real) | 457 skills; every skill points to the exact sentence and offsets. Close spellings are "possible" until confirmed. |
 | Review and correct extracted data | Done (real) | Confirm, remove or add skills; scores and suggestions are recalculated. |
 | Career interests | Done (real) | Mark roles as interests; the resume form starts from them. |
 | Skill-gap analysis against a role | Done (real) | 14 roles; readiness shown with its full breakdown. Assessment performance is not included yet (Future). |

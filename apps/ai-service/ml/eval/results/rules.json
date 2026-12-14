@@ -66,8 +66,8 @@
   "n_indirect": 79,
   "grade_agreement": 0.86,
   "latency_ms": {
-    "p50": 6.8,
-    "p95": 11.2
+    "p50": 6.5,
+    "p95": 11.5
   },
   "per_resume": {
     "01_cse_backend_java": {

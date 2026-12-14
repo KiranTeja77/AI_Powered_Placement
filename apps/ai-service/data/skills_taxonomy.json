@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "skills": [
     {
       "id": "python",
@@ -8,6 +8,7 @@
       "description": "Writing programs in the Python language for scripting, automation, data work and back-end services",
       "aliases": [
         "python 3",
+        "python language",
         "python programming",
         "python3"
       ]
@@ -528,6 +529,7 @@
       "description": "Building web applications and APIs with ASP.NET",
       "aliases": [
         "asp.net core",
+        "asp.net core mvc",
         "asp.net mvc"
       ]
     },
@@ -968,6 +970,7 @@
       "description": "Using on-demand cloud servers, storage and services instead of owned hardware",
       "aliases": [
         "cloud infrastructure",
+        "cloud platform",
         "cloud platforms"
       ]
     },
@@ -1414,6 +1417,7 @@
       "category": "Machine learning and AI",
       "description": "Analysing and forecasting data that changes over time",
       "aliases": [
+        "time series",
         "time series forecasting",
         "time-series"
       ]
@@ -1491,7 +1495,8 @@
         "object oriented design",
         "object oriented programming",
         "oop",
-        "oops concepts"
+        "oops concepts",
+        "oops principles"
       ],
       "exact_case": [
         "OOPS"
@@ -1904,6 +1909,7 @@
       "category": "Computer science fundamentals",
       "description": "Understanding how database management systems store data, transactions and indexing",
       "aliases": [
+        "database management",
         "database management system",
         "database management systems",
         "normalization"
@@ -3124,6 +3130,7 @@
         "auto cad",
         "autocad 2020",
         "autocad 2d",
+        "autocad solid modeling",
         "autodesk autocad"
       ]
     },
@@ -4138,10 +4145,24 @@
       "category": "Business and analysis",
       "description": "Using SAP business software for finance, materials or operations",
       "aliases": [
+        "sap abap",
+        "sap b1",
+        "sap bi",
+        "sap crm",
+        "sap ecc",
         "sap erp",
         "sap fico",
+        "sap hcm",
         "sap mm",
-        "sap modules"
+        "sap modules",
+        "sap netweaver",
+        "sap pm",
+        "sap r3",
+        "sap s4",
+        "sap s4hana",
+        "sap sd",
+        "sap srm",
+        "sap successfactors"
       ],
       "exact_case": [
         "SAP"
@@ -4471,6 +4492,7 @@
       "category": "Professional skills",
       "description": "Building good working relationships with other people",
       "aliases": [
+        "interpersonal abilities",
         "people skills",
         "relationship building"
       ]
@@ -4653,6 +4675,46 @@
       "aliases": [
         "presentation preparation",
         "slide design"
+      ]
+    },
+    {
+      "id": "vulnerability-management",
+      "name": "Vulnerability Management",
+      "category": "Computer science fundamentals",
+      "description": "Finding, ranking and fixing security weaknesses in systems and applications",
+      "aliases": [
+        "vulnerability scanning"
+      ]
+    },
+    {
+      "id": "process-engineering",
+      "name": "Process Engineering",
+      "category": "Mechanical design and manufacturing",
+      "description": "Designing and improving production or plant processes for output, quality and cost",
+      "aliases": [
+        "process design",
+        "process optimization"
+      ]
+    },
+    {
+      "id": "structural-drawings",
+      "name": "Structural Drawings",
+      "category": "Civil and structural engineering",
+      "description": "Preparing and reading structural drawings: reinforcement details, layouts and sections",
+      "aliases": [
+        "rebar detailing",
+        "reinforcement detailing",
+        "structural detailing"
+      ]
+    },
+    {
+      "id": "construction-inspection",
+      "name": "Construction Inspection",
+      "category": "Civil and structural engineering",
+      "description": "Inspecting site work against drawings, specifications and quality and safety standards",
+      "aliases": [
+        "construction quality inspection",
+        "inspection of construction work"
       ]
     }
   ]

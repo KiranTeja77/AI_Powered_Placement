@@ -143,7 +143,7 @@ Snapshot of the repository at commit `52e4c40` on `main` (branch `feat/docs-inve
 | Is any pre-trained ML/statistical model loaded? | **No.** spaCy is used as `spacy.blank("en")`, a tokenizer with no statistical model. `en_core_web_sm` or similar is not installed or referenced | `apps/ai-service/app/pipeline/skills.py` (comment: "tokenizer only; no statistical model is loaded"), `pyproject.toml` lists only `spacy`, no model package |
 | Are neural networks or deep learning used? | **No** | no torch, tensorflow, transformers or similar in `pyproject.toml` or `uv.lock` direct dependencies |
 | Is any LLM / generative AI used? | **No.** The Claude bullet rewrite described in `CLAUDE.md` was not built: no `anthropic` package, no `ANTHROPIC_API_KEY` or `ANTHROPIC_MODEL` anywhere in code or config. There is therefore no key-missing behaviour to describe | grep over `apps`, `docs`, `README.md` found no reference outside `CLAUDE.md` |
-| Which techniques are used? | Rule-based text normalisation; heading-synonym section segmentation; regular expressions for contact, links, degrees, CGPA, project titles; spaCy `PhraseMatcher` (case-insensitive, `attr="LOWER"`) over a hand-written taxonomy of 453 skills and 937 aliases; RapidFuzz `fuzz.ratio` with `process.extractOne`, **score cutoff 90**, only for candidates of **at least 8 characters**, up to 3 tokens, same first letter and same word count, result marked `possible` and not scored; evidence grading by section (applied 1.0, listed 0.5); weighted scoring (core 3, important 2, bonus 1); rule-based quality checks and suggestions | `apps/ai-service/app/pipeline/*.py` |
+| Which techniques are used? | Rule-based text normalisation; heading-synonym section segmentation; regular expressions for contact, links, degrees, CGPA, project titles; spaCy `PhraseMatcher` (case-insensitive, `attr="LOWER"`) over a hand-written taxonomy of 457 skills and 967 aliases (version 1.1.0); RapidFuzz `fuzz.ratio` with `process.extractOne`, **score cutoff 90**, only for candidates of **at least 8 characters**, up to 3 tokens, same first letter and same word count, result marked `possible` and not scored; evidence grading by section (applied 1.0, listed 0.5); weighted scoring (core 3, important 2, bonus 1); rule-based quality checks and suggestions | `apps/ai-service/app/pipeline/*.py` |
 
 **One sentence for a review panel:** "The analyzer is a deterministic rule-based NLP engine, using regular expressions, dictionary phrase matching and fuzzy string matching against a hand-curated skill taxonomy with weighted scoring, and it uses no trained model, no pre-trained language model and no generative AI."
 
@@ -155,7 +155,7 @@ Snapshot of the repository at commit `52e4c40` on `main` (branch `feat/docs-inve
 
 | File | Format | Size | Records | Created by | Maintained by |
 | --- | --- | --- | --- | --- | --- |
-| `skills_taxonomy.json` | JSON, version `1.0.0` | 90,606 bytes | 453 skills in 17 categories, 937 aliases | written by hand in this repo (commits `1ea30a7` "add skills taxonomy and role definitions" and `a57bcd3` alias tuning), no external dataset | the project team (single committer on record: KiranTeja07) |
+| `skills_taxonomy.json` | JSON, version `1.1.0` | about 91,000 bytes | 457 skills in 17 categories, 967 aliases | written by hand in this repo (commits `1ea30a7` "add skills taxonomy and role definitions" and `a57bcd3` alias tuning), no external dataset | the project team (single committer on record: KiranTeja07) |
 | `roles.json` | JSON, version `1.0.0` | 40,872 bytes | 14 roles | hand-written, same commits | same |
 
 **`skills_taxonomy.json` fields:** `id`, `name`, `category`, `aliases` (list), optional `exact_case` (spellings that must match capitalisation, 37 spellings on 32 skills) and `context_required` (spellings that count only in a skills section or in list/tool context, 15 spellings on 15 skills).
@@ -253,7 +253,7 @@ Code: `apps/ai-service/app/pipeline/`. `ENGINE_VERSION = "1.1.0"`. Entry point `
 - **Exact pass:** spaCy `PhraseMatcher` over each skill's name and aliases, case-insensitive. `exact_case` spellings need exact capitalisation. `context_required` spellings count only in a skills section or after list or tool phrases. Lines that are category labels ("Operating Systems: Linux, Windows") are skipped. Overlaps keep the longest match.
 - **Fuzzy pass:** RapidFuzz `fuzz.ratio`, **threshold 90**, candidates of **at least 8 characters**, up to 3 tokens, never across lines, compared with aliases and names of at least 8 characters that start with the same letter and have the same word count. Plural versus singular only differences are rejected (except the singular of a plural canonical name not ending in "ics"). Hits are marked `possible`, carry the similarity, and **do not count toward scores** until the student confirms them.
 - **Output:** each skill with every mention (start, end, snippet) and its category.
-- **Limitation:** a skill not in the 453-skill taxonomy can never be reported; synonyms not in the aliases are missed; short names such as "C" depend on `exact_case` and `context_required` rules.
+- **Limitation:** a skill not in the 457-skill taxonomy can never be reported; synonyms not in the aliases are missed; short names such as "C" depend on `exact_case` and `context_required` rules.
 
 ### 5.5 Evidence grading (`evidence.py`)
 - **Rule:** a skill is **applied** (strength **1.0**) if any mention is inside a projects or experience section, otherwise **listed** (strength **0.5**). A skill found only by fuzzy matching is `possible` (`counts_toward_score = false`).
@@ -537,7 +537,7 @@ Input: synthetic fixture `apps/ai-service/tests/fixtures/resumes/01_cse_fullstac
 
 **Current limitations (found in the repo)**
 - Text input only: no PDF or image upload and no OCR.
-- Skills outside the 453-skill taxonomy and role needs outside the 14 roles cannot be reported. Only the project team edits both files.
+- Skills outside the 457-skill taxonomy and role needs outside the 14 roles cannot be reported. Only the project team edits both files.
 - No trained model: the analyzer cannot understand meaning, only match words and apply rules. A skill mentioned in a project section counts as applied even if the sentence says otherwise.
 - The accuracy figure (1.0 precision and recall) is on synthetic, self-labelled resumes and should not be quoted as real-world accuracy. No test on real resumes was found.
 - Contact and CGPA extraction rely on regular expressions and miss unusual formats.
