@@ -16,7 +16,10 @@ export type GapStatus = 'matched' | 'partial' | 'possible' | 'missing'
 export type Priority = 'high' | 'medium' | 'low'
 
 export type Evidence = Strict<Schemas['AnalysisEvidence']>
-export type RoleReadiness = Strict<Schemas['RoleReadiness']>
+export type RoleReadiness = Strict<Schemas['RoleReadiness']> & {
+  /** Meaning-level fit with the role, 0 to 1. Null or missing when that layer is off. */
+  semanticFit?: number | null
+}
 export type Suggestion = Strict<Schemas['AnalysisSuggestion']>
 export type EffectiveSkill = Strict<Schemas['EffectiveSkill']>
 export type TargetRole = Strict<Schemas['TargetRole']>
@@ -57,10 +60,33 @@ export interface Quality {
   checks: QualityCheck[]
 }
 
+export interface CategoryScore {
+  label: string
+  /** 0 to 1. */
+  probability: number
+}
+
+export interface CategoryWord {
+  word: string
+  weight: number
+}
+
+/** The trained classifier's guess at the resume's field. A rough signal that changes no score. */
+export interface PredictedCategory {
+  /** The top three, most likely first. */
+  categories: CategoryScore[]
+  topWords: CategoryWord[]
+  note: string
+  model: string
+}
+
 export type ResumeResult = Omit<
   Strict<Schemas['AnalysisResult']>,
-  'skills' | 'sections' | 'fields' | 'quality'
+  'skills' | 'sections' | 'fields' | 'quality' | 'roles'
 > & {
+  roles: RoleReadiness[]
+  /** Missing on analyses made before the classifier existed, and when the layer is off. */
+  predictedCategory?: PredictedCategory | null
   /** Null on analyses made before the quality checks existed. */
   quality: Quality | null
   skills: ResumeSkill[]
@@ -135,6 +161,8 @@ export interface JdRequirement {
   matchedText: string
   sentence: string
   sentenceStart: number
+  /** The resume sentence most similar to `sentence`. Missing when the meaning-level layer is off. */
+  semanticBest?: { sentence: string; start: number; end: number; similarity: number } | null
 }
 
 export interface JdMatchResult {
@@ -145,6 +173,8 @@ export interface JdMatchResult {
   maximum: number
   requirements: JdRequirement[]
   extra: { skillId: string; name: string }[]
+  /** Meaning-level similarity of the whole resume and the whole job description, 0 to 1. */
+  semanticSimilarity?: number | null
 }
 
 export interface JdMatchSummary {

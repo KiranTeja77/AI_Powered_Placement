@@ -88,6 +88,41 @@ describe('JdMatchResult', () => {
     expect(screen.getByRole('region', { name: 'Nice to have' })).toHaveTextContent('Listed only')
     expect(screen.getByRole('region', { name: 'Extra skills' })).toHaveTextContent('Java')
   })
+
+  it('shows no meaning-level lines when that layer is off', () => {
+    render(<JdMatchResult match={match} />)
+    expect(screen.queryByTestId('jd-similarity')).toBeNull()
+    expect(screen.queryByTestId('closest-sentence')).toBeNull()
+  })
+
+  it('shows the meaning-level similarity and the closest resume sentence per requirement', () => {
+    const withSemantics: JdMatchDetail = {
+      ...match,
+      result: {
+        ...match.result,
+        semanticSimilarity: 0.6025,
+        requirements: match.result.requirements.map((r, i) =>
+          i === 0
+            ? {
+                ...r,
+                semanticBest: {
+                  sentence: '- Containerised the app with Compose.',
+                  start: 10,
+                  end: 50,
+                  similarity: 0.49,
+                },
+              }
+            : r,
+        ),
+      },
+    }
+    render(<JdMatchResult match={withSemantics} />)
+    expect(screen.getByTestId('jd-similarity')).toHaveTextContent('0.60 (0 to 1)')
+    const closest = screen.getAllByTestId('closest-sentence')
+    expect(closest).toHaveLength(1)
+    expect(closest[0]).toHaveTextContent('Closest in your resume (0.49)')
+    expect(closest[0]).toHaveTextContent('“Containerised the app with Compose.”')
+  })
 })
 
 describe('JdMatchTab', () => {

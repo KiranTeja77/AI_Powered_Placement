@@ -1,3 +1,5 @@
+import { AiLayersNote } from './AiLayersNote'
+
 const STEPS: { title: string; body: string }[] = [
   {
     title: 'Clean the text',
@@ -64,6 +66,7 @@ export function HowItWorksPanel() {
           It only knows the skills in its list and cannot tell a claim from a denial, so check the
           result and correct it. Your resume text is stored only for you and is never logged.
         </p>
+        <AiLayersNote />
       </div>
     </details>
   )
