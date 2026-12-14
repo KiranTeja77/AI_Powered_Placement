@@ -164,7 +164,7 @@ The analyzer is a **hybrid**: a deterministic rule engine that produces every sc
 
 With all flags off the analyzer behaves as the rule engine alone. `AI_SERVICE_TIMEOUT` is 10 s with the ML flags off and 20 s in docker-compose.
 
-**Headline measurements** (held-out set of 40 synthetic resumes, 347 labelled skills, never tuned on): rules F1 0.917 (precision 0.977, recall 0.865, paraphrase recall 0.532); rules + semantic suggestions 0.906; rules + NER 0.919 (one extra skill). Classifier: accuracy 0.832, macro F1 0.834 on 1,760 public resumes it never saw. Both skill-finding layers are reported as negative results.
+**Headline measurements** (held-out set of 40 synthetic resumes, 347 labelled skills, never tuned on): rules v1.2 F1 0.919 (precision 0.980, recall 0.865, paraphrase recall 0.532; 0.917 for v1.0 and v1.1, which the ML rows below were measured against); rules + semantic suggestions 0.906; rules + NER 0.919 (one extra skill over v1.1). Classifier: accuracy 0.832, macro F1 0.834 on 1,760 public resumes it never saw. Both skill-finding layers are reported as negative results.
 
 **One sentence for a review panel:** "PlaceWise is a hybrid system: a deterministic rule engine (regular expressions, dictionary phrase matching, fuzzy matching, weighted scoring) produces every score and skill, while a pre-trained sentence-embedding model adds meaning-level role fit and job-match similarity and a classifier trained on public resumes adds a rough field prediction, all as clearly labelled signals beside the scores; a skill-suggesting embedding layer and a trained skill tagger were built and measured as no better than the rules, so they are switched off, and no generative AI is used yet."
 
@@ -260,7 +260,7 @@ Validation at load (`data.py`): duplicate ids, a phrase that belongs to two skil
 
 ## 5. Resume analyzer: step-by-step pipeline
 
-Code: `apps/ai-service/app/pipeline/`. `ENGINE_VERSION = "1.1.0"`. Entry point `analyze.py`. Limits: text 200 to 20,000 characters, job description up to 8,000 characters.
+Code: `apps/ai-service/app/pipeline/`. `ENGINE_VERSION = "1.3.0"`. Entry point `analyze.py`. Limits: text 200 to 20,000 characters, job description up to 8,000 characters.
 
 ### 5.1 Normalisation (`normalize.py`)
 - **Input:** raw text. **Output:** text of the **same length** (offsets stay valid against the original).
@@ -491,10 +491,10 @@ Unknown paths under each role render a role placeholder page.
 
 | App | Count | What it covers |
 | --- | --- | --- |
-| Web unit (Vitest) | **278 tests in 28 files**, all passing at the last full run | components, auth session and guards, schemas, API client, pending hooks, resume report and job match, admin screens |
-| API (JUnit, Testcontainers PostgreSQL) | about **170** `@Test` methods in 23 test files (a text count; it also matches 3 non-test annotation lines) plus 3 parameterized tests | one integration test class per controller (auth login, registration, refresh/logout, password reset, admin users, admin stats, permissions, resumes 20 tests, JD match 7, catalogue, career interests, me, security, seeders) and unit tests for tokens, password policy and the analyzer client |
-| ai-service (pytest) | **330 tests**, all passing at the last run | each pipeline stage, API, data validation, JD match, accuracy |
-| End-to-end (Playwright) | **60** `test(` declarations in 12 spec files (a text count; some specs generate more by looping over routes and roles) | auth, student, faculty, T&P, admin, resume (including job match), keyboard navigation, accessibility (axe), design audit at 375, 768 and 1280 px in light and dark, screenshots |
+| Web unit (Vitest) | **287 tests in 29 files**, all passing at the last full run | components, auth session and guards, schemas, API client, pending hooks, resume report and job match, admin screens |
+| API (JUnit, Testcontainers PostgreSQL) | **173** `@Test` methods plus 3 `@ParameterizedTest` methods in 23 test files (a count of declarations; a parameterized test runs once per case, and the full `./mvnw verify` was not run in this update, only CI's run of it) | one integration test class per controller (auth login, registration, refresh/logout, password reset, admin users, admin stats, permissions, resumes 20 tests, JD match 7, catalogue, career interests, me, security, seeders) and unit tests for tokens, password policy and the analyzer client |
+| ai-service (pytest) | **334 tests**, all passing at the last run | each pipeline stage, API, data validation, JD match, accuracy |
+| End-to-end (Playwright) | **60** `test(` declarations in 12 spec files (a text count; some specs generate more by looping over routes and roles: a full local run executed 134 tests) | auth, student, faculty, T&P, admin, resume (including job match), keyboard navigation, accessibility (axe), design audit at 375, 768 and 1280 px in light and dark, screenshots |
 
 **Analyzer accuracy (`apps/ai-service/tests/test_accuracy.py`):** 15 hand-labelled synthetic resumes (CSE/IT 4, ECE 2, EEE 2, Mechanical 2, Civil 2, Non-technical 2, Edge cases 1), 298 labelled skills, **precision 1.0 and recall 1.0** overall and per branch, 6 labelled `possible` skills. Test thresholds: at least 0.9 overall and per branch, 0.85 per resume, 95 percent evidence-grade agreement. **Why the number is optimistic:** the resumes and the labels were written by the same people who wrote the engine, and aliases were tuned while labelling. It is a regression check, not a measure of accuracy on real resumes. No evaluation on real student resumes was found.
 

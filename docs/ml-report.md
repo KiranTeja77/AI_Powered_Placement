@@ -8,14 +8,14 @@ Status: **final.** Phases 1 to 4, 6 and 7 are done. Phase 5 (LLM features) was *
 
 | Layer | What it does | Type of AI | Status | Headline number |
 | --- | --- | --- | --- | --- |
-| 1. Rule engine | Finds skills with regular expressions, dictionary phrase matching and fuzzy string matching; grades evidence (applied or listed); scores readiness per role with its breakdown | Rules, no learning | **In use, always** | Held-out F1 **0.917** (precision 0.977, recall 0.865) |
+| 1. Rule engine | Finds skills with regular expressions, dictionary phrase matching and fuzzy string matching; grades evidence (applied or listed); scores readiness per role with its breakdown | Rules, no learning | **In use, always** | Held-out F1 **0.919** (precision 0.980, recall 0.865) with the shipped rules v1.2; 0.917 for v1.0 and v1.1 |
 | 2a. Semantic similarity | Meaning-level role fit, resume-to-job-description similarity and the closest resume sentence per job requirement | Pre-trained deep learning (sentence embeddings, MiniLM, not trained here) | **On by default** (`ML_SEMANTIC_SIMILARITY_ENABLED`); shown beside the rule scores, never inside them | 384-dimension embeddings; about 96 ms per `/analyze` on the host |
 | 2b. Semantic skill suggestions | Proposes skills the rules missed | Pre-trained deep learning | Built, **off**. Negative result, three models | Rules + semantic F1 **0.906** against 0.917 for the rules |
 | 3. Category classifier | Predicts the field a resume reads like (top three, with the words behind it) | Trained classic ML (TF-IDF + calibrated linear SVM), trained here on ResumeAtlas | **On in docker-compose**, off in code defaults (`ML_CLASSIFIER_ENABLED`); read-only signal, changes no score | Test accuracy **0.832**, macro F1 **0.834**, top-3 accuracy 0.944 |
 | 4. Skill NER | Marks skill mentions the rules missed; lists phrases outside the taxonomy for review | Trained ML (spaCy NER, weak supervision from the rule dictionary) | Built, **off** (`ML_NER_ENABLED`). Negative result | Rules + NER F1 **0.919** against 0.917: one extra skill in 347 |
 | 5. LLM feedback | Rewrite weak bullets, summarise the analysis, extract skills | Generative AI (Claude API) | **Not built.** Future work | none |
 
-**Headline numbers.** On a held-out set of 40 synthetic resumes (347 hand-labelled skills) that no rule or model was tuned on, the rule engine scores precision 0.977, recall 0.865 and F1 0.917, against 1.0 on its own regression fixtures. Recall on skills a resume only paraphrases or misspells is **0.532**: this gap is the reason the ML layers were tried, and none of them closed it. The best any layer achieved was 0.557, at the cost of 12 false suggestions. The trained classifier reaches 0.832 accuracy on 1,760 public resumes it never saw, on 43 US-style job-title labels that do not map to PlaceWise's 14 roles.
+**Headline numbers.** On a held-out set of 40 synthetic resumes (347 hand-labelled skills) that no rule or model was tuned on, the rule engine (v1.2, as shipped) scores precision 0.980, recall 0.865 and F1 0.919, against 1.0 on its own regression fixtures. (Rules v1.0 and v1.1 scored 0.977, 0.865 and 0.917; the ML layers below were all measured against that 0.917 baseline and were not re-run.) Recall on skills a resume only paraphrases or misspells is **0.532**: this gap is the reason the ML layers were tried, and none of them closed it. The best any layer achieved was 0.557, at the cost of 12 false suggestions. The trained classifier reaches 0.832 accuracy on 1,760 public resumes it never saw, on 43 US-style job-title labels that do not map to PlaceWise's 14 roles.
 
 **What the honest result is.** The rules are hard to beat on a closed vocabulary of 457 skills because the vocabulary is the answer key. Embeddings and a trained tagger helped with meaning-level comparisons (role fit, job match) but not with deciding that a resume claims a skill. That is why they stay beside the rules instead of replacing them.
 
@@ -119,7 +119,8 @@ refused, and were dropped.
 | Rules | Skills | Eval P | Eval R | Eval F1 | Dev F1 | Paraphrase recall (eval) |
 | --- | --- | --- | --- | --- | --- | --- |
 | v1.0 (engine 1.1.0, taxonomy 1.0.0) | 453 | 0.977 | 0.865 | 0.917 | 0.880 | 0.532 |
-| **v1.1 (engine 1.2.0, taxonomy 1.1.0)** | 457 | 0.977 | 0.865 | **0.917** | 0.880 | 0.532 |
+| v1.1 (engine 1.2.0, taxonomy 1.1.0) | 457 | 0.977 | 0.865 | 0.917 | 0.880 | 0.532 |
+| **v1.2 (engine 1.3.0, taxonomy 1.1.0)** | 457 | **0.980** | 0.865 | **0.919** | 0.880 | 0.532 |
 
 **The held-out numbers did not move, and they could not.** The evaluation and development resumes were written
 before the changes and contain none of the added terms, and the additions came from ResumeAtlas, not from
@@ -130,13 +131,34 @@ Vulnerability Management 5, Interpersonal Skills 4, Structural Drawings 3, Const
 Whether those extra detections are right was not hand-checked beyond the reviewed candidate list.
 `apps/ai-service/ml/ner/candidates.json` keeps the reviewed list with a column saying which entries v1.1 added.
 
-### Known rule-engine issue (not fixed on purpose)
+### Rules v1.2: profile links are not skills (engine 1.3.0)
 
-The rule engine reads `GitHub` as a skill when it only appears in the contact line, for example
-"GitHub: github.com/imransheikh", because it matches the word without checking that it is a profile
-link. It cost one false positive on the held-out set (resume 06). It is **left alone so the baseline stays
-fixed** while the ML phases are measured against it. It will be fixed after Phase 7, and the rule
-baseline will then be re-reported separately, not mixed into any ML comparison.
+The rule engine used to read `GitHub` as a skill when it only appeared in the contact line, for example
+"GitHub: github.com/imransheikh", because it matched the word without checking that it was a profile link.
+It cost one false positive on the held-out set (resume 06). It was left alone on purpose so that the baseline
+stayed fixed while the ML phases were measured, and it is fixed now, after Phase 7.
+
+**The rule.** A mention of a profile-site skill (`github`, `linkedin`; only GitHub exists in the taxonomy) is
+dropped when it sits in the header section (the name and contact lines before the first heading) or inside a
+profile link found by the link extractor. The same word in the skills, projects or experience sections is
+still found, and three new tests in `tests/test_skills.py` pin both sides.
+
+**Result on the held-out set (`ml/eval`).** One false positive removed, nothing else changed:
+
+| Rules | Precision | Recall | F1 | FP | FN |
+| --- | --- | --- | --- | --- | --- |
+| v1.1 | 0.977 | 0.865 | 0.917 | 7 | 47 |
+| **v1.2** | **0.980** | 0.865 | **0.919** | 6 | 47 |
+
+CSE/IT precision rises from 0.988 to 1.000 (F1 0.904 to 0.909); the other five branches are identical.
+Recall, paraphrase recall (0.532) and the development set (F1 0.880) do not move.
+
+**What this does and does not mean.** The fix is a rule change made after seeing the error on this very set,
+so it is a correction of a known bug, not a tuned improvement, and the 0.002 gain should not be read as
+better skill finding. It does mean the rules now tie the best ML row below (rules + NER, F1 0.919) with no
+suggestion for a student to confirm. **The ML rows in this report were measured against rules v1.1 and were
+not re-run**, so their "+" and "-" comparisons are against 0.917.
+
 
 ### The development set (`apps/ai-service/ml/dev/`)
 
@@ -1069,7 +1091,8 @@ edit flow, and those layers are off.
 | Configuration | Precision | Recall | F1 | Recall, plain | Recall, paraphrased | Cost (host, `/analyze` p50) |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Rules v1.0** (taxonomy 453) | 0.977 | 0.865 | **0.917** | 0.963 | 0.532 | 6.8 ms |
-| **Rules v1.1** (taxonomy 457, shipped) | 0.977 | 0.865 | **0.917** | 0.963 | 0.532 | about 7 to 12 ms |
+| Rules v1.1 (taxonomy 457) | 0.977 | 0.865 | 0.917 | 0.963 | 0.532 | about 7 to 12 ms |
+| **Rules v1.2** (profile-link fix, shipped) | 0.980 | 0.865 | **0.919** | 0.963 | 0.532 | 5.4 ms in process |
 | Rules + semantic suggestions (MiniLM) | 0.941 | 0.873 | 0.906 | 0.966 | 0.557 | 95.5 ms |
 | NER only | 0.977 | 0.723 | 0.831 | 0.828 | 0.367 | not measured alone |
 | Rules + NER | 0.977 | 0.867 | **0.919** | 0.966 | 0.532 | 31.5 ms |
@@ -1105,6 +1128,7 @@ What a student sees on `/s/resume/:id`, with no layer able to change a score:
 - **Score header.** Each role card shows "Meaning-level fit" under the verdict when the layer was on for that analysis.
 - **Job match.** The whole-resume similarity to the job description, and under every requirement the closest sentence in the resume with its similarity, shown beside the match percentage and not inside it.
 - **Backwards compatible.** Analyses saved before the layers existed simply have no such fields; the tab shows a designed empty state and the rest of the report is unchanged. The Spring API stores the new fields in `resume_analysis.result` and passes the resume text to the matcher.
+- **Screenshots** (1280 px and 375 px, light): `docs/screenshots/ml/ml-ai-insights-*.png` and `ml-jd-match-*.png`.
 - **Not shown on purpose.** Semantic and NER skill suggestions (both off), and the new-skill candidates (kept in `ml/ner/candidates.json` for the team only).
 - Checked in the real stack: login, analyze, the tab values (the full-stack sample resume, built on React, Node.js and MongoDB, read as "React Developer" at 43 percent, with "Web Designing" and "Python Developer" at 10 percent each: a low-confidence, rough signal, as the note says), the job match with similarity 0.62, axe accessibility with no violations and no horizontal scroll at 375 px and 1280 px (light). That run also found and fixed two accessibility problems in earlier report screens (a scroll area that could not take keyboard focus, and chip colours below 4.5:1).
 
@@ -1123,16 +1147,14 @@ What a student sees on `/s/resume/:id`, with no layer able to change a score:
 - **Category labels do not map to our roles.** The 43 labels are US job titles; the predicted field is a rough signal and is labelled as such.
 - **Privacy of the classifier vocabulary is reduced, not guaranteed.** Emails, links, phones, long digit strings and address patterns are stripped, and 9,030 name tokens were removed. 658 listed names that are also ordinary words remain, and a name on no list that name recognition missed could still be present. Raw data is not stored in the repo or the image (section 3).
 - **Measurements are noisy.** Latency and image figures come from one shared laptop with other programs running; the Docker numbers vary by a large factor with machine load.
-- **The rule engine's known issue stays open.** "GitHub" in a contact line is read as a skill (one false positive); it was left unfixed to keep the baseline fixed.
 - **Coverage is the taxonomy.** A skill outside the 457 cannot be reported; the NER candidate list is the intended way to grow it, reviewed by a person.
 
 ### Next steps
 
 1. **Evaluate on real student resumes, with consent**, labelled by a second person who did not write the engine. This is the single most valuable next piece of work.
 2. **Phase 5 (LLM)**, with the design already agreed (section "Planned: Phase 5a"): skill extraction with verbatim evidence checks, bullet rewrites and an analysis summary that may not add a fact. Its target is paraphrase recall above 0.532 at an acceptable cost per resume.
-3. Fix the GitHub-from-contact-line rule bug and re-report the rule baseline separately.
-4. Grow the taxonomy from reviewed NER candidates, then re-run the held-out comparison.
-5. Retrain the classifier on resumes from our own branches, with consent, so that its labels can map to our roles.
+3. Grow the taxonomy from reviewed NER candidates, then re-run the held-out comparison.
+4. Retrain the classifier on resumes from our own branches, with consent, so that its labels can map to our roles.
 
 ---
 
