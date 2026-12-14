@@ -41,7 +41,7 @@ Status: the semantic layer (pre-trained `all-MiniLM-L6-v2`) is built and measure
 e5-small, so they stay off and are reported as a negative result. Its meaning-level scores (role fit, job
 description similarity, best matching sentence per requirement; `ML_SEMANTIC_SIMILARITY_ENABLED`, default
 on) are kept. Thresholds are tuned on `apps/ai-service/ml/dev/` only. The trained resume category classifier (`ML_CLASSIFIER_ENABLED`, default off: TF-IDF + linear SVM on
-ResumeAtlas, MIT, test accuracy 0.835, macro F1 0.837) is built; its labels are US job titles that do not
+ResumeAtlas, MIT, test accuracy 0.832, macro F1 0.834, text cleaned of personal strings and names before training) is built; its labels are US job titles that do not
 map to our roles, so it is a read-only signal that never changes a score. The NER and LLM layers are
 not built yet; LLM skill extraction (verbatim-evidence check) comes first in the LLM phase. The API waits
 10 s for the analyzer, or `AI_SERVICE_TIMEOUT` (20 s whenever an ML or LLM flag is on).

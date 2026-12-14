@@ -11,7 +11,7 @@ Status: **Phase 3 of 7 complete** (classifier added; Phase 2 summary below). Ear
 | Rule engine | Finds skills with regular expressions, dictionary phrase matching and fuzzy string matching; grades evidence; scores readiness | Rules (no learning) | Built, in use |
 | Semantic skill suggestions | Proposes skills the rules missed from sentence similarity | Pre-trained deep learning (sentence embeddings) | Built, **off**: negative result with three models (sections 2 and 2b) |
 | Semantic similarity scores | Role fit, resume to job description similarity, best matching resume sentence per requirement | Pre-trained deep learning (sentence embeddings) | Built, **on by default** (`ML_SEMANTIC_SIMILARITY_ENABLED`) |
-| Resume category classifier | Predicts a field (top three, with the words behind it) from the whole resume | Trained classic ML (TF-IDF + linear SVM) | Built, off by default (`ML_CLASSIFIER_ENABLED`); test accuracy 0.835, macro F1 0.837 |
+| Resume category classifier | Predicts a field (top three, with the words behind it) from the whole resume | Trained classic ML (TF-IDF + linear SVM) | Built, off by default (`ML_CLASSIFIER_ENABLED`); test accuracy 0.832, macro F1 0.834 |
 | Skill NER model | Finds skill mentions the rules missed | Trained ML (spaCy NER, weak supervision) | Not started (Phase 4) |
 | LLM feedback | Rewrites weak bullets and writes a summary from the analysis | Generative AI (Claude API) | Not started (Phase 5) |
 
@@ -517,17 +517,35 @@ features" option, is the weakest: general-purpose sentence embeddings truncated 
 lose the specific vocabulary (tool and job-title words) that separates these categories, which TF-IDF keeps.
 A DistilBERT fine-tune is a plausible next step and was **not run** (see below).
 
-### Test result (scored once)
+### Test result (after the privacy clean-up)
+
+The first version of the model (before the privacy audit) was scored once on this test split. The
+privacy clean-up changed the training text, so the model was retrained and the **same** test resumes
+were scored again, twice more in total (after the NER-only name removal, then after the name-list
+pass). Every choice (model, C, cleaning rules) was made on validation, not on test numbers, but the
+test split has now been looked at three times, which is disclosed here. The table shows the final model.
 
 The SVM has no probabilities, so sigmoid calibration was fitted on the **validation** split to produce them;
 the numbers below are for the calibrated model as it is deployed.
 
 | Accuracy | Macro F1 | Weighted F1 | Top-3 accuracy |
 | --- | --- | --- | --- |
-| **0.835** | **0.837** | 0.834 | **0.945** |
+| **0.832** | **0.834** | 0.831 | **0.944** |
+
+| | First version | Final (privacy-cleaned) | Change |
+| --- | --- | --- | --- |
+| Accuracy | 0.8352 | 0.8324 | -0.003 (5 resumes of 1,760) |
+| Macro F1 | 0.8367 | 0.8341 | -0.003 |
+| Top-3 accuracy | 0.9449 | 0.9437 | -0.001 |
+| Expected calibration error | 0.103 | 0.099 | -0.004 |
+
+The drop is within the noise of a 1,760-resume test set (one standard error is about 0.9 points), so
+removing personal strings cost essentially no accuracy. The confusion matrix PNG and
+`ml/classifier/results/test_report.json` are for the final model; the list of most common confusions and
+the strongest and weakest classes below were read from the first version and are close but not identical.
 
 For scale, always guessing the biggest class would score about 3% and random guessing 2%. Calibration: mean
-confidence 0.73 against accuracy 0.835 (expected calibration error 0.103), so the model is under-confident.
+confidence 0.73 against accuracy 0.832 (expected calibration error 0.099), so the model is under-confident.
 
 ![Confusion matrix on the test split](images/phase3_confusion_matrix.png)
 
@@ -549,6 +567,60 @@ fields, not at random:
 Relations (0.94), React Developer (0.93). **Weakest**: Management (0.42), BPO (0.68), Arts (0.69), Designing
 (0.70), Consultant (0.71). The weak ones are broad or overlapping labels; the strong ones have distinctive
 vocabulary. The per-class table is in the appendix.
+
+### Privacy audit of the vocabulary
+
+The model stores a vocabulary of 60,000 words and word pairs. The source resumes are real people's
+documents (the dataset README warns they contain names, phone numbers and e-mail addresses), so the
+vocabulary was audited and the training text cleaned.
+
+**Before cleaning**, 1,060 of the 60,000 vocabulary entries matched a personal-string pattern: 914 with a
+token of 5 or more digits, 131 site fragments (`...com`), 22 links, 22 profile links and 3 mail providers.
+About 55% of the training resumes also contain template boilerplate (a sample name and address such as
+"jessica claire, 100 montgomery street"), which the model had learned as vocabulary.
+
+**Cleaning** (`app/pipeline/category.py`, `clean_text`, used for training and for every request, so serving
+sees the same text as training): lowercase; drop links and e-mail addresses; delete punctuation; drop phone
+numbers, any token with more than 4 digits, mail providers, site fragments and profile links; drop street
+and address patterns (street words, PO box, suite and unit numbers).
+
+**Names**, removed at training time only (nothing below is shipped and the lists are not committed):
+
+1. A pre-trained spaCy NER pass (`en_core_web_sm`) tags PERSON tokens. A token is removed everywhere when at
+   least half of its occurrences were tagged (and at least 3): 1,121 tokens.
+2. Two public name lists: US first names (baby-names counts, hadley/data-baby-names) and the US Census 2010
+   surname file. A listed name is removed unless it is part of a skill name or alias, an English stop word,
+   shorter than 3 letters, or present in 0.5% or more of all resumes (so common words that are also
+   surnames, such as "manager", survive): 7,909 further tokens.
+
+In total 9,030 name tokens were removed. The training text went from 5,499,535 to 5,279,444 words (-4.0%,
+including the other removals). The split is unchanged: the same resumes are in train, validation and test
+(checked by comparing label sequences with the first version).
+
+**After cleaning**, all pattern checks find 0 hits in the 60,000 entries (e-mail, link, site fragment, mail
+provider, profile link, any word with 5+ digits). `tests/test_category.py` loads the saved model and fails if
+any entry matches those patterns, so a retrain that reintroduces them cannot be committed unnoticed.
+
+**Manual spot-check** of 200 random vocabulary entries (seed 42, made from the final model, listed in
+`ml/classifier/results/vocabulary_sample_200.txt`). Nothing personal was found: no names of people, e-mail
+addresses, phone numbers, digit strings or street addresses. The sample does contain places and
+institutions (`bogota`, `new zealand`, `new hampshire`, `eastern michigan`, `brenau university`,
+`university dallas`, `art institute`, `tx managed`, `india city`) and ordinary resume phrases. These are
+not personal data about a person but are listed for completeness.
+
+**What is still not guaranteed.** Name removal is statistical. A scan of the final vocabulary against the
+public lists still finds 658 listed words. The sampled ones are almost all common English words that are
+also names (`cover`, `summer`, `box`, `river`, `bank`, `young`, `bell`), plus a few that are real first names
+or surnames but also name a place or thing (`foster`, `morgan`, `jasmine`, `max`, `ada`, `diego`). An NER
+screen of the final vocabulary ("Contact: <entry>") flags 3,112 of 60,000 entries, but it is very noisy on
+resume words (capitalised nouns, tools, places), so it is a screen, not a count of names. A name that is
+not on a public list and was never tagged by NER can remain, and the vocabulary was not checked entry by
+entry beyond the 200-entry sample. Name removal also deletes some real words and tool names that look like
+names; the reported metrics already include that effect.
+
+**Not stored.** The raw dataset, the cleaned splits and the removed-names list are under
+`ml/classifier/data/` (git-ignored), so they are not in the repository or the Docker image. The model file
+holds only the vocabulary and the weights.
 
 ### Explainability
 
@@ -587,7 +659,7 @@ check on 55 synthetic resumes written by one author, not an accuracy.
 
 ### Cost
 
-Prediction takes about 7 ms per resume in process (the model file is 17.4 MB, loaded once at startup). The
+Prediction takes about 7 ms per resume in process (the model file is 17.0 MB, loaded once at startup). The
 first version took 139 ms because it rebuilt the 60,000-word feature-name array on every call; it is cached
 now. The image gains scikit-learn and SciPy (see "Docker image" below).
 
@@ -612,23 +684,69 @@ Phase 2 container run, so they are not comparable with those.
 - **A different population.** Mostly US, OCR'd, professional resumes. Student resumes from Indian engineering
   colleges are shorter and worded differently, and it has not been tested on real ones.
 - **Noisy ground truth.** The same resume sits under several categories in the source, so a 100% score is not
-  possible and the test accuracy of 0.835 already includes some label noise. Strict de-duplication makes
+  possible and the test accuracy of 0.832 already includes some label noise. Strict de-duplication makes
   the figure lower, and more honest, than one measured on a split with near-duplicates in both halves.
 - **Data provenance.** Scraped real resumes with personal information; see the model card.
 - **Format drift.** It expects punctuation-free, lowercase text. Tables and symbols in a pasted resume are
   cleaned the same way, but unusual layouts may drift from what it saw in training.
 - **Under-confident probabilities** (above), and no prediction for resumes under 30 words.
 
-### Optional: DistilBERT on Colab (not run)
+### Optional: DistilBERT on Colab (not run; do it yourself later)
 
-`ml/classifier/colab_distilbert.py` fine-tunes `distilbert-base-uncased` on the same splits with a free Colab
-GPU (4 epochs, max length 512, epoch chosen by validation macro F1, test scored once). **It was not run
-here and was written without being executed**, so treat it as a starting point.
+`ml/classifier/colab_distilbert.py` fine-tunes `distilbert-base-uncased` (a pre-trained transformer, 66
+million parameters) on **the same cleaned splits** the local models use, so the result is directly
+comparable. **It has not been run and was written without being executed**, so expect to fix small things.
+Nothing in the service depends on it. Plan for about an hour in total.
 
-1. In Colab choose a T4 GPU runtime and clone the repository.
-2. `pip install transformers accelerate scikit-learn pandas huggingface_hub`
-3. From `apps/ai-service`: `PYTHONPATH=. python -m ml.classifier.prepare` (rebuilds the identical split).
-4. `PYTHONPATH=. python ml/classifier/colab_distilbert.py`, then copy `distilbert_results.json` back.
+**Before you start.** You need a Google account and the repository reachable from Colab (a public GitHub
+URL, or upload the `apps/ai-service` folder to Google Drive). The dataset is downloaded inside Colab from
+Hugging Face; do not upload the ResumeAtlas files anywhere else.
+
+**Steps**
+
+1. Open <https://colab.research.google.com> and choose **New notebook**.
+2. Menu **Runtime, Change runtime type**, pick **T4 GPU**, then **Save**. (Without a GPU, training takes
+   many hours.)
+3. Cell 1, get the code:
+   ```
+   !git clone <your repository url> placewise
+   %cd placewise/apps/ai-service
+   ```
+4. Cell 2, install what the script needs (Colab already has torch, numpy, pandas and pydantic):
+   ```
+   !pip install -q transformers accelerate scikit-learn huggingface_hub "spacy>=3.8"
+   !python -m spacy download en_core_web_sm
+   ```
+5. Cell 3, rebuild the identical splits. This downloads the dataset, applies the same privacy cleaning
+   (regular expressions plus the name-removal pass) and the same seed-42 split. Expect 10 to 20 minutes:
+   ```
+   !PYTHONPATH=. python -m ml.classifier.prepare
+   ```
+   Check the printed counts: train 8,211, validation 1,760, test 1,760, and
+   `same resumes in each split as the first version` should say `no earlier files` (it is a fresh machine).
+   If the counts differ, stop: the comparison would not be fair.
+6. Cell 4, train. Four epochs at length 512 take roughly 20 to 40 minutes on a T4. The best epoch is
+   picked by validation macro F1, and the test split is scored once at the end:
+   ```
+   !PYTHONPATH=. python ml/classifier/colab_distilbert.py
+   ```
+   If it stops with `CUDA out of memory`, open the script, change `per_device_train_batch_size=16` to `8`,
+   and run it again. If the session disconnects, reconnect and start from cell 3 (free Colab sessions end
+   after a few hours or when idle, so keep the tab open).
+7. Cell 5, download the result:
+   ```
+   from google.colab import files
+   files.download("ml/classifier/distilbert_results.json")
+   ```
+8. Back in the repository, save the file as `apps/ai-service/ml/classifier/results/distilbert_results.json`
+   and add its `validation` and `test` numbers to the comparison tables above (accuracy, macro F1,
+   weighted F1). Compare with the SVM's test numbers; the only fair comparison is test against test.
+9. Close the Colab notebook and choose **Runtime, Disconnect and delete runtime**, so the dataset copy
+   is removed from Google's machine.
+
+**If it wins.** Serving it would need `transformers` and torch in the image and a larger model file
+(about 270 MB, so Git LFS), and it would be slower than the 7 ms TF-IDF model. Do not adopt it without
+discussing that first; a gain of a few points of macro F1 may not justify it.
 
 ### Reproduce
 
