@@ -1,31 +1,33 @@
 # PlaceWise hybrid AI: evaluation report
 
-Status: **Phase 4 of 7 complete** (skill NER added: a documented negative result, off by default). Earlier: **Phase 3 of 7 complete** (classifier added; Phase 2 summary below). Earlier: **Phase 2 of 7 complete** (held-out evaluation set, rule baseline, semantic layer). Semantic *skill suggestions* are a documented negative result and stay off; semantic *similarity scores* (role fit, job description match) are kept and on by default. This document grows with each phase. Sections for later phases are listed in the contents and marked "not started" until they have results.
+Status: **final.** Phases 1 to 4, 6 and 7 are done. Phase 5 (LLM features) was **not built**: it was deliberately skipped to finish sooner and is listed as future work (section 7). What ships is a hybrid analyzer in which the rule engine stays the base, two extra layers are on by default and only add information beside the rule scores (semantic similarity and the category classifier), and two layers are built, measured and **switched off** because they did not beat the rules on the held-out set (semantic skill suggestions and skill NER). Every number below is reproducible from the scripts under `apps/ai-service/ml/`.
 
 ## Panel summary
 
-*To be completed in Phase 7.* So far:
+**One sentence.** PlaceWise reads a pasted resume with a deterministic rule engine and adds three machine-learning layers around it, each behind its own switch and none able to invent or score a skill by itself; two of those layers were built and honestly measured as not better than the rules, and the large-language-model layer is future work.
 
-| Layer | What it does | Type of AI | Status |
-| --- | --- | --- | --- |
-| Rule engine | Finds skills with regular expressions, dictionary phrase matching and fuzzy string matching; grades evidence; scores readiness | Rules (no learning) | Built, in use |
-| Semantic skill suggestions | Proposes skills the rules missed from sentence similarity | Pre-trained deep learning (sentence embeddings) | Built, **off**: negative result with three models (sections 2 and 2b) |
-| Semantic similarity scores | Role fit, resume to job description similarity, best matching resume sentence per requirement | Pre-trained deep learning (sentence embeddings) | Built, **on by default** (`ML_SEMANTIC_SIMILARITY_ENABLED`) |
-| Resume category classifier | Predicts a field (top three, with the words behind it) from the whole resume | Trained classic ML (TF-IDF + linear SVM) | Built, off by default (`ML_CLASSIFIER_ENABLED`); test accuracy 0.832, macro F1 0.834 |
-| Skill NER model | Finds skill mentions the rules missed; lists phrases outside the taxonomy for review | Trained ML (spaCy NER, weak supervision) | Built, **off** (`ML_NER_ENABLED`): negative result, rules + NER F1 0.919 against 0.917 (section 4) |
-| LLM feedback | Rewrites weak bullets and writes a summary from the analysis | Generative AI (Claude API) | Not started (Phase 5) |
+| Layer | What it does | Type of AI | Status | Headline number |
+| --- | --- | --- | --- | --- |
+| 1. Rule engine | Finds skills with regular expressions, dictionary phrase matching and fuzzy string matching; grades evidence (applied or listed); scores readiness per role with its breakdown | Rules, no learning | **In use, always** | Held-out F1 **0.917** (precision 0.977, recall 0.865) |
+| 2a. Semantic similarity | Meaning-level role fit, resume-to-job-description similarity and the closest resume sentence per job requirement | Pre-trained deep learning (sentence embeddings, MiniLM, not trained here) | **On by default** (`ML_SEMANTIC_SIMILARITY_ENABLED`); shown beside the rule scores, never inside them | 384-dimension embeddings; about 96 ms per `/analyze` on the host |
+| 2b. Semantic skill suggestions | Proposes skills the rules missed | Pre-trained deep learning | Built, **off**. Negative result, three models | Rules + semantic F1 **0.906** against 0.917 for the rules |
+| 3. Category classifier | Predicts the field a resume reads like (top three, with the words behind it) | Trained classic ML (TF-IDF + calibrated linear SVM), trained here on ResumeAtlas | **On in docker-compose**, off in code defaults (`ML_CLASSIFIER_ENABLED`); read-only signal, changes no score | Test accuracy **0.832**, macro F1 **0.834**, top-3 accuracy 0.944 |
+| 4. Skill NER | Marks skill mentions the rules missed; lists phrases outside the taxonomy for review | Trained ML (spaCy NER, weak supervision from the rule dictionary) | Built, **off** (`ML_NER_ENABLED`). Negative result | Rules + NER F1 **0.919** against 0.917: one extra skill in 347 |
+| 5. LLM feedback | Rewrite weak bullets, summarise the analysis, extract skills | Generative AI (Claude API) | **Not built.** Future work | none |
 
-Headline number so far: the rule engine scores **precision 0.977, recall 0.865, F1 0.917** on a held-out set it was never tuned on, against 1.0 on its own regression fixtures. Recall on skills the resume only paraphrases is **0.532**. That gap is what the ML layers are meant to close.
+**Headline numbers.** On a held-out set of 40 synthetic resumes (347 hand-labelled skills) that no rule or model was tuned on, the rule engine scores precision 0.977, recall 0.865 and F1 0.917, against 1.0 on its own regression fixtures. Recall on skills a resume only paraphrases or misspells is **0.532**: this gap is the reason the ML layers were tried, and none of them closed it. The best any layer achieved was 0.557, at the cost of 12 false suggestions. The trained classifier reaches 0.832 accuracy on 1,760 public resumes it never saw, on 43 US-style job-title labels that do not map to PlaceWise's 14 roles.
+
+**What the honest result is.** The rules are hard to beat on a closed vocabulary of 457 skills because the vocabulary is the answer key. Embeddings and a trained tagger helped with meaning-level comparisons (role fit, job match) but not with deciding that a resume claims a skill. That is why they stay beside the rules instead of replacing them.
 
 ## Contents
 
-1. Phase 1: the held-out evaluation set and the rule baseline (this document, below)
-2. Phase 2: semantic skill matching (below)
-   - 2b. Phase 2b: two stronger embedding models (below)
-3. Phase 3: resume category classifier (below)
-4. Phase 4: skill NER via weak supervision (below)
-5. Phase 5: LLM features (not started). Part 5a, before the rewrite: **LLM skill extraction** (see "Planned: Phase 5a" at the end). Part 5b: bullet rewrite and feedback
-6. Phase 6 and 7: product integration, final comparison, limitations (not started)
+1. Phase 1: the held-out evaluation set and the rule baseline (below), including Rules v1.1
+2. Phase 2: semantic skill matching (below); 2b: two stronger embedding models
+3. Phase 3: resume category classifier, with the privacy audit
+4. Phase 4: skill NER via weak supervision
+5. Phase 5: LLM features: **not built**, see section 7 (future work) and "Planned: Phase 5a" at the end
+6. Phase 6: product integration (section 6)
+7. Phase 7: final comparison, architecture, limitations and next steps (sections 5 to 7, after the phase sections)
 
 ---
 
@@ -1033,9 +1035,110 @@ uv run --group ml python -m ml.ner.candidates       # raw candidate counts (not 
 
 ---
 
+## 5. Final comparison
+
+### Architecture of the hybrid pipeline
+
+```mermaid
+flowchart TD
+    A[Student pastes resume text] --> B[Spring API: validate, owner check, store]
+    B --> C[ai-service /analyze]
+    C --> R[Rule engine: normalize, sections, fields, skills, evidence, role scores, quality, suggestions]
+    R --> S[(Scores and skills: source of truth)]
+    C -. ML_SEMANTIC_SIMILARITY_ENABLED, on .-> E[Pre-trained MiniLM embeddings: role fit, JD similarity, best sentence]
+    C -. ML_CLASSIFIER_ENABLED, on in compose .-> K[Trained TF-IDF + SVM: category top 3 + words]
+    C -. ML_SEMANTIC_ENABLED, off .-> X[Semantic skill suggestions]
+    C -. ML_NER_ENABLED, off .-> N[Trained spaCy NER: suggestions + new skill candidates]
+    E --> O[Extra fields next to the scores]
+    K --> O
+    X -. confirm to count .-> O
+    N -. confirm to count .-> O
+    S --> B
+    O --> B
+    B --> D[(resume_analysis JSONB)]
+    D --> W[Web: report, AI insights tab, job match]
+    L[LLM layer: not built] -.-> C
+```
+
+Solid lines are in use; dotted lines are behind a flag, and the LLM box is future work. Nothing from an ML
+layer feeds a score. An AI suggestion would count only after the student confirms it through the existing skill
+edit flow, and those layers are off.
+
+### Skill extraction on the held-out set (`ml/eval`, 40 resumes, 347 skills)
+
+| Configuration | Precision | Recall | F1 | Recall, plain | Recall, paraphrased | Cost (host, `/analyze` p50) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Rules v1.0** (taxonomy 453) | 0.977 | 0.865 | **0.917** | 0.963 | 0.532 | 6.8 ms |
+| **Rules v1.1** (taxonomy 457, shipped) | 0.977 | 0.865 | **0.917** | 0.963 | 0.532 | about 7 to 12 ms |
+| Rules + semantic suggestions (MiniLM) | 0.941 | 0.873 | 0.906 | 0.966 | 0.557 | 95.5 ms |
+| NER only | 0.977 | 0.723 | 0.831 | 0.828 | 0.367 | not measured alone |
+| Rules + NER | 0.977 | 0.867 | **0.919** | 0.966 | 0.532 | 31.5 ms |
+| Rules + semantic + NER | 0.941 | 0.876 | 0.907 | 0.970 | 0.557 | in process 141 ms |
+| bge-small / e5-small as the semantic model | not better than the rules; see section 2b | | | | | |
+
+Suggestions are counted as if the student confirmed all of them (best case for recall, worst for precision). Latency figures come from separate runs on a shared laptop and are indicative only; they are not a like-for-like benchmark. Where a row says "in process", it was measured per resume in Python rather than over HTTP.
+
+### Other layers
+
+| Layer | Result | Where |
+| --- | --- | --- |
+| Category classifier | Test accuracy 0.832, macro F1 0.834, per-class table in the appendix of section 3, top-3 accuracy 0.944, calibration error 0.099; confusion matrix `docs/images/phase3_confusion_matrix.png` | section 3 |
+| Classifier on our synthetic resumes | Civil resumes all predicted Civil Engineer; EEE and Mechanical mostly match; CSE/IT spreads over developer categories | section 3 |
+| NER label quality | 88 of 100 hand-checked weak labels correct | section 4 |
+| NER new skill candidates | 475 distinct unmapped phrases over 800 resumes; the top 60 were reviewed by hand; the reviewed gaps became 4 new skills and 25 aliases in taxonomy 1.1.0, the rest are not skills or were refused by data validation | section 4, `ml/ner/candidates.json` |
+| LLM | not built: no pass rate or cost to report | section 7 |
+
+### Container cost (all layers except the two negative ones off or on as noted)
+
+| Measure | Value |
+| --- | --- |
+| Image size | rules only 659 MB; with semantic similarity 2,242 MB; + classifier 2,277 MB; + NER model 2,182 MB in the later build (image layers changed between builds); limit set at 2.5 GB |
+| Start to `/health` in the container | 40 s with similarity, classifier and NER on (`OMP_NUM_THREADS=4`) |
+| `/analyze` p50 / p95 in the container, all on | 98 ms / 152 ms (host not idle) |
+| API timeout to the analyzer | 10 s with all ML flags off, `AI_SERVICE_TIMEOUT` 20 s when any ML flag is on (docker-compose default) |
+
+## 6. Phase 6: product integration
+
+What a student sees on `/s/resume/:id`, with no layer able to change a score:
+
+- **AI insights tab.** The predicted field with its top three confidence bars and the words that pushed toward it, with a note that its labels are US job titles that do not map to PlaceWise roles. A table of every target role with the rule readiness beside the meaning-level fit and a tooltip explaining the difference. A plain-language note on how the layers work.
+- **Score header.** Each role card shows "Meaning-level fit" under the verdict when the layer was on for that analysis.
+- **Job match.** The whole-resume similarity to the job description, and under every requirement the closest sentence in the resume with its similarity, shown beside the match percentage and not inside it.
+- **Backwards compatible.** Analyses saved before the layers existed simply have no such fields; the tab shows a designed empty state and the rest of the report is unchanged. The Spring API stores the new fields in `resume_analysis.result` and passes the resume text to the matcher.
+- **Not shown on purpose.** Semantic and NER skill suggestions (both off), and the new-skill candidates (kept in `ml/ner/candidates.json` for the team only).
+- Checked in the real stack: login, analyze, the tab values (the full-stack sample resume, built on React, Node.js and MongoDB, read as "React Developer" at 43 percent, with "Web Designing" and "Python Developer" at 10 percent each: a low-confidence, rough signal, as the note says), the job match with similarity 0.62, axe accessibility with no violations and no horizontal scroll at 375 px and 1280 px (light). That run also found and fixed two accessibility problems in earlier report screens (a scroll area that could not take keyboard focus, and chip colours below 4.5:1).
+
+## 7. Limitations, negative results and next steps
+
+### Negative results (kept, not hidden)
+
+1. **Semantic skill suggestions** (sections 2 and 2b). With MiniLM, bge-small and e5-small the layer lowered F1 on the held-out set. General-purpose embeddings rank neighbouring tools as similar, and no threshold separates "names the skill" from "names something next to it".
+2. **Skill NER** (section 4). Trained on weak labels from the rule dictionary, it can only learn what the dictionary already says. Rules + NER found one extra skill in 347 and no paraphrases; alone it is worse than the rules.
+3. **Embedding classifier** (section 3). MiniLM features with logistic regression scored 0.702 macro F1 on validation against 0.817 for the TF-IDF SVM and were not used.
+
+### Limitations
+
+- **The evaluation set is synthetic and single-author.** 40 resumes and 15 development resumes were written by one person, who also wrote the engine and the taxonomy. The 0.917 is fairer than the 1.0 on the old fixtures but it is not an accuracy figure for real students. Per-branch numbers rest on 6 to 10 resumes each and are only indicative.
+- **Public training data differs from our users.** ResumeAtlas is mostly US business and software resumes. The classifier and the NER model are weak on electronics, power, civil and mechanical vocabulary.
+- **Category labels do not map to our roles.** The 43 labels are US job titles; the predicted field is a rough signal and is labelled as such.
+- **Privacy of the classifier vocabulary is reduced, not guaranteed.** Emails, links, phones, long digit strings and address patterns are stripped, and 9,030 name tokens were removed. 658 listed names that are also ordinary words remain, and a name on no list that name recognition missed could still be present. Raw data is not stored in the repo or the image (section 3).
+- **Measurements are noisy.** Latency and image figures come from one shared laptop with other programs running; the Docker numbers vary by a large factor with machine load.
+- **The rule engine's known issue stays open.** "GitHub" in a contact line is read as a skill (one false positive); it was left unfixed to keep the baseline fixed.
+- **Coverage is the taxonomy.** A skill outside the 457 cannot be reported; the NER candidate list is the intended way to grow it, reviewed by a person.
+
+### Next steps
+
+1. **Evaluate on real student resumes, with consent**, labelled by a second person who did not write the engine. This is the single most valuable next piece of work.
+2. **Phase 5 (LLM)**, with the design already agreed (section "Planned: Phase 5a"): skill extraction with verbatim evidence checks, bullet rewrites and an analysis summary that may not add a fact. Its target is paraphrase recall above 0.532 at an acceptable cost per resume.
+3. Fix the GitHub-from-contact-line rule bug and re-report the rule baseline separately.
+4. Grow the taxonomy from reviewed NER candidates, then re-run the held-out comparison.
+5. Retrain the classifier on resumes from our own branches, with consent, so that its labels can map to our roles.
+
+---
+
 ## Planned: Phase 5a, LLM skill extraction (before the bullet rewrite)
 
-Not built. Agreed design, so the later phases are measured against it:
+**Not built (future work).** Agreed design, so a later phase can be measured against it:
 
 - Claude receives the resume text and the list of taxonomy skill ids and names, and returns only skills from
   that list, each with the exact evidence sentence copied from the resume.
@@ -1049,4 +1152,3 @@ Not built. Agreed design, so the later phases are measured against it:
 
 ---
 
-*Phases 3 to 7 will be added here as they are completed.*
