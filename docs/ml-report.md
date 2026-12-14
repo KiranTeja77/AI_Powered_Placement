@@ -334,6 +334,39 @@ tests (it restarts itself, `unless-stopped`). (3) Optional: set `OMP_NUM_THREADS
 container. It is only measured on a micro-benchmark, not end to end, so it was not applied. No Docker Desktop
 setting needs changing; a `.wslconfig` with `processors=4` would only help if other containers stay busy.
 
+**Re-measurement with `OMP_NUM_THREADS=4` (task_flow containers stopped).** The `ai-service` container now
+sets `OMP_NUM_THREADS=4` and torch's thread count from the same variable. Same image, flags as in
+`docker-compose.yml` (similarity on, classifier on, skill suggestions off), 120 requests over HTTP per run
+(40 held-out resumes, 3 rounds, one warm-up request), runs alternated between the two settings. No other
+container was busy (`docker stats` showed 0% for the two remaining containers). The host was not idle: a
+browser, an editor and a game client were open, and host CPU read about 21 to 66% during the warm-up
+and up to 96% in one run. Image size: 2,171 MB (as reported by `docker image inspect`).
+
+| Run | Threads | Start to `/health` | `/analyze` p50 | p95 | Slowest |
+| --- | --- | --- | --- | --- | --- |
+| A1 | default (8) | not recorded | 197.9 ms | 473.4 ms | 851.8 ms |
+| B1 | `OMP_NUM_THREADS=4` | not recorded | 130.3 ms | 322.0 ms | 472.7 ms |
+| A2 | default (8) | not recorded | 123.3 ms | 237.4 ms | 803.7 ms |
+| B2 | `OMP_NUM_THREADS=4` | not recorded | 105.2 ms | 176.3 ms | 307.5 ms |
+| A3 | default (8) | 43 s | 96.6 ms | 288.9 ms | 653.9 ms |
+| B3 | `OMP_NUM_THREADS=4` | 42 s | not completed (name-resolution error from the test client) | | |
+| A4 | default (8) | 37 s | not completed (same error) | | |
+| B4 | `OMP_NUM_THREADS=4` | 30 s | not completed (same error) | | |
+| A5 | default (8) | 37 s | 64.4 ms | 88.0 ms | 139.7 ms |
+| B5 | `OMP_NUM_THREADS=4` | 42 s | 99.4 ms | 238.8 ms | 467.6 ms |
+
+Reading this honestly: in the first two pairs 4 threads was faster (p50 105 to 130 ms against 123 to 198
+ms; p95 176 to 322 ms against 237 to 473 ms), but in the last pair 8 threads was faster (64 ms against
+99 ms). The host load changed from run to run, and that is larger than the difference between the two
+settings, so **this measurement does not show a reliable effect of `OMP_NUM_THREADS=4` on end-to-end
+latency**. What it does show is the size of the improvement over the earlier container numbers: p50 of
+about 65 to 200 ms with similarity on, against 2,448 ms measured when the host CPU was saturated, and
+start to `/health` of 30 to 43 s against 187 s. The two-orders-of-magnitude gap was the machine load, as
+the investigation above concluded. The 4-thread setting stays because it is safe on a 4-core host and
+the earlier micro-benchmark favoured it, not because this table proves it. Four runs had no latency
+figure because the test client failed to resolve `localhost` for a moment (a network-stack error on the
+host); they were not re-run. A clean comparison would need a machine with nothing else open.
+
 ### Limitations of this layer
 
 - Near-neighbour confusion (above) is the main error and a threshold cannot remove it.
