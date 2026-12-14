@@ -1,0 +1,20 @@
+KARTHIK IYER
+karthik.iyer@example.com | +91 98765 43210
+
+ABOUT
+Final year CSE student interested in applying machine learning to real data.
+
+EDUCATION
+B.E. Computer Science, Example University, 2022-2026, CGPA 8.9
+
+SKILLS
+Python, NumPy, Pandas, scikit-learn, SQL, Jupyter
+
+PROJECTS
+House Price Predictor
+- Cleaned missing values and built a regression model that predicts prices; compared it using cross-validation and RMSE.
+- Created charts of price trends with Matplotlib.
+
+Sentiment Classifier
+- Trained a neural network on 20,000 movie reviews to detect positive or negative opinion.
+- Processed raw text by tokenising and removing stop words.

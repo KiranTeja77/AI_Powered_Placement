@@ -1,0 +1,18 @@
+Rohan Das — rohan.das@example.com — +91 90000 12345 — linkedin.com/in/rohandas
+
+Objective: DevOps trainee
+
+Education: B.Tech CSE, 2021–2025, Example University (CGPA: 7.9)
+
+TOOLS & TECHNOLOGIES
+Linux, Bash, Docker, Kubernetes, Jenkins, Terraform, AWS, Git
+
+EXPERIENCE
+DevOps Intern — Example Cloud Pvt Ltd (3 months)
+• Wrote shell scripts to automate server backups on Ubuntu machines
+• Set up a Jenkins pipeline that builds and tests code on every commit
+• Containerised two services with Docker and ran them on Kubernetes
+• Monitored dashboards in Grafana and Prometheus
+
+CERTIFICATIONS
+AWS Certified Cloud Practitioner

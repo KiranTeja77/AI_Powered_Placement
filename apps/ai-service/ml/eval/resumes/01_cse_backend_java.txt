@@ -1,0 +1,21 @@
+ARJUN MENON
+arjun.menon@example.com | +91 94470 11223 | linkedin.com/in/arjun-menon-dev
+
+EDUCATION
+B.Tech Information Technology, Example College of Engineering, 2022 - 2026. CGPA 8.1/10
+
+SKILLS
+Languages: Java, SQL, Python
+Frameworks: Spring Boot, Hibernate
+Tools: Git, Maven, Postman
+
+PROJECTS
+Library Management API
+- Built REST endpoints for books, members and loans using Spring Boot and Hibernate.
+- Stored data in PostgreSQL and wrote 25 unit tests with JUnit.
+- Packaged the service in a Docker container.
+
+INTERNSHIP
+Backend Intern, Example Softwares, Summer 2025
+- Fixed bugs in an order service and added logging.
+- Worked in two-week sprints with daily stand-ups.

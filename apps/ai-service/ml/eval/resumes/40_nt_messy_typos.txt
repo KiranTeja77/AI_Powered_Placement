@@ -1,0 +1,12 @@
+rahul meena  rahul.meena@example.com  +91 9090909090
+Profil: Fresher, looking for job in IT company
+
+EDUCATION:
+BCA from Example College 2022-2025 CGPA 7.1
+
+Skils: Pyhton, Java scrpit, HTML, CSS, SQL, MS-office, communication
+
+Project: Student Attendance System
+made using Pyhton and MySQL database. It has login for teacher and student, marks attendance and shows report. Also i used Git for keeping code.
+
+Hobbies: cricket, chess, travelling

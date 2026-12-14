@@ -1,0 +1,20 @@
+ARUN KUMAR
+arun.kumar@example.com | linkedin.com/in/arunkumar-eee | +91 90909 80808
+
+SUMMARY
+EEE graduate interested in smart grid and energy analytics.
+
+EDUCATION
+B.E. EEE, Example University, 2020-2024, CGPA 8.0
+
+EXPERIENCE
+Energy Audit Trainee, Example Consultants (3 months)
+- Collected electricity bills and meter readings from three buildings and prepared energy audit reports with Excel
+- Suggested replacing old lights with LEDs, saving an estimated 18% energy
+- Measured power factor and harmonics with a power quality analyser
+
+PROJECT
+Load Forecasting with Python
+Used past demand data and a simple regression model in Python and Pandas to predict next-day load.
+
+SKILLS: Python, Pandas, Excel, MATLAB

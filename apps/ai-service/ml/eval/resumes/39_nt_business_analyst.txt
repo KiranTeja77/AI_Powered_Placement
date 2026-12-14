@@ -1,0 +1,15 @@
+SAKSHI AGARWAL
+sakshi.agarwal@example.com | +91 98100 65432 | linkedin.com/in/sakshiagarwal
+
+Education
+BBA (Information Systems), Example University, 2021-2024, CGPA 8.5
+
+Projects
+Online Grocery App Requirements
+Interviewed 8 users, wrote user stories with acceptance criteria and drew process flow diagrams in Draw.io. Created low fidelity wireframes in Figma and prepared a BRD for the team.
+
+Sales Dashboard
+Cleaned a sales dataset and built a dashboard in Power BI showing region wise revenue.
+
+Skills
+Requirements gathering, User stories, Process mapping, SQL (basic), Power BI, Figma, JIRA, Stakeholder communication

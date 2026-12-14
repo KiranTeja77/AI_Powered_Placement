@@ -1,0 +1,14 @@
+ANIRUDH PAI
+anirudh.pai@example.com, +91 98860 33445, github.com/anirudhpai
+
+Education
+B.Tech ECE, Example Institute, 2022-2026 (CGPA 8.2)
+
+Skills: Python, OpenCV, MATLAB, Digital Signal Processing, C, Raspberry Pi
+
+Projects
+Lane Detection on Raspberry Pi
+Used OpenCV in Python to find road lanes in video frames and ran it on a Raspberry Pi mounted on a toy car.
+
+ECG Noise Filter
+Designed FIR and IIR filters in MATLAB to remove 50 Hz noise from ECG signals and compared the output spectra using FFT.

@@ -27,6 +27,15 @@ Resume input stays **text only**: no file upload, no OCR. The AI rewrite is the 
 model is used (Anthropic SDK in `ai-service`, key from `ANTHROPIC_API_KEY`); it is hidden when no key
 is set and its output is checked in code so it can never add a fact the resume does not contain.
 
+**Hybrid AI program (in progress, phase by phase; see `docs/ml-report.md`).** The rule engine stays the
+precise, explainable base layer. Four optional layers are being added on top: semantic skill matching
+(sentence embeddings), a trained resume category classifier, a trained skill NER model, and LLM feedback.
+Rules for every layer: each sits behind its own feature flag and with all flags off the analyzer behaves
+exactly as before; no layer invents a skill (what it finds and the rules did not is an AI suggestion with
+evidence and confidence that counts toward scores only after the student confirms it); models are pinned,
+loaded once at startup and baked into the image; training code lives in `apps/ai-service/ml/`; and
+`apps/ai-service/ml/eval/` is a held-out evaluation set that no model or rule is ever tuned on.
+
 Out of scope now: PDF/image resume upload and OCR, question bank logic, scoring, proctoring logic,
 eligibility engine, exports, recruiter access control, notifications delivery.
 
@@ -68,7 +77,7 @@ docker-compose.yml   postgres:18, mailpit, api, ai-service
   lucide-react, Monaco editor (coding screen only), sonner (toasts). Fonts: Inter, JetBrains Mono.
 - **API**: Java 21, Spring Boot 4.1, Spring Web, Spring Security, Spring Data JPA, Flyway,
   Bean Validation, springdoc-openapi, JJWT (or Spring's resource-server JWT), Testcontainers.
-- **AI service**: Python 3.12, FastAPI, Pydantic v2, spaCy (PhraseMatcher), RapidFuzz, Anthropic SDK (bullet rewrite only), pytest. uv for deps.
+- **AI service**: Python 3.12, FastAPI, Pydantic v2, spaCy (PhraseMatcher), RapidFuzz, Anthropic SDK (LLM features only), pytest. uv for deps. Approved for the hybrid AI program, to be added only in the phase that needs them: sentence-transformers, torch (CPU wheels), scikit-learn, numpy, pandas, datasets, joblib, matplotlib, spaCy training extras. Ask before adding anything else.
 - **DB**: PostgreSQL 18. UUID primary keys `DEFAULT uuidv7()`. All schema changes via Flyway.
 - **Dev**: Docker Compose, Mailpit for emails, GitHub Actions.
 

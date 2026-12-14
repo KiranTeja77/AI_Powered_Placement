@@ -1,0 +1,771 @@
+{
+  "_rule": "Held-out evaluation set. Written from a reading of each resume before any engine run, and never used to tune an engine. A skill is expected when the resume names it, spells it in an ordinary variant, or plainly restates it (a paraphrase or typo, listed under 'indirect'). Skills merely implied are not labelled. 'applied' means named inside a project, internship or work section; 'listed' means named only elsewhere.",
+  "resumes": {
+    "01_cse_backend_java": {
+      "branch": "CSE/IT",
+      "applied": [
+        "Spring Boot",
+        "Hibernate",
+        "REST API",
+        "PostgreSQL",
+        "JUnit",
+        "Unit Testing",
+        "Docker",
+        "Agile"
+      ],
+      "listed": [
+        "Java",
+        "SQL",
+        "Python",
+        "Git",
+        "Maven",
+        "Postman"
+      ],
+      "indirect": [
+        "REST API",
+        "Unit Testing",
+        "Agile"
+      ]
+    },
+    "02_it_frontend_typos": {
+      "branch": "CSE/IT",
+      "applied": [
+        "React",
+        "TypeScript",
+        "Redux",
+        "REST API",
+        "HTML",
+        "CSS",
+        "Figma",
+        "Responsive Design"
+      ],
+      "listed": [
+        "JavaScript",
+        "Tailwind CSS",
+        "Git",
+        "GitHub"
+      ],
+      "indirect": [
+        "JavaScript",
+        "Tailwind CSS"
+      ]
+    },
+    "03_cse_ml_paraphrase": {
+      "branch": "CSE/IT",
+      "applied": [
+        "Matplotlib",
+        "Regression Analysis",
+        "Model Evaluation",
+        "Data Cleaning",
+        "Neural Networks",
+        "Natural Language Processing"
+      ],
+      "listed": [
+        "Python",
+        "NumPy",
+        "Pandas",
+        "Scikit-learn",
+        "SQL",
+        "Machine Learning"
+      ],
+      "indirect": [
+        "Regression Analysis",
+        "Model Evaluation",
+        "Data Cleaning",
+        "Natural Language Processing"
+      ]
+    },
+    "04_cse_devops_pipelines": {
+      "branch": "CSE/IT",
+      "applied": [
+        "Bash",
+        "Jenkins",
+        "CI/CD",
+        "Docker",
+        "Kubernetes",
+        "Grafana",
+        "Prometheus"
+      ],
+      "listed": [
+        "Linux",
+        "Terraform",
+        "AWS",
+        "Git"
+      ],
+      "indirect": [
+        "Bash",
+        "CI/CD"
+      ]
+    },
+    "05_cse_qa_testing": {
+      "branch": "CSE/IT",
+      "applied": [
+        "Test Cases",
+        "Selenium",
+        "TestNG",
+        "Java",
+        "Jira",
+        "Postman",
+        "Regression Testing",
+        "Bug Tracking",
+        "API Testing"
+      ],
+      "listed": [
+        "Manual Testing",
+        "SQL",
+        "Test Automation"
+      ],
+      "indirect": [
+        "Regression Testing",
+        "Bug Tracking",
+        "API Testing",
+        "Test Automation"
+      ]
+    },
+    "06_cse_security_network": {
+      "branch": "CSE/IT",
+      "applied": [
+        "Python",
+        "Cryptography"
+      ],
+      "listed": [
+        "Linux",
+        "Cyber Security",
+        "Computer Networks"
+      ],
+      "indirect": [
+        "Computer Networks"
+      ]
+    },
+    "07_cse_data_analyst_excel": {
+      "branch": "CSE/IT",
+      "applied": [
+        "Microsoft Excel",
+        "Power BI",
+        "SQL",
+        "Reporting and Dashboards",
+        "Data Cleaning",
+        "Hypothesis Testing",
+        "Data Analysis"
+      ],
+      "listed": [
+        "Tableau",
+        "Statistics"
+      ],
+      "indirect": [
+        "Data Cleaning",
+        "Hypothesis Testing",
+        "Data Analysis"
+      ]
+    },
+    "08_cse_android_flutter": {
+      "branch": "CSE/IT",
+      "applied": [
+        "Flutter",
+        "Firebase",
+        "Kotlin",
+        "Android Development",
+        "SQLite"
+      ],
+      "listed": [
+        "Dart",
+        "Git"
+      ],
+      "indirect": [
+        "Android Development"
+      ]
+    },
+    "09_it_cloud_serverless": {
+      "branch": "CSE/IT",
+      "applied": [
+        "Python",
+        "AWS Lambda",
+        "DynamoDB",
+        "GitHub Actions",
+        "CI/CD",
+        "Node.js",
+        "Express",
+        "MongoDB"
+      ],
+      "listed": [
+        "AWS",
+        "SQL"
+      ],
+      "indirect": [
+        "CI/CD"
+      ]
+    },
+    "10_cse_single_paragraph": {
+      "branch": "CSE/IT",
+      "applied": [],
+      "listed": [
+        "C",
+        "C++",
+        "Competitive Programming",
+        "Data Structures",
+        "Algorithms",
+        "Linux",
+        "PHP",
+        "MySQL",
+        "GitHub",
+        "Object-Oriented Programming"
+      ]
+    },
+    "11_ece_embedded_sensors": {
+      "branch": "ECE",
+      "applied": [
+        "Arduino",
+        "Sensor Interfacing",
+        "Bluetooth",
+        "STM32",
+        "Embedded C",
+        "Firmware Development",
+        "I2C"
+      ],
+      "listed": [
+        "Keil",
+        "SPI",
+        "UART",
+        "MATLAB",
+        "Embedded Systems"
+      ],
+      "indirect": [
+        "Sensor Interfacing"
+      ]
+    },
+    "12_ece_vlsi_design": {
+      "branch": "ECE",
+      "applied": [
+        "Verilog",
+        "ModelSim",
+        "Xilinx Vivado",
+        "FPGA",
+        "Cadence Virtuoso",
+        "CMOS Design",
+        "IC Layout",
+        "Static Timing Analysis",
+        "Logic Synthesis"
+      ],
+      "listed": [
+        "VLSI Design",
+        "SystemVerilog",
+        "Linux",
+        "TCL Scripting",
+        "Digital Electronics",
+        "Low Power Design"
+      ],
+      "indirect": [
+        "CMOS Design",
+        "IC Layout",
+        "Static Timing Analysis",
+        "Logic Synthesis",
+        "TCL Scripting",
+        "Low Power Design"
+      ]
+    },
+    "13_ece_wireless_rf": {
+      "branch": "ECE",
+      "applied": [
+        "MATLAB",
+        "Antenna Design",
+        "Wi-Fi",
+        "LTE"
+      ],
+      "listed": [
+        "Wireless Communication",
+        "RF Design",
+        "Simulink",
+        "Python",
+        "Signals and Systems",
+        "Digital Communication"
+      ]
+    },
+    "14_ece_dsp_vision": {
+      "branch": "ECE",
+      "applied": [
+        "Python",
+        "OpenCV",
+        "Raspberry Pi",
+        "MATLAB",
+        "Digital Signal Processing"
+      ],
+      "listed": [
+        "C"
+      ]
+    },
+    "15_ece_iot_pcb": {
+      "branch": "ECE",
+      "applied": [
+        "ESP32",
+        "MQTT",
+        "KiCad",
+        "PCB Design",
+        "C",
+        "Firmware Development",
+        "Electronic Measurement"
+      ],
+      "listed": [
+        "Python",
+        "Altium Designer"
+      ],
+      "indirect": [
+        "Electronic Measurement",
+        "Altium Designer"
+      ]
+    },
+    "16_ece_analog_circuits": {
+      "branch": "ECE",
+      "applied": [
+        "LTspice",
+        "Multisim",
+        "Operational Amplifiers"
+      ],
+      "listed": [
+        "Analog Electronics",
+        "Digital Electronics",
+        "Proteus",
+        "Volunteering",
+        "Event Management"
+      ],
+      "indirect": [
+        "Analog Electronics",
+        "Volunteering",
+        "Event Management"
+      ]
+    },
+    "17_eee_power_systems": {
+      "branch": "EEE",
+      "applied": [
+        "ETAP",
+        "Load Flow Analysis",
+        "MATLAB",
+        "Fault Analysis",
+        "Transformers (Electrical)",
+        "Earthing and Lightning Protection",
+        "Switchgear and Protection"
+      ],
+      "listed": [
+        "Power Systems",
+        "Simulink",
+        "AutoCAD Electrical",
+        "Microsoft Excel"
+      ],
+      "indirect": [
+        "Fault Analysis",
+        "Earthing and Lightning Protection",
+        "Switchgear and Protection",
+        "Power Systems"
+      ]
+    },
+    "18_eee_plc_scada": {
+      "branch": "EEE",
+      "applied": [
+        "PLC",
+        "Siemens TIA Portal",
+        "HMI",
+        "SCADA",
+        "Electrical Safety"
+      ],
+      "listed": [
+        "AutoCAD"
+      ]
+    },
+    "19_eee_solar_design": {
+      "branch": "EEE",
+      "applied": [
+        "Solar PV Design",
+        "AutoCAD",
+        "Cable Sizing",
+        "MATLAB",
+        "Simulink",
+        "Power Electronics"
+      ],
+      "listed": [
+        "Microsoft Excel",
+        "Renewable Energy"
+      ],
+      "indirect": [
+        "Cable Sizing",
+        "Power Electronics",
+        "Renewable Energy"
+      ]
+    },
+    "20_eee_ev_bms": {
+      "branch": "EEE",
+      "applied": [
+        "Battery Management Systems",
+        "STM32",
+        "C",
+        "Arduino",
+        "Motor Drives"
+      ],
+      "listed": [
+        "MATLAB",
+        "Electric Vehicles"
+      ]
+    },
+    "21_eee_control_systems": {
+      "branch": "EEE",
+      "applied": [
+        "Simulink",
+        "Arduino"
+      ],
+      "listed": [
+        "Control Systems",
+        "Power Electronics",
+        "Electrical Machines",
+        "MATLAB",
+        "Python"
+      ]
+    },
+    "22_eee_energy_audit": {
+      "branch": "EEE",
+      "applied": [
+        "Energy Auditing",
+        "Microsoft Excel",
+        "Power Quality",
+        "Python",
+        "Pandas",
+        "Regression Analysis"
+      ],
+      "listed": [
+        "Smart Grid",
+        "MATLAB"
+      ],
+      "indirect": [
+        "Regression Analysis"
+      ]
+    },
+    "23_mech_cad_design": {
+      "branch": "Mechanical",
+      "applied": [
+        "SolidWorks",
+        "GD&T",
+        "ANSYS",
+        "Finite Element Analysis",
+        "CATIA",
+        "AutoCAD",
+        "Engineering Drawing",
+        "Bill of Materials"
+      ],
+      "listed": [],
+      "indirect": [
+        "Finite Element Analysis"
+      ]
+    },
+    "24_mech_production_lean": {
+      "branch": "Mechanical",
+      "applied": [
+        "Production Planning",
+        "Lean Manufacturing",
+        "Root Cause Analysis",
+        "CNC Machining"
+      ],
+      "listed": [
+        "Six Sigma",
+        "Quality Control",
+        "AutoCAD",
+        "Microsoft Excel"
+      ],
+      "indirect": [
+        "Lean Manufacturing",
+        "Root Cause Analysis"
+      ]
+    },
+    "25_mech_thermal_cfd": {
+      "branch": "Mechanical",
+      "applied": [
+        "ANSYS",
+        "Computational Fluid Dynamics",
+        "SolidWorks",
+        "HVAC"
+      ],
+      "listed": [
+        "MATLAB",
+        "Python",
+        "Heat Transfer",
+        "Thermodynamics",
+        "Fluid Mechanics"
+      ]
+    },
+    "26_mech_robotics": {
+      "branch": "Mechanical",
+      "applied": [
+        "Fusion 360",
+        "3D Printing",
+        "Arduino",
+        "Python",
+        "Robotics"
+      ],
+      "listed": [
+        "Mechatronics",
+        "MATLAB"
+      ]
+    },
+    "27_mech_automobile_typos": {
+      "branch": "Mechanical",
+      "applied": [
+        "HyperMesh",
+        "ANSYS",
+        "Internal Combustion Engines",
+        "FMEA"
+      ],
+      "listed": [
+        "CATIA",
+        "Automotive Engineering",
+        "Microsoft Excel"
+      ],
+      "indirect": [
+        "Automotive Engineering",
+        "Microsoft Excel"
+      ]
+    },
+    "28_mech_industrial_supply": {
+      "branch": "Mechanical",
+      "applied": [
+        "Microsoft Excel",
+        "Supply Chain Management"
+      ],
+      "listed": [
+        "Industrial Engineering",
+        "SAP",
+        "Six Sigma",
+        "Communication Skills",
+        "Teamwork"
+      ],
+      "indirect": [
+        "Industrial Engineering",
+        "Communication Skills"
+      ]
+    },
+    "29_civil_structural_staad": {
+      "branch": "Civil",
+      "applied": [
+        "STAAD.Pro",
+        "RCC Design",
+        "Structural Analysis",
+        "Structural Design",
+        "AutoCAD",
+        "Building Codes"
+      ],
+      "listed": [
+        "ETABS",
+        "Revit",
+        "Microsoft Excel"
+      ],
+      "indirect": [
+        "RCC Design",
+        "Structural Analysis",
+        "Structural Design",
+        "Building Codes"
+      ]
+    },
+    "30_civil_site_supervision": {
+      "branch": "Civil",
+      "applied": [
+        "Site Supervision",
+        "Quantity Surveying",
+        "Construction Safety",
+        "Total Station",
+        "Surveying"
+      ],
+      "listed": [
+        "Microsoft Project",
+        "AutoCAD"
+      ],
+      "indirect": [
+        "Quantity Surveying",
+        "Construction Safety",
+        "Surveying",
+        "Microsoft Project"
+      ]
+    },
+    "31_civil_transport_gis": {
+      "branch": "Civil",
+      "applied": [
+        "QGIS",
+        "GIS",
+        "Civil 3D",
+        "Highway Engineering"
+      ],
+      "listed": [
+        "ArcGIS",
+        "Python",
+        "Transportation Engineering"
+      ],
+      "indirect": [
+        "GIS",
+        "Highway Engineering"
+      ]
+    },
+    "32_civil_geotech_water": {
+      "branch": "Civil",
+      "applied": [],
+      "listed": [
+        "Soil Mechanics",
+        "Foundation Engineering",
+        "AutoCAD",
+        "Microsoft Word",
+        "Microsoft Excel",
+        "Environmental Engineering"
+      ],
+      "indirect": [
+        "Microsoft Word",
+        "Microsoft Excel"
+      ]
+    },
+    "33_civil_bim_planning": {
+      "branch": "Civil",
+      "applied": [
+        "BIM",
+        "Revit",
+        "Primavera P6",
+        "Project Scheduling",
+        "Cost Estimation"
+      ],
+      "listed": [
+        "Microsoft Project",
+        "AutoCAD"
+      ],
+      "indirect": [
+        "Project Scheduling",
+        "Microsoft Project"
+      ]
+    },
+    "34_civil_pipe_format": {
+      "branch": "Civil",
+      "applied": [
+        "AutoCAD",
+        "SketchUp",
+        "Concrete Technology",
+        "Building Codes"
+      ],
+      "listed": [
+        "Surveying",
+        "Environmental Engineering",
+        "QGIS"
+      ],
+      "indirect": [
+        "Building Codes"
+      ]
+    },
+    "35_nt_marketing": {
+      "branch": "Non-technical",
+      "applied": [
+        "Digital Marketing",
+        "Google Analytics",
+        "Market Research",
+        "Content Writing"
+      ],
+      "listed": [
+        "Microsoft PowerPoint",
+        "Microsoft Excel",
+        "Communication Skills",
+        "Teamwork"
+      ],
+      "indirect": [
+        "Content Writing",
+        "Communication Skills",
+        "Microsoft PowerPoint",
+        "Microsoft Excel"
+      ]
+    },
+    "36_nt_finance_accounts": {
+      "branch": "Non-technical",
+      "applied": [
+        "Accounting",
+        "Microsoft Excel"
+      ],
+      "listed": [
+        "Budgeting",
+        "Financial Analysis",
+        "Microsoft Word",
+        "ERP"
+      ],
+      "indirect": [
+        "Microsoft Word"
+      ]
+    },
+    "37_nt_customer_support": {
+      "branch": "Non-technical",
+      "applied": [
+        "Customer Service",
+        "Active Listening",
+        "CRM",
+        "Mentoring"
+      ],
+      "listed": [
+        "Communication Skills",
+        "Conflict Resolution",
+        "Microsoft Excel"
+      ],
+      "indirect": [
+        "Mentoring",
+        "Microsoft Excel"
+      ]
+    },
+    "38_nt_events_leadership": {
+      "branch": "Non-technical",
+      "applied": [],
+      "listed": [
+        "Event Management",
+        "Public Speaking",
+        "Leadership",
+        "Budgeting",
+        "Volunteering",
+        "Time Management",
+        "Teamwork",
+        "Microsoft PowerPoint"
+      ],
+      "indirect": [
+        "Budgeting",
+        "Volunteering",
+        "Microsoft PowerPoint"
+      ]
+    },
+    "39_nt_business_analyst": {
+      "branch": "Non-technical",
+      "applied": [
+        "User Stories",
+        "Process Mapping",
+        "Wireframing",
+        "Figma",
+        "Business Requirements Document",
+        "Power BI",
+        "Reporting and Dashboards",
+        "Data Cleaning"
+      ],
+      "listed": [
+        "Requirements Gathering",
+        "SQL",
+        "Jira",
+        "Stakeholder Management"
+      ],
+      "indirect": [
+        "Wireframing",
+        "Data Cleaning",
+        "Stakeholder Management"
+      ]
+    },
+    "40_nt_messy_typos": {
+      "branch": "Non-technical",
+      "applied": [
+        "Python",
+        "MySQL",
+        "Git"
+      ],
+      "listed": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "SQL",
+        "Communication Skills"
+      ],
+      "indirect": [
+        "Python",
+        "JavaScript",
+        "Communication Skills"
+      ]
+    }
+  }
+}

@@ -82,8 +82,7 @@ def test_extra_skills_are_resume_skills_the_jd_does_not_ask_for() -> None:
 def test_a_must_have_beats_a_nice_to_have_mention() -> None:
     text = (
         "Requirements\n- Python development.\n\n"
-        "Nice to have\n- Python machine learning libraries and more.\n"
-        + "x" * 200
+        "Nice to have\n- Python machine learning libraries and more.\n" + "x" * 200
     )
     r = by_id(match_job_description(text, []))
     assert r["python"].level == "must"

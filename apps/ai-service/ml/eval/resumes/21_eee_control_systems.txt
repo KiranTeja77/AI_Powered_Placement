@@ -1,0 +1,18 @@
+Rekha Nair
+rekha.nair@example.com | 9847012345
+
+EDUCATION
+B.Tech Electrical and Electronics, Example College, 2022-2026 (8.6 CGPA)
+
+COURSES AND SKILLS
+Control systems, Power electronics, Electrical machines, MATLAB, Simulink, Python
+
+PROJECTS
+Inverted Pendulum Controller
+Modelled the system, tuned a PID controller in Simulink and checked stability using Bode plots and root locus.
+
+Smart Street Light
+Used an LDR and Arduino to switch LEDs automatically and saved about 40% energy in testing.
+
+ACHIEVEMENTS
+Gate 2025 score 612. Second prize in technical quiz.

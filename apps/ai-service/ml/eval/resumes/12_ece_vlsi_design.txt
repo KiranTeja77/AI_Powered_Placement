@@ -1,0 +1,19 @@
+Harish Babu
+harish.babu@example.com
++91 97000 11122
+
+Education
+M.Tech VLSI Design, Example University, 2023-2025, CGPA 8.8
+B.Tech ECE, Example College, 2019-2023, 8.2
+
+Technical Skills
+Verilog, SystemVerilog, Xilinx Vivado, ModelSim, Cadence Virtuoso, Linux, Tcl
+
+Projects
+8-bit ALU in Verilog
+Designed and simulated an ALU in ModelSim, then synthesised it and checked timing in Vivado. Programmed it onto a Basys-3 FPGA board.
+
+SRAM Cell Layout
+Drew the schematic and layout of a 6T SRAM cell in Cadence Virtuoso (180nm CMOS) and ran DRC and LVS.
+
+Coursework: Digital Electronics, Analog IC Design, Low Power VLSI

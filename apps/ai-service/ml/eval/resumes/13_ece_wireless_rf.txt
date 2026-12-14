@@ -1,0 +1,21 @@
+Divya Menon
+divya.menon@example.com | 9444455566
+
+OBJECTIVE
+To work in wireless communication and RF design.
+
+EDUCATION
+B.E. Electronics & Communication, Example Engineering College, 2021-2025, 7.9 CGPA
+
+SKILLS
+MATLAB, Simulink, Python, Antenna design, HFSS (basic), Signals and Systems, Digital Communication
+
+PROJECTS
+Microstrip Patch Antenna for 2.4 GHz
+Designed a rectangular patch antenna to work in the Wi-Fi band, simulated return loss in HFSS and compared it with MATLAB calculations.
+
+OFDM Simulation
+Built an OFDM transmitter and receiver in MATLAB and measured bit error rate under noise.
+
+INTERNSHIP
+Trainee, Example Telecom — studied LTE network architecture and drive test reports.

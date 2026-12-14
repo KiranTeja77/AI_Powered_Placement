@@ -1,0 +1,18 @@
+VIGNESH KUMAR
+vignesh.kumar@example.com | +91 98400 67890 | linkedin.com/in/vignesh-kumar-mech
+
+EDUCATION
+B.E. Mechanical Engineering, Example College of Engineering, 2021-2025, CGPA 7.8
+
+SKILLS
+SolidWorks, CATIA V5, AutoCAD, ANSYS, GD&T, Engineering Drawing, MS Office
+
+PROJECTS
+Design of a Gearbox Housing
+Modelled the housing and gears in SolidWorks, prepared drawings with GD&T and checked stress using ANSYS static structural analysis.
+
+Foldable Bicycle Frame
+Designed the frame in CATIA and selected materials by comparing strength and weight.
+
+INTERNSHIP
+Design Intern, Example Auto Components (4 weeks): prepared 2D drawings in AutoCAD and learnt about bill of materials and tolerances.

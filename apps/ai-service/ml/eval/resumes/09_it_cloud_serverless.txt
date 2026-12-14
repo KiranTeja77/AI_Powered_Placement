@@ -1,0 +1,15 @@
+Aditya Joshi
+aditya.joshi@example.com | +91 98220 76543
+
+Education
+B.Tech Information Technology, Example University, graduating 2026 (CGPA 8.7)
+
+Skills
+Python, AWS (Lambda, S3, DynamoDB), Node.js, Serverless, GitHub Actions, SQL
+
+Projects
+Photo Resizer
+Designed a serverless pipeline: images uploaded to S3 trigger a Lambda function written in Python that creates thumbnails and stores metadata in DynamoDB. Set up automatic deployment with GitHub Actions.
+
+Expense Splitter API
+Created a Node.js backend with Express and a MongoDB database. Added JWT login.

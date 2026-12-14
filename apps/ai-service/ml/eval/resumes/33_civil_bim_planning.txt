@@ -1,0 +1,17 @@
+Tanvi Shah
+tanvi.shah@example.com | +91 98200 98765 | linkedin.com/in/tanvishah
+
+Objective: Entry level civil engineer interested in BIM and project planning.
+
+Education
+B.E. Civil Engineering, Example Institute, 2021-2025, CGPA 8.4
+
+Technical Skills
+Revit, Navisworks, Primavera P6, MS Project, Cost estimation, AutoCAD
+
+Projects
+BIM Model of a Hostel Block
+Built the architectural and structural model in Revit, generated schedules and sections, and checked clashes in Navisworks.
+
+Construction Schedule
+Prepared a work breakdown structure and a Gantt chart for a 12 month building project in Primavera P6. Estimated cost using the district schedule of rates.

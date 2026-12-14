@@ -1,0 +1,18 @@
+MEGHANA REDDY
+meghana.reddy@example.com | +91 98480 22334 | linkedin.com/in/meghana-reddy-ece
+
+EDUCATION
+B.Tech Electronics and Communication Engineering, Example Institute of Technology, 2022-2026. CGPA 8.5
+
+SKILLS
+Embedded C, Arduino, STM32, Keil uVision, I2C, SPI, UART, MATLAB
+
+PROJECTS
+Smart Irrigation Controller
+Programmed an Arduino to read soil moisture sensor values and switch a water pump on and off. Sent readings to a phone over Bluetooth.
+
+Weather Station on STM32
+Wrote firmware in Embedded C to read temperature and humidity over I2C and display them on an LCD. Used a timer interrupt to log data every minute.
+
+TRAINING
+Embedded Systems workshop, 5 days
