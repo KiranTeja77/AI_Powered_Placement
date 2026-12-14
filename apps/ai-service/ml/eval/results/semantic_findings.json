@@ -1,0 +1,191 @@
+{
+  "threshold": 0.475,
+  "suggestions": [
+    {
+      "resume": "02_it_frontend_typos",
+      "skill": "React Native",
+      "similarity": 0.5016,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Built a responsive single page app in React with Typescript."
+    },
+    {
+      "resume": "03_cse_ml_paraphrase",
+      "skill": "Seaborn",
+      "similarity": 0.5665,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Created charts of price trends with Matplotlib."
+    },
+    {
+      "resume": "03_cse_ml_paraphrase",
+      "skill": "Natural Language Processing",
+      "similarity": 0.5202,
+      "correct": true,
+      "section": "projects",
+      "sentence": "Processed raw text by tokenising and removing stop words."
+    },
+    {
+      "resume": "04_cse_devops_pipelines",
+      "skill": "GitHub Actions",
+      "similarity": 0.589,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Set up a Jenkins pipeline that builds and tests code on every commit"
+    },
+    {
+      "resume": "07_cse_data_analyst_excel",
+      "skill": "Reporting and Dashboards",
+      "similarity": 0.5032,
+      "correct": true,
+      "section": "experience",
+      "sentence": "Built a Power BI dashboard showing weekly sales by store for the management team"
+    },
+    {
+      "resume": "09_it_cloud_serverless",
+      "skill": "GitHub",
+      "similarity": 0.4999,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Set up automatic deployment with GitHub Actions."
+    },
+    {
+      "resume": "13_ece_wireless_rf",
+      "skill": "Microwave Engineering",
+      "similarity": 0.5556,
+      "correct": false,
+      "section": "summary",
+      "sentence": "To work in wireless communication and RF design."
+    },
+    {
+      "resume": "15_ece_iot_pcb",
+      "skill": "Embedded C",
+      "similarity": 0.4984,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Wrote the firmware in C."
+    },
+    {
+      "resume": "15_ece_iot_pcb",
+      "skill": "Debugging",
+      "similarity": 0.4793,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Hardware Intern, Example Electronics (6 weeks): soldered and tested prototype boards, used a multimeter and oscilloscope to find faults."
+    },
+    {
+      "resume": "19_eee_solar_design",
+      "skill": "AutoCAD Electrical",
+      "similarity": 0.6101,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Made the single line diagram in AutoCAD."
+    },
+    {
+      "resume": "23_mech_cad_design",
+      "skill": "AutoCAD Electrical",
+      "similarity": 0.6334,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Design Intern, Example Auto Components (4 weeks): prepared 2D drawings in AutoCAD and learnt about bill of materials and tolerances."
+    },
+    {
+      "resume": "23_mech_cad_design",
+      "skill": "Machine Design",
+      "similarity": 0.4811,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Modelled the housing and gears in SolidWorks, prepared drawings with GD&T and checked stress using ANSYS static structural analysis."
+    },
+    {
+      "resume": "27_mech_automobile_typos",
+      "skill": "Maintenance Engineering",
+      "similarity": 0.5133,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Maintainence Trainee, Example Motors: periodic servicing of engines and brakes, reading service manuals, FMEA of a clutch assembly (as a group exercise)."
+    },
+    {
+      "resume": "33_civil_bim_planning",
+      "skill": "ETABS",
+      "similarity": 0.487,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Built the architectural and structural model in Revit, generated schedules and sections, and checked clashes in Navisworks."
+    },
+    {
+      "resume": "35_nt_marketing",
+      "skill": "Content Writing",
+      "similarity": 0.6195,
+      "correct": true,
+      "section": "experience",
+      "sentence": "Wrote product descriptions and blog posts"
+    }
+  ],
+  "sensitivity": [
+    {
+      "threshold": 0.4,
+      "added": 44,
+      "added_correct": 9,
+      "precision": 0.8803,
+      "recall": 0.8905,
+      "f1": 0.8854
+    },
+    {
+      "threshold": 0.45,
+      "added": 21,
+      "added_correct": 3,
+      "precision": 0.9238,
+      "recall": 0.8732,
+      "f1": 0.8978
+    },
+    {
+      "threshold": 0.475,
+      "added": 15,
+      "added_correct": 3,
+      "precision": 0.941,
+      "recall": 0.8732,
+      "f1": 0.9058
+    },
+    {
+      "threshold": 0.5,
+      "added": 10,
+      "added_correct": 3,
+      "precision": 0.9558,
+      "recall": 0.8732,
+      "f1": 0.9127
+    },
+    {
+      "threshold": 0.55,
+      "added": 6,
+      "added_correct": 1,
+      "precision": 0.9617,
+      "recall": 0.8674,
+      "f1": 0.9121
+    },
+    {
+      "threshold": 0.6,
+      "added": 3,
+      "added_correct": 1,
+      "precision": 0.971,
+      "recall": 0.8674,
+      "f1": 0.9163
+    },
+    {
+      "threshold": 0.65,
+      "added": 0,
+      "added_correct": 0,
+      "precision": 0.9772,
+      "recall": 0.8646,
+      "f1": 0.9174
+    },
+    {
+      "threshold": 0.7,
+      "added": 0,
+      "added_correct": 0,
+      "precision": 0.9772,
+      "recall": 0.8646,
+      "f1": 0.9174
+    }
+  ]
+}

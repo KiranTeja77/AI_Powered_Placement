@@ -1,0 +1,189 @@
+{
+  "engine": "rules",
+  "resumes": 15,
+  "labelled_skills": 114,
+  "overall": {
+    "precision": 0.9684,
+    "recall": 0.807,
+    "f1": 0.8804,
+    "tp": 92,
+    "fp": 3,
+    "fn": 22
+  },
+  "per_branch": {
+    "CSE/IT": {
+      "precision": 1.0,
+      "recall": 0.7714,
+      "f1": 0.871,
+      "tp": 27,
+      "fp": 0,
+      "fn": 8
+    },
+    "ECE": {
+      "precision": 0.9375,
+      "recall": 0.8824,
+      "f1": 0.9091,
+      "tp": 15,
+      "fp": 1,
+      "fn": 2
+    },
+    "EEE": {
+      "precision": 0.9286,
+      "recall": 0.6842,
+      "f1": 0.7879,
+      "tp": 13,
+      "fp": 1,
+      "fn": 6
+    },
+    "Mechanical": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1": 0.9,
+      "tp": 9,
+      "fp": 1,
+      "fn": 1
+    },
+    "Civil": {
+      "precision": 1.0,
+      "recall": 0.8235,
+      "f1": 0.9032,
+      "tp": 14,
+      "fp": 0,
+      "fn": 3
+    },
+    "Non-technical": {
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333,
+      "tp": 14,
+      "fp": 0,
+      "fn": 2
+    }
+  },
+  "recall_explicit": 0.9625,
+  "recall_indirect": 0.4412,
+  "n_explicit": 80,
+  "n_indirect": 34,
+  "grade_agreement": 0.837,
+  "latency_ms": {
+    "p50": 4.6,
+    "p95": 6.9
+  },
+  "per_resume": {
+    "d01_cse_web_fullstack": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "REST API",
+        "Responsive Design"
+      ]
+    },
+    "d02_cse_vision": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "Model Evaluation",
+        "Neural Networks"
+      ]
+    },
+    "d03_it_database": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "Database Design"
+      ]
+    },
+    "d04_cse_messy": {
+      "branch": "CSE/IT",
+      "extra": [],
+      "missed": [
+        "Competitive Programming",
+        "Object-Oriented Programming",
+        "Python"
+      ]
+    },
+    "d05_ece_lora": {
+      "branch": "ECE",
+      "extra": [],
+      "missed": []
+    },
+    "d06_ece_verification": {
+      "branch": "ECE",
+      "extra": [
+        "ModelSim"
+      ],
+      "missed": [
+        "Design Verification",
+        "Logic Synthesis"
+      ]
+    },
+    "d07_eee_substation": {
+      "branch": "EEE",
+      "extra": [],
+      "missed": [
+        "Cable Sizing",
+        "Switchgear and Protection",
+        "Transformers (Electrical)"
+      ]
+    },
+    "d08_eee_motor_embedded": {
+      "branch": "EEE",
+      "extra": [
+        "ESP32"
+      ],
+      "missed": [
+        "PIC Microcontroller",
+        "Power Electronics",
+        "Sensor Interfacing"
+      ]
+    },
+    "d09_mech_cnc_workshop": {
+      "branch": "Mechanical",
+      "extra": [],
+      "missed": [
+        "3D Printing"
+      ]
+    },
+    "d10_mech_hvac": {
+      "branch": "Mechanical",
+      "extra": [
+        "Quantity Surveying"
+      ],
+      "missed": []
+    },
+    "d11_civil_highway": {
+      "branch": "Civil",
+      "extra": [],
+      "missed": [
+        "Quantity Surveying"
+      ]
+    },
+    "d12_civil_seismic": {
+      "branch": "Civil",
+      "extra": [],
+      "missed": [
+        "Bridge Engineering",
+        "Structural Analysis"
+      ]
+    },
+    "d13_nt_hr": {
+      "branch": "Non-technical",
+      "extra": [],
+      "missed": [
+        "Communication Skills"
+      ]
+    },
+    "d14_nt_sales": {
+      "branch": "Non-technical",
+      "extra": [],
+      "missed": []
+    },
+    "d15_nt_content": {
+      "branch": "Non-technical",
+      "extra": [],
+      "missed": [
+        "Digital Marketing"
+      ]
+    }
+  }
+}
