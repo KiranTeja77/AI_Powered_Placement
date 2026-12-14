@@ -12,9 +12,15 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.config import semantic_model_needed, semantic_similarity_enabled
+from app.config import (
+    CLASSIFIER_PATH,
+    classifier_enabled,
+    semantic_model_needed,
+    semantic_similarity_enabled,
+)
 from app.data import load_data
 from app.pipeline.analyze import analyze, compare_skills
+from app.pipeline.category import load_model, set_active_model
 from app.pipeline.compare import UnknownRoleError
 from app.pipeline.jd import match_job_description
 from app.pipeline.revise import InvalidEditsError, revise
@@ -48,8 +54,12 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         # Load the model and embed the taxonomy once, here, never per request. A missing model
         # stops the service from starting rather than quietly turning the layer off.
         set_active_index(build_index(load_encoder(), taxonomy, catalogue))
+    if classifier_enabled():
+        # Loaded once, here. A missing file stops the service from starting.
+        set_active_model(load_model(CLASSIFIER_PATH))
     yield
     set_active_index(None)
+    set_active_model(None)
 
 
 app = FastAPI(title="PlaceWise AI service", docs_url=None, redoc_url=None, lifespan=lifespan)

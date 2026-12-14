@@ -1,0 +1,82 @@
+{
+  "vocabulary": 60000,
+  "fit_vectorizer_s": 38.3,
+  "tfidf_logreg": {
+    "grid": [
+      {
+        "C": 3.0,
+        "accuracy": 0.7955,
+        "macro_f1": 0.7928,
+        "weighted_f1": 0.7926,
+        "fit_s": 121.9
+      },
+      {
+        "C": 10.0,
+        "accuracy": 0.804,
+        "macro_f1": 0.803,
+        "weighted_f1": 0.8013,
+        "fit_s": 149.8
+      },
+      {
+        "C": 30.0,
+        "accuracy": 0.8057,
+        "macro_f1": 0.8028,
+        "weighted_f1": 0.803,
+        "fit_s": 116.3
+      }
+    ],
+    "best": {
+      "C": 10.0,
+      "accuracy": 0.804,
+      "macro_f1": 0.803,
+      "weighted_f1": 0.8013,
+      "fit_s": 149.8
+    }
+  },
+  "tfidf_svm": {
+    "grid": [
+      {
+        "C": 0.1,
+        "accuracy": 0.7784,
+        "macro_f1": 0.766,
+        "weighted_f1": 0.765,
+        "fit_s": 10.6
+      },
+      {
+        "C": 0.3,
+        "accuracy": 0.8063,
+        "macro_f1": 0.7986,
+        "weighted_f1": 0.7976,
+        "fit_s": 11.1
+      },
+      {
+        "C": 1.0,
+        "accuracy": 0.8216,
+        "macro_f1": 0.8139,
+        "weighted_f1": 0.8154,
+        "fit_s": 14.7
+      },
+      {
+        "C": 3.0,
+        "accuracy": 0.8239,
+        "macro_f1": 0.8165,
+        "weighted_f1": 0.8186,
+        "fit_s": 22.4
+      },
+      {
+        "C": 10.0,
+        "accuracy": 0.821,
+        "macro_f1": 0.8146,
+        "weighted_f1": 0.8165,
+        "fit_s": 41.4
+      }
+    ],
+    "best": {
+      "C": 3.0,
+      "accuracy": 0.8239,
+      "macro_f1": 0.8165,
+      "weighted_f1": 0.8186,
+      "fit_s": 22.4
+    }
+  }
+}

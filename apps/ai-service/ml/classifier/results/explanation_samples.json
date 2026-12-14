@@ -1,0 +1,164 @@
+[
+  {
+    "true": "Health and Fitness",
+    "top": [
+      [
+        "Health and Fitness",
+        0.9211
+      ],
+      [
+        "Arts",
+        0.0086
+      ],
+      [
+        "Web Designing",
+        0.0055
+      ]
+    ],
+    "words": [
+      "fitness",
+      "exercise",
+      "health fitness",
+      "health",
+      "classes",
+      "group fitness",
+      "wellness",
+      "trainer"
+    ]
+  },
+  {
+    "true": "Information Technology",
+    "top": [
+      [
+        "Information Technology",
+        0.7577
+      ],
+      [
+        "Network Security Engineer",
+        0.1072
+      ],
+      [
+        "Testing",
+        0.0296
+      ]
+    ],
+    "words": [
+      "information technology",
+      "technology",
+      "information",
+      "technology technician",
+      "network",
+      "hardware",
+      "security",
+      "users"
+    ]
+  },
+  {
+    "true": "SQL Developer",
+    "top": [
+      [
+        "SQL Developer",
+        0.8933
+      ],
+      [
+        "ETL Developer",
+        0.0444
+      ],
+      [
+        "Management",
+        0.0063
+      ]
+    ],
+    "words": [
+      "sql",
+      "sql server",
+      "bi developer",
+      "ssis",
+      "server bi",
+      "developer",
+      "experience sql",
+      "stored procedures"
+    ]
+  },
+  {
+    "true": "Agriculture",
+    "top": [
+      [
+        "Agriculture",
+        0.8662
+      ],
+      [
+        "Testing",
+        0.0103
+      ],
+      [
+        "Public Relations",
+        0.0083
+      ]
+    ],
+    "words": [
+      "agriculture",
+      "crops",
+      "harvested",
+      "machinery",
+      "harvesting",
+      "worker",
+      "hand",
+      "acres"
+    ]
+  },
+  {
+    "true": "Digital Media",
+    "top": [
+      [
+        "Digital Media",
+        0.9059
+      ],
+      [
+        "Education",
+        0.0143
+      ],
+      [
+        "Management",
+        0.0099
+      ]
+    ],
+    "words": [
+      "media",
+      "digital",
+      "social media",
+      "content",
+      "digital marketing",
+      "marketer",
+      "marketing",
+      "social"
+    ]
+  },
+  {
+    "true": "Designing",
+    "top": [
+      [
+        "Consultant",
+        0.4207
+      ],
+      [
+        "Management",
+        0.2373
+      ],
+      [
+        "Digital Media",
+        0.0973
+      ]
+    ],
+    "words": [
+      "consultant",
+      "onboarded",
+      "2017",
+      "leadership development",
+      "master arts",
+      "grant",
+      "project management",
+      "online learning"
+    ]
+  }
+]
