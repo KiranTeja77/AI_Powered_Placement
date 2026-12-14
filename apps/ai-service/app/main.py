@@ -12,7 +12,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.config import semantic_enabled
+from app.config import semantic_model_needed, semantic_similarity_enabled
 from app.data import load_data
 from app.pipeline.analyze import analyze, compare_skills
 from app.pipeline.compare import UnknownRoleError
@@ -44,7 +44,7 @@ log = logging.getLogger("ai-service")
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     taxonomy, catalogue = load_data()  # refuse to start with a broken taxonomy or role file
     default_matcher()  # build the matcher now rather than on the first request
-    if semantic_enabled():
+    if semantic_model_needed():
         # Load the model and embed the taxonomy once, here, never per request. A missing model
         # stops the service from starting rather than quietly turning the layer off.
         set_active_index(build_index(load_encoder(), taxonomy, catalogue))
@@ -122,6 +122,6 @@ def jd_match(request: JdMatchRequest) -> JdMatchResponse:
     """Compare a job description with a resume's skills. The text is not stored or logged."""
     result = match_job_description(request.jd_text, request.skills)
     index = active_index()
-    if index is not None and request.resume_text:
+    if index is not None and request.resume_text and semantic_similarity_enabled():
         result = add_jd_semantics(result, index, request.jd_text, request.resume_text)
     return result

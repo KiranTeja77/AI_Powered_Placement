@@ -252,6 +252,61 @@ def test_the_flag_off_starts_without_loading_a_model(monkeypatch: pytest.MonkeyP
     assert out["semantic_suggestions"] == []
 
 
+# --------------------------------------------------------------------------- the two switches
+
+
+def serve(
+    monkeypatch: pytest.MonkeyPatch, index: SemanticIndex, skills: str, similarity: str
+) -> None:
+    """Behave as a running service that loaded `index`, with the two flags set as given."""
+    monkeypatch.setenv("ML_SEMANTIC_ENABLED", skills)
+    monkeypatch.setenv("ML_SEMANTIC_SIMILARITY_ENABLED", similarity)
+    monkeypatch.setattr("app.pipeline.analyze.active_index", lambda: index)
+    monkeypatch.setattr("app.main.active_index", lambda: index)
+
+
+def test_similarity_only_gives_role_fit_and_no_skill_suggestions(
+    monkeypatch: pytest.MonkeyPatch, index: SemanticIndex
+) -> None:
+    serve(monkeypatch, index, skills="false", similarity="true")
+    result = analyze(RESUME, [])
+    assert result.semantic_suggestions == []
+    assert all(role.semantic_fit is not None for role in result.roles)
+
+
+def test_skill_suggestions_only_gives_no_role_fit(
+    monkeypatch: pytest.MonkeyPatch, index: SemanticIndex
+) -> None:
+    serve(monkeypatch, index, skills="true", similarity="false")
+    result = analyze(RESUME, [])
+    assert result.semantic_suggestions
+    assert all(role.semantic_fit is None for role in result.roles)
+
+
+def test_job_match_similarity_follows_its_own_flag(
+    monkeypatch: pytest.MonkeyPatch, index: SemanticIndex
+) -> None:
+    body = {"jd_text": JD, "skills": [], "resume_text": RESUME}
+    with TestClient(app) as client:
+        serve(monkeypatch, index, skills="false", similarity="true")
+        on = client.post("/jd-match", json=body).json()
+        serve(monkeypatch, index, skills="true", similarity="false")
+        off = client.post("/jd-match", json=body).json()
+    assert on["semantic_similarity"] is not None
+    assert off["semantic_similarity"] is None
+
+
+def test_similarity_is_on_unless_switched_off(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.config import semantic_enabled, semantic_similarity_enabled
+
+    monkeypatch.delenv("ML_SEMANTIC_ENABLED", raising=False)
+    monkeypatch.delenv("ML_SEMANTIC_SIMILARITY_ENABLED", raising=False)
+    assert semantic_enabled() is False
+    assert semantic_similarity_enabled() is True
+    monkeypatch.setenv("ML_SEMANTIC_SIMILARITY_ENABLED", "false")
+    assert semantic_similarity_enabled() is False
+
+
 # --------------------------------------------------------------------------- the real model
 
 
