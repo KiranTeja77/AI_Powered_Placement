@@ -1,0 +1,15 @@
+VIJAY SHANKAR
+vijay.shankar@example.com +91 99900 22002
+
+Summary: Student keen on computer vision and deep learning.
+
+Education: B.Tech AI & Data Science, Example University, 2021-2025 (CGPA 8.8)
+
+Technical skills: Python, PyTorch, OpenCV, NumPy, Git, Linux
+
+Projects
+Helmet Detection for Two-Wheelers
+Trained a convolutional network to spot riders without helmets in traffic camera images; improved accuracy from 82% to 91% by adding more training images and tuning the learning rate. Measured precision and recall on a held-out test set.
+
+Handwritten Digit Recognizer
+Used a small neural network to read digits and built a simple web page to try it.

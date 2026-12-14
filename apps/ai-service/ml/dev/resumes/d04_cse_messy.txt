@@ -1,0 +1,13 @@
+SANDEEP R
+sandeep.r@example.com ph 9611122334
+
+Qualification - BE (CSE) Example Eng College 2021-25 aggregate 74%
+
+Skills :- Pyton , C++ , Java , Mysql , Html , Cs s , GitHub
+
+Mini Projects :-
+1) Online voting system - made with Java and Mysql. has admin login, voter registration and result page
+2) Snake game - made with C++ using object oriented concepts like classes and inheritance
+3) Weather app - used a public API to show the temperature
+
+Achievements :- Solved 150 problems on LeetCode

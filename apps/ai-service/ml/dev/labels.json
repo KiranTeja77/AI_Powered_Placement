@@ -1,0 +1,284 @@
+{
+  "_rule": "Development set for tuning thresholds in Phases 2 and 4 only. Written and labelled before any engine was run on it, the same way as ml/eval. Never evaluate final results here, and never tune on ml/eval.",
+  "resumes": {
+    "d01_cse_web_fullstack": {
+      "branch": "CSE/IT",
+      "applied": [
+        "REST API",
+        "Figma",
+        "Responsive Design",
+        "WebSocket",
+        "Git"
+      ],
+      "listed": [
+        "JavaScript",
+        "Node.js",
+        "MongoDB",
+        "HTML",
+        "CSS"
+      ],
+      "indirect": [
+        "REST API",
+        "Responsive Design",
+        "Node.js"
+      ]
+    },
+    "d02_cse_vision": {
+      "branch": "CSE/IT",
+      "applied": [
+        "Neural Networks",
+        "Model Evaluation"
+      ],
+      "listed": [
+        "Computer Vision",
+        "Deep Learning",
+        "Python",
+        "PyTorch",
+        "OpenCV",
+        "NumPy",
+        "Git",
+        "Linux"
+      ],
+      "indirect": [
+        "Model Evaluation"
+      ]
+    },
+    "d03_it_database": {
+      "branch": "CSE/IT",
+      "applied": [
+        "SQL",
+        "Oracle Database",
+        "PL/SQL",
+        "Database Design"
+      ],
+      "listed": [
+        "MySQL",
+        "Data Modeling",
+        "Linux"
+      ],
+      "indirect": [
+        "Database Design",
+        "Data Modeling"
+      ]
+    },
+    "d04_cse_messy": {
+      "branch": "CSE/IT",
+      "applied": [
+        "Java",
+        "MySQL",
+        "C++",
+        "Object-Oriented Programming"
+      ],
+      "listed": [
+        "Python",
+        "HTML",
+        "GitHub",
+        "Competitive Programming"
+      ],
+      "indirect": [
+        "Python",
+        "Competitive Programming"
+      ]
+    },
+    "d05_ece_lora": {
+      "branch": "ECE",
+      "applied": [
+        "LoRa",
+        "ESP32",
+        "MATLAB"
+      ],
+      "listed": [
+        "Python",
+        "Digital Communication",
+        "5G"
+      ]
+    },
+    "d06_ece_verification": {
+      "branch": "ECE",
+      "applied": [
+        "SystemVerilog",
+        "UVM",
+        "Verilog",
+        "Design Verification",
+        "RTL Design",
+        "I2C",
+        "FPGA",
+        "Logic Synthesis"
+      ],
+      "listed": [
+        "Python",
+        "Perl",
+        "Linux"
+      ],
+      "indirect": [
+        "Design Verification",
+        "RTL Design",
+        "Logic Synthesis"
+      ]
+    },
+    "d07_eee_substation": {
+      "branch": "EEE",
+      "applied": [
+        "AutoCAD",
+        "Cable Sizing",
+        "Earthing and Lightning Protection",
+        "Switchgear and Protection",
+        "Transformers (Electrical)"
+      ],
+      "listed": [
+        "ETAP",
+        "Microsoft Excel",
+        "Electrical Design"
+      ],
+      "indirect": [
+        "Cable Sizing",
+        "Earthing and Lightning Protection",
+        "Switchgear and Protection"
+      ]
+    },
+    "d08_eee_motor_embedded": {
+      "branch": "EEE",
+      "applied": [
+        "C",
+        "Microcontrollers",
+        "Motor Drives",
+        "Power Electronics",
+        "PIC Microcontroller",
+        "Wi-Fi",
+        "Sensor Interfacing"
+      ],
+      "listed": [
+        "MPLAB",
+        "Embedded C",
+        "Proteus",
+        "MATLAB"
+      ],
+      "indirect": [
+        "Motor Drives",
+        "Power Electronics",
+        "PIC Microcontroller",
+        "Sensor Interfacing"
+      ]
+    },
+    "d09_mech_cnc_workshop": {
+      "branch": "Mechanical",
+      "applied": [
+        "SolidWorks",
+        "CNC Machining",
+        "Welding",
+        "3D Printing"
+      ],
+      "listed": [
+        "Quality Control",
+        "Microsoft Word"
+      ],
+      "indirect": [
+        "CNC Machining",
+        "3D Printing",
+        "Microsoft Word"
+      ]
+    },
+    "d10_mech_hvac": {
+      "branch": "Mechanical",
+      "applied": [
+        "HVAC",
+        "AutoCAD",
+        "Microsoft Excel"
+      ],
+      "listed": [
+        "Thermodynamics"
+      ]
+    },
+    "d11_civil_highway": {
+      "branch": "Civil",
+      "applied": [
+        "Civil 3D",
+        "Highway Engineering",
+        "Surveying",
+        "Total Station",
+        "Quantity Surveying",
+        "Cost Estimation"
+      ],
+      "listed": [
+        "AutoCAD",
+        "Microsoft Project"
+      ],
+      "indirect": [
+        "Quantity Surveying",
+        "Cost Estimation",
+        "Microsoft Project"
+      ]
+    },
+    "d12_civil_seismic": {
+      "branch": "Civil",
+      "applied": [
+        "ETABS",
+        "SAP2000",
+        "Building Codes",
+        "Structural Analysis",
+        "Bridge Engineering"
+      ],
+      "listed": [
+        "STAAD.Pro",
+        "Earthquake Engineering",
+        "MATLAB",
+        "Python"
+      ],
+      "indirect": [
+        "Building Codes",
+        "Structural Analysis",
+        "Bridge Engineering",
+        "STAAD.Pro",
+        "Earthquake Engineering"
+      ]
+    },
+    "d13_nt_hr": {
+      "branch": "Non-technical",
+      "applied": [
+        "Microsoft Excel"
+      ],
+      "listed": [
+        "Interpersonal Skills",
+        "Communication Skills",
+        "Microsoft PowerPoint",
+        "Teamwork",
+        "Time Management"
+      ],
+      "indirect": [
+        "Communication Skills",
+        "Microsoft PowerPoint"
+      ]
+    },
+    "d14_nt_sales": {
+      "branch": "Non-technical",
+      "applied": [
+        "Negotiation",
+        "Salesforce",
+        "Customer Service"
+      ],
+      "listed": [
+        "Communication Skills",
+        "Microsoft Excel"
+      ],
+      "indirect": [
+        "Microsoft Excel"
+      ]
+    },
+    "d15_nt_content": {
+      "branch": "Non-technical",
+      "applied": [
+        "Content Writing",
+        "Digital Marketing"
+      ],
+      "listed": [
+        "Google Analytics",
+        "Public Speaking",
+        "Leadership"
+      ],
+      "indirect": [
+        "Digital Marketing",
+        "Leadership"
+      ]
+    }
+  }
+}

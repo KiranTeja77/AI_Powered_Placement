@@ -1,0 +1,11 @@
+ABHISHEK TRIPATHI
+abhishek.t@example.com | +91 90123 45678
+
+Education: B.Tech Electrical Engineering, Example University, 2022-2026
+
+Projects:
+* Solar Tracker: used light sensors and a microcontroller to turn a panel towards the sun; wrote the code in C and tested with an LCD display.
+* Variable Frequency Drive for a Small Induction Motor: built an inverter stage with IGBTs and controlled speed from a PIC controller.
+* Home Energy Monitor: measured current with a CT sensor and sent the readings to a phone app over Wi-Fi using an ESP8266.
+
+Skills: C, MPLAB, Embedded C, Proteus, MATLAB

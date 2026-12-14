@@ -95,6 +95,24 @@ A skill counts as found when the rule engine reports it as `detected`. Skills th
 
 These findings are the hypothesis Phase 2 to 4 test: a layer that understands meaning should raise recall on paraphrased skills without lowering precision.
 
+### Known rule-engine issue (not fixed on purpose)
+
+The rule engine reads `GitHub` as a skill when it only appears in the contact line, for example
+"GitHub: github.com/imransheikh", because it matches the word without checking that it is a profile
+link. It cost one false positive on the held-out set (resume 06). It is **left alone so the baseline stays
+fixed** while the ML phases are measured against it. It will be fixed after Phase 7, and the rule
+baseline will then be re-reported separately, not mixed into any ML comparison.
+
+### The development set (`apps/ai-service/ml/dev/`)
+
+Thresholds in Phases 2 and 4 are tuned on a separate **development set** so the evaluation set stays
+untouched. It has 15 new synthetic resumes (CSE/IT 4, ECE 2, EEE 2, Mechanical 2, Civil 2,
+Non-technical 3), 114 labelled skills of which 34 are paraphrases, misspellings or abbreviations, with
+the same style mix as the evaluation set. The resumes and labels were written and committed **before any
+engine was run on them**. The 15 older fixtures in `tests/fixtures` are deliberately not used for tuning:
+the rules scored 1.0 on them and they contain almost no paraphrases, so a threshold tuned there would be
+badly calibrated.
+
 ---
 
 *Phases 2 to 7 will be added here as they are completed.*

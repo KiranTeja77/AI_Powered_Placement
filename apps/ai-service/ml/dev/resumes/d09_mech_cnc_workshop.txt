@@ -1,0 +1,18 @@
+Prakash Rao
+prakash.rao@example.com | 9741012345
+
+EDUCATION
+B.E. Mechanical Engineering, Example Institute, 2021-2025, CGPA 7.5
+
+SKILLS
+SolidWorks, Mastercam (basic), CNC programming, G-code, Welding, Quality control, MS Word
+
+PROJECTS
+Fixture Design for a Drilling Operation
+Modelled the fixture in SolidWorks, calculated clamping forces and machined the parts in the college workshop on a lathe and milling machine. Checked dimensions with vernier calipers and micrometers.
+
+3D Printed Gear Set
+Printed spur gears in PLA and compared wear against metal gears.
+
+INTERNSHIP
+Welding Shop Trainee, Example Fabricators (2 weeks): MIG and TIG welding practice and weld inspection.

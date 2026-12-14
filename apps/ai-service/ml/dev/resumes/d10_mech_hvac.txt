@@ -1,0 +1,14 @@
+Sunita Verma
+sunita.verma@example.com | +91 98100 99887
+
+Education
+M.E. Thermal Engineering, Example University, 2023-2025 CGPA 8.5
+
+Experience
+Project Trainee, Example Cooling Systems (5 months)
+- Calculated the cooling load of an office using area, occupancy and equipment heat gains
+- Selected chillers and air handling units and sized the ducts
+- Prepared drawings in AutoCAD and a bill of quantities in Excel
+- Visited sites to check refrigerant piping and commissioning
+
+Skills: HVAC design, Heat load calculation, AutoCAD, MS Excel, Thermodynamics, Refrigeration
