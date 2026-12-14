@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Model | TF-IDF (1 to 2 word n-grams, 60,000 features) + linear SVM (C = 3), sigmoid-calibrated |
+| Model | TF-IDF (1 to 2 word n-grams, 60,000 features) + linear SVM (C = 10), sigmoid-calibrated |
 | File | `classifier.joblib`, 17.0 MB (below the 50 MB Git LFS threshold, so stored in Git directly) |
 | Trained | 2026-12-14, CPU only, fixed seed 42, scikit-learn 1.10.0 (pinned by `uv.lock`) |
 | Task | Predict one of 43 job-field categories from the text of a resume; top three shown with probabilities |

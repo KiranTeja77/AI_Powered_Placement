@@ -1,6 +1,6 @@
 # PlaceWise hybrid AI: evaluation report
 
-Status: **Phase 3 of 7 complete** (classifier added; Phase 2 summary below). Earlier: **Phase 2 of 7 complete** (held-out evaluation set, rule baseline, semantic layer). Semantic *skill suggestions* are a documented negative result and stay off; semantic *similarity scores* (role fit, job description match) are kept and on by default. This document grows with each phase. Sections for later phases are listed in the contents and marked "not started" until they have results.
+Status: **Phase 4 of 7 complete** (skill NER added: a documented negative result, off by default). Earlier: **Phase 3 of 7 complete** (classifier added; Phase 2 summary below). Earlier: **Phase 2 of 7 complete** (held-out evaluation set, rule baseline, semantic layer). Semantic *skill suggestions* are a documented negative result and stay off; semantic *similarity scores* (role fit, job description match) are kept and on by default. This document grows with each phase. Sections for later phases are listed in the contents and marked "not started" until they have results.
 
 ## Panel summary
 
@@ -12,7 +12,7 @@ Status: **Phase 3 of 7 complete** (classifier added; Phase 2 summary below). Ear
 | Semantic skill suggestions | Proposes skills the rules missed from sentence similarity | Pre-trained deep learning (sentence embeddings) | Built, **off**: negative result with three models (sections 2 and 2b) |
 | Semantic similarity scores | Role fit, resume to job description similarity, best matching resume sentence per requirement | Pre-trained deep learning (sentence embeddings) | Built, **on by default** (`ML_SEMANTIC_SIMILARITY_ENABLED`) |
 | Resume category classifier | Predicts a field (top three, with the words behind it) from the whole resume | Trained classic ML (TF-IDF + linear SVM) | Built, off by default (`ML_CLASSIFIER_ENABLED`); test accuracy 0.832, macro F1 0.834 |
-| Skill NER model | Finds skill mentions the rules missed | Trained ML (spaCy NER, weak supervision) | Not started (Phase 4) |
+| Skill NER model | Finds skill mentions the rules missed; lists phrases outside the taxonomy for review | Trained ML (spaCy NER, weak supervision) | Built, **off** (`ML_NER_ENABLED`): negative result, rules + NER F1 0.919 against 0.917 (section 4) |
 | LLM feedback | Rewrites weak bullets and writes a summary from the analysis | Generative AI (Claude API) | Not started (Phase 5) |
 
 Headline number so far: the rule engine scores **precision 0.977, recall 0.865, F1 0.917** on a held-out set it was never tuned on, against 1.0 on its own regression fixtures. Recall on skills the resume only paraphrases is **0.532**. That gap is what the ML layers are meant to close.
@@ -23,7 +23,7 @@ Headline number so far: the rule engine scores **precision 0.977, recall 0.865, 
 2. Phase 2: semantic skill matching (below)
    - 2b. Phase 2b: two stronger embedding models (below)
 3. Phase 3: resume category classifier (below)
-4. Phase 4: skill NER via weak supervision (not started)
+4. Phase 4: skill NER via weak supervision (below)
 5. Phase 5: LLM features (not started). Part 5a, before the rewrite: **LLM skill extraction** (see "Planned: Phase 5a" at the end). Part 5b: bullet rewrite and feedback
 6. Phase 6 and 7: product integration, final comparison, limitations (not started)
 
@@ -841,6 +841,164 @@ uv run python -m ml.classifier.synthetic_check             # predictions on our 
 | Sales | 239 | 51 | 52 | 0.69 | 0.77 | 0.73 |
 | Testing | 220 | 47 | 48 | 0.81 | 0.79 | 0.80 |
 | Web Designing | 191 | 41 | 41 | 0.76 | 0.78 | 0.77 |
+
+## 4. Phase 4: skill NER trained by weak supervision
+
+### What was built
+
+A spaCy `tok2vec + ner` pipeline (CPU, 96-wide hash embeddings, 4-layer window encoder, about 7 MB) trained
+to mark `SKILL` entities in resume text. The training labels were not written by hand. They came from the
+rule engine's own skill dictionary applied to ResumeAtlas text ("weak supervision"). Code: `app/pipeline/ner.py`
+(serving), `ml/ner/` (training), flag `ML_NER_ENABLED` (default off, also off in `docker-compose.yml`).
+Model card: `apps/ai-service/models/ner/MODEL_CARD.md`.
+
+How it plugs in, with the same rules as every other layer: what the model finds that the rules did not is
+an `ner_suggestions` entry (taxonomy skill, the words marked, the sentence, confidence, `via` exact or fuzzy)
+that counts toward no score until the student confirms it. A phrase the model marks that matches nothing in
+the taxonomy is a `skill_candidates` entry for the team to review. It is never scored.
+
+### Privacy: the same preprocessing as the classifier
+
+No new data was downloaded. Training reads the ResumeAtlas text that `ml.classifier.prepare` has already
+cleaned (links, e-mail addresses, phone numbers, tokens with 5 or more digits, addresses, and 9,030 name
+tokens removed; see section 3, "Privacy audit"). The training files (`ml/ner/data/`) are git-ignored. What is
+committed is the trained model (7 MB), the config, the scripts, counts, and a 100-span hand-check sample
+with every digit replaced by `#` and every word that spaCy tags as a person, place or facility replaced by a
+placeholder. Organisation names are not masked in that sample (skill lists trigger the tag constantly).
+
+One thing the audit of the saved model found: spaCy writes every string it saw in training into the model
+(77,153 here, including fragments such as `adminexamplecomau` from e-mail addresses) and records the training
+file paths of the machine it ran on. Neither is needed to run the model, whose embeddings are hashes of each
+word. `ml/ner/train.py` therefore empties the string table and rewrites the paths after training; hits on the
+40 held-out resumes are identical with and without the strings, and `tests/test_ner.py` fails if the table
+grows back.
+
+### Weak labels
+
+| | Train | Dev |
+| --- | --- | --- |
+| Resumes | 8,211 | 600 (a sample of the ResumeAtlas validation split) |
+| Words | 3,710,636 | 268,220 |
+| 50-word windows kept | 55,474 (47,896 contain a skill) | 4,071 (3,560) |
+| SKILL entities | 145,378 | 11,756 |
+| Distinct taxonomy skills labelled | 430 of 453 | 324 |
+
+Method (`ml/ner/weak_labels.py`): every word sequence equal to a skill name or alias (lowercased, punctuation
+deleted, the same view the model sees at serving time) becomes an entity; longest match wins. Names that the
+rule engine only accepts in some contexts ("react", "go", "r", "excel") cannot be judged in lowercase text,
+so their words are marked as **missing** and the model learns nothing from them (3,706 such spans). Windows
+with no skill are kept with probability 0.25. Seed 42.
+
+**Label noise, hand-checked.** 100 random weak-labelled spans (seed 42) were read in context
+(`ml/ner/results/hand_check.json`, redacted). **88 were correct, 12 were not**: five job titles ("site
+engineer", "business analyst" twice, "accounting assistant", "customer service representative"), two degree
+fields, "ERP consultants", "financial statements", "loan documentation", "bed rails" matched as the Rails
+framework, and a hobby. So the labels are about 88% precise (a 95% interval of roughly 80 to 94% on 100
+spans). The other kind of noise, a real skill that is not in the taxonomy and so is labelled "not a skill",
+was not measured; in the 100 contexts many neighbouring skill words were unlabelled.
+
+### Training
+
+`spacy train` with the committed `ml/ner/config.cfg`: seed 42, dropout 0.1, batches of 100 to 1,000 words,
+6,000 steps (about 1.5 passes over the data), evaluated every 250 steps on the dev split.
+
+![Training loss and dev scores](images/phase4_training_curve.png)
+
+Dev score against the weak labels at the end: **F1 98.98, precision 98.95, recall 99.02**. That number says
+the model learned its labels, not that it finds skills: the labels are the dictionary, so a model that
+reproduces the dictionary scores near 100. The curve is `ml/ner/results/training_curve.json`; there are 25
+evaluation points, F1 63 at step 250, 78 at step 500, 85 at step 750.
+
+### Thresholds (development set only)
+
+Two settings: the minimum entity confidence and the fuzzy-mapping threshold (how close a marked phrase must
+be to a skill name to be mapped to it; 100 means exact only). The grid of 7 confidences by 4 fuzzy
+thresholds was scored as rules + NER on `ml/dev`. **All 28 settings gave the same result: F1 0.8804,
+identical to the rules alone**, because on the development resumes the model found nothing the rules had
+missed. With nothing to separate the settings, the rule written in `ml/ner/tune.py` picked the most
+conservative one: confidence 0.9, exact mapping only. Confidences are not informative anyway: the model
+reports 1.0 on almost everything it marks, since it was trained to reproduce a dictionary.
+
+### Result on the held-out evaluation set (`ml/eval`, never tuned on)
+
+| Configuration | Precision | Recall | F1 | Recall, plainly named | Recall, paraphrased or misspelt |
+| --- | --- | --- | --- | --- | --- |
+| Rules only | 0.977 | 0.865 | 0.917 | 0.963 | 0.532 |
+| NER only | 0.977 | 0.723 | 0.831 | 0.828 | 0.367 |
+| Rules + NER | 0.977 | 0.867 | **0.919** | 0.966 | 0.532 |
+| Rules + semantic suggestions + NER | 0.941 | 0.876 | 0.907 | 0.970 | 0.557 |
+
+(NER and semantic suggestions counted as if the student confirmed every one: the best case for recall,
+the worst case for precision.) Rules + NER per branch: CSE/IT F1 0.910 (rules 0.904); the other five
+branches are identical to the rules.
+
+What this says:
+
+- **Adding NER to the rules gains one true skill (AWS Lambda, in the serverless cloud resume) and no false
+  positive.** Recall goes from 0.865 to 0.867 and F1 from 0.917 to 0.919. One skill in 347 is within noise.
+  Paraphrase recall does not move (0.532): the model did not recover a single misspelt or paraphrased skill
+  beyond that one. **Not adopted as a skill finder.** It stays behind its flag.
+- **NER alone is worse than the rules** (recall 0.723): it misses 50 skills the rules find. The biggest
+  groups are context-dependent names that were labelled "missing" (Microsoft Excel 6, C 3, React, Express),
+  and engineering terms (STM32, ESP32, ModelSim, Cadence Virtuoso, SystemVerilog, KiCad, MQTT, CMOS design,
+  signals and systems). ResumeAtlas is mostly business and software resumes, so the model has barely seen
+  electronics or civil vocabulary.
+- **Why it cannot beat its teacher by much.** Its labels are the rules' own dictionary matches, so what it
+  learns to mark is mostly what the dictionary would mark. Context could let it generalise to a skill that
+  is not in the dictionary, but that is exactly what the labels train it to call "not a skill".
+
+### New skill candidates (for the team, never scored)
+
+Run over 800 ResumeAtlas validation resumes: 475 distinct phrases (665 mentions) were marked that match no
+taxonomy name or alias. The 60 most frequent were reviewed by hand
+(`ml/ner/results/skill_candidates.json`):
+
+| Review | Count | Examples |
+| --- | --- | --- |
+| Extends an existing skill (SAP modules, ASP.NET) | 14 | SAP PM, SAP ABAP, SAP SD, SAP BI, SAP SuccessFactors, core MVC |
+| Alias of an existing skill | 5 | "python language", "oops principles", "interpersonal abilities" |
+| Plausible new skill | 6 | vulnerability management, process engineering, structural drawings, time series, construction inspection, cloud platform |
+| Not a skill | 32 | an employer name, generic work phrases ("sap consultant", "project engagement") |
+| Dataset artefact | 3 | in some resumes the source text replaces "r" with "claire" ("version claireontrol") |
+
+This is the most useful output of the layer: a short list of aliases and SAP modules the taxonomy lacks.
+Nothing was added to the taxonomy; that is a decision for the team.
+
+### Cost
+
+| Measure | Value |
+| --- | --- |
+| Model file | 7.1 MB, so the image grows by about 7 MB |
+| `/analyze` over HTTP, host, no Docker, other layers off | p50 12.1 ms, p95 17.1 ms with the layer off; **p50 31.5 ms, p95 49.0 ms** with it on |
+| In-process per resume, evaluation set | rules 10 ms, rules + NER 42 ms, rules + semantic + NER 141 ms |
+| Start to `/health`, host | 11 s off, 12 s on |
+
+### Limitations
+
+- A negative result for skill finding on this evaluation set: one extra skill in 347.
+- The labels are the dictionary, so the model inherits its coverage and about 12% label noise; the dev F1
+  of 99 measures agreement with the dictionary, not accuracy.
+- Training text is US resumes, mostly business and software. It is weak on electronics, power and civil
+  terms, which are most of what the other branches need.
+- The text view (lowercase, punctuation deleted) drops capitalisation and symbols, so "C++", "C#", "R" and
+  list structure are invisible to it; the model cannot tell "Rails" from "rails".
+- Confidence is not calibrated: 1.0 on nearly everything. The minimum-confidence threshold does nothing
+  useful, which is why the development sweep was flat.
+- The evaluation set is small (347 skills), written by one author, and synthetic.
+
+### Reproduce
+
+```
+cd apps/ai-service
+uv run --group ml python -m ml.classifier.prepare   # cleaned text (see section 3)
+uv run --group ml python -m ml.ner.weak_labels      # weak labels -> ml/ner/data/*.spacy
+uv run --group ml python -m ml.ner.train            # trains, saves models/ner/model-best and the curves
+uv run --group ml python -m ml.ner.tune             # thresholds, on ml/dev only
+uv run --group ml python -m ml.eval.evaluate --engine rules+ner   # also: ner, rules+semantic+ner
+uv run --group ml python -m ml.ner.candidates       # raw candidate counts (not committed)
+```
+
+---
 
 ## Planned: Phase 5a, LLM skill extraction (before the bullet rewrite)
 
