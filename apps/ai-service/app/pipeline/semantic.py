@@ -26,6 +26,7 @@ from app.config import (
     SEMANTIC_MODEL_DIR,
     SEMANTIC_PER_SENTENCE,
     SEMANTIC_THRESHOLD,
+    torch_threads,
 )
 from app.pipeline.normalize import normalize
 from app.pipeline.segment import segment_sections
@@ -148,7 +149,12 @@ def load_encoder(model_dir: Path | None = None) -> Encoder:
             "Semantic model folder not found. Run scripts/fetch_semantic_model.py "
             "(the Docker build does this)."
         )
+    import torch
     from sentence_transformers import SentenceTransformer
+
+    threads = torch_threads()
+    if threads is not None:
+        torch.set_num_threads(threads)  # the same value OMP_NUM_THREADS gives the C++ runtime
 
     model = SentenceTransformer(str(model_dir), device="cpu")
 

@@ -50,6 +50,16 @@ def classifier_enabled() -> bool:
     return flag("ML_CLASSIFIER_ENABLED")
 
 
+def torch_threads() -> int | None:
+    """Thread count for torch, from OMP_NUM_THREADS, or None to leave torch's default.
+
+    Torch defaults to every logical CPU. Inside a Docker VM that oversubscribes the physical cores
+    and was measured at several times slower than 4 threads (docs/ml-report.md, section 2).
+    """
+    raw = os.environ.get("OMP_NUM_THREADS", "").strip()
+    return int(raw) if raw.isdigit() and int(raw) > 0 else None
+
+
 def semantic_model_needed() -> bool:
     return semantic_enabled() or semantic_similarity_enabled()
 

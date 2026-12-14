@@ -36,8 +36,11 @@ services:
       # off the analyzer is the rule engine alone.
       ML_SEMANTIC_ENABLED: ${ML_SEMANTIC_ENABLED:-false}
       ML_SEMANTIC_SIMILARITY_ENABLED: ${ML_SEMANTIC_SIMILARITY_ENABLED:-true}
-      # Trained resume category classifier (adds about 7 ms). Off unless switched on.
-      ML_CLASSIFIER_ENABLED: ${ML_CLASSIFIER_ENABLED:-false}
+      # Trained resume category classifier (adds about 7 ms). On here; the code default is off.
+      ML_CLASSIFIER_ENABLED: ${ML_CLASSIFIER_ENABLED:-true}
+      # Torch uses every logical CPU by default, which oversubscribes the cores inside Docker's VM.
+      # Set this to the number of physical cores.
+      OMP_NUM_THREADS: ${OMP_NUM_THREADS:-4}
     # No published ports: reachable only from the api container on the internal network.
     expose:
       - "8000"

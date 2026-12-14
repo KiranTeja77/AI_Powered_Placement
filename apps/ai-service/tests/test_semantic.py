@@ -322,3 +322,17 @@ def test_the_real_model_finds_a_paraphrased_skill() -> None:
     ids = {s.skill_id for s in select(candidates(real, r.text, r.sections, set()), 0.40)}
     assert "content-writing" in ids
     assert len(real.skills[0]) == 384
+
+
+def test_torch_threads_come_from_the_same_environment_variable(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from app.config import torch_threads
+
+    monkeypatch.delenv("OMP_NUM_THREADS", raising=False)
+    assert torch_threads() is None
+    monkeypatch.setenv("OMP_NUM_THREADS", "4")
+    assert torch_threads() == 4
+    for junk in ("", "0", "-2", "four"):
+        monkeypatch.setenv("OMP_NUM_THREADS", junk)
+        assert torch_threads() is None
