@@ -1,0 +1,15 @@
+Karthika Raj
+karthika.raj@example.com | 9400011223
+
+EDUCATION
+B.Tech IT, Example College, 2020-2024. CGPA 7.8
+
+EXPERIENCE
+Junior Database Intern, Example Systems (4 months)
+- Wrote SQL queries and stored procedures in Oracle to generate month end reports
+- Designed tables with primary and foreign keys and removed repeated data by normalisation
+- Took daily backups and restored data after a test failure
+- Tuned a slow query by adding an index, reducing run time from 12 s to 2 s
+
+SKILLS
+Oracle, MySQL, PL/SQL, SQL, Data modelling, Linux

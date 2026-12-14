@@ -1,0 +1,12 @@
+Zainab Khan
+zainab.khan@example.com | 9876098760
+
+Education: M.Tech Structural Engineering, Example University, 2023-2025, 8.9 CGPA
+
+Skills: ETABS, SAP2000, STAAD, Earthquake resistant design, IS 1893, MATLAB, Python
+
+Thesis
+Seismic Performance of RC Buildings with Soft Storey
+Modelled 5, 8 and 12 storey frames in ETABS, carried out response spectrum and time history analysis as per IS 1893 and compared storey drift and base shear. Proposed shear walls as a retrofit.
+
+Mini project: Design of a footbridge truss in SAP2000.

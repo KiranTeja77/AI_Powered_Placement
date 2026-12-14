@@ -1,0 +1,13 @@
+Rakesh Naidu
+rakesh.naidu@example.com | 9100098765
+
+Education: M.Tech Microelectronics, Example University, 2023-2025, CGPA 8.6
+
+Technical Skills: SystemVerilog, UVM, Verilog, Questa, Python, Perl, Linux
+
+Projects
+FIFO Verification Environment
+Built a testbench with driver, monitor and scoreboard classes in SystemVerilog UVM, wrote constrained random tests and measured functional coverage until it reached 95%.
+
+I2C Controller RTL
+Wrote the RTL for an I2C master in Verilog and checked it with simulation waveforms; synthesised it for an FPGA board.

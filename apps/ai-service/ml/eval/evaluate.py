@@ -18,6 +18,8 @@ from app.data import load_data
 from ml.eval.engines import ENGINES
 
 HERE = Path(__file__).parent
+# The dev set is for tuning thresholds only. Results that count are always on "eval".
+SETS = {"eval": HERE, "dev": HERE.parent / "dev"}
 BRANCHES = ["CSE/IT", "ECE", "EEE", "Mechanical", "Civil", "Non-technical"]
 
 
@@ -35,8 +37,8 @@ def prf(tp: int, fp: int, fn: int) -> dict[str, float]:
     }
 
 
-def load_labels() -> dict[str, dict]:
-    raw = json.loads((HERE / "labels.json").read_text(encoding="utf-8"))
+def load_labels(data: Path = HERE) -> dict[str, dict]:
+    raw = json.loads((data / "labels.json").read_text(encoding="utf-8"))
     return raw["resumes"]
 
 
@@ -51,14 +53,14 @@ def percentile(values: list[float], q: float) -> float:
     return ordered[min(len(ordered) - 1, round(q * (len(ordered) - 1)))]
 
 
-def evaluate(engine_name: str) -> dict:
+def evaluate(engine_name: str, data: Path = HERE) -> dict:
     engine = ENGINES[engine_name]
     taxonomy, _ = load_data()
     id_by_name = {s.name: s.id for s in taxonomy.skills}
     name_by_id = {s.id: s.name for s in taxonomy.skills}
-    labels = load_labels()
+    labels = load_labels(data)
 
-    engine((HERE / "resumes" / f"{next(iter(labels))}.txt").read_text(encoding="utf-8"))  # warm-up
+    engine((data / "resumes" / f"{next(iter(labels))}.txt").read_text(encoding="utf-8"))  # warm-up
     counts: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])
     explicit = [0, 0]  # found, total
     indirect = [0, 0]
@@ -67,7 +69,7 @@ def evaluate(engine_name: str) -> dict:
     per_resume: dict[str, dict] = {}
 
     for key, label in labels.items():
-        text = (HERE / "resumes" / f"{key}.txt").read_text(encoding="utf-8")
+        text = (data / "resumes" / f"{key}.txt").read_text(encoding="utf-8")
         started = time.perf_counter()
         found = engine(text)
         latencies.append((time.perf_counter() - started) * 1000)
@@ -145,9 +147,11 @@ def render(result: dict) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", choices=sorted(ENGINES), default="rules")
+    parser.add_argument("--set", choices=sorted(SETS), default="eval", dest="which")
     args = parser.parse_args()
-    result = evaluate(args.engine)
-    out = HERE / "results"
+    data = SETS[args.which]
+    result = evaluate(args.engine, data)
+    out = data / "results"
     out.mkdir(exist_ok=True)
     (out / f"{args.engine}.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(render(result))

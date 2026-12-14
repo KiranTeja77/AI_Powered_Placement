@@ -1,0 +1,13 @@
+Harsh Vardhan
+harsh.vardhan@example.com | 9810055555
+
+Education: BBA, Example University, 2021-2024, 70%
+
+Experience
+Sales Intern, Example Telecom Retail (3 months)
+- Contacted 40 leads a day by phone, explained plans and closed 18 sales in the first month
+- Negotiated discounts with business customers within limits set by the manager
+- Kept customer details and follow ups updated in Salesforce
+- Handled complaints calmly and fixed billing issues
+
+Skills: Negotiation, Salesforce, Customer service, Communication skills, Persuasion, MS Excel

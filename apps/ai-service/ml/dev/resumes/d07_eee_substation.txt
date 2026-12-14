@@ -1,0 +1,14 @@
+Gayathri Subramanian
+gayathri.s@example.com | +91 98765 55443
+
+EDUCATION
+B.E. EEE, Example College, 2021-2025. CGPA 8.2
+
+PROJECT
+Design of an 11 kV Distribution Substation for an Industrial Park
+Calculated the loads and chose the transformer rating, sized the incoming and outgoing cables, drew the single line diagram in AutoCAD and designed the earthing grid. Selected circuit breakers and protective relays and set their trip times.
+
+INTERNSHIP
+Intern at Example Power Distribution Company (3 weeks): shadowed engineers during maintenance of transformers and read relay test reports.
+
+SKILLS: AutoCAD, ETAP, MS Excel, Electrical design

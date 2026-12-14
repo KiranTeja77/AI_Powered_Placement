@@ -1,6 +1,6 @@
 # PlaceWise hybrid AI: evaluation report
 
-Status: **Phase 1 of 7 complete** (held-out evaluation set and rule baseline). This document grows with each phase. Sections for later phases are listed in the contents and marked "not started" until they have results.
+Status: **Phase 2 of 7 complete** (held-out evaluation set, rule baseline, semantic layer). This document grows with each phase. Sections for later phases are listed in the contents and marked "not started" until they have results.
 
 ## Panel summary
 
@@ -9,7 +9,7 @@ Status: **Phase 1 of 7 complete** (held-out evaluation set and rule baseline). T
 | Layer | What it does | Type of AI | Status |
 | --- | --- | --- | --- |
 | Rule engine | Finds skills with regular expressions, dictionary phrase matching and fuzzy string matching; grades evidence; scores readiness | Rules (no learning) | Built, in use |
-| Semantic matching | Finds skills the rules missed by comparing sentence meaning | Pre-trained deep learning (sentence embeddings) | Not started (Phase 2) |
+| Semantic matching | Finds skills the rules missed by comparing sentence meaning | Pre-trained deep learning (sentence embeddings) | Built, off by default; lowers F1 as tuned (section 2) |
 | Resume category classifier | Predicts a career category from the whole resume | Trained classic ML and embedding features | Not started (Phase 3) |
 | Skill NER model | Finds skill mentions the rules missed | Trained ML (spaCy NER, weak supervision) | Not started (Phase 4) |
 | LLM feedback | Rewrites weak bullets and writes a summary from the analysis | Generative AI (Claude API) | Not started (Phase 5) |
@@ -19,7 +19,7 @@ Headline number so far: the rule engine scores **precision 0.977, recall 0.865, 
 ## Contents
 
 1. Phase 1: the held-out evaluation set and the rule baseline (this document, below)
-2. Phase 2: semantic skill matching (not started)
+2. Phase 2: semantic skill matching (below)
 3. Phase 3: resume category classifier (not started)
 4. Phase 4: skill NER via weak supervision (not started)
 5. Phase 5: LLM feedback (not started)
@@ -95,6 +95,232 @@ A skill counts as found when the rule engine reports it as `detected`. Skills th
 
 These findings are the hypothesis Phase 2 to 4 test: a layer that understands meaning should raise recall on paraphrased skills without lowering precision.
 
+### Known rule-engine issue (not fixed on purpose)
+
+The rule engine reads `GitHub` as a skill when it only appears in the contact line, for example
+"GitHub: github.com/imransheikh", because it matches the word without checking that it is a profile
+link. It cost one false positive on the held-out set (resume 06). It is **left alone so the baseline stays
+fixed** while the ML phases are measured against it. It will be fixed after Phase 7, and the rule
+baseline will then be re-reported separately, not mixed into any ML comparison.
+
+### The development set (`apps/ai-service/ml/dev/`)
+
+Thresholds in Phases 2 and 4 are tuned on a separate **development set** so the evaluation set stays
+untouched. It has 15 new synthetic resumes (CSE/IT 4, ECE 2, EEE 2, Mechanical 2, Civil 2,
+Non-technical 3), 114 labelled skills of which 34 are paraphrases, misspellings or abbreviations, with
+the same style mix as the evaluation set. The resumes and labels were written and committed **before any
+engine was run on them**. The 15 older fixtures in `tests/fixtures` are deliberately not used for tuning:
+the rules scored 1.0 on them and they contain almost no paraphrases, so a threshold tuned there would be
+badly calibrated.
+
 ---
 
-*Phases 2 to 7 will be added here as they are completed.*
+## 2. Phase 2: semantic skill matching
+
+### What was built
+
+A pre-trained sentence-embedding model, `sentence-transformers/all-MiniLM-L6-v2` (Apache-2.0, 384
+dimensions, pinned to revision `1110a243`), behind `ML_SEMANTIC_ENABLED` (default **off**). No model is
+trained in this phase. Full details are in `apps/ai-service/models/semantic/MODEL_CARD.md`.
+
+- All 453 taxonomy skills gained a one-line `description`. At startup each skill is embedded as
+  `name. description Also called: first 8 aliases.`
+- Each sentence of the projects, experience and summary sections is embedded and compared with every skill by
+  cosine similarity. A skill the rules did not find, whose best sentence reaches the threshold, becomes a
+  `semantic_suggestions` entry with the sentence, offsets and the similarity as confidence. It counts toward
+  scores only once the student confirms it.
+- **Role fit**: resume vector against the role name and summary, returned as `semantic_fit` beside the
+  rule readiness, never in place of it.
+- **Job description match**: `semantic_similarity` (resume against job, overall) and, for each requirement,
+  the most similar resume sentence (`semantic_best`). Used only when the request carries `resume_text`.
+- With the flag off the analyzer is byte-for-byte the previous behaviour; all 282 earlier tests pass
+  unchanged.
+
+### How the threshold was chosen (development set only)
+
+A grid over minimum sentence length (3 to 6 words), suggestions per sentence (1 to 3) and threshold (0.25 to
+0.70) was scored on the 15-resume development set by the F1 of rules plus all suggestions
+(`ml/dev/results/semantic_tuning.json`). The best setting was **4 words, 1 per sentence, threshold 0.475**:
+
+| Development set | Precision | Recall | F1 |
+| --- | --- | --- | --- |
+| Rules only | 0.968 | 0.807 | 0.880 |
+| Rules + semantic (0.475) | 0.951 | 0.851 | 0.898 |
+
+On the development set it added 7 suggestions, 5 of them correct. Alternative ways of writing the skill text
+(name only, description only, name plus description, a maximum of the forms) all landed within 1 to 3 skills
+of each other (F1 0.893 to 0.909), which is noise at this size, so the specified form was kept. Reading more
+sections than projects, experience and summary did not help (at most 0.899).
+
+### Result on the held-out evaluation set
+
+Every suggestion is treated as if the student confirmed it, which is the most favourable reading.
+
+| Engine | Precision | Recall | F1 | TP | FP | FN |
+| --- | --- | --- | --- | --- | --- | --- |
+| Rules only | 0.977 | 0.865 | **0.917** | 300 | 7 | 47 |
+| Rules + semantic | 0.941 | 0.873 | **0.906** | 303 | 19 | 44 |
+
+Per branch (F1):
+
+| Branch | Rules only | Rules + semantic |
+| --- | --- | --- |
+| CSE / IT | 0.904 | 0.897 |
+| ECE | 0.947 | 0.923 |
+| EEE | 0.909 | 0.899 |
+| Mechanical | 0.945 | 0.915 |
+| Civil | 0.929 | 0.918 |
+| Non-technical | 0.876 | 0.889 |
+
+Plain versus paraphrased skills (recall):
+
+| Engine | Plainly named (268 skills) | Paraphrased, misspelt or abbreviated (79) |
+| --- | --- | --- |
+| Rules only | 0.963 | 0.532 |
+| Rules + semantic | 0.966 | 0.557 |
+
+**Honest reading.** As tuned, the semantic layer does **not** improve the engine. It found 3 correct
+skills the rules missed and proposed 12 wrong ones, so precision fell by 3.6 points while recall rose by 0.8.
+Paraphrase recall moved from 0.532 to 0.557, far short of closing the gap. The layer is therefore shipped
+**off by default**, and as a suggestion the student can dismiss rather than as a scorer.
+
+### The 15 suggestions at the chosen setting (all of them)
+
+Correct (3, the only skills this layer found that the rules did not):
+
+| Resume | Skill | Similarity | Evidence sentence |
+| --- | --- | --- | --- |
+| 35 non-technical marketing | Content Writing | 0.620 | "Wrote product descriptions and blog posts" |
+| 03 CSE machine learning | Natural Language Processing | 0.520 | "Processed raw text by tokenising and removing stop words." |
+| 07 CSE data analyst | Reporting and Dashboards | 0.503 | "Built a Power BI dashboard showing weekly sales by store for the management team" |
+
+False positives (12):
+
+| Resume | Suggested skill | Similarity | Evidence sentence (start) | Why it is wrong |
+| --- | --- | --- | --- | --- |
+| 23 mechanical CAD | AutoCAD Electrical | 0.633 | "prepared 2D drawings in AutoCAD..." | Neighbouring tool |
+| 19 EEE solar | AutoCAD Electrical | 0.610 | "Made the single line diagram in AutoCAD." | Arguable: a single line diagram is electrical, but the resume names AutoCAD only |
+| 04 CSE DevOps | GitHub Actions | 0.589 | "Set up a Jenkins pipeline..." | Neighbouring tool |
+| 03 CSE machine learning | Seaborn | 0.567 | "Created charts of price trends with Matplotlib." | Neighbouring tool |
+| 13 ECE wireless | Microwave Engineering | 0.556 | "To work in wireless communication and RF design." | A career objective, not experience |
+| 27 mechanical automobile | Maintenance Engineering | 0.513 | "Maintainence Trainee ... periodic servicing..." | Related area, not claimed |
+| 02 IT frontend | React Native | 0.502 | "Built a responsive single page app in React with Typescript." | Neighbouring tool |
+| 09 IT cloud | GitHub | 0.500 | "Set up automatic deployment with GitHub Actions." | Neighbouring tool |
+| 15 ECE IoT | Embedded C | 0.498 | "Wrote the firmware in C." | Arguable, but the resume says C |
+| 33 civil BIM | ETABS | 0.487 | "Built the architectural and structural model in Revit..." | Neighbouring tool |
+| 23 mechanical CAD | Machine Design | 0.481 | "Modelled the housing and gears in SolidWorks..." | Related area, not claimed |
+| 15 ECE IoT | Debugging | 0.479 | "Hardware Intern ... soldered and tested prototype boards..." | Related activity, not named |
+
+The dominant failure is a near neighbour: the embedding places two tools in the same family close together
+and cannot tell that the resume names one and not the other.
+
+### Skills only the semantic layer found, with a looser threshold
+
+The specification asked for ten examples. Only three exist at the chosen setting. Lowering the threshold to
+0.40 for illustration (not used to choose anything) gives nine correct finds (eight distinct skills) among 44
+additions:
+
+| Resume | Skill | Similarity | Evidence sentence |
+| --- | --- | --- | --- |
+| 35 | Content Writing | 0.620 | "Wrote product descriptions and blog posts" |
+| 03 | Natural Language Processing | 0.520 | "Processed raw text by tokenising and removing stop words." |
+| 07 | Reporting and Dashboards | 0.503 | "Built a Power BI dashboard showing weekly sales by store..." |
+| 09 | AWS Lambda | 0.441 | "Designed a serverless pipeline: images uploaded to S3 trigger a Lambda function..." |
+| 03 | Data Cleaning | 0.438 | "Cleaned missing values and built a regression model that predicts prices..." |
+| 19 | Power Electronics | 0.428 | "Designed and simulated a DC-DC converter in MATLAB Simulink..." |
+| 01 | Agile | 0.426 | "Worked in two-week sprints with daily stand-ups." |
+| 17 | Transformers (Electrical) | 0.414 | "State Electricity Board substation visit programme (10 days): learnt about transformers..." |
+| 39 | Reporting and Dashboards | 0.403 | "Cleaned a sales dataset and built a dashboard in Power BI showing region wise revenue." |
+
+### Sensitivity (reported, not used to pick the setting)
+
+| Threshold | Suggestions | Correct | Precision | Recall | F1 |
+| --- | --- | --- | --- | --- | --- |
+| 0.40 | 44 | 9 | 0.880 | 0.891 | 0.885 |
+| 0.45 | 21 | 3 | 0.924 | 0.873 | 0.898 |
+| 0.475 (chosen) | 15 | 3 | 0.941 | 0.873 | 0.906 |
+| 0.50 | 10 | 3 | 0.956 | 0.873 | 0.913 |
+| 0.55 | 6 | 1 | 0.962 | 0.867 | 0.912 |
+| 0.60 | 3 | 1 | 0.971 | 0.867 | 0.916 |
+| 0.65 and above | 0 | 0 | 0.977 | 0.865 | 0.917 |
+
+At no threshold does rules plus semantic beat rules alone on F1. The threshold was **not** re-tuned after
+seeing these numbers, because that would make the evaluation set a tuning set.
+
+### The other two semantic scores
+
+- **Role fit** (34 technical evaluation resumes): the top role by rule readiness suits the branch in 33,
+  by semantic fit in 32; the same top role in 24. Semantic fit is a weaker, smoother signal that sits beside
+  the rule readiness.
+- **Job similarity** (mean cosine of resume against a job description), with only two sample job
+  descriptions: CSE/IT resumes score 0.471 against a software-engineer description and 0.276 against a
+  site-engineer one; Civil resumes score 0.388 and 0.596. Those two branches show the right ordering. For ECE,
+  EEE, Mechanical and non-technical neither description is a fair match, so those figures say little. Scripts:
+  `ml/semantic/other_scores.py`.
+
+### Cost
+
+| Measure | Flag off | Flag on |
+| --- | --- | --- |
+| `/analyze` over HTTP, p50 | 6.8 ms | 95.5 ms |
+| `/analyze` over HTTP, p95 | 8.5 ms | 128.1 ms |
+| Slowest of 120 requests | 10.4 ms | 158.1 ms |
+| Start to `/health` (local, uvicorn) | 5.9 s | 15.9 s |
+
+Measured over 40 evaluation resumes three times each (`ml/semantic/http_latency.py`). The Spring API's 10 s
+timeout to the analyzer is far above this, so it was **not** raised.
+
+### Docker image and container measurements
+
+Image `placewise-ai-service`, built with CPU-only torch and the model baked in (88 MB of model files in
+`/app/models/hf`, `HF_HUB_OFFLINE=1`, no download at runtime):
+
+| Measure | Before Phase 2 | After Phase 2 |
+| --- | --- | --- |
+| Image size | 659 MB | **2.24 GB** (under the 2.5 GB limit, so no ONNX alternative is needed yet) |
+| Build time (cold, this machine) | not recorded | about 12.5 minutes |
+
+The same code measured in the Docker container on this development machine (Windows, Docker Desktop with
+WSL2, 8 CPUs, 8 GB) is far slower than on the host. This is the environment, not the layer: with the flag
+**off** the container is also about 15 times slower than the host.
+
+| Measure, in the container | Flag off | Flag on |
+| --- | --- | --- |
+| `/analyze` over HTTP, p50 | 101.9 ms | 2,448 ms |
+| `/analyze` over HTTP, p95 | 158.5 ms | 5,344 ms |
+| Slowest of 120 requests | 227.4 ms | 7,184 ms |
+| Start to `/health` | 71 s | 187 s and 193 s (two runs) |
+
+The host numbers above show what the layer costs on a normal machine (about 90 ms more per analysis). The
+container numbers show what this particular laptop does under Docker. On this machine the slowest request
+with the flag on (7.2 s) is close to the Spring API's 10 s timeout to the analyzer, so **the timeout would
+need to rise to 20 s if the flag is switched on here**. It was left at 10 s because the flag is off by default
+and nothing measured with it off needs more.
+
+
+### Limitations of this layer
+
+- Near-neighbour confusion (above) is the main error and a threshold cannot remove it.
+- Only the projects, experience and summary sections are read. A heading the segmenter does not know (for
+  example "Thesis" or "Portfolio projects") is merged into another section, and 2 of 15 development resumes
+  produced no sentences at all.
+- Tuned on 15 resumes and measured on 40, all synthetic and written by one author. The wording of skills in
+  real student resumes may differ.
+- Possible next steps, none done: a second-stage check that the sentence names the skill or an alias
+  (a margin rule against its nearest neighbour), more development data, fine-tuning on sentence and skill
+  pairs, and the Phase 4 NER model as a second opinion.
+
+### Reproduce
+
+```sh
+cd apps/ai-service
+uv run python scripts/fetch_semantic_model.py          # downloads the pinned model (about 88 MB)
+uv run python ml/semantic/tune.py                      # threshold grid on the development set
+uv run python ml/eval/evaluate.py --engine rules+semantic
+uv run python ml/semantic/findings.py                  # lists every suggestion on the evaluation set
+uv run python ml/semantic/http_latency.py http://localhost:8000   # /analyze latency over HTTP (analyzer must be running)
+```
+
+---
+
+*Phases 3 to 7 will be added here as they are completed.*

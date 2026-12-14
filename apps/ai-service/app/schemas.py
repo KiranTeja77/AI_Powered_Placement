@@ -39,6 +39,8 @@ class TaxonomySkill(Frozen):
     id: str
     name: str
     category: str
+    # One line saying what a person does with the skill. Used only by the optional semantic layer.
+    description: str = ""
     aliases: list[str] = []
     # Matched only with this exact capitalisation (e.g. "React", so the verb "react" is ignored).
     exact_case: list[str] = []
@@ -175,6 +177,9 @@ class RoleReadiness(Frozen):
     maximum: float
     by_importance: list[ImportanceBreakdown]
     items: list[GapItem]
+    # Cosine similarity (0 to 1) between the resume's sentences and this role's summary. Only set
+    # when the semantic layer is on. It sits beside the readiness score and never replaces it.
+    semantic_fit: float | None = None
 
 
 class Suggestion(Frozen):
@@ -219,6 +224,25 @@ class Quality(Frozen):
 # --------------------------------------------------------------------------- HTTP contract
 
 
+class SemanticSuggestion(Frozen):
+    """A skill the rules did not find, suggested because a sentence means roughly the same thing.
+
+    It is a suggestion only: it counts toward no score until the student confirms it. The evidence
+    is the sentence, with its position in the resume: text[start:end] == sentence.
+    """
+
+    skill_id: str
+    name: str
+    category: str
+    similarity: float  # cosine, 0 to 1
+    grade: Grade  # applied when the sentence is in a project or experience section, else listed
+    section: SectionName
+    sentence: str
+    start: int
+    end: int
+    source: Literal["semantic"] = "semantic"
+
+
 class AnalyzeRequest(BaseModel):
     text: str
     target_roles: list[str] = Field(default_factory=list, max_length=14)
@@ -243,6 +267,8 @@ class AnalyzeResponse(BaseModel):
     roles: list[RoleReadiness]
     suggestions: list[Suggestion]
     quality: Quality
+    # Empty unless the semantic layer is on (ML_SEMANTIC_ENABLED).
+    semantic_suggestions: list[SemanticSuggestion] = []
 
 
 class SkillStrength(BaseModel):
@@ -300,6 +326,15 @@ JdLevel = Literal["must", "nice"]
 JdStatus = Literal["matched", "partial", "missing"]
 
 
+class SemanticSentence(Frozen):
+    """A sentence of the resume and how similar it is to something else, with its position."""
+
+    sentence: str
+    start: int
+    end: int
+    similarity: float  # cosine, 0 to 1
+
+
 class JdRequirement(Frozen):
     """A skill the job description asks for, how firmly, and the sentence it came from."""
 
@@ -315,6 +350,9 @@ class JdRequirement(Frozen):
     matched_text: str
     sentence: str
     sentence_start: int
+    # The resume sentence most similar to the sentence above. Only set when the semantic layer is on
+    # and the resume text was sent.
+    semantic_best: SemanticSentence | None = None
 
 
 class JdExtraSkill(Frozen):
@@ -326,6 +364,8 @@ class JdMatchRequest(BaseModel):
     jd_text: str
     # The resume's skills after the student's edits, as for /compare.
     skills: list[SkillStrength] = Field(max_length=1000)
+    # Optional. With it, and with the semantic layer on, the response also carries semantic scores.
+    resume_text: str | None = Field(default=None, max_length=MAX_TEXT_CHARS)
 
     @field_validator("jd_text")
     @classmethod
@@ -346,3 +386,5 @@ class JdMatchResponse(BaseModel):
     maximum: float
     requirements: list[JdRequirement]
     extra: list[JdExtraSkill]
+    # Cosine similarity (0 to 1) between the whole resume and the whole job description.
+    semantic_similarity: float | None = None

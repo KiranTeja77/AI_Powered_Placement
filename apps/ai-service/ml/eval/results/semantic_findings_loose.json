@@ -1,0 +1,423 @@
+{
+  "threshold": 0.4,
+  "suggestions": [
+    {
+      "resume": "01_cse_backend_java",
+      "skill": "TestNG",
+      "similarity": 0.4548,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Stored data in PostgreSQL and wrote 25 unit tests with JUnit."
+    },
+    {
+      "resume": "01_cse_backend_java",
+      "skill": "Agile",
+      "similarity": 0.4264,
+      "correct": true,
+      "section": "experience",
+      "sentence": "Worked in two-week sprints with daily stand-ups."
+    },
+    {
+      "resume": "02_it_frontend_typos",
+      "skill": "React Native",
+      "similarity": 0.5016,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Built a responsive single page app in React with Typescript."
+    },
+    {
+      "resume": "02_it_frontend_typos",
+      "skill": "Wireframing",
+      "similarity": 0.4518,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Designed in Figma and coded with HTML and CSS."
+    },
+    {
+      "resume": "03_cse_ml_paraphrase",
+      "skill": "Seaborn",
+      "similarity": 0.5665,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Created charts of price trends with Matplotlib."
+    },
+    {
+      "resume": "03_cse_ml_paraphrase",
+      "skill": "Natural Language Processing",
+      "similarity": 0.5202,
+      "correct": true,
+      "section": "projects",
+      "sentence": "Processed raw text by tokenising and removing stop words."
+    },
+    {
+      "resume": "03_cse_ml_paraphrase",
+      "skill": "Data Cleaning",
+      "similarity": 0.4383,
+      "correct": true,
+      "section": "projects",
+      "sentence": "Cleaned missing values and built a regression model that predicts prices; compared it using cross-validation and RMSE."
+    },
+    {
+      "resume": "04_cse_devops_pipelines",
+      "skill": "GitHub Actions",
+      "similarity": 0.589,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Set up a Jenkins pipeline that builds and tests code on every commit"
+    },
+    {
+      "resume": "04_cse_devops_pipelines",
+      "skill": "Reporting and Dashboards",
+      "similarity": 0.4659,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Monitored dashboards in Grafana and Prometheus"
+    },
+    {
+      "resume": "04_cse_devops_pipelines",
+      "skill": "Ansible",
+      "similarity": 0.4416,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Wrote shell scripts to automate server backups on Ubuntu machines"
+    },
+    {
+      "resume": "04_cse_devops_pipelines",
+      "skill": "MLOps",
+      "similarity": 0.4322,
+      "correct": false,
+      "section": "experience",
+      "sentence": "DevOps Intern - Example Cloud Pvt Ltd (3 months)"
+    },
+    {
+      "resume": "06_cse_security_network",
+      "skill": "Design for Testability",
+      "similarity": 0.444,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Home Lab Network Scan"
+    },
+    {
+      "resume": "07_cse_data_analyst_excel",
+      "skill": "Reporting and Dashboards",
+      "similarity": 0.5032,
+      "correct": true,
+      "section": "experience",
+      "sentence": "Built a Power BI dashboard showing weekly sales by store for the management team"
+    },
+    {
+      "resume": "07_cse_data_analyst_excel",
+      "skill": "SQL Server",
+      "similarity": 0.425,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Wrote SQL queries to pull data from the sales database"
+    },
+    {
+      "resume": "09_it_cloud_serverless",
+      "skill": "GitHub",
+      "similarity": 0.4999,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Set up automatic deployment with GitHub Actions."
+    },
+    {
+      "resume": "09_it_cloud_serverless",
+      "skill": "AWS Lambda",
+      "similarity": 0.4408,
+      "correct": true,
+      "section": "projects",
+      "sentence": "Designed a serverless pipeline: images uploaded to S3 trigger a Lambda function written in Python that creates thumbnails and stores metadata in DynamoDB."
+    },
+    {
+      "resume": "12_ece_vlsi_design",
+      "skill": "Analog Electronics",
+      "similarity": 0.4741,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Coursework: Digital Electronics, Analog IC Design, Low Power VLSI"
+    },
+    {
+      "resume": "12_ece_vlsi_design",
+      "skill": "Intel Quartus",
+      "similarity": 0.4088,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Programmed it onto a Basys-3 FPGA board."
+    },
+    {
+      "resume": "13_ece_wireless_rf",
+      "skill": "Microwave Engineering",
+      "similarity": 0.5556,
+      "correct": false,
+      "section": "summary",
+      "sentence": "To work in wireless communication and RF design."
+    },
+    {
+      "resume": "15_ece_iot_pcb",
+      "skill": "Embedded C",
+      "similarity": 0.4984,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Wrote the firmware in C."
+    },
+    {
+      "resume": "15_ece_iot_pcb",
+      "skill": "Debugging",
+      "similarity": 0.4793,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Hardware Intern, Example Electronics (6 weeks): soldered and tested prototype boards, used a multimeter and oscilloscope to find faults."
+    },
+    {
+      "resume": "15_ece_iot_pcb",
+      "skill": "Grafana",
+      "similarity": 0.4472,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Sent power readings to a dashboard using MQTT."
+    },
+    {
+      "resume": "16_ece_analog_circuits",
+      "skill": "Wireless Communication",
+      "similarity": 0.4407,
+      "correct": false,
+      "section": "projects",
+      "sentence": "FM Transmitter: built a low power transmitter and measured range."
+    },
+    {
+      "resume": "17_eee_power_systems",
+      "skill": "Transformers (Electrical)",
+      "similarity": 0.4136,
+      "correct": true,
+      "section": "experience",
+      "sentence": "State Electricity Board substation visit programme (10 days): learnt about transformers, circuit breakers, relays and earthing."
+    },
+    {
+      "resume": "18_eee_plc_scada",
+      "skill": "Switchgear and Protection",
+      "similarity": 0.4406,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Followed lock-out tag-out and other electrical safety rules"
+    },
+    {
+      "resume": "18_eee_plc_scada",
+      "skill": "Industrial Automation",
+      "similarity": 0.4247,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Automation Trainee, Example Packaging Industries (6 months)"
+    },
+    {
+      "resume": "19_eee_solar_design",
+      "skill": "AutoCAD Electrical",
+      "similarity": 0.6101,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Made the single line diagram in AutoCAD."
+    },
+    {
+      "resume": "19_eee_solar_design",
+      "skill": "Power Electronics",
+      "similarity": 0.4275,
+      "correct": true,
+      "section": "projects",
+      "sentence": "Designed and simulated a DC-DC converter in MATLAB Simulink and tested it with a small solar panel and battery."
+    },
+    {
+      "resume": "19_eee_solar_design",
+      "skill": "Cost Estimation",
+      "similarity": 0.4049,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Estimated the roof area and electricity demand, chose panels and inverter, sized the cables and calculated the payback period."
+    },
+    {
+      "resume": "22_eee_energy_audit",
+      "skill": "Power BI",
+      "similarity": 0.4353,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Collected electricity bills and meter readings from three buildings and prepared energy audit reports with Excel"
+    },
+    {
+      "resume": "23_mech_cad_design",
+      "skill": "AutoCAD Electrical",
+      "similarity": 0.6334,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Design Intern, Example Auto Components (4 weeks): prepared 2D drawings in AutoCAD and learnt about bill of materials and tolerances."
+    },
+    {
+      "resume": "23_mech_cad_design",
+      "skill": "Machine Design",
+      "similarity": 0.4811,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Modelled the housing and gears in SolidWorks, prepared drawings with GD&T and checked stress using ANSYS static structural analysis."
+    },
+    {
+      "resume": "23_mech_cad_design",
+      "skill": "Structural Design",
+      "similarity": 0.4505,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Designed the frame in CATIA and selected materials by comparing strength and weight."
+    },
+    {
+      "resume": "24_mech_production_lean",
+      "skill": "Construction Management",
+      "similarity": 0.4219,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Supported daily production planning for the machining shop"
+    },
+    {
+      "resume": "27_mech_automobile_typos",
+      "skill": "Maintenance Engineering",
+      "similarity": 0.5133,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Maintainence Trainee, Example Motors: periodic servicing of engines and brakes, reading service manuals, FMEA of a clutch assembly (as a group exercise)."
+    },
+    {
+      "resume": "28_mech_industrial_supply",
+      "skill": "Reporting and Dashboards",
+      "similarity": 0.4507,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Maintained inventory sheets in Excel and prepared a weekly report for the manager"
+    },
+    {
+      "resume": "29_civil_structural_staad",
+      "skill": "Site Supervision",
+      "similarity": 0.4223,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Site Intern, Example Constructions (1 month): observed concreting, curing and bar bending at a residential site."
+    },
+    {
+      "resume": "30_civil_site_supervision",
+      "skill": "Site Reliability",
+      "similarity": 0.4246,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Skills: Site supervision, Quantity estimation, AutoCAD, Total station, MS Project, Safety management"
+    },
+    {
+      "resume": "30_civil_site_supervision",
+      "skill": "Construction Management",
+      "similarity": 0.4166,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Supervised daily work of masons and labourers on a four storey apartment project"
+    },
+    {
+      "resume": "33_civil_bim_planning",
+      "skill": "ETABS",
+      "similarity": 0.487,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Built the architectural and structural model in Revit, generated schedules and sections, and checked clashes in Navisworks."
+    },
+    {
+      "resume": "33_civil_bim_planning",
+      "skill": "Grafana",
+      "similarity": 0.4127,
+      "correct": false,
+      "section": "projects",
+      "sentence": "Prepared a work breakdown structure and a Gantt chart for a 12 month building project in Primavera P6."
+    },
+    {
+      "resume": "35_nt_marketing",
+      "skill": "Content Writing",
+      "similarity": 0.6195,
+      "correct": true,
+      "section": "experience",
+      "sentence": "Wrote product descriptions and blog posts"
+    },
+    {
+      "resume": "37_nt_customer_support",
+      "skill": "Bug Tracking",
+      "similarity": 0.4082,
+      "correct": false,
+      "section": "experience",
+      "sentence": "Used a CRM to log complaints and followed up until they were closed"
+    },
+    {
+      "resume": "39_nt_business_analyst",
+      "skill": "Reporting and Dashboards",
+      "similarity": 0.4031,
+      "correct": true,
+      "section": "projects",
+      "sentence": "Cleaned a sales dataset and built a dashboard in Power BI showing region wise revenue."
+    }
+  ],
+  "sensitivity": [
+    {
+      "threshold": 0.4,
+      "added": 44,
+      "added_correct": 9,
+      "precision": 0.8803,
+      "recall": 0.8905,
+      "f1": 0.8854
+    },
+    {
+      "threshold": 0.45,
+      "added": 21,
+      "added_correct": 3,
+      "precision": 0.9238,
+      "recall": 0.8732,
+      "f1": 0.8978
+    },
+    {
+      "threshold": 0.475,
+      "added": 15,
+      "added_correct": 3,
+      "precision": 0.941,
+      "recall": 0.8732,
+      "f1": 0.9058
+    },
+    {
+      "threshold": 0.5,
+      "added": 10,
+      "added_correct": 3,
+      "precision": 0.9558,
+      "recall": 0.8732,
+      "f1": 0.9127
+    },
+    {
+      "threshold": 0.55,
+      "added": 6,
+      "added_correct": 1,
+      "precision": 0.9617,
+      "recall": 0.8674,
+      "f1": 0.9121
+    },
+    {
+      "threshold": 0.6,
+      "added": 3,
+      "added_correct": 1,
+      "precision": 0.971,
+      "recall": 0.8674,
+      "f1": 0.9163
+    },
+    {
+      "threshold": 0.65,
+      "added": 0,
+      "added_correct": 0,
+      "precision": 0.9772,
+      "recall": 0.8646,
+      "f1": 0.9174
+    },
+    {
+      "threshold": 0.7,
+      "added": 0,
+      "added_correct": 0,
+      "precision": 0.9772,
+      "recall": 0.8646,
+      "f1": 0.9174
+    }
+  ]
+}

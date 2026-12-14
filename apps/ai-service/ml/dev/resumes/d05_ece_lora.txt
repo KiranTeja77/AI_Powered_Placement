@@ -1,0 +1,15 @@
+Lavanya Murthy
+lavanya.murthy@example.com | +91 98450 77881 | linkedin.com/in/lavanya-murthy
+
+EDUCATION
+B.Tech ECE, Example Institute of Technology, 2022-2026, 8.4 CGPA
+
+SKILLS
+MATLAB, Python, Digital communication, 5G NR basics, Wireless sensor networks, LoRa
+
+PROJECTS
+Long Range Field Sensor Network
+Set up LoRa nodes that send soil temperature readings to a gateway kilometres away and showed the data on a dashboard. Programmed the nodes on an ESP32.
+
+Channel Coding Simulation
+Compared how well different error correcting codes reduce bit errors over a noisy channel, using MATLAB.

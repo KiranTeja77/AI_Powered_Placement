@@ -30,6 +30,9 @@ services:
   ai-service:
     restart: unless-stopped
     build: ./apps/ai-service
+    environment:
+      # Optional ML layers, off by default. With every flag off the analyzer is the rule engine alone.
+      ML_SEMANTIC_ENABLED: ${ML_SEMANTIC_ENABLED:-false}
     # No published ports: reachable only from the api container on the internal network.
     expose:
       - "8000"

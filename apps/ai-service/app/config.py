@@ -1,5 +1,6 @@
 """Constants shared across the analyzer."""
 
+import os
 from pathlib import Path
 
 # Bump when the pipeline's behaviour changes, so stored results can be told apart.
@@ -20,3 +21,37 @@ STRENGTH_APPLIED = 1.0
 STRENGTH_LISTED = 0.5
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+# --------------------------------------------------------------------------- optional ML layers
+# Every ML layer is off unless its flag is set, and with every flag off the analyzer behaves exactly
+# as the rule engine alone.
+
+
+def flag(name: str) -> bool:
+    return os.environ.get(name, "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+def semantic_enabled() -> bool:
+    return flag("ML_SEMANTIC_ENABLED")
+
+
+# Pre-trained sentence embedding model (Apache-2.0, 384 dimensions), pinned in app/model_pin.py and
+# baked into the image at build time by scripts/fetch_semantic_model.py: nothing is downloaded at
+# runtime.
+SEMANTIC_MODEL_DIR = Path(
+    os.environ.get(
+        "SEMANTIC_MODEL_DIR",
+        str(Path(__file__).resolve().parent.parent / "models" / "hf" / "all-MiniLM-L6-v2"),
+    )
+)
+
+# A skill the rules did not find becomes an AI suggestion when a sentence of the resume is at least
+# this similar to it (cosine, 0 to 1). The threshold, minimum words and per-sentence cap were chosen
+# on the development set (ml/dev, `python -m ml.semantic.tune`), never on ml/eval.
+SEMANTIC_THRESHOLD = float(os.environ.get("SEMANTIC_THRESHOLD", "0.475"))
+# At most this many suggestions per sentence, and in total, so one vague sentence cannot flood
+# the list.
+SEMANTIC_PER_SENTENCE = 1
+# Sentences with fewer words than this are ignored when looking for skills (mostly titles).
+SEMANTIC_MIN_WORDS = int(os.environ.get("SEMANTIC_MIN_WORDS", "4"))
+SEMANTIC_MAX_SUGGESTIONS = 15

@@ -12,11 +12,19 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.config import semantic_enabled
 from app.data import load_data
 from app.pipeline.analyze import analyze, compare_skills
 from app.pipeline.compare import UnknownRoleError
 from app.pipeline.jd import match_job_description
 from app.pipeline.revise import InvalidEditsError, revise
+from app.pipeline.semantic import (
+    active_index,
+    add_jd_semantics,
+    build_index,
+    load_encoder,
+    set_active_index,
+)
 from app.pipeline.skills import default_matcher
 from app.schemas import (
     AnalyzeRequest,
@@ -34,9 +42,14 @@ log = logging.getLogger("ai-service")
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-    load_data()  # refuse to start with a broken taxonomy or role file
+    taxonomy, catalogue = load_data()  # refuse to start with a broken taxonomy or role file
     default_matcher()  # build the matcher now rather than on the first request
+    if semantic_enabled():
+        # Load the model and embed the taxonomy once, here, never per request. A missing model
+        # stops the service from starting rather than quietly turning the layer off.
+        set_active_index(build_index(load_encoder(), taxonomy, catalogue))
     yield
+    set_active_index(None)
 
 
 app = FastAPI(title="PlaceWise AI service", docs_url=None, redoc_url=None, lifespan=lifespan)
@@ -107,4 +120,8 @@ def revise_analysis(request: ReviseRequest) -> ReviseResponse:
 @app.post("/jd-match")
 def jd_match(request: JdMatchRequest) -> JdMatchResponse:
     """Compare a job description with a resume's skills. The text is not stored or logged."""
-    return match_job_description(request.jd_text, request.skills)
+    result = match_job_description(request.jd_text, request.skills)
+    index = active_index()
+    if index is not None and request.resume_text:
+        result = add_jd_semantics(result, index, request.jd_text, request.resume_text)
+    return result

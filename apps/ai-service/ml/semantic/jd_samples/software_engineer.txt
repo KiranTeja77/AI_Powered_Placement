@@ -1,0 +1,12 @@
+Software Engineer, Backend
+
+We are looking for a graduate engineer to build and maintain web services for our platform.
+
+Requirements
+- Good knowledge of Java or Python and object oriented design
+- Experience building REST APIs and working with relational databases such as MySQL or PostgreSQL
+- Familiarity with Git and writing unit tests
+
+Nice to have
+- Exposure to Docker, cloud platforms and CI pipelines
+- Understanding of data structures and algorithms

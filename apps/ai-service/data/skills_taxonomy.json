@@ -5,6 +5,7 @@
       "id": "python",
       "name": "Python",
       "category": "Programming languages",
+      "description": "Writing programs in the Python language for scripting, automation, data work and back-end services",
       "aliases": [
         "python 3",
         "python programming",
@@ -15,6 +16,7 @@
       "id": "java",
       "name": "Java",
       "category": "Programming languages",
+      "description": "Writing object-oriented applications and back-end services in the Java language",
       "aliases": [
         "core java",
         "java 11",
@@ -28,6 +30,7 @@
       "id": "javascript",
       "name": "JavaScript",
       "category": "Programming languages",
+      "description": "Writing JavaScript code that runs in the browser or on a server to make web pages and apps interactive",
       "aliases": [
         "ecmascript",
         "es6",
@@ -40,6 +43,7 @@
       "id": "typescript",
       "name": "TypeScript",
       "category": "Programming languages",
+      "description": "Writing statically typed JavaScript with TypeScript for larger, safer web and server code",
       "aliases": [
         "typescript programming"
       ]
@@ -48,6 +52,7 @@
       "id": "c",
       "name": "C",
       "category": "Programming languages",
+      "description": "Writing low-level, efficient programs in the C language, close to the hardware and memory",
       "aliases": [
         "ansi c",
         "c language",
@@ -61,6 +66,7 @@
       "id": "cpp",
       "name": "C++",
       "category": "Programming languages",
+      "description": "Writing high-performance object-oriented programs in the C++ language",
       "aliases": [
         "c plus plus",
         "c++ programming",
@@ -72,6 +78,7 @@
       "id": "csharp",
       "name": "C#",
       "category": "Programming languages",
+      "description": "Writing applications in the C# language, usually on the .NET platform",
       "aliases": [
         "c sharp",
         "c# programming",
@@ -82,6 +89,7 @@
       "id": "go",
       "name": "Go",
       "category": "Programming languages",
+      "description": "Writing fast concurrent network services in the Go language",
       "aliases": [
         "go language",
         "golang"
@@ -94,6 +102,7 @@
       "id": "rust",
       "name": "Rust",
       "category": "Programming languages",
+      "description": "Writing memory-safe, fast systems programs in the Rust language",
       "aliases": [
         "rust programming"
       ],
@@ -105,12 +114,14 @@
       "id": "kotlin",
       "name": "Kotlin",
       "category": "Programming languages",
+      "description": "Writing Android apps and back-end code in the Kotlin language",
       "aliases": []
     },
     {
       "id": "swift",
       "name": "Swift",
       "category": "Programming languages",
+      "description": "Writing iPhone and Apple platform apps in the Swift language",
       "aliases": [
         "swift programming",
         "swiftui"
@@ -123,6 +134,7 @@
       "id": "php",
       "name": "PHP",
       "category": "Programming languages",
+      "description": "Writing server-side web pages and back-ends in the PHP language",
       "aliases": [
         "php 8",
         "php7"
@@ -132,6 +144,7 @@
       "id": "ruby",
       "name": "Ruby",
       "category": "Programming languages",
+      "description": "Writing scripts and web applications in the Ruby language",
       "aliases": [
         "ruby programming"
       ],
@@ -143,12 +156,14 @@
       "id": "scala",
       "name": "Scala",
       "category": "Programming languages",
+      "description": "Writing functional and object-oriented programs on the JVM in Scala, often for big data",
       "aliases": []
     },
     {
       "id": "r",
       "name": "R",
       "category": "Programming languages",
+      "description": "Using the R language for statistical analysis, data exploration and plots",
       "aliases": [
         "r language",
         "r programming",
@@ -162,6 +177,7 @@
       "id": "sql",
       "name": "SQL",
       "category": "Programming languages",
+      "description": "Writing SQL queries to select, join, filter, aggregate and update data in relational databases",
       "aliases": [
         "sql programming",
         "sql queries",
@@ -172,6 +188,7 @@
       "id": "bash",
       "name": "Bash",
       "category": "Programming languages",
+      "description": "Writing shell scripts to automate tasks and manage servers on Linux",
       "aliases": [
         "bash script",
         "bash scripting",
@@ -183,6 +200,7 @@
       "id": "powershell",
       "name": "PowerShell",
       "category": "Programming languages",
+      "description": "Automating Windows administration with PowerShell scripts",
       "aliases": [
         "powershell scripting"
       ]
@@ -191,6 +209,7 @@
       "id": "dart",
       "name": "Dart",
       "category": "Programming languages",
+      "description": "Writing app code in the Dart language, mostly for Flutter mobile apps",
       "aliases": [],
       "exact_case": [
         "Dart"
@@ -200,12 +219,14 @@
       "id": "perl",
       "name": "Perl",
       "category": "Programming languages",
+      "description": "Writing text-processing and automation scripts in Perl",
       "aliases": []
     },
     {
       "id": "assembly-language",
       "name": "Assembly Language",
       "category": "Programming languages",
+      "description": "Writing processor-level assembly code that controls registers and instructions directly",
       "aliases": [
         "arm assembly",
         "assembly programming",
@@ -222,6 +243,7 @@
       "id": "objective-c",
       "name": "Objective-C",
       "category": "Programming languages",
+      "description": "Writing iOS and macOS applications in Objective-C",
       "aliases": [
         "objective c"
       ]
@@ -230,18 +252,21 @@
       "id": "lua",
       "name": "Lua",
       "category": "Programming languages",
+      "description": "Writing lightweight scripts in Lua, for example for games or embedded use",
       "aliases": []
     },
     {
       "id": "haskell",
       "name": "Haskell",
       "category": "Programming languages",
+      "description": "Writing purely functional programs in Haskell",
       "aliases": []
     },
     {
       "id": "embedded-c",
       "name": "Embedded C",
       "category": "Programming languages",
+      "description": "Writing C code for microcontrollers that handles registers, interrupts, timers and peripherals",
       "aliases": [
         "embedded c programming"
       ]
@@ -250,6 +275,7 @@
       "id": "html",
       "name": "HTML",
       "category": "Web development",
+      "description": "Structuring web pages with HTML markup, headings, forms and semantic elements",
       "aliases": [
         "html 5",
         "html5"
@@ -259,6 +285,7 @@
       "id": "css",
       "name": "CSS",
       "category": "Web development",
+      "description": "Styling web pages with CSS, including layout, colours, fonts and animations",
       "aliases": [
         "cascading style sheets",
         "css 3",
@@ -269,6 +296,7 @@
       "id": "react",
       "name": "React",
       "category": "Web development",
+      "description": "Building interactive user interfaces from components with the React library",
       "aliases": [
         "react js",
         "react.js",
@@ -282,6 +310,7 @@
       "id": "next-js",
       "name": "Next.js",
       "category": "Web development",
+      "description": "Building server-rendered and static React web applications with Next.js",
       "aliases": [
         "next js",
         "nextjs"
@@ -291,6 +320,7 @@
       "id": "angular",
       "name": "Angular",
       "category": "Web development",
+      "description": "Building single-page web applications with the Angular framework",
       "aliases": [
         "angular 2",
         "angular js",
@@ -301,6 +331,7 @@
       "id": "vue-js",
       "name": "Vue.js",
       "category": "Web development",
+      "description": "Building user interfaces with the Vue.js framework",
       "aliases": [
         "vue js",
         "vuejs"
@@ -313,6 +344,7 @@
       "id": "node-js",
       "name": "Node.js",
       "category": "Web development",
+      "description": "Running JavaScript on the server with Node.js to build back-end services and tools",
       "aliases": [
         "node js",
         "nodejs"
@@ -325,6 +357,7 @@
       "id": "express",
       "name": "Express",
       "category": "Web development",
+      "description": "Building web servers and routes in Node.js with the Express framework",
       "aliases": [
         "express js",
         "express.js",
@@ -338,6 +371,7 @@
       "id": "redux",
       "name": "Redux",
       "category": "Web development",
+      "description": "Managing shared application state in front-end apps with Redux",
       "aliases": [
         "redux toolkit"
       ]
@@ -346,6 +380,7 @@
       "id": "tailwind-css",
       "name": "Tailwind CSS",
       "category": "Web development",
+      "description": "Styling pages quickly with Tailwind CSS utility classes",
       "aliases": [
         "tailwind",
         "tailwindcss"
@@ -355,6 +390,7 @@
       "id": "bootstrap",
       "name": "Bootstrap",
       "category": "Web development",
+      "description": "Building responsive pages with the Bootstrap CSS framework",
       "aliases": [
         "bootstrap 4",
         "bootstrap 5"
@@ -364,12 +400,14 @@
       "id": "jquery",
       "name": "jQuery",
       "category": "Web development",
+      "description": "Manipulating web page elements and events with jQuery",
       "aliases": []
     },
     {
       "id": "sass",
       "name": "Sass",
       "category": "Web development",
+      "description": "Writing maintainable stylesheets with Sass variables and nesting",
       "aliases": [
         "scss"
       ]
@@ -378,12 +416,14 @@
       "id": "webpack",
       "name": "Webpack",
       "category": "Web development",
+      "description": "Bundling and optimising front-end code and assets with webpack",
       "aliases": []
     },
     {
       "id": "vite",
       "name": "Vite",
       "category": "Web development",
+      "description": "Running and building front-end projects with the Vite tool",
       "aliases": [
         "vite.js"
       ],
@@ -395,6 +435,7 @@
       "id": "rest-api",
       "name": "REST API",
       "category": "Web development",
+      "description": "Designing and building web service endpoints that send and receive data over HTTP, usually as JSON",
       "aliases": [
         "rest apis",
         "restful api",
@@ -410,12 +451,14 @@
       "id": "graphql",
       "name": "GraphQL",
       "category": "Web development",
+      "description": "Designing and querying APIs with GraphQL so clients ask for exactly the data they need",
       "aliases": []
     },
     {
       "id": "websocket",
       "name": "WebSocket",
       "category": "Web development",
+      "description": "Building real-time two-way communication between browser and server with WebSockets",
       "aliases": [
         "web sockets",
         "websockets"
@@ -425,6 +468,7 @@
       "id": "django",
       "name": "Django",
       "category": "Web development",
+      "description": "Building web applications and back-ends with the Python Django framework",
       "aliases": [
         "django rest framework",
         "drf"
@@ -434,12 +478,14 @@
       "id": "flask",
       "name": "Flask",
       "category": "Web development",
+      "description": "Building small web services and APIs with the Python Flask framework",
       "aliases": []
     },
     {
       "id": "fastapi",
       "name": "FastAPI",
       "category": "Web development",
+      "description": "Building fast Python web APIs with FastAPI",
       "aliases": [
         "fast api"
       ]
@@ -448,6 +494,7 @@
       "id": "spring-boot",
       "name": "Spring Boot",
       "category": "Web development",
+      "description": "Building Java back-end services and REST APIs with Spring Boot",
       "aliases": [
         "springboot"
       ]
@@ -456,6 +503,7 @@
       "id": "spring-framework",
       "name": "Spring Framework",
       "category": "Web development",
+      "description": "Building enterprise Java applications with the Spring Framework and dependency injection",
       "aliases": [
         "spring core",
         "spring data",
@@ -467,6 +515,7 @@
       "id": "hibernate",
       "name": "Hibernate",
       "category": "Web development",
+      "description": "Mapping Java objects to database tables with the Hibernate ORM",
       "aliases": [
         "hibernate orm",
         "jpa"
@@ -476,6 +525,7 @@
       "id": "asp-net",
       "name": "ASP.NET",
       "category": "Web development",
+      "description": "Building web applications and APIs with ASP.NET",
       "aliases": [
         "asp.net core",
         "asp.net mvc"
@@ -485,6 +535,7 @@
       "id": "dotnet",
       "name": ".NET",
       "category": "Web development",
+      "description": "Building applications on the Microsoft .NET platform",
       "aliases": [
         ".net core",
         ".net framework",
@@ -495,12 +546,14 @@
       "id": "laravel",
       "name": "Laravel",
       "category": "Web development",
+      "description": "Building web applications with the PHP Laravel framework",
       "aliases": []
     },
     {
       "id": "ruby-on-rails",
       "name": "Ruby on Rails",
       "category": "Web development",
+      "description": "Building web applications with the Ruby on Rails framework",
       "aliases": [
         "rails",
         "ror"
@@ -510,12 +563,14 @@
       "id": "flutter",
       "name": "Flutter",
       "category": "Web development",
+      "description": "Building cross-platform mobile apps for Android and iOS with Flutter",
       "aliases": []
     },
     {
       "id": "react-native",
       "name": "React Native",
       "category": "Web development",
+      "description": "Building cross-platform mobile apps with React Native",
       "aliases": [
         "react-native"
       ]
@@ -524,6 +579,7 @@
       "id": "android-development",
       "name": "Android Development",
       "category": "Web development",
+      "description": "Building Android mobile apps with Android Studio, activities and layouts",
       "aliases": [
         "android",
         "android app development",
@@ -534,6 +590,7 @@
       "id": "ios-development",
       "name": "iOS Development",
       "category": "Web development",
+      "description": "Building iPhone apps for iOS with Xcode",
       "aliases": [
         "ios",
         "ios app development",
@@ -544,6 +601,7 @@
       "id": "microservices",
       "name": "Microservices",
       "category": "Web development",
+      "description": "Splitting a system into small independent services that communicate over APIs",
       "aliases": [
         "micro services",
         "microservice architecture",
@@ -554,6 +612,7 @@
       "id": "ui-ux-design",
       "name": "UI/UX Design",
       "category": "Web development",
+      "description": "Designing user interfaces and user experiences, screens, flows and usability",
       "aliases": [
         "ui design",
         "ui/ux",
@@ -566,6 +625,7 @@
       "id": "responsive-design",
       "name": "Responsive Design",
       "category": "Web development",
+      "description": "Making web pages adapt their layout to phones, tablets and desktops",
       "aliases": [
         "mobile first design",
         "responsive web design"
@@ -575,6 +635,7 @@
       "id": "mysql",
       "name": "MySQL",
       "category": "Databases",
+      "description": "Storing and querying data in a MySQL relational database",
       "aliases": [
         "my sql"
       ]
@@ -583,6 +644,7 @@
       "id": "postgresql",
       "name": "PostgreSQL",
       "category": "Databases",
+      "description": "Storing and querying data in a PostgreSQL relational database",
       "aliases": [
         "postgre sql",
         "postgres"
@@ -592,6 +654,7 @@
       "id": "mongodb",
       "name": "MongoDB",
       "category": "Databases",
+      "description": "Storing flexible JSON-like documents in a MongoDB database",
       "aliases": [
         "mongo",
         "mongo db"
@@ -601,6 +664,7 @@
       "id": "oracle-database",
       "name": "Oracle Database",
       "category": "Databases",
+      "description": "Working with Oracle relational databases, queries and administration",
       "aliases": [
         "oracle 11g",
         "oracle 12c",
@@ -615,18 +679,21 @@
       "id": "sqlite",
       "name": "SQLite",
       "category": "Databases",
+      "description": "Storing data in a lightweight local SQLite database file",
       "aliases": []
     },
     {
       "id": "redis",
       "name": "Redis",
       "category": "Databases",
+      "description": "Caching and fast key-value storage with Redis",
       "aliases": []
     },
     {
       "id": "elasticsearch",
       "name": "Elasticsearch",
       "category": "Databases",
+      "description": "Indexing and searching large amounts of text and logs with Elasticsearch",
       "aliases": [
         "elastic search",
         "elk stack"
@@ -636,6 +703,7 @@
       "id": "cassandra",
       "name": "Cassandra",
       "category": "Databases",
+      "description": "Storing large distributed datasets in a Cassandra wide-column database",
       "aliases": [
         "apache cassandra"
       ]
@@ -644,6 +712,7 @@
       "id": "firebase",
       "name": "Firebase",
       "category": "Databases",
+      "description": "Using Firebase for app authentication, a hosted database, storage and notifications",
       "aliases": [
         "firestore"
       ]
@@ -652,6 +721,7 @@
       "id": "dynamodb",
       "name": "DynamoDB",
       "category": "Databases",
+      "description": "Storing key-value and document data in Amazon DynamoDB",
       "aliases": [
         "amazon dynamodb"
       ]
@@ -660,6 +730,7 @@
       "id": "sql-server",
       "name": "SQL Server",
       "category": "Databases",
+      "description": "Working with Microsoft SQL Server databases and queries",
       "aliases": [
         "microsoft sql server",
         "ms sql",
@@ -671,6 +742,7 @@
       "id": "nosql",
       "name": "NoSQL",
       "category": "Databases",
+      "description": "Using non-relational databases such as document, key-value or graph stores",
       "aliases": [
         "no-sql",
         "nosql databases"
@@ -680,6 +752,7 @@
       "id": "pl-sql",
       "name": "PL/SQL",
       "category": "Databases",
+      "description": "Writing stored procedures, functions and triggers in Oracle PL/SQL",
       "aliases": [
         "pl sql",
         "plsql"
@@ -689,6 +762,7 @@
       "id": "database-design",
       "name": "Database Design",
       "category": "Databases",
+      "description": "Designing database tables, keys, relationships and normalisation to avoid repeated data",
       "aliases": [
         "database schema design",
         "er diagrams",
@@ -700,6 +774,7 @@
       "id": "aws",
       "name": "AWS",
       "category": "Cloud and DevOps",
+      "description": "Deploying and running applications on Amazon Web Services cloud servers and storage",
       "aliases": [
         "amazon web services",
         "aws cloud"
@@ -709,6 +784,7 @@
       "id": "microsoft-azure",
       "name": "Microsoft Azure",
       "category": "Cloud and DevOps",
+      "description": "Deploying and running applications on Microsoft Azure cloud services",
       "aliases": [
         "azure",
         "azure cloud"
@@ -718,6 +794,7 @@
       "id": "google-cloud",
       "name": "Google Cloud",
       "category": "Cloud and DevOps",
+      "description": "Deploying and running applications on Google Cloud Platform",
       "aliases": [
         "gcp",
         "google cloud platform"
@@ -727,6 +804,7 @@
       "id": "aws-lambda",
       "name": "AWS Lambda",
       "category": "Cloud and DevOps",
+      "description": "Running small event-driven functions without managing servers on AWS Lambda",
       "aliases": [
         "lambda functions"
       ]
@@ -735,6 +813,7 @@
       "id": "docker",
       "name": "Docker",
       "category": "Cloud and DevOps",
+      "description": "Packaging an application and its dependencies into containers with Docker",
       "aliases": [
         "containerization",
         "docker compose",
@@ -745,6 +824,7 @@
       "id": "kubernetes",
       "name": "Kubernetes",
       "category": "Cloud and DevOps",
+      "description": "Running and scaling containers across machines with Kubernetes",
       "aliases": [
         "k8s",
         "kubectl"
@@ -754,6 +834,7 @@
       "id": "helm",
       "name": "Helm",
       "category": "Cloud and DevOps",
+      "description": "Packaging and deploying Kubernetes applications with Helm charts",
       "aliases": [
         "helm charts"
       ],
@@ -765,24 +846,28 @@
       "id": "terraform",
       "name": "Terraform",
       "category": "Cloud and DevOps",
+      "description": "Defining cloud infrastructure as code with Terraform",
       "aliases": []
     },
     {
       "id": "ansible",
       "name": "Ansible",
       "category": "Cloud and DevOps",
+      "description": "Automating server configuration and deployment with Ansible playbooks",
       "aliases": []
     },
     {
       "id": "jenkins",
       "name": "Jenkins",
       "category": "Cloud and DevOps",
+      "description": "Automating builds, tests and deployments with Jenkins pipelines",
       "aliases": []
     },
     {
       "id": "git",
       "name": "Git",
       "category": "Cloud and DevOps",
+      "description": "Tracking code changes, branching and merging with the Git version control system",
       "aliases": [
         "git commands",
         "git version control"
@@ -792,6 +877,7 @@
       "id": "github",
       "name": "GitHub",
       "category": "Cloud and DevOps",
+      "description": "Hosting code, reviewing pull requests and collaborating on GitHub",
       "aliases": [
         "github repositories"
       ]
@@ -800,6 +886,7 @@
       "id": "gitlab",
       "name": "GitLab",
       "category": "Cloud and DevOps",
+      "description": "Hosting code and running pipelines on GitLab",
       "aliases": [
         "gitlab ci"
       ]
@@ -808,18 +895,21 @@
       "id": "bitbucket",
       "name": "Bitbucket",
       "category": "Cloud and DevOps",
+      "description": "Hosting Git repositories on Bitbucket",
       "aliases": []
     },
     {
       "id": "github-actions",
       "name": "GitHub Actions",
       "category": "Cloud and DevOps",
+      "description": "Automating builds, tests and deployments with GitHub Actions workflows",
       "aliases": []
     },
     {
       "id": "ci-cd",
       "name": "CI/CD",
       "category": "Cloud and DevOps",
+      "description": "Setting up pipelines that automatically build, test and deploy code on every change",
       "aliases": [
         "ci cd",
         "cicd",
@@ -832,6 +922,7 @@
       "id": "linux",
       "name": "Linux",
       "category": "Cloud and DevOps",
+      "description": "Working on the Linux command line, files, processes, permissions and servers",
       "aliases": [
         "linux administration",
         "red hat",
@@ -843,24 +934,28 @@
       "id": "nginx",
       "name": "Nginx",
       "category": "Cloud and DevOps",
+      "description": "Serving web traffic and acting as a reverse proxy with Nginx",
       "aliases": []
     },
     {
       "id": "prometheus",
       "name": "Prometheus",
       "category": "Cloud and DevOps",
+      "description": "Collecting and querying monitoring metrics with Prometheus",
       "aliases": []
     },
     {
       "id": "grafana",
       "name": "Grafana",
       "category": "Cloud and DevOps",
+      "description": "Building monitoring dashboards and alerts with Grafana",
       "aliases": []
     },
     {
       "id": "infrastructure-as-code",
       "name": "Infrastructure as Code",
       "category": "Cloud and DevOps",
+      "description": "Managing servers and networks through version-controlled configuration files",
       "aliases": [],
       "exact_case": [
         "IaC"
@@ -870,6 +965,7 @@
       "id": "cloud-computing",
       "name": "Cloud Computing",
       "category": "Cloud and DevOps",
+      "description": "Using on-demand cloud servers, storage and services instead of owned hardware",
       "aliases": [
         "cloud infrastructure",
         "cloud platforms"
@@ -879,6 +975,7 @@
       "id": "maven",
       "name": "Maven",
       "category": "Cloud and DevOps",
+      "description": "Building Java projects and managing dependencies with Maven",
       "aliases": [
         "apache maven"
       ]
@@ -887,12 +984,14 @@
       "id": "gradle",
       "name": "Gradle",
       "category": "Cloud and DevOps",
+      "description": "Building JVM and Android projects with Gradle",
       "aliases": []
     },
     {
       "id": "site-reliability",
       "name": "Site Reliability",
       "category": "Cloud and DevOps",
+      "description": "Keeping systems reliable and available through monitoring, incident response and automation",
       "aliases": [
         "site reliability engineering"
       ],
@@ -904,12 +1003,14 @@
       "id": "pandas",
       "name": "Pandas",
       "category": "Data and analytics",
+      "description": "Loading, cleaning and transforming tabular data with the pandas Python library",
       "aliases": []
     },
     {
       "id": "numpy",
       "name": "NumPy",
       "category": "Data and analytics",
+      "description": "Doing fast numerical array computations with NumPy",
       "aliases": [
         "numpy arrays"
       ]
@@ -918,24 +1019,28 @@
       "id": "matplotlib",
       "name": "Matplotlib",
       "category": "Data and analytics",
+      "description": "Drawing charts and plots in Python with Matplotlib",
       "aliases": []
     },
     {
       "id": "seaborn",
       "name": "Seaborn",
       "category": "Data and analytics",
+      "description": "Drawing statistical charts in Python with Seaborn",
       "aliases": []
     },
     {
       "id": "scipy",
       "name": "SciPy",
       "category": "Data and analytics",
+      "description": "Using SciPy for scientific and numerical computing in Python",
       "aliases": []
     },
     {
       "id": "power-bi",
       "name": "Power BI",
       "category": "Data and analytics",
+      "description": "Building interactive reports and dashboards with Microsoft Power BI",
       "aliases": [
         "microsoft power bi",
         "powerbi"
@@ -948,6 +1053,7 @@
       "id": "tableau",
       "name": "Tableau",
       "category": "Data and analytics",
+      "description": "Building interactive visual dashboards with Tableau",
       "aliases": [
         "tableau desktop"
       ]
@@ -956,6 +1062,7 @@
       "id": "data-analysis",
       "name": "Data Analysis",
       "category": "Data and analytics",
+      "description": "Examining datasets to find patterns, answer questions and support decisions",
       "aliases": [
         "data analytics",
         "exploratory data analysis"
@@ -965,6 +1072,7 @@
       "id": "data-visualization",
       "name": "Data Visualization",
       "category": "Data and analytics",
+      "description": "Presenting data as charts, graphs and dashboards",
       "aliases": [
         "data visualisation",
         "data visualization tools"
@@ -974,6 +1082,7 @@
       "id": "statistics",
       "name": "Statistics",
       "category": "Data and analytics",
+      "description": "Using statistics such as averages, distributions, correlation and significance to understand data",
       "aliases": [
         "descriptive statistics",
         "inferential statistics",
@@ -985,6 +1094,7 @@
       "id": "hypothesis-testing",
       "name": "Hypothesis Testing",
       "category": "Data and analytics",
+      "description": "Testing claims with statistical tests, p-values and significance levels",
       "aliases": [
         "statistical testing"
       ]
@@ -993,6 +1103,7 @@
       "id": "etl",
       "name": "ETL",
       "category": "Data and analytics",
+      "description": "Extracting data from sources, transforming it and loading it into a target store",
       "aliases": [
         "etl pipelines",
         "etl processes",
@@ -1003,6 +1114,7 @@
       "id": "data-warehousing",
       "name": "Data Warehousing",
       "category": "Data and analytics",
+      "description": "Organising data from many sources into a warehouse for reporting",
       "aliases": [
         "data warehouse"
       ]
@@ -1011,6 +1123,7 @@
       "id": "apache-spark",
       "name": "Apache Spark",
       "category": "Data and analytics",
+      "description": "Processing large datasets in parallel with Apache Spark",
       "aliases": [
         "pyspark",
         "spark sql"
@@ -1023,6 +1136,7 @@
       "id": "hadoop",
       "name": "Hadoop",
       "category": "Data and analytics",
+      "description": "Storing and processing very large datasets with Hadoop",
       "aliases": [
         "hdfs",
         "mapreduce"
@@ -1032,6 +1146,7 @@
       "id": "apache-kafka",
       "name": "Apache Kafka",
       "category": "Data and analytics",
+      "description": "Streaming events between systems with Apache Kafka",
       "aliases": [
         "kafka"
       ]
@@ -1040,6 +1155,7 @@
       "id": "apache-airflow",
       "name": "Apache Airflow",
       "category": "Data and analytics",
+      "description": "Scheduling and monitoring data pipelines with Apache Airflow",
       "aliases": [
         "airflow"
       ]
@@ -1048,6 +1164,7 @@
       "id": "big-data",
       "name": "Big Data",
       "category": "Data and analytics",
+      "description": "Handling datasets too large for a single machine",
       "aliases": [
         "bigdata"
       ]
@@ -1056,6 +1173,7 @@
       "id": "data-cleaning",
       "name": "Data Cleaning",
       "category": "Data and analytics",
+      "description": "Fixing missing values, duplicates and errors in raw data before analysis",
       "aliases": [
         "data preparation",
         "data preprocessing",
@@ -1066,12 +1184,14 @@
       "id": "data-mining",
       "name": "Data Mining",
       "category": "Data and analytics",
+      "description": "Discovering patterns and relationships in large datasets",
       "aliases": []
     },
     {
       "id": "data-modeling",
       "name": "Data Modeling",
       "category": "Data and analytics",
+      "description": "Defining the structure, entities and relationships of data for a system",
       "aliases": [
         "data modelling"
       ]
@@ -1080,6 +1200,7 @@
       "id": "a-b-testing",
       "name": "A/B Testing",
       "category": "Data and analytics",
+      "description": "Comparing two versions of a page or feature with a controlled experiment",
       "aliases": [
         "a/b tests",
         "ab testing"
@@ -1089,18 +1210,21 @@
       "id": "google-analytics",
       "name": "Google Analytics",
       "category": "Data and analytics",
+      "description": "Tracking website visits and user behaviour with Google Analytics",
       "aliases": []
     },
     {
       "id": "spss",
       "name": "SPSS",
       "category": "Data and analytics",
+      "description": "Running statistical analysis with IBM SPSS",
       "aliases": []
     },
     {
       "id": "reporting-and-dashboards",
       "name": "Reporting and Dashboards",
       "category": "Data and analytics",
+      "description": "Building recurring reports and dashboards that show key numbers to managers",
       "aliases": [
         "business intelligence",
         "dashboard development"
@@ -1113,6 +1237,7 @@
       "id": "machine-learning",
       "name": "Machine Learning",
       "category": "Machine learning and AI",
+      "description": "Training models that learn patterns from data to make predictions",
       "aliases": [
         "machine learning algorithms",
         "supervised learning",
@@ -1126,6 +1251,7 @@
       "id": "deep-learning",
       "name": "Deep Learning",
       "category": "Machine learning and AI",
+      "description": "Training multi-layer neural networks on large data for images, text or speech",
       "aliases": [
         "deep neural networks"
       ]
@@ -1134,6 +1260,7 @@
       "id": "tensorflow",
       "name": "TensorFlow",
       "category": "Machine learning and AI",
+      "description": "Building and training neural network models with TensorFlow",
       "aliases": [
         "tensorflow 2",
         "tf.keras"
@@ -1143,6 +1270,7 @@
       "id": "pytorch",
       "name": "PyTorch",
       "category": "Machine learning and AI",
+      "description": "Building and training neural network models with PyTorch",
       "aliases": [
         "pytorch lightning"
       ]
@@ -1151,12 +1279,14 @@
       "id": "keras",
       "name": "Keras",
       "category": "Machine learning and AI",
+      "description": "Building neural networks quickly with the Keras API",
       "aliases": []
     },
     {
       "id": "scikit-learn",
       "name": "Scikit-learn",
       "category": "Machine learning and AI",
+      "description": "Training and evaluating classic machine learning models with scikit-learn",
       "aliases": [
         "scikit learn",
         "sklearn"
@@ -1166,6 +1296,7 @@
       "id": "natural-language-processing",
       "name": "Natural Language Processing",
       "category": "Machine learning and AI",
+      "description": "Processing and understanding human language text, tokenising, classifying and extracting meaning",
       "aliases": [
         "nlp",
         "nltk",
@@ -1177,6 +1308,7 @@
       "id": "computer-vision",
       "name": "Computer Vision",
       "category": "Machine learning and AI",
+      "description": "Making computers understand images and video, for example detecting or recognising objects",
       "aliases": [
         "image classification",
         "object detection"
@@ -1186,6 +1318,7 @@
       "id": "opencv",
       "name": "OpenCV",
       "category": "Machine learning and AI",
+      "description": "Processing images and video with the OpenCV library",
       "aliases": [
         "open cv",
         "opencv-python"
@@ -1195,6 +1328,7 @@
       "id": "generative-ai",
       "name": "Generative AI",
       "category": "Machine learning and AI",
+      "description": "Using models that generate text, images or code",
       "aliases": [
         "gen ai",
         "genai",
@@ -1205,6 +1339,7 @@
       "id": "large-language-models",
       "name": "Large Language Models",
       "category": "Machine learning and AI",
+      "description": "Building with large language models such as GPT or Claude",
       "aliases": [
         "gpt",
         "llm",
@@ -1215,6 +1350,7 @@
       "id": "neural-networks",
       "name": "Neural Networks",
       "category": "Machine learning and AI",
+      "description": "Building and training networks of connected layers that learn from examples",
       "aliases": [
         "artificial neural networks",
         "lstm"
@@ -1229,12 +1365,14 @@
       "id": "reinforcement-learning",
       "name": "Reinforcement Learning",
       "category": "Machine learning and AI",
+      "description": "Training agents to act by rewards and penalties",
       "aliases": []
     },
     {
       "id": "xgboost",
       "name": "XGBoost",
       "category": "Machine learning and AI",
+      "description": "Training gradient boosted tree models with XGBoost",
       "aliases": [
         "gradient boosting",
         "lightgbm"
@@ -1244,6 +1382,7 @@
       "id": "feature-engineering",
       "name": "Feature Engineering",
       "category": "Machine learning and AI",
+      "description": "Creating and selecting input variables that help a model learn",
       "aliases": [
         "feature selection"
       ]
@@ -1252,6 +1391,7 @@
       "id": "mlops",
       "name": "MLOps",
       "category": "Machine learning and AI",
+      "description": "Deploying, monitoring and retraining machine learning models in production",
       "aliases": [
         "ml pipelines",
         "mlflow",
@@ -1262,6 +1402,7 @@
       "id": "hugging-face",
       "name": "Hugging Face",
       "category": "Machine learning and AI",
+      "description": "Using pretrained transformer models from Hugging Face",
       "aliases": [
         "huggingface",
         "transformers library"
@@ -1271,6 +1412,7 @@
       "id": "time-series-analysis",
       "name": "Time Series Analysis",
       "category": "Machine learning and AI",
+      "description": "Analysing and forecasting data that changes over time",
       "aliases": [
         "time series forecasting",
         "time-series"
@@ -1280,6 +1422,7 @@
       "id": "recommendation-systems",
       "name": "Recommendation Systems",
       "category": "Machine learning and AI",
+      "description": "Suggesting items to users based on their behaviour or similarity",
       "aliases": [
         "recommendation engine",
         "recommender systems"
@@ -1289,18 +1432,21 @@
       "id": "prompt-engineering",
       "name": "Prompt Engineering",
       "category": "Machine learning and AI",
+      "description": "Writing and refining prompts to get reliable output from language models",
       "aliases": []
     },
     {
       "id": "langchain",
       "name": "LangChain",
       "category": "Machine learning and AI",
+      "description": "Building language model applications with LangChain",
       "aliases": []
     },
     {
       "id": "regression-analysis",
       "name": "Regression Analysis",
       "category": "Machine learning and AI",
+      "description": "Fitting regression models that predict a number from other variables",
       "aliases": [
         "linear regression",
         "logistic regression",
@@ -1312,6 +1458,7 @@
       "id": "model-evaluation",
       "name": "Model Evaluation",
       "category": "Machine learning and AI",
+      "description": "Measuring a model with accuracy, precision, recall, cross-validation and test sets",
       "aliases": [
         "cross validation",
         "cross-validation",
@@ -1322,12 +1469,14 @@
       "id": "data-structures",
       "name": "Data Structures",
       "category": "Software engineering",
+      "description": "Using arrays, lists, stacks, queues, trees, graphs and hash tables to organise data efficiently",
       "aliases": []
     },
     {
       "id": "algorithms",
       "name": "Algorithms",
       "category": "Software engineering",
+      "description": "Designing and analysing step-by-step methods such as sorting, searching and dynamic programming",
       "aliases": [
         "algorithm analysis",
         "algorithm design"
@@ -1337,6 +1486,7 @@
       "id": "object-oriented-programming",
       "name": "Object-Oriented Programming",
       "category": "Software engineering",
+      "description": "Structuring code with classes, objects, inheritance, encapsulation and polymorphism",
       "aliases": [
         "object oriented design",
         "object oriented programming",
@@ -1351,6 +1501,7 @@
       "id": "design-patterns",
       "name": "Design Patterns",
       "category": "Software engineering",
+      "description": "Applying reusable solutions to common software design problems",
       "aliases": [
         "factory pattern",
         "gof patterns",
@@ -1361,6 +1512,7 @@
       "id": "system-design",
       "name": "System Design",
       "category": "Software engineering",
+      "description": "Designing how the parts of a large system fit together and scale",
       "aliases": [
         "high level design",
         "hld",
@@ -1373,6 +1525,7 @@
       "id": "agile",
       "name": "Agile",
       "category": "Software engineering",
+      "description": "Working in short iterations or sprints with stand-ups and regular reviews",
       "aliases": [
         "agile development",
         "agile methodology"
@@ -1382,6 +1535,7 @@
       "id": "scrum",
       "name": "Scrum",
       "category": "Software engineering",
+      "description": "Working in sprints with a backlog, sprint planning and a scrum master",
       "aliases": [
         "scrum master",
         "sprint planning"
@@ -1391,6 +1545,7 @@
       "id": "software-development-life-cycle",
       "name": "Software Development Life Cycle",
       "category": "Software engineering",
+      "description": "Following the stages of building software from requirements to release and maintenance",
       "aliases": [
         "sdlc"
       ]
@@ -1399,6 +1554,7 @@
       "id": "code-review",
       "name": "Code Review",
       "category": "Software engineering",
+      "description": "Reading teammates' code changes to find problems and suggest improvements",
       "aliases": [
         "code reviews",
         "pull requests"
@@ -1408,6 +1564,7 @@
       "id": "version-control",
       "name": "Version Control",
       "category": "Software engineering",
+      "description": "Tracking and merging changes to code over time",
       "aliases": [
         "version control systems"
       ]
@@ -1416,6 +1573,7 @@
       "id": "api-design",
       "name": "API Design",
       "category": "Software engineering",
+      "description": "Designing clear, consistent interfaces that other programs call",
       "aliases": [
         "api development",
         "api integration"
@@ -1425,6 +1583,7 @@
       "id": "unit-testing",
       "name": "Unit Testing",
       "category": "Software engineering",
+      "description": "Writing small automated tests that check individual functions or classes",
       "aliases": [
         "unit test",
         "unit tests"
@@ -1434,6 +1593,7 @@
       "id": "test-driven-development",
       "name": "Test-Driven Development",
       "category": "Software engineering",
+      "description": "Writing tests first and then the code that makes them pass",
       "aliases": [
         "tdd"
       ]
@@ -1442,6 +1602,7 @@
       "id": "debugging",
       "name": "Debugging",
       "category": "Software engineering",
+      "description": "Finding and fixing the cause of defects in code",
       "aliases": [
         "troubleshooting"
       ]
@@ -1450,6 +1611,7 @@
       "id": "uml",
       "name": "UML",
       "category": "Software engineering",
+      "description": "Drawing UML diagrams such as class and sequence diagrams",
       "aliases": [
         "class diagrams",
         "sequence diagrams",
@@ -1460,24 +1622,28 @@
       "id": "jira",
       "name": "Jira",
       "category": "Software engineering",
+      "description": "Tracking tasks, bugs and sprints in Jira",
       "aliases": []
     },
     {
       "id": "confluence",
       "name": "Confluence",
       "category": "Software engineering",
+      "description": "Writing and sharing team documentation in Confluence",
       "aliases": []
     },
     {
       "id": "postman",
       "name": "Postman",
       "category": "Software engineering",
+      "description": "Testing and documenting API requests with Postman",
       "aliases": []
     },
     {
       "id": "swagger",
       "name": "Swagger",
       "category": "Software engineering",
+      "description": "Documenting and trying APIs with Swagger and OpenAPI",
       "aliases": [
         "openapi"
       ]
@@ -1486,6 +1652,7 @@
       "id": "competitive-programming",
       "name": "Competitive Programming",
       "category": "Software engineering",
+      "description": "Solving timed algorithmic problems on platforms such as Codeforces and LeetCode",
       "aliases": [
         "competitive coding"
       ]
@@ -1494,6 +1661,7 @@
       "id": "concurrency",
       "name": "Concurrency",
       "category": "Software engineering",
+      "description": "Running several tasks at once with threads, locks and asynchronous code",
       "aliases": [
         "multi-threading",
         "multithreaded programming",
@@ -1504,6 +1672,7 @@
       "id": "software-architecture",
       "name": "Software Architecture",
       "category": "Software engineering",
+      "description": "Choosing the overall structure and technologies of a software system",
       "aliases": [
         "architecture design",
         "mvc",
@@ -1514,6 +1683,7 @@
       "id": "manual-testing",
       "name": "Manual Testing",
       "category": "Testing and QA",
+      "description": "Testing software by hand, following steps and checking results without automation",
       "aliases": [
         "exploratory testing",
         "functional testing"
@@ -1523,6 +1693,7 @@
       "id": "test-automation",
       "name": "Test Automation",
       "category": "Testing and QA",
+      "description": "Writing scripts that run tests automatically and repeatedly",
       "aliases": [
         "automated testing",
         "automation testing",
@@ -1533,6 +1704,7 @@
       "id": "selenium",
       "name": "Selenium",
       "category": "Testing and QA",
+      "description": "Automating browser tests with Selenium WebDriver",
       "aliases": [
         "selenium webdriver"
       ]
@@ -1541,6 +1713,7 @@
       "id": "cypress",
       "name": "Cypress",
       "category": "Testing and QA",
+      "description": "Automating end-to-end web tests with Cypress",
       "aliases": [
         "cypress.io"
       ],
@@ -1552,6 +1725,7 @@
       "id": "playwright",
       "name": "Playwright",
       "category": "Testing and QA",
+      "description": "Automating end-to-end browser tests with Playwright",
       "aliases": [],
       "exact_case": [
         "Playwright"
@@ -1561,6 +1735,7 @@
       "id": "junit",
       "name": "JUnit",
       "category": "Testing and QA",
+      "description": "Writing Java unit tests with JUnit",
       "aliases": [
         "junit 5"
       ]
@@ -1569,18 +1744,21 @@
       "id": "testng",
       "name": "TestNG",
       "category": "Testing and QA",
+      "description": "Writing Java test suites with TestNG",
       "aliases": []
     },
     {
       "id": "pytest",
       "name": "pytest",
       "category": "Testing and QA",
+      "description": "Writing Python tests with pytest",
       "aliases": []
     },
     {
       "id": "jest",
       "name": "Jest",
       "category": "Testing and QA",
+      "description": "Writing JavaScript tests with Jest",
       "aliases": [],
       "exact_case": [
         "Jest"
@@ -1590,6 +1768,7 @@
       "id": "appium",
       "name": "Appium",
       "category": "Testing and QA",
+      "description": "Automating mobile app tests with Appium",
       "aliases": [
         "mobile testing"
       ]
@@ -1598,6 +1777,7 @@
       "id": "api-testing",
       "name": "API Testing",
       "category": "Testing and QA",
+      "description": "Checking that API endpoints return the right data, status codes and errors",
       "aliases": [
         "api automation",
         "rest api testing"
@@ -1607,6 +1787,7 @@
       "id": "performance-testing",
       "name": "Performance Testing",
       "category": "Testing and QA",
+      "description": "Measuring how a system behaves under heavy load, speed and stress",
       "aliases": [
         "load testing",
         "stress testing"
@@ -1616,6 +1797,7 @@
       "id": "jmeter",
       "name": "JMeter",
       "category": "Testing and QA",
+      "description": "Load testing applications with Apache JMeter",
       "aliases": [
         "apache jmeter"
       ]
@@ -1624,6 +1806,7 @@
       "id": "test-cases",
       "name": "Test Cases",
       "category": "Testing and QA",
+      "description": "Writing step-by-step test cases with expected results",
       "aliases": [
         "test case design",
         "test case writing",
@@ -1634,6 +1817,7 @@
       "id": "test-plan",
       "name": "Test Plan",
       "category": "Testing and QA",
+      "description": "Planning what to test, how, by whom and when",
       "aliases": [
         "test planning",
         "test strategy"
@@ -1643,6 +1827,7 @@
       "id": "bug-tracking",
       "name": "Bug Tracking",
       "category": "Testing and QA",
+      "description": "Logging, prioritising and following up defects in a tracker",
       "aliases": [
         "bug reporting",
         "defect management",
@@ -1653,6 +1838,7 @@
       "id": "regression-testing",
       "name": "Regression Testing",
       "category": "Testing and QA",
+      "description": "Re-running tests after a change to make sure existing features still work",
       "aliases": [
         "sanity testing",
         "smoke testing"
@@ -1662,6 +1848,7 @@
       "id": "cucumber",
       "name": "Cucumber",
       "category": "Testing and QA",
+      "description": "Writing behaviour-driven tests in Gherkin with Cucumber",
       "aliases": [
         "bdd",
         "behavior driven development"
@@ -1671,6 +1858,7 @@
       "id": "integration-testing",
       "name": "Integration Testing",
       "category": "Testing and QA",
+      "description": "Testing that separate modules or services work together correctly",
       "aliases": [
         "e2e testing",
         "end-to-end testing",
@@ -1681,6 +1869,7 @@
       "id": "software-quality-assurance",
       "name": "Software Quality Assurance",
       "category": "Testing and QA",
+      "description": "Checking and improving processes so software is built and released with good quality",
       "aliases": [
         "quality assurance",
         "software testing"
@@ -1690,6 +1879,7 @@
       "id": "operating-systems",
       "name": "Operating Systems",
       "category": "Computer science fundamentals",
+      "description": "Understanding processes, threads, scheduling, memory management and file systems",
       "aliases": [
         "operating system",
         "os concepts",
@@ -1700,6 +1890,7 @@
       "id": "computer-networks",
       "name": "Computer Networks",
       "category": "Computer science fundamentals",
+      "description": "Understanding how computers communicate, with TCP/IP, HTTP, DNS, routing and switching",
       "aliases": [
         "computer networking",
         "network protocols",
@@ -1711,6 +1902,7 @@
       "id": "dbms",
       "name": "DBMS",
       "category": "Computer science fundamentals",
+      "description": "Understanding how database management systems store data, transactions and indexing",
       "aliases": [
         "database management system",
         "database management systems",
@@ -1721,6 +1913,7 @@
       "id": "computer-architecture",
       "name": "Computer Architecture",
       "category": "Computer science fundamentals",
+      "description": "Understanding processors, memory hierarchy, pipelines and instruction sets",
       "aliases": [
         "computer organisation",
         "computer organization"
@@ -1730,6 +1923,7 @@
       "id": "cryptography",
       "name": "Cryptography",
       "category": "Computer science fundamentals",
+      "description": "Protecting data with encryption, hashing, keys and digital signatures",
       "aliases": [
         "encryption"
       ]
@@ -1738,6 +1932,7 @@
       "id": "compiler-design",
       "name": "Compiler Design",
       "category": "Computer science fundamentals",
+      "description": "Understanding how source code is parsed and translated into machine code",
       "aliases": [
         "compilers"
       ]
@@ -1746,6 +1941,7 @@
       "id": "cyber-security",
       "name": "Cyber Security",
       "category": "Computer science fundamentals",
+      "description": "Protecting systems, networks and data from attacks",
       "aliases": [
         "cybersecurity",
         "information security",
@@ -1756,6 +1952,7 @@
       "id": "network-security",
       "name": "Network Security",
       "category": "Computer science fundamentals",
+      "description": "Securing networks with firewalls, VPNs, intrusion detection and secure protocols",
       "aliases": [
         "firewalls",
         "vpn"
@@ -1765,6 +1962,7 @@
       "id": "ethical-hacking",
       "name": "Ethical Hacking",
       "category": "Computer science fundamentals",
+      "description": "Testing systems for weaknesses with permission, such as penetration testing",
       "aliases": [
         "pen testing",
         "penetration testing",
@@ -1775,6 +1973,7 @@
       "id": "distributed-systems",
       "name": "Distributed Systems",
       "category": "Computer science fundamentals",
+      "description": "Building systems where many machines work together and tolerate failures",
       "aliases": [
         "distributed computing"
       ]
@@ -1783,6 +1982,7 @@
       "id": "blockchain",
       "name": "Blockchain",
       "category": "Computer science fundamentals",
+      "description": "Building applications on blockchains, smart contracts and distributed ledgers",
       "aliases": [
         "smart contracts",
         "solidity"
@@ -1792,6 +1992,7 @@
       "id": "theory-of-computation",
       "name": "Theory of Computation",
       "category": "Computer science fundamentals",
+      "description": "Studying automata, formal languages and what computers can compute",
       "aliases": [
         "automata theory"
       ]
@@ -1800,6 +2001,7 @@
       "id": "embedded-systems",
       "name": "Embedded Systems",
       "category": "Embedded and electronics",
+      "description": "Designing computer systems built into devices, combining hardware and firmware",
       "aliases": [
         "embedded development",
         "embedded programming",
@@ -1811,6 +2013,7 @@
       "id": "microcontrollers",
       "name": "Microcontrollers",
       "category": "Embedded and electronics",
+      "description": "Programming microcontrollers to read inputs and control outputs",
       "aliases": [
         "mcu",
         "microcontroller",
@@ -1821,6 +2024,7 @@
       "id": "arduino",
       "name": "Arduino",
       "category": "Embedded and electronics",
+      "description": "Building electronics prototypes with Arduino boards",
       "aliases": [
         "arduino ide",
         "arduino uno"
@@ -1830,6 +2034,7 @@
       "id": "raspberry-pi",
       "name": "Raspberry Pi",
       "category": "Embedded and electronics",
+      "description": "Building projects on Raspberry Pi single-board computers",
       "aliases": [
         "raspberrypi"
       ]
@@ -1838,6 +2043,7 @@
       "id": "arm-cortex",
       "name": "ARM Cortex",
       "category": "Embedded and electronics",
+      "description": "Programming ARM Cortex-M processors",
       "aliases": [
         "arm cortex m",
         "arm cortex-m",
@@ -1848,6 +2054,7 @@
       "id": "stm32",
       "name": "STM32",
       "category": "Embedded and electronics",
+      "description": "Programming STM32 microcontrollers",
       "aliases": [
         "stm32cubeide",
         "stm32f4"
@@ -1857,6 +2064,7 @@
       "id": "esp32",
       "name": "ESP32",
       "category": "Embedded and electronics",
+      "description": "Building connected devices with ESP32 Wi-Fi and Bluetooth microcontrollers",
       "aliases": [
         "esp8266"
       ]
@@ -1865,6 +2073,7 @@
       "id": "8051-microcontroller",
       "name": "8051 Microcontroller",
       "category": "Embedded and electronics",
+      "description": "Programming the 8051 microcontroller",
       "aliases": [
         "8051"
       ]
@@ -1873,6 +2082,7 @@
       "id": "pic-microcontroller",
       "name": "PIC Microcontroller",
       "category": "Embedded and electronics",
+      "description": "Programming PIC microcontrollers",
       "aliases": [
         "pic16f877a",
         "pic18"
@@ -1882,6 +2092,7 @@
       "id": "avr",
       "name": "AVR",
       "category": "Embedded and electronics",
+      "description": "Programming AVR microcontrollers",
       "aliases": [
         "atmega",
         "atmega328"
@@ -1891,6 +2102,7 @@
       "id": "rtos",
       "name": "RTOS",
       "category": "Embedded and electronics",
+      "description": "Scheduling tasks on a real-time operating system",
       "aliases": [
         "real time operating system",
         "real-time operating system"
@@ -1900,12 +2112,14 @@
       "id": "freertos",
       "name": "FreeRTOS",
       "category": "Embedded and electronics",
+      "description": "Using the FreeRTOS real-time kernel for tasks and queues",
       "aliases": []
     },
     {
       "id": "embedded-linux",
       "name": "Embedded Linux",
       "category": "Embedded and electronics",
+      "description": "Running and customising Linux on embedded boards",
       "aliases": [
         "buildroot",
         "yocto"
@@ -1915,6 +2129,7 @@
       "id": "device-drivers",
       "name": "Device Drivers",
       "category": "Embedded and electronics",
+      "description": "Writing drivers that let software control hardware devices",
       "aliases": [
         "driver development",
         "linux device drivers"
@@ -1924,6 +2139,7 @@
       "id": "i2c",
       "name": "I2C",
       "category": "Embedded and electronics",
+      "description": "Connecting chips and sensors over the I2C two-wire serial bus",
       "aliases": [
         "i2c protocol"
       ],
@@ -1935,6 +2151,7 @@
       "id": "spi",
       "name": "SPI",
       "category": "Embedded and electronics",
+      "description": "Connecting chips over the SPI serial bus",
       "aliases": [
         "spi protocol"
       ],
@@ -1946,6 +2163,7 @@
       "id": "uart",
       "name": "UART",
       "category": "Embedded and electronics",
+      "description": "Sending serial data between devices with UART",
       "aliases": [
         "uart communication",
         "usart"
@@ -1955,6 +2173,7 @@
       "id": "can-bus",
       "name": "CAN Bus",
       "category": "Embedded and electronics",
+      "description": "Communicating between controllers on a CAN bus in vehicles and machines",
       "aliases": [
         "can communication",
         "can protocol",
@@ -1968,6 +2187,7 @@
       "id": "modbus",
       "name": "Modbus",
       "category": "Embedded and electronics",
+      "description": "Communicating with industrial devices over Modbus",
       "aliases": [
         "modbus rtu",
         "modbus tcp"
@@ -1977,12 +2197,14 @@
       "id": "mqtt",
       "name": "MQTT",
       "category": "Embedded and electronics",
+      "description": "Sending lightweight messages between IoT devices with MQTT",
       "aliases": []
     },
     {
       "id": "internet-of-things",
       "name": "Internet of Things",
       "category": "Embedded and electronics",
+      "description": "Connecting sensors and devices to the internet to collect and control data",
       "aliases": [
         "iot",
         "iot devices",
@@ -1993,6 +2215,7 @@
       "id": "sensor-interfacing",
       "name": "Sensor Interfacing",
       "category": "Embedded and electronics",
+      "description": "Connecting sensors to a controller and reading their measurements",
       "aliases": [
         "sensor integration",
         "sensors interfacing"
@@ -2002,6 +2225,7 @@
       "id": "pcb-design",
       "name": "PCB Design",
       "category": "Embedded and electronics",
+      "description": "Designing printed circuit board schematics and layouts",
       "aliases": [
         "pcb designing",
         "pcb layout",
@@ -2015,6 +2239,7 @@
       "id": "altium-designer",
       "name": "Altium Designer",
       "category": "Embedded and electronics",
+      "description": "Designing circuit boards in Altium Designer",
       "aliases": [
         "altium"
       ]
@@ -2023,12 +2248,14 @@
       "id": "kicad",
       "name": "KiCad",
       "category": "Embedded and electronics",
+      "description": "Designing circuit boards in KiCad",
       "aliases": []
     },
     {
       "id": "proteus",
       "name": "Proteus",
       "category": "Embedded and electronics",
+      "description": "Simulating circuits and microcontroller code in Proteus",
       "aliases": [
         "proteus simulation"
       ]
@@ -2037,6 +2264,7 @@
       "id": "multisim",
       "name": "Multisim",
       "category": "Embedded and electronics",
+      "description": "Simulating electronic circuits in Multisim",
       "aliases": [
         "ni multisim"
       ]
@@ -2045,6 +2273,7 @@
       "id": "ltspice",
       "name": "LTspice",
       "category": "Embedded and electronics",
+      "description": "Simulating analog circuits in LTspice",
       "aliases": [
         "pspice",
         "spice simulation"
@@ -2054,6 +2283,7 @@
       "id": "analog-electronics",
       "name": "Analog Electronics",
       "category": "Embedded and electronics",
+      "description": "Designing circuits with transistors, amplifiers, filters and oscillators",
       "aliases": [
         "analog circuit design",
         "analog circuits",
@@ -2064,6 +2294,7 @@
       "id": "digital-electronics",
       "name": "Digital Electronics",
       "category": "Embedded and electronics",
+      "description": "Designing circuits with logic gates, flip-flops, counters and state machines",
       "aliases": [
         "combinational circuits",
         "digital circuits",
@@ -2075,6 +2306,7 @@
       "id": "digital-signal-processing",
       "name": "Digital Signal Processing",
       "category": "Embedded and electronics",
+      "description": "Filtering and analysing sampled signals with FIR and IIR filters and the FFT",
       "aliases": [
         "dsp",
         "signal processing"
@@ -2084,6 +2316,7 @@
       "id": "firmware-development",
       "name": "Firmware Development",
       "category": "Embedded and electronics",
+      "description": "Writing the low-level software that runs on a device's microcontroller",
       "aliases": [
         "firmware"
       ]
@@ -2092,6 +2325,7 @@
       "id": "jtag",
       "name": "JTAG",
       "category": "Embedded and electronics",
+      "description": "Debugging and programming chips over JTAG",
       "aliases": [
         "jtag debugging"
       ]
@@ -2100,6 +2334,7 @@
       "id": "keil",
       "name": "Keil",
       "category": "Embedded and electronics",
+      "description": "Developing and debugging microcontroller code in Keil uVision",
       "aliases": [
         "keil uvision",
         "keil μvision"
@@ -2109,6 +2344,7 @@
       "id": "mplab",
       "name": "MPLAB",
       "category": "Embedded and electronics",
+      "description": "Developing PIC microcontroller code in MPLAB",
       "aliases": [
         "mplab x"
       ]
@@ -2117,6 +2353,7 @@
       "id": "operational-amplifiers",
       "name": "Operational Amplifiers",
       "category": "Embedded and electronics",
+      "description": "Designing circuits with op-amps for amplification, filtering and comparison",
       "aliases": [
         "op amp",
         "op-amp",
@@ -2128,6 +2365,7 @@
       "id": "electronic-measurement",
       "name": "Electronic Measurement",
       "category": "Embedded and electronics",
+      "description": "Measuring circuits with a multimeter, oscilloscope and signal generator",
       "aliases": [
         "function generator",
         "logic analyzer",
@@ -2139,6 +2377,7 @@
       "id": "vlsi-design",
       "name": "VLSI Design",
       "category": "VLSI and chip design",
+      "description": "Designing integrated circuits with very large numbers of transistors",
       "aliases": [
         "very large scale integration",
         "vlsi"
@@ -2148,6 +2387,7 @@
       "id": "verilog",
       "name": "Verilog",
       "category": "VLSI and chip design",
+      "description": "Describing digital hardware in the Verilog language",
       "aliases": [
         "verilog hdl"
       ]
@@ -2156,12 +2396,14 @@
       "id": "vhdl",
       "name": "VHDL",
       "category": "VLSI and chip design",
+      "description": "Describing digital hardware in the VHDL language",
       "aliases": []
     },
     {
       "id": "systemverilog",
       "name": "SystemVerilog",
       "category": "VLSI and chip design",
+      "description": "Describing and verifying digital hardware in SystemVerilog",
       "aliases": [
         "system verilog"
       ]
@@ -2170,6 +2412,7 @@
       "id": "rtl-design",
       "name": "RTL Design",
       "category": "VLSI and chip design",
+      "description": "Writing register-transfer-level hardware descriptions of a chip's behaviour",
       "aliases": [
         "register transfer level",
         "rtl",
@@ -2180,6 +2423,7 @@
       "id": "fpga",
       "name": "FPGA",
       "category": "VLSI and chip design",
+      "description": "Implementing digital designs on FPGA boards",
       "aliases": [
         "fpga design",
         "fpga programming",
@@ -2190,6 +2434,7 @@
       "id": "xilinx-vivado",
       "name": "Xilinx Vivado",
       "category": "VLSI and chip design",
+      "description": "Synthesising and implementing FPGA designs in Xilinx Vivado",
       "aliases": [
         "vivado",
         "xilinx",
@@ -2200,6 +2445,7 @@
       "id": "intel-quartus",
       "name": "Intel Quartus",
       "category": "VLSI and chip design",
+      "description": "Synthesising and implementing FPGA designs in Intel Quartus",
       "aliases": [
         "quartus",
         "quartus prime"
@@ -2209,6 +2455,7 @@
       "id": "cadence-virtuoso",
       "name": "Cadence Virtuoso",
       "category": "VLSI and chip design",
+      "description": "Drawing schematics and layouts of analog and custom chips in Cadence Virtuoso",
       "aliases": [
         "virtuoso"
       ],
@@ -2220,6 +2467,7 @@
       "id": "synopsys-design-compiler",
       "name": "Synopsys Design Compiler",
       "category": "VLSI and chip design",
+      "description": "Turning RTL into a gate-level netlist with Synopsys Design Compiler",
       "aliases": [
         "design compiler"
       ],
@@ -2231,6 +2479,7 @@
       "id": "static-timing-analysis",
       "name": "Static Timing Analysis",
       "category": "VLSI and chip design",
+      "description": "Checking that a chip design meets setup and hold timing at its clock speed",
       "aliases": [
         "primetime",
         "timing closure"
@@ -2243,6 +2492,7 @@
       "id": "physical-design",
       "name": "Physical Design",
       "category": "VLSI and chip design",
+      "description": "Placing and routing a chip, floorplanning and clock tree synthesis",
       "aliases": [
         "floorplanning",
         "place and route",
@@ -2253,6 +2503,7 @@
       "id": "design-verification",
       "name": "Design Verification",
       "category": "VLSI and chip design",
+      "description": "Checking with testbenches and simulation that a chip design behaves correctly",
       "aliases": [
         "functional verification",
         "verification engineer"
@@ -2262,6 +2513,7 @@
       "id": "uvm",
       "name": "UVM",
       "category": "VLSI and chip design",
+      "description": "Building reusable verification environments with UVM",
       "aliases": [
         "universal verification methodology"
       ]
@@ -2270,6 +2522,7 @@
       "id": "cmos-design",
       "name": "CMOS Design",
       "category": "VLSI and chip design",
+      "description": "Designing circuits with CMOS transistors, inverters and logic gates",
       "aliases": [
         "cmos",
         "cmos circuits",
@@ -2280,6 +2533,7 @@
       "id": "ic-layout",
       "name": "IC Layout",
       "category": "VLSI and chip design",
+      "description": "Drawing the physical layout of an integrated circuit and checking design rules",
       "aliases": [
         "analog layout",
         "ic layout design",
@@ -2290,6 +2544,7 @@
       "id": "asic-design",
       "name": "ASIC Design",
       "category": "VLSI and chip design",
+      "description": "Taking a chip design from specification to fabrication-ready files",
       "aliases": [
         "asic",
         "asic flow"
@@ -2299,6 +2554,7 @@
       "id": "logic-synthesis",
       "name": "Logic Synthesis",
       "category": "VLSI and chip design",
+      "description": "Converting RTL into a gate-level circuit with synthesis tools",
       "aliases": [
         "logic synthesis tools"
       ]
@@ -2307,6 +2563,7 @@
       "id": "modelsim",
       "name": "ModelSim",
       "category": "VLSI and chip design",
+      "description": "Simulating hardware designs in ModelSim",
       "aliases": [
         "questa",
         "questasim"
@@ -2316,6 +2573,7 @@
       "id": "low-power-design",
       "name": "Low Power Design",
       "category": "VLSI and chip design",
+      "description": "Reducing the power consumption of chips and circuits",
       "aliases": [
         "power optimization"
       ]
@@ -2324,6 +2582,7 @@
       "id": "design-for-testability",
       "name": "Design for Testability",
       "category": "VLSI and chip design",
+      "description": "Adding scan chains and built-in tests so manufactured chips can be tested",
       "aliases": [
         "scan chain"
       ],
@@ -2335,6 +2594,7 @@
       "id": "tcl-scripting",
       "name": "TCL Scripting",
       "category": "VLSI and chip design",
+      "description": "Automating design tools with Tcl scripts",
       "aliases": [
         "tcl/tk"
       ],
@@ -2347,6 +2607,7 @@
       "id": "semiconductor-devices",
       "name": "Semiconductor Devices",
       "category": "VLSI and chip design",
+      "description": "Understanding diodes, transistors, MOSFETs and how they work",
       "aliases": [
         "mosfet",
         "semiconductor physics"
@@ -2356,6 +2617,7 @@
       "id": "wireless-communication",
       "name": "Wireless Communication",
       "category": "Communication systems",
+      "description": "Transmitting information without wires, using radio signals, modulation and antennas",
       "aliases": [
         "wireless communications",
         "wireless networks"
@@ -2365,6 +2627,7 @@
       "id": "5g",
       "name": "5G",
       "category": "Communication systems",
+      "description": "Working with 5G mobile networks and their radio technology",
       "aliases": [
         "5g nr",
         "5g technology"
@@ -2374,6 +2637,7 @@
       "id": "lte",
       "name": "LTE",
       "category": "Communication systems",
+      "description": "Working with 4G LTE mobile networks",
       "aliases": [
         "4g lte",
         "lte networks"
@@ -2383,6 +2647,7 @@
       "id": "digital-communication",
       "name": "Digital Communication",
       "category": "Communication systems",
+      "description": "Sending digital data with modulation, coding, noise handling and bit error rate analysis",
       "aliases": [
         "digital communications",
         "modulation techniques"
@@ -2392,6 +2657,7 @@
       "id": "analog-communication",
       "name": "Analog Communication",
       "category": "Communication systems",
+      "description": "Sending signals with amplitude and frequency modulation",
       "aliases": [
         "analog communications"
       ]
@@ -2400,6 +2666,7 @@
       "id": "antenna-design",
       "name": "Antenna Design",
       "category": "Communication systems",
+      "description": "Designing and simulating antennas for a frequency band",
       "aliases": [
         "antenna theory",
         "antennas",
@@ -2410,6 +2677,7 @@
       "id": "rf-design",
       "name": "RF Design",
       "category": "Communication systems",
+      "description": "Designing radio-frequency circuits such as amplifiers, filters and mixers",
       "aliases": [
         "radio frequency",
         "rf circuits",
@@ -2420,6 +2688,7 @@
       "id": "microwave-engineering",
       "name": "Microwave Engineering",
       "category": "Communication systems",
+      "description": "Working with microwave components, waveguides and high-frequency circuits",
       "aliases": [
         "microwave"
       ]
@@ -2428,6 +2697,7 @@
       "id": "fiber-optics",
       "name": "Fiber Optics",
       "category": "Communication systems",
+      "description": "Sending data over optical fibre",
       "aliases": [
         "fibre optics",
         "optical communication",
@@ -2438,6 +2708,7 @@
       "id": "satellite-communication",
       "name": "Satellite Communication",
       "category": "Communication systems",
+      "description": "Working with satellite links, ground stations and orbits",
       "aliases": [
         "satcom"
       ]
@@ -2446,6 +2717,7 @@
       "id": "wi-fi",
       "name": "Wi-Fi",
       "category": "Communication systems",
+      "description": "Working with Wi-Fi wireless networks",
       "aliases": [
         "ieee 802.11",
         "wifi",
@@ -2456,6 +2728,7 @@
       "id": "bluetooth",
       "name": "Bluetooth",
       "category": "Communication systems",
+      "description": "Connecting devices over Bluetooth",
       "aliases": [
         "bluetooth low energy"
       ],
@@ -2467,12 +2740,14 @@
       "id": "zigbee",
       "name": "Zigbee",
       "category": "Communication systems",
+      "description": "Building low-power wireless mesh networks with Zigbee",
       "aliases": []
     },
     {
       "id": "lora",
       "name": "LoRa",
       "category": "Communication systems",
+      "description": "Building long-range low-power wireless links with LoRa",
       "aliases": [
         "lorawan"
       ]
@@ -2481,6 +2756,7 @@
       "id": "signals-and-systems",
       "name": "Signals and Systems",
       "category": "Communication systems",
+      "description": "Analysing signals and systems with Fourier and Laplace transforms",
       "aliases": [
         "signals & systems"
       ]
@@ -2489,6 +2765,7 @@
       "id": "image-processing",
       "name": "Image Processing",
       "category": "Communication systems",
+      "description": "Enhancing and analysing digital images with filters and transforms",
       "aliases": [
         "digital image processing"
       ]
@@ -2497,6 +2774,7 @@
       "id": "power-systems",
       "name": "Power Systems",
       "category": "Electrical engineering",
+      "description": "Analysing how electricity is generated, transmitted and distributed across a grid",
       "aliases": [
         "electrical power systems",
         "power system",
@@ -2507,6 +2785,7 @@
       "id": "power-electronics",
       "name": "Power Electronics",
       "category": "Electrical engineering",
+      "description": "Converting and controlling electric power with converters, inverters and rectifiers",
       "aliases": [
         "dc-dc converters",
         "inverters",
@@ -2518,6 +2797,7 @@
       "id": "electrical-machines",
       "name": "Electrical Machines",
       "category": "Electrical engineering",
+      "description": "Working with motors, generators and transformers and their characteristics",
       "aliases": [
         "dc machines",
         "electric machines",
@@ -2529,6 +2809,7 @@
       "id": "transformers-electrical",
       "name": "Transformers (Electrical)",
       "category": "Electrical engineering",
+      "description": "Working with power transformers, their ratings, testing and maintenance",
       "aliases": [
         "distribution transformers",
         "power transformers",
@@ -2539,6 +2820,7 @@
       "id": "switchgear-and-protection",
       "name": "Switchgear and Protection",
       "category": "Electrical engineering",
+      "description": "Protecting electrical systems with circuit breakers, relays and fuses",
       "aliases": [
         "power system protection",
         "protective relaying",
@@ -2550,6 +2832,7 @@
       "id": "control-systems",
       "name": "Control Systems",
       "category": "Electrical engineering",
+      "description": "Designing feedback controllers such as PID and checking stability",
       "aliases": [
         "control engineering",
         "control theory",
@@ -2561,6 +2844,7 @@
       "id": "plc",
       "name": "PLC",
       "category": "Electrical engineering",
+      "description": "Programming PLCs in ladder logic to control machines and processes",
       "aliases": [
         "ladder logic",
         "plc programming",
@@ -2572,6 +2856,7 @@
       "id": "scada",
       "name": "SCADA",
       "category": "Electrical engineering",
+      "description": "Monitoring and controlling industrial plants through SCADA systems",
       "aliases": [
         "scada systems"
       ]
@@ -2580,6 +2865,7 @@
       "id": "hmi",
       "name": "HMI",
       "category": "Electrical engineering",
+      "description": "Building operator screens for machines and plants",
       "aliases": [
         "human machine interface"
       ]
@@ -2588,6 +2874,7 @@
       "id": "siemens-tia-portal",
       "name": "Siemens TIA Portal",
       "category": "Electrical engineering",
+      "description": "Programming Siemens PLCs and screens in TIA Portal",
       "aliases": [
         "siemens s7",
         "step 7",
@@ -2598,6 +2885,7 @@
       "id": "autocad-electrical",
       "name": "AutoCAD Electrical",
       "category": "Electrical engineering",
+      "description": "Drawing electrical schematics and panel layouts in AutoCAD Electrical",
       "aliases": [
         "autocad electrical"
       ]
@@ -2606,6 +2894,7 @@
       "id": "etap",
       "name": "ETAP",
       "category": "Electrical engineering",
+      "description": "Simulating power system studies such as load flow and short circuit in ETAP",
       "aliases": [
         "etap software"
       ]
@@ -2614,12 +2903,14 @@
       "id": "pscad",
       "name": "PSCAD",
       "category": "Electrical engineering",
+      "description": "Simulating electromagnetic transients of power systems in PSCAD",
       "aliases": []
     },
     {
       "id": "matlab",
       "name": "MATLAB",
       "category": "Electrical engineering",
+      "description": "Doing numerical computation, simulation and plotting in MATLAB",
       "aliases": [
         "mathworks",
         "matlab programming",
@@ -2630,6 +2921,7 @@
       "id": "simulink",
       "name": "Simulink",
       "category": "Electrical engineering",
+      "description": "Modelling and simulating dynamic systems with block diagrams in Simulink",
       "aliases": [
         "simulink models"
       ]
@@ -2638,6 +2930,7 @@
       "id": "renewable-energy",
       "name": "Renewable Energy",
       "category": "Electrical engineering",
+      "description": "Generating power from solar, wind and other renewable sources",
       "aliases": [
         "renewable energy systems",
         "solar energy",
@@ -2648,6 +2941,7 @@
       "id": "solar-pv-design",
       "name": "Solar PV Design",
       "category": "Electrical engineering",
+      "description": "Sizing solar panels, inverters and cables for a photovoltaic plant",
       "aliases": [
         "photovoltaic systems",
         "pvsyst",
@@ -2659,6 +2953,7 @@
       "id": "electric-vehicles",
       "name": "Electric Vehicles",
       "category": "Electrical engineering",
+      "description": "Working on electric vehicle drives, batteries and chargers",
       "aliases": [
         "electric vehicle",
         "ev charging",
@@ -2669,6 +2964,7 @@
       "id": "battery-management-systems",
       "name": "Battery Management Systems",
       "category": "Electrical engineering",
+      "description": "Monitoring and balancing battery cells for safety and life",
       "aliases": [
         "battery systems"
       ]
@@ -2677,6 +2973,7 @@
       "id": "smart-grid",
       "name": "Smart Grid",
       "category": "Electrical engineering",
+      "description": "Using sensing and communication to manage electricity networks intelligently",
       "aliases": [
         "smart grids"
       ]
@@ -2685,6 +2982,7 @@
       "id": "load-flow-analysis",
       "name": "Load Flow Analysis",
       "category": "Electrical engineering",
+      "description": "Calculating voltages and power flows in a power network",
       "aliases": [
         "load flow studies",
         "power flow analysis"
@@ -2694,6 +2992,7 @@
       "id": "fault-analysis",
       "name": "Fault Analysis",
       "category": "Electrical engineering",
+      "description": "Calculating currents during short circuits and other faults to set protection",
       "aliases": [
         "fault calculations",
         "short circuit analysis"
@@ -2703,6 +3002,7 @@
       "id": "electrical-design",
       "name": "Electrical Design",
       "category": "Electrical engineering",
+      "description": "Designing electrical systems and installations, drawings, loads and ratings",
       "aliases": [
         "electrical drawings",
         "electrical layouts",
@@ -2715,6 +3015,7 @@
       "id": "earthing-and-lightning-protection",
       "name": "Earthing and Lightning Protection",
       "category": "Electrical engineering",
+      "description": "Designing earthing grids and protecting buildings from lightning",
       "aliases": [
         "earthing",
         "earthing design",
@@ -2726,6 +3027,7 @@
       "id": "cable-sizing",
       "name": "Cable Sizing",
       "category": "Electrical engineering",
+      "description": "Choosing cable cross sections for current, voltage drop and short circuit",
       "aliases": [
         "cable calculations",
         "cable selection"
@@ -2735,6 +3037,7 @@
       "id": "motor-drives",
       "name": "Motor Drives",
       "category": "Electrical engineering",
+      "description": "Controlling the speed and torque of electric motors with drives",
       "aliases": [
         "ac drives",
         "dc drives",
@@ -2747,6 +3050,7 @@
       "id": "instrumentation",
       "name": "Instrumentation",
       "category": "Electrical engineering",
+      "description": "Measuring and transmitting process quantities with sensors and transmitters",
       "aliases": [
         "instrumentation and control",
         "process instrumentation"
@@ -2756,6 +3060,7 @@
       "id": "industrial-automation",
       "name": "Industrial Automation",
       "category": "Electrical engineering",
+      "description": "Automating factory and plant operations with controllers and sensors",
       "aliases": [
         "factory automation",
         "process automation"
@@ -2765,6 +3070,7 @@
       "id": "energy-auditing",
       "name": "Energy Auditing",
       "category": "Electrical engineering",
+      "description": "Measuring where a building or plant uses energy and finding savings",
       "aliases": [
         "energy audit",
         "energy audits",
@@ -2775,6 +3081,7 @@
       "id": "power-quality",
       "name": "Power Quality",
       "category": "Electrical engineering",
+      "description": "Measuring and improving voltage, harmonics and power factor",
       "aliases": [
         "harmonics",
         "power factor correction"
@@ -2784,6 +3091,7 @@
       "id": "microgrids",
       "name": "Microgrids",
       "category": "Electrical engineering",
+      "description": "Operating small local power systems with their own generation and storage",
       "aliases": [
         "microgrid"
       ]
@@ -2792,6 +3100,7 @@
       "id": "electrical-safety",
       "name": "Electrical Safety",
       "category": "Electrical engineering",
+      "description": "Following safe practices and standards when working on electrical equipment",
       "aliases": [
         "electrical safety standards"
       ]
@@ -2800,6 +3109,7 @@
       "id": "illumination-design",
       "name": "Illumination Design",
       "category": "Electrical engineering",
+      "description": "Designing lighting levels and layouts for spaces",
       "aliases": [
         "dialux",
         "lighting design"
@@ -2809,6 +3119,7 @@
       "id": "autocad",
       "name": "AutoCAD",
       "category": "Mechanical design and manufacturing",
+      "description": "Drawing 2D plans and technical drawings in AutoCAD",
       "aliases": [
         "auto cad",
         "autocad 2020",
@@ -2820,6 +3131,7 @@
       "id": "solidworks",
       "name": "SolidWorks",
       "category": "Mechanical design and manufacturing",
+      "description": "Modelling 3D parts and assemblies in SolidWorks",
       "aliases": [
         "solid works",
         "solidworks cad"
@@ -2829,6 +3141,7 @@
       "id": "catia",
       "name": "CATIA",
       "category": "Mechanical design and manufacturing",
+      "description": "Modelling 3D parts and surfaces in CATIA",
       "aliases": [
         "catia v5"
       ]
@@ -2837,6 +3150,7 @@
       "id": "creo",
       "name": "Creo",
       "category": "Mechanical design and manufacturing",
+      "description": "Modelling 3D parts in PTC Creo",
       "aliases": [
         "creo parametric",
         "pro-e",
@@ -2849,6 +3163,7 @@
       "id": "siemens-nx",
       "name": "Siemens NX",
       "category": "Mechanical design and manufacturing",
+      "description": "Modelling and machining parts in Siemens NX",
       "aliases": [
         "nx cad",
         "unigraphics"
@@ -2861,12 +3176,14 @@
       "id": "autodesk-inventor",
       "name": "Autodesk Inventor",
       "category": "Mechanical design and manufacturing",
+      "description": "Modelling 3D parts in Autodesk Inventor",
       "aliases": []
     },
     {
       "id": "fusion-360",
       "name": "Fusion 360",
       "category": "Mechanical design and manufacturing",
+      "description": "Modelling, simulating and machining parts in Autodesk Fusion 360",
       "aliases": [
         "autodesk fusion 360"
       ]
@@ -2875,6 +3192,7 @@
       "id": "ansys",
       "name": "ANSYS",
       "category": "Mechanical design and manufacturing",
+      "description": "Simulating stress, heat or fluid flow of a design with ANSYS",
       "aliases": [
         "ansys fluent",
         "ansys mechanical",
@@ -2885,6 +3203,7 @@
       "id": "finite-element-analysis",
       "name": "Finite Element Analysis",
       "category": "Mechanical design and manufacturing",
+      "description": "Predicting stress and deformation of parts by dividing them into small elements",
       "aliases": [
         "fea",
         "fem",
@@ -2896,6 +3215,7 @@
       "id": "computational-fluid-dynamics",
       "name": "Computational Fluid Dynamics",
       "category": "Mechanical design and manufacturing",
+      "description": "Simulating fluid flow and heat transfer with CFD software",
       "aliases": [
         "cfd"
       ]
@@ -2904,6 +3224,7 @@
       "id": "3d-modeling",
       "name": "3D Modeling",
       "category": "Mechanical design and manufacturing",
+      "description": "Creating three-dimensional models of parts or objects",
       "aliases": [
         "3d cad",
         "3d modelling",
@@ -2916,6 +3237,7 @@
       "id": "engineering-drawing",
       "name": "Engineering Drawing",
       "category": "Mechanical design and manufacturing",
+      "description": "Preparing dimensioned technical drawings with views and tolerances",
       "aliases": [
         "2d drafting",
         "drafting",
@@ -2927,6 +3249,7 @@
       "id": "gdandt",
       "name": "GD&T",
       "category": "Mechanical design and manufacturing",
+      "description": "Specifying tolerances of form and position with geometric dimensioning and tolerancing",
       "aliases": [
         "gdt",
         "geometric dimensioning and tolerancing"
@@ -2936,6 +3259,7 @@
       "id": "design-for-manufacturing",
       "name": "Design for Manufacturing",
       "category": "Mechanical design and manufacturing",
+      "description": "Designing parts so they are easy and cheap to make",
       "aliases": [
         "design for assembly",
         "dfm",
@@ -2946,6 +3270,7 @@
       "id": "machine-design",
       "name": "Machine Design",
       "category": "Mechanical design and manufacturing",
+      "description": "Designing machine elements such as gears, shafts, bearings and fasteners",
       "aliases": [
         "design of machine elements",
         "machine element design"
@@ -2955,6 +3280,7 @@
       "id": "strength-of-materials",
       "name": "Strength of Materials",
       "category": "Mechanical design and manufacturing",
+      "description": "Calculating stress, strain and failure of loaded members",
       "aliases": [
         "mechanics of materials",
         "mechanics of solids"
@@ -2964,6 +3290,7 @@
       "id": "thermodynamics",
       "name": "Thermodynamics",
       "category": "Mechanical design and manufacturing",
+      "description": "Studying energy, heat, work, cycles and engines",
       "aliases": [
         "applied thermodynamics"
       ]
@@ -2972,6 +3299,7 @@
       "id": "heat-transfer",
       "name": "Heat Transfer",
       "category": "Mechanical design and manufacturing",
+      "description": "Calculating conduction, convection and radiation of heat",
       "aliases": [
         "heat exchanger design",
         "heat exchangers"
@@ -2981,6 +3309,7 @@
       "id": "fluid-mechanics",
       "name": "Fluid Mechanics",
       "category": "Mechanical design and manufacturing",
+      "description": "Studying the behaviour of liquids and gases, flow, pressure and pumps",
       "aliases": [
         "fluid dynamics",
         "fluid flow"
@@ -2990,6 +3319,7 @@
       "id": "hvac",
       "name": "HVAC",
       "category": "Mechanical design and manufacturing",
+      "description": "Designing heating, ventilation and air conditioning systems and calculating cooling loads",
       "aliases": [
         "air conditioning",
         "hvac design",
@@ -3000,6 +3330,7 @@
       "id": "manufacturing-processes",
       "name": "Manufacturing Processes",
       "category": "Mechanical design and manufacturing",
+      "description": "Making parts by casting, forming, machining, joining and finishing",
       "aliases": [
         "machining",
         "manufacturing technology",
@@ -3010,6 +3341,7 @@
       "id": "cnc-machining",
       "name": "CNC Machining",
       "category": "Mechanical design and manufacturing",
+      "description": "Cutting metal parts on CNC lathes and milling machines",
       "aliases": [
         "cnc",
         "cnc machines",
@@ -3023,6 +3355,7 @@
       "id": "welding",
       "name": "Welding",
       "category": "Mechanical design and manufacturing",
+      "description": "Joining metal parts by welding",
       "aliases": [
         "arc welding",
         "mig welding",
@@ -3034,6 +3367,7 @@
       "id": "sheet-metal-design",
       "name": "Sheet Metal Design",
       "category": "Mechanical design and manufacturing",
+      "description": "Designing bent and cut sheet metal parts",
       "aliases": [
         "sheet metal",
         "sheet metal fabrication"
@@ -3043,6 +3377,7 @@
       "id": "3d-printing",
       "name": "3D Printing",
       "category": "Mechanical design and manufacturing",
+      "description": "Making parts with a 3D printer from a digital model",
       "aliases": [
         "additive manufacturing",
         "fdm printing",
@@ -3053,6 +3388,7 @@
       "id": "product-design",
       "name": "Product Design",
       "category": "Mechanical design and manufacturing",
+      "description": "Designing a physical product from concept to prototype",
       "aliases": [
         "new product development",
         "product development"
@@ -3062,12 +3398,14 @@
       "id": "mechatronics",
       "name": "Mechatronics",
       "category": "Mechanical design and manufacturing",
+      "description": "Combining mechanical, electronic and software systems",
       "aliases": []
     },
     {
       "id": "robotics",
       "name": "Robotics",
       "category": "Mechanical design and manufacturing",
+      "description": "Building and programming robots, arms, sensors and motion control",
       "aliases": [
         "robot programming",
         "robotic systems"
@@ -3080,6 +3418,7 @@
       "id": "hydraulics-and-pneumatics",
       "name": "Hydraulics and Pneumatics",
       "category": "Mechanical design and manufacturing",
+      "description": "Using pressurised fluid or air to move actuators",
       "aliases": [
         "fluid power",
         "hydraulic systems",
@@ -3091,6 +3430,7 @@
       "id": "automotive-engineering",
       "name": "Automotive Engineering",
       "category": "Mechanical design and manufacturing",
+      "description": "Working on vehicle systems such as engines, chassis and brakes",
       "aliases": [
         "automotive",
         "automotive systems",
@@ -3101,6 +3441,7 @@
       "id": "internal-combustion-engines",
       "name": "Internal Combustion Engines",
       "category": "Mechanical design and manufacturing",
+      "description": "Studying and testing petrol and diesel engines",
       "aliases": [
         "engine design",
         "i.c. engines",
@@ -3111,6 +3452,7 @@
       "id": "six-sigma",
       "name": "Six Sigma",
       "category": "Mechanical design and manufacturing",
+      "description": "Reducing defects and variation in a process with Six Sigma methods",
       "aliases": [
         "lean six sigma",
         "six sigma green belt"
@@ -3120,6 +3462,7 @@
       "id": "lean-manufacturing",
       "name": "Lean Manufacturing",
       "category": "Mechanical design and manufacturing",
+      "description": "Removing waste in production with 5S, Kaizen and value stream mapping",
       "aliases": [
         "5s",
         "kaizen",
@@ -3130,6 +3473,7 @@
       "id": "quality-control",
       "name": "Quality Control",
       "category": "Mechanical design and manufacturing",
+      "description": "Inspecting products and processes to make sure they meet specifications",
       "aliases": [
         "quality inspection",
         "spc",
@@ -3140,6 +3484,7 @@
       "id": "fmea",
       "name": "FMEA",
       "category": "Mechanical design and manufacturing",
+      "description": "Listing how a design or process can fail and rating the risks",
       "aliases": [
         "failure mode and effects analysis"
       ]
@@ -3148,6 +3493,7 @@
       "id": "root-cause-analysis",
       "name": "Root Cause Analysis",
       "category": "Mechanical design and manufacturing",
+      "description": "Finding the underlying cause of a problem with methods such as 5-why or fishbone",
       "aliases": [
         "5 why",
         "5 whys",
@@ -3159,6 +3505,7 @@
       "id": "materials-science",
       "name": "Materials Science",
       "category": "Mechanical design and manufacturing",
+      "description": "Studying the structure and properties of metals, polymers and composites",
       "aliases": [
         "material science",
         "materials engineering",
@@ -3169,6 +3516,7 @@
       "id": "vibration-analysis",
       "name": "Vibration Analysis",
       "category": "Mechanical design and manufacturing",
+      "description": "Measuring and analysing vibration of machines and structures",
       "aliases": [
         "modal analysis",
         "vibrations"
@@ -3178,6 +3526,7 @@
       "id": "hypermesh",
       "name": "HyperMesh",
       "category": "Mechanical design and manufacturing",
+      "description": "Preparing finite element meshes in HyperMesh",
       "aliases": [
         "hypermesh"
       ]
@@ -3186,6 +3535,7 @@
       "id": "bill-of-materials",
       "name": "Bill of Materials",
       "category": "Mechanical design and manufacturing",
+      "description": "Listing all the parts and quantities that make up a product",
       "aliases": [
         "bom",
         "bom preparation"
@@ -3195,6 +3545,7 @@
       "id": "product-lifecycle-management",
       "name": "Product Lifecycle Management",
       "category": "Mechanical design and manufacturing",
+      "description": "Managing a product's data and changes from design to retirement",
       "aliases": [
         "plm",
         "teamcenter",
@@ -3205,6 +3556,7 @@
       "id": "maintenance-engineering",
       "name": "Maintenance Engineering",
       "category": "Mechanical design and manufacturing",
+      "description": "Keeping machines running through servicing, repair and preventive maintenance",
       "aliases": [
         "predictive maintenance",
         "preventive maintenance"
@@ -3214,6 +3566,7 @@
       "id": "production-planning",
       "name": "Production Planning",
       "category": "Mechanical design and manufacturing",
+      "description": "Scheduling machines, materials and labour to meet production targets",
       "aliases": [
         "production planning and control",
         "production scheduling"
@@ -3223,6 +3576,7 @@
       "id": "industrial-engineering",
       "name": "Industrial Engineering",
       "category": "Mechanical design and manufacturing",
+      "description": "Improving the efficiency of production and service systems",
       "aliases": [
         "plant layout",
         "time and motion study",
@@ -3233,6 +3587,7 @@
       "id": "supply-chain-management",
       "name": "Supply Chain Management",
       "category": "Mechanical design and manufacturing",
+      "description": "Managing the flow of materials, inventory, suppliers and deliveries",
       "aliases": [
         "inventory management",
         "logistics",
@@ -3243,6 +3598,7 @@
       "id": "staad-pro",
       "name": "STAAD.Pro",
       "category": "Civil and structural engineering",
+      "description": "Analysing and designing structures in STAAD.Pro",
       "aliases": [
         "staad",
         "staad pro",
@@ -3253,12 +3609,14 @@
       "id": "etabs",
       "name": "ETABS",
       "category": "Civil and structural engineering",
+      "description": "Analysing and designing multi-storey buildings in ETABS",
       "aliases": []
     },
     {
       "id": "sap2000",
       "name": "SAP2000",
       "category": "Civil and structural engineering",
+      "description": "Analysing and designing structures in SAP2000",
       "aliases": [
         "sap 2000"
       ]
@@ -3267,6 +3625,7 @@
       "id": "revit",
       "name": "Revit",
       "category": "Civil and structural engineering",
+      "description": "Building 3D building information models in Revit",
       "aliases": [
         "autodesk revit",
         "revit architecture",
@@ -3277,6 +3636,7 @@
       "id": "civil-3d",
       "name": "Civil 3D",
       "category": "Civil and structural engineering",
+      "description": "Designing roads, grading and land development in Civil 3D",
       "aliases": [
         "autocad civil 3d",
         "autodesk civil 3d"
@@ -3286,6 +3646,7 @@
       "id": "primavera-p6",
       "name": "Primavera P6",
       "category": "Civil and structural engineering",
+      "description": "Scheduling construction projects in Primavera P6",
       "aliases": [
         "oracle primavera",
         "primavera"
@@ -3295,6 +3656,7 @@
       "id": "microsoft-project",
       "name": "Microsoft Project",
       "category": "Civil and structural engineering",
+      "description": "Planning tasks, timelines and resources in Microsoft Project",
       "aliases": [
         "ms project"
       ]
@@ -3303,6 +3665,7 @@
       "id": "sketchup",
       "name": "SketchUp",
       "category": "Civil and structural engineering",
+      "description": "Making quick 3D models in SketchUp",
       "aliases": [
         "google sketchup"
       ]
@@ -3311,6 +3674,7 @@
       "id": "structural-analysis",
       "name": "Structural Analysis",
       "category": "Civil and structural engineering",
+      "description": "Calculating forces, moments and deflections in beams, frames and trusses",
       "aliases": [
         "analysis of structures",
         "structural analysis and design"
@@ -3320,6 +3684,7 @@
       "id": "structural-design",
       "name": "Structural Design",
       "category": "Civil and structural engineering",
+      "description": "Sizing beams, columns, slabs and foundations to carry loads safely",
       "aliases": [
         "design of structures",
         "structural designing"
@@ -3329,6 +3694,7 @@
       "id": "rcc-design",
       "name": "RCC Design",
       "category": "Civil and structural engineering",
+      "description": "Designing reinforced concrete members and their reinforcement",
       "aliases": [
         "rcc",
         "rcc structures",
@@ -3340,6 +3706,7 @@
       "id": "steel-structures",
       "name": "Steel Structures",
       "category": "Civil and structural engineering",
+      "description": "Designing steel members and connections",
       "aliases": [
         "steel design",
         "steel structure design",
@@ -3350,6 +3717,7 @@
       "id": "concrete-technology",
       "name": "Concrete Technology",
       "category": "Civil and structural engineering",
+      "description": "Designing concrete mixes and testing their strength",
       "aliases": [
         "concrete mix",
         "concrete mix design",
@@ -3360,6 +3728,7 @@
       "id": "soil-mechanics",
       "name": "Soil Mechanics",
       "category": "Civil and structural engineering",
+      "description": "Studying soil properties, bearing capacity and settlement",
       "aliases": [
         "geotechnical engineering",
         "geotechnics",
@@ -3370,6 +3739,7 @@
       "id": "foundation-engineering",
       "name": "Foundation Engineering",
       "category": "Civil and structural engineering",
+      "description": "Designing foundations that carry building loads into the ground",
       "aliases": [
         "foundation design",
         "pile foundations"
@@ -3379,6 +3749,7 @@
       "id": "surveying",
       "name": "Surveying",
       "category": "Civil and structural engineering",
+      "description": "Measuring land, levels and positions on site",
       "aliases": [
         "field surveying",
         "land surveying",
@@ -3390,6 +3761,7 @@
       "id": "total-station",
       "name": "Total Station",
       "category": "Civil and structural engineering",
+      "description": "Measuring angles and distances on site with a total station",
       "aliases": [
         "dgps",
         "total station survey"
@@ -3399,6 +3771,7 @@
       "id": "gis",
       "name": "GIS",
       "category": "Civil and structural engineering",
+      "description": "Mapping and analysing geographic data in a GIS",
       "aliases": [
         "geographic information system",
         "geographic information systems"
@@ -3408,6 +3781,7 @@
       "id": "arcgis",
       "name": "ArcGIS",
       "category": "Civil and structural engineering",
+      "description": "Mapping and analysing spatial data in ArcGIS",
       "aliases": [
         "arcmap"
       ]
@@ -3416,12 +3790,14 @@
       "id": "qgis",
       "name": "QGIS",
       "category": "Civil and structural engineering",
+      "description": "Mapping and analysing spatial data in QGIS",
       "aliases": []
     },
     {
       "id": "quantity-surveying",
       "name": "Quantity Surveying",
       "category": "Civil and structural engineering",
+      "description": "Measuring quantities of materials and work from drawings for billing",
       "aliases": [
         "bill of quantities",
         "boq",
@@ -3433,6 +3809,7 @@
       "id": "cost-estimation",
       "name": "Cost Estimation",
       "category": "Civil and structural engineering",
+      "description": "Estimating the cost of construction work",
       "aliases": [
         "cost estimating",
         "estimation and costing",
@@ -3443,6 +3820,7 @@
       "id": "construction-management",
       "name": "Construction Management",
       "category": "Civil and structural engineering",
+      "description": "Planning and controlling construction work, labour, materials and progress",
       "aliases": [
         "construction planning",
         "construction project management"
@@ -3452,6 +3830,7 @@
       "id": "project-scheduling",
       "name": "Project Scheduling",
       "category": "Civil and structural engineering",
+      "description": "Planning activities, durations and dependencies with Gantt charts",
       "aliases": [
         "critical path method",
         "gantt chart",
@@ -3463,6 +3842,7 @@
       "id": "site-supervision",
       "name": "Site Supervision",
       "category": "Civil and structural engineering",
+      "description": "Supervising workers and checking the quality of work on a construction site",
       "aliases": [
         "site engineer",
         "site execution",
@@ -3474,6 +3854,7 @@
       "id": "highway-engineering",
       "name": "Highway Engineering",
       "category": "Civil and structural engineering",
+      "description": "Designing roads, pavements, alignments and traffic facilities",
       "aliases": [
         "highway design",
         "pavement design",
@@ -3485,6 +3866,7 @@
       "id": "transportation-engineering",
       "name": "Transportation Engineering",
       "category": "Civil and structural engineering",
+      "description": "Planning and designing transport systems and traffic flow",
       "aliases": [
         "traffic engineering",
         "transportation planning"
@@ -3494,6 +3876,7 @@
       "id": "water-resources-engineering",
       "name": "Water Resources Engineering",
       "category": "Civil and structural engineering",
+      "description": "Planning water supply, irrigation, drainage and flood control",
       "aliases": [
         "hydrology",
         "irrigation engineering",
@@ -3504,6 +3887,7 @@
       "id": "environmental-engineering",
       "name": "Environmental Engineering",
       "category": "Civil and structural engineering",
+      "description": "Treating water, waste water and waste, and reducing pollution",
       "aliases": [
         "eia",
         "environmental impact assessment",
@@ -3515,6 +3899,7 @@
       "id": "building-codes",
       "name": "Building Codes",
       "category": "Civil and structural engineering",
+      "description": "Following design codes and standards for loads and construction",
       "aliases": [
         "indian standard codes",
         "irc codes",
@@ -3528,6 +3913,7 @@
       "id": "bim",
       "name": "BIM",
       "category": "Civil and structural engineering",
+      "description": "Coordinating design and construction with building information modelling",
       "aliases": [
         "building information modeling",
         "building information modelling"
@@ -3537,6 +3923,7 @@
       "id": "construction-safety",
       "name": "Construction Safety",
       "category": "Civil and structural engineering",
+      "description": "Keeping construction sites safe with checklists, protective equipment and rules",
       "aliases": [
         "hse",
         "ohs",
@@ -3548,6 +3935,7 @@
       "id": "material-testing",
       "name": "Material Testing",
       "category": "Civil and structural engineering",
+      "description": "Testing the strength and quality of construction materials in a lab",
       "aliases": [
         "cube test",
         "quality testing of materials",
@@ -3558,6 +3946,7 @@
       "id": "earthquake-engineering",
       "name": "Earthquake Engineering",
       "category": "Civil and structural engineering",
+      "description": "Designing structures to resist earthquakes",
       "aliases": [
         "earthquake resistant design",
         "seismic analysis",
@@ -3568,6 +3957,7 @@
       "id": "contract-management",
       "name": "Contract Management",
       "category": "Civil and structural engineering",
+      "description": "Managing construction contracts, tenders and variations",
       "aliases": [
         "contracts management",
         "tender documents",
@@ -3578,6 +3968,7 @@
       "id": "building-design",
       "name": "Building Design",
       "category": "Civil and structural engineering",
+      "description": "Planning and designing buildings, layouts and services",
       "aliases": [
         "architectural drawings",
         "building construction",
@@ -3588,6 +3979,7 @@
       "id": "hydraulic-structures",
       "name": "Hydraulic Structures",
       "category": "Civil and structural engineering",
+      "description": "Designing dams, canals, weirs and other water-handling structures",
       "aliases": [
         "canal design",
         "dams",
@@ -3598,6 +3990,7 @@
       "id": "bridge-engineering",
       "name": "Bridge Engineering",
       "category": "Civil and structural engineering",
+      "description": "Designing and analysing bridges",
       "aliases": [
         "bridge construction",
         "bridge design"
@@ -3607,6 +4000,7 @@
       "id": "business-analysis",
       "name": "Business Analysis",
       "category": "Business and analysis",
+      "description": "Understanding business needs and defining solutions with stakeholders",
       "aliases": [
         "business analyst",
         "business analytics"
@@ -3616,6 +4010,7 @@
       "id": "requirements-gathering",
       "name": "Requirements Gathering",
       "category": "Business and analysis",
+      "description": "Collecting what users and stakeholders need through interviews and workshops",
       "aliases": [
         "requirement analysis",
         "requirement gathering",
@@ -3627,6 +4022,7 @@
       "id": "business-requirements-document",
       "name": "Business Requirements Document",
       "category": "Business and analysis",
+      "description": "Writing a document that records business requirements",
       "aliases": [
         "functional requirements document"
       ],
@@ -3639,6 +4035,7 @@
       "id": "user-stories",
       "name": "User Stories",
       "category": "Business and analysis",
+      "description": "Writing short user stories with acceptance criteria for a backlog",
       "aliases": [
         "acceptance criteria",
         "user story"
@@ -3648,6 +4045,7 @@
       "id": "process-mapping",
       "name": "Process Mapping",
       "category": "Business and analysis",
+      "description": "Drawing process flow diagrams of how work currently happens or should happen",
       "aliases": [
         "bpmn",
         "process improvement",
@@ -3660,6 +4058,7 @@
       "id": "stakeholder-management",
       "name": "Stakeholder Management",
       "category": "Business and analysis",
+      "description": "Keeping stakeholders informed, aligned and involved",
       "aliases": [
         "stakeholder communication",
         "stakeholder engagement"
@@ -3669,6 +4068,7 @@
       "id": "project-management",
       "name": "Project Management",
       "category": "Business and analysis",
+      "description": "Planning, scheduling and delivering projects on time and budget",
       "aliases": [
         "pmp",
         "project coordination",
@@ -3679,6 +4079,7 @@
       "id": "product-management",
       "name": "Product Management",
       "category": "Business and analysis",
+      "description": "Deciding what a product should do and prioritising its roadmap",
       "aliases": [
         "product owner",
         "product roadmap"
@@ -3688,6 +4089,7 @@
       "id": "market-research",
       "name": "Market Research",
       "category": "Business and analysis",
+      "description": "Surveying customers and markets to understand needs and competitors",
       "aliases": [
         "competitive analysis",
         "competitor analysis",
@@ -3698,6 +4100,7 @@
       "id": "swot-analysis",
       "name": "SWOT Analysis",
       "category": "Business and analysis",
+      "description": "Listing strengths, weaknesses, opportunities and threats",
       "aliases": [
         "swot"
       ]
@@ -3706,6 +4109,7 @@
       "id": "financial-analysis",
       "name": "Financial Analysis",
       "category": "Business and analysis",
+      "description": "Analysing financial statements, ratios and performance",
       "aliases": [
         "financial modeling",
         "financial modelling",
@@ -3717,6 +4121,7 @@
       "id": "accounting",
       "name": "Accounting",
       "category": "Business and analysis",
+      "description": "Recording transactions, ledgers, reconciliations and financial statements",
       "aliases": [
         "bookkeeping",
         "financial accounting",
@@ -3731,6 +4136,7 @@
       "id": "sap",
       "name": "SAP",
       "category": "Business and analysis",
+      "description": "Using SAP business software for finance, materials or operations",
       "aliases": [
         "sap erp",
         "sap fico",
@@ -3745,6 +4151,7 @@
       "id": "erp",
       "name": "ERP",
       "category": "Business and analysis",
+      "description": "Using enterprise resource planning software to run business processes",
       "aliases": [
         "enterprise resource planning",
         "erp systems"
@@ -3754,6 +4161,7 @@
       "id": "salesforce",
       "name": "Salesforce",
       "category": "Business and analysis",
+      "description": "Using Salesforce to manage leads, accounts and sales",
       "aliases": [
         "salesforce crm"
       ]
@@ -3762,6 +4170,7 @@
       "id": "crm",
       "name": "CRM",
       "category": "Business and analysis",
+      "description": "Using customer relationship management software to track customers and complaints",
       "aliases": [
         "customer relationship management"
       ],
@@ -3773,6 +4182,7 @@
       "id": "wireframing",
       "name": "Wireframing",
       "category": "Business and analysis",
+      "description": "Sketching low-fidelity screen layouts before design",
       "aliases": [
         "balsamiq",
         "mockups",
@@ -3783,6 +4193,7 @@
       "id": "figma",
       "name": "Figma",
       "category": "Business and analysis",
+      "description": "Designing screens and prototypes in Figma",
       "aliases": [
         "figma design"
       ]
@@ -3791,6 +4202,7 @@
       "id": "use-case-modeling",
       "name": "Use Case Modeling",
       "category": "Business and analysis",
+      "description": "Describing how users interact with a system through use cases",
       "aliases": [
         "use case diagrams",
         "use cases"
@@ -3800,6 +4212,7 @@
       "id": "gap-analysis",
       "name": "Gap Analysis",
       "category": "Business and analysis",
+      "description": "Comparing the current state with the desired state to find what is missing",
       "aliases": [
         "fit-gap analysis"
       ]
@@ -3808,6 +4221,7 @@
       "id": "risk-management",
       "name": "Risk Management",
       "category": "Business and analysis",
+      "description": "Identifying, rating and reducing project or business risks",
       "aliases": [
         "risk analysis",
         "risk assessment"
@@ -3817,6 +4231,7 @@
       "id": "budgeting",
       "name": "Budgeting",
       "category": "Business and analysis",
+      "description": "Planning and tracking income and expenses against a budget",
       "aliases": [
         "budget management",
         "budget planning"
@@ -3826,6 +4241,7 @@
       "id": "microsoft-excel",
       "name": "Microsoft Excel",
       "category": "Business and analysis",
+      "description": "Using Excel spreadsheets, formulas, pivot tables and charts",
       "aliases": [
         "advanced excel",
         "excel formulas",
@@ -3841,6 +4257,7 @@
       "id": "microsoft-powerpoint",
       "name": "Microsoft PowerPoint",
       "category": "Business and analysis",
+      "description": "Creating presentations and slides in PowerPoint",
       "aliases": [
         "ms powerpoint",
         "powerpoint",
@@ -3851,6 +4268,7 @@
       "id": "microsoft-word",
       "name": "Microsoft Word",
       "category": "Business and analysis",
+      "description": "Writing and formatting documents in Word",
       "aliases": [
         "ms word",
         "word processing"
@@ -3860,6 +4278,7 @@
       "id": "google-sheets",
       "name": "Google Sheets",
       "category": "Business and analysis",
+      "description": "Using Google Sheets spreadsheets and formulas",
       "aliases": [
         "google spreadsheets"
       ]
@@ -3868,6 +4287,7 @@
       "id": "documentation",
       "name": "Documentation",
       "category": "Business and analysis",
+      "description": "Writing clear manuals, specifications and records",
       "aliases": [
         "documentation skills",
         "technical documentation",
@@ -3878,6 +4298,7 @@
       "id": "digital-marketing",
       "name": "Digital Marketing",
       "category": "Business and analysis",
+      "description": "Promoting products online through social media, search and email campaigns",
       "aliases": [
         "content marketing",
         "seo",
@@ -3888,6 +4309,7 @@
       "id": "communication-skills",
       "name": "Communication Skills",
       "category": "Professional skills",
+      "description": "Explaining ideas clearly in speech and writing",
       "aliases": [
         "communication abilities",
         "effective communication",
@@ -3900,6 +4322,7 @@
       "id": "public-speaking",
       "name": "Public Speaking",
       "category": "Professional skills",
+      "description": "Speaking in front of audiences, hosting events and presenting",
       "aliases": [
         "oratory",
         "presentation skills"
@@ -3909,6 +4332,7 @@
       "id": "teamwork",
       "name": "Teamwork",
       "category": "Professional skills",
+      "description": "Working with others towards a shared goal",
       "aliases": [
         "team collaboration",
         "team player",
@@ -3920,6 +4344,7 @@
       "id": "leadership",
       "name": "Leadership",
       "category": "Professional skills",
+      "description": "Leading a team, setting direction and motivating members",
       "aliases": [
         "leadership skills",
         "team lead",
@@ -3930,6 +4355,7 @@
       "id": "problem-solving",
       "name": "Problem Solving",
       "category": "Professional skills",
+      "description": "Breaking down problems and finding workable solutions",
       "aliases": [
         "problem solving skills",
         "problem-solving",
@@ -3940,6 +4366,7 @@
       "id": "analytical-skills",
       "name": "Analytical Skills",
       "category": "Professional skills",
+      "description": "Examining information carefully to reach conclusions",
       "aliases": [
         "analytical abilities",
         "analytical mindset",
@@ -3950,6 +4377,7 @@
       "id": "critical-thinking",
       "name": "Critical Thinking",
       "category": "Professional skills",
+      "description": "Questioning assumptions and judging evidence before deciding",
       "aliases": [
         "logical reasoning",
         "logical thinking"
@@ -3959,6 +4387,7 @@
       "id": "time-management",
       "name": "Time Management",
       "category": "Professional skills",
+      "description": "Planning work and meeting deadlines",
       "aliases": [
         "managing time",
         "meeting deadlines",
@@ -3970,6 +4399,7 @@
       "id": "adaptability",
       "name": "Adaptability",
       "category": "Professional skills",
+      "description": "Adjusting quickly to new situations and tools",
       "aliases": [
         "adaptable",
         "quick adaptability"
@@ -3979,6 +4409,7 @@
       "id": "creativity",
       "name": "Creativity",
       "category": "Professional skills",
+      "description": "Coming up with original ideas and designs",
       "aliases": [
         "creative thinking"
       ]
@@ -3987,6 +4418,7 @@
       "id": "decision-making",
       "name": "Decision Making",
       "category": "Professional skills",
+      "description": "Weighing options and choosing a course of action",
       "aliases": [
         "decision-making",
         "making decisions"
@@ -3996,6 +4428,7 @@
       "id": "negotiation",
       "name": "Negotiation",
       "category": "Professional skills",
+      "description": "Reaching agreement with others on price, terms or scope",
       "aliases": [
         "negotiation skills"
       ]
@@ -4004,6 +4437,7 @@
       "id": "conflict-resolution",
       "name": "Conflict Resolution",
       "category": "Professional skills",
+      "description": "Settling disagreements and calming difficult situations",
       "aliases": [
         "conflict management",
         "resolving conflicts"
@@ -4013,6 +4447,7 @@
       "id": "emotional-intelligence",
       "name": "Emotional Intelligence",
       "category": "Professional skills",
+      "description": "Understanding and managing emotions in yourself and others",
       "aliases": [
         "emotional awareness"
       ]
@@ -4021,6 +4456,7 @@
       "id": "customer-service",
       "name": "Customer Service",
       "category": "Professional skills",
+      "description": "Helping customers with questions, requests and complaints",
       "aliases": [
         "client handling",
         "client interaction",
@@ -4033,6 +4469,7 @@
       "id": "interpersonal-skills",
       "name": "Interpersonal Skills",
       "category": "Professional skills",
+      "description": "Building good working relationships with other people",
       "aliases": [
         "people skills",
         "relationship building"
@@ -4042,6 +4479,7 @@
       "id": "attention-to-detail",
       "name": "Attention to Detail",
       "category": "Professional skills",
+      "description": "Noticing and correcting small errors",
       "aliases": [
         "attention to details",
         "detail oriented",
@@ -4052,6 +4490,7 @@
       "id": "event-management",
       "name": "Event Management",
       "category": "Professional skills",
+      "description": "Planning and running events, schedules, venues and volunteers",
       "aliases": [
         "event coordination",
         "event organisation",
@@ -4065,6 +4504,7 @@
       "id": "volunteering",
       "name": "Volunteering",
       "category": "Professional skills",
+      "description": "Giving time to help a community, school or cause",
       "aliases": [
         "social service",
         "volunteer",
@@ -4079,6 +4519,7 @@
       "id": "mentoring",
       "name": "Mentoring",
       "category": "Professional skills",
+      "description": "Guiding, training and coaching less experienced people",
       "aliases": [
         "mentorship",
         "peer mentoring",
@@ -4090,6 +4531,7 @@
       "id": "report-writing",
       "name": "Report Writing",
       "category": "Professional skills",
+      "description": "Writing structured reports of findings and progress",
       "aliases": [
         "reports preparation",
         "technical report writing",
@@ -4100,6 +4542,7 @@
       "id": "content-writing",
       "name": "Content Writing",
       "category": "Professional skills",
+      "description": "Writing articles, blogs, captions and product descriptions",
       "aliases": [
         "blog writing",
         "copywriting",
@@ -4110,6 +4553,7 @@
       "id": "active-listening",
       "name": "Active Listening",
       "category": "Professional skills",
+      "description": "Listening carefully to understand what someone needs",
       "aliases": [
         "listening skills"
       ]
@@ -4118,6 +4562,7 @@
       "id": "self-motivation",
       "name": "Self-Motivation",
       "category": "Professional skills",
+      "description": "Taking initiative and keeping going without supervision",
       "aliases": [
         "proactive",
         "self motivated",
@@ -4128,6 +4573,7 @@
       "id": "quick-learner",
       "name": "Quick Learner",
       "category": "Professional skills",
+      "description": "Picking up new skills and tools fast",
       "aliases": [
         "continuous learning",
         "eager to learn",
@@ -4139,6 +4585,7 @@
       "id": "aptitude",
       "name": "Aptitude",
       "category": "Professional skills",
+      "description": "Solving quantitative and logical reasoning questions",
       "aliases": [
         "numerical aptitude",
         "quantitative aptitude",
@@ -4149,6 +4596,7 @@
       "id": "research-skills",
       "name": "Research Skills",
       "category": "Professional skills",
+      "description": "Searching for, reading and summarising sources to answer a question",
       "aliases": [
         "literature review",
         "research methodology"
@@ -4158,6 +4606,7 @@
       "id": "entrepreneurship",
       "name": "Entrepreneurship",
       "category": "Professional skills",
+      "description": "Starting and running a venture or business",
       "aliases": [
         "entrepreneurial",
         "startup experience",
@@ -4168,6 +4617,7 @@
       "id": "multitasking",
       "name": "Multitasking",
       "category": "Professional skills",
+      "description": "Handling several tasks at the same time",
       "aliases": [
         "handling multiple tasks",
         "multi-tasking"
@@ -4177,6 +4627,7 @@
       "id": "stress-management",
       "name": "Stress Management",
       "category": "Professional skills",
+      "description": "Staying effective under pressure",
       "aliases": [
         "handling pressure",
         "work under pressure",
@@ -4187,6 +4638,7 @@
       "id": "cross-functional-collaboration",
       "name": "Cross-functional Collaboration",
       "category": "Professional skills",
+      "description": "Working with people from different teams or departments",
       "aliases": [
         "cross functional collaboration",
         "cross functional teams",
@@ -4197,6 +4649,7 @@
       "id": "presentation-design",
       "name": "Presentation Design",
       "category": "Professional skills",
+      "description": "Designing clear, attractive slides and visuals for a talk",
       "aliases": [
         "presentation preparation",
         "slide design"

@@ -1,0 +1,17 @@
+Ananya Bhat | ananya.bhat@example.com | +91 98450 10101 | github.com/ananyabhat-dev
+
+EDUCATION
+B.E. Computer Science and Engineering, Example Institute, 2022-2026, CGPA 8.5
+
+SKILLS
+JavaScript, Node, MongoDB, Git, HTML, CSS
+
+PROJECTS
+Event Booking Platform
+- Created server routes that send and receive JSON for events, tickets and users
+- Designed the screens in Figma first and then turned them into pages that adapt to phones and laptops
+- Added token based sign in and protected the admin pages
+- Deployed the app on a cloud virtual machine and kept the code in a Git repository
+
+Chat Application
+- Built real time messaging with WebSockets and stored history in the database

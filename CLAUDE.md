@@ -36,6 +36,11 @@ evidence and confidence that counts toward scores only after the student confirm
 loaded once at startup and baked into the image; training code lives in `apps/ai-service/ml/`; and
 `apps/ai-service/ml/eval/` is a held-out evaluation set that no model or rule is ever tuned on.
 
+Status: the semantic layer (pre-trained `all-MiniLM-L6-v2`, flag `ML_SEMANTIC_ENABLED`, default off) is
+built and measured; as tuned on `apps/ai-service/ml/dev/` it does not beat the rules on the held-out set,
+so it stays off by default and is reported as such. Thresholds are tuned on `ml/dev/` only. The classifier,
+NER and LLM layers are not built yet.
+
 Out of scope now: PDF/image resume upload and OCR, question bank logic, scoring, proctoring logic,
 eligibility engine, exports, recruiter access control, notifications delivery.
 
@@ -77,7 +82,7 @@ docker-compose.yml   postgres:18, mailpit, api, ai-service
   lucide-react, Monaco editor (coding screen only), sonner (toasts). Fonts: Inter, JetBrains Mono.
 - **API**: Java 21, Spring Boot 4.1, Spring Web, Spring Security, Spring Data JPA, Flyway,
   Bean Validation, springdoc-openapi, JJWT (or Spring's resource-server JWT), Testcontainers.
-- **AI service**: Python 3.12, FastAPI, Pydantic v2, spaCy (PhraseMatcher), RapidFuzz, Anthropic SDK (LLM features only), pytest. uv for deps. Approved for the hybrid AI program, to be added only in the phase that needs them: sentence-transformers, torch (CPU wheels), scikit-learn, numpy, pandas, datasets, joblib, matplotlib, spaCy training extras. Ask before adding anything else.
+- **AI service**: Python 3.12, FastAPI, Pydantic v2, spaCy (PhraseMatcher), RapidFuzz, Anthropic SDK (LLM features only), pytest. uv for deps. Approved for the hybrid AI program, to be added only in the phase that needs them: sentence-transformers and torch (CPU wheels) and numpy (added in Phase 2), scikit-learn, pandas, datasets, joblib, matplotlib, spaCy training extras (not yet added). Ask before adding anything else.
 - **DB**: PostgreSQL 18. UUID primary keys `DEFAULT uuidv7()`. All schema changes via Flyway.
 - **Dev**: Docker Compose, Mailpit for emails, GitHub Actions.
 
