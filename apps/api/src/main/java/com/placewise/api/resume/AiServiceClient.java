@@ -72,9 +72,9 @@ public class AiServiceClient {
     }
 
     /** Compares a job description with the skills that count for one analysis. */
-    public JdMatchResult jdMatch(String jdText, List<ResumeDtos.EffectiveSkill> skills) {
+    public JdMatchResult jdMatch(String jdText, List<ResumeDtos.EffectiveSkill> skills, String resumeText) {
         String body = post("/jd-match", new JdMatchCall(jdText,
-                skills.stream().map(s -> new SkillStrengthCall(s.id(), s.strength())).toList()));
+                skills.stream().map(s -> new SkillStrengthCall(s.id(), s.strength())).toList(), resumeText));
         return parse(body, JdMatchResult.class);
     }
 
@@ -110,8 +110,11 @@ public class AiServiceClient {
     private record SkillStrengthCall(
             @JsonProperty("skill_id") String skillId, @JsonProperty("strength") double strength) {}
 
+    /** resume_text lets the analyzer add its meaning-level scores; it is not logged either. */
     private record JdMatchCall(
-            @JsonProperty("jd_text") String jdText, @JsonProperty("skills") List<SkillStrengthCall> skills) {
+            @JsonProperty("jd_text") String jdText,
+            @JsonProperty("skills") List<SkillStrengthCall> skills,
+            @JsonProperty("resume_text") String resumeText) {
         @Override
         public String toString() {
             return "JdMatchCall[jdText=<" + jdText.length() + " characters>, skills=" + skills.size() + "]";

@@ -155,7 +155,7 @@ class ResumeService {
                     Map.of("text", "Use at least " + MIN_JD_CHARS + " characters"));
         }
         List<EffectiveSkill> skills = detail(analysis).effective().skills();
-        JdMatchResult result = whileAvailable(() -> ai.jdMatch(text, skills));
+        JdMatchResult result = whileAvailable(() -> ai.jdMatch(text, skills, analysis.getRawText()));
         JdMatch saved = matches.save(new JdMatch(analysis.getId(), text,
                 BigDecimal.valueOf(result.matchPercent()).setScale(1, RoundingMode.HALF_UP), write(result),
                 clock.instant()));

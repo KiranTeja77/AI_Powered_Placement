@@ -19,7 +19,9 @@ public record AnalysisResult(
         List<RoleReadiness> roles,
         List<AnalysisSuggestion> suggestions,
         /** Absent on analyses made before the quality checks existed. */
-        AnalysisQuality quality) {
+        AnalysisQuality quality,
+        /** The trained classifier's guess at the resume's field. Absent when that layer is off. */
+        PredictedCategory predictedCategory) {
 
     /** Skills carry snippets of the resume, so only counts are printed. */
     @Override
@@ -93,7 +95,22 @@ public record AnalysisResult(
             double earned,
             double maximum,
             List<AnalysisBreakdown> byImportance,
-            List<AnalysisGapItem> items) {}
+            List<AnalysisGapItem> items,
+            /** Meaning-level fit (0 to 1) between the resume and the role. Absent when that layer is off. */
+            Double semanticFit) {}
+
+    /** One of the classifier's top categories. */
+    public record CategoryScore(String label, double probability) {}
+
+    /** A word of the resume and how strongly it pushed toward the predicted category. */
+    public record CategoryWord(String word, double weight) {}
+
+    /**
+     * The trained classifier's guess, with the words behind it. Its labels are US job titles that do
+     * not map one-to-one to our roles; it is a rough signal and never changes a score.
+     */
+    public record PredictedCategory(
+            List<CategoryScore> categories, List<CategoryWord> topWords, String note, String model) {}
 
     public record AnalysisSuggestion(
             String id, String kind, String priority, String message, String reason, List<String> skills) {}

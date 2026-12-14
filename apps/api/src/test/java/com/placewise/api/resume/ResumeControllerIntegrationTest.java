@@ -94,6 +94,12 @@ class ResumeControllerIntegrationTest extends IntegrationTestBase {
                 .andExpect(jsonPath("$.result.skills.length()").value(11))
                 .andExpect(jsonPath("$.result.roles[0].score").value(30.8))
                 .andExpect(jsonPath("$.result.roles[0].byImportance.length()").value(3))
+                // the optional ML layers' output is passed through, not dropped
+                .andExpect(jsonPath("$.result.roles[0].semanticFit").value(0.5532))
+                .andExpect(jsonPath("$.result.predictedCategory.categories.length()").value(3))
+                .andExpect(jsonPath("$.result.predictedCategory.categories[0].label").value("Python Developer"))
+                .andExpect(jsonPath("$.result.predictedCategory.topWords.length()").value(8))
+                .andExpect(jsonPath("$.result.predictedCategory.note").isNotEmpty())
                 .andExpect(jsonPath("$.edits").doesNotExist())
                 // the quality checks are stored with the result, and the owner gets the text back
                 .andExpect(jsonPath("$.result.quality.score").value(62.5))
