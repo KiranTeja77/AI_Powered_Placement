@@ -3,16 +3,17 @@
 NOT RUN in this project: it needs a GPU and was written without being executed, so treat it as a
 starting point. Nothing in the service depends on it. See docs/ml-report.md (Phase 3) for the steps.
 
-In a Colab notebook with a T4 GPU runtime:
+Step-by-step instructions are in docs/ml-report.md (Phase 3, "Optional: DistilBERT on Colab").
+In short, in a Colab notebook with a T4 GPU runtime, from `apps/ai-service` of a clone:
 
-    !git clone <your repository url> placewise && cd placewise/apps/ai-service
-    !pip install -q transformers accelerate scikit-learn pandas huggingface_hub
-    !cd placewise/apps/ai-service && PYTHONPATH=. python -m ml.classifier.prepare
-    !cd placewise/apps/ai-service && PYTHONPATH=. python ml/classifier/colab_distilbert.py
+    !pip install -q transformers accelerate scikit-learn huggingface_hub "spacy>=3.8"
+    !python -m spacy download en_core_web_sm
+    !PYTHONPATH=. python -m ml.classifier.prepare
+    !PYTHONPATH=. python ml/classifier/colab_distilbert.py
 
-`prepare` rebuilds exactly the same cleaned, de-duplicated 70/15/15 split (fixed seed 42) the local
-models use, so the numbers are comparable. The script trains on `train`, picks the epoch by
-macro F1 on `val`, and scores `test` once at the end. Results are written next to the script as
+`prepare` rebuilds the same cleaned, de-duplicated 70/15/15 split (fixed seed 42) the local models
+use, so the numbers are comparable. The script trains on `train`, picks the epoch by macro F1 on
+`val`, and scores `test` once at the end. Results are written next to the script as
 `distilbert_results.json`; copy that file back into the repository.
 """
 

@@ -1,7 +1,10 @@
 """Resume category prediction: a classifier trained on public resume data (Phase 3).
 
 The classifier's training text was lowercased with punctuation deleted, so `clean_text` does the
-same to a student's resume before predicting. Training and serving share this one function.
+same to a student's resume before predicting. It also strips personal and boilerplate strings
+(e-mail addresses and fragments, links, phone numbers, any token with five or more digits, street
+addresses), so none can become a vocabulary word or a prediction signal. Training and serving share
+this function. Person names are removed too, but only at training time (ml/classifier/privacy.py).
 """
 
 import re
@@ -9,15 +12,56 @@ import re
 _LINK = re.compile(r"(https?://\S+|www\.\S+|\S+@\S+\.\S+)")
 _PUNCTUATION = re.compile(r"[^\w\s]")
 
+_NOT_A_YEAR = r"\b(?!(?:19|20)\d\d\b)\d{1,5}"  # years (19xx, 20xx) are not house numbers
+# "100 montgomery street", "123 w abc st": clear street words may follow up to three words.
+_ADDRESS = re.compile(
+    rf"{_NOT_A_YEAR}\s+(?:[a-z]+\s+){{1,3}}(?:street|st|avenue|ave|road|rd|boulevard|blvd|highway|hwy)\b"
+)
+# "4974 colonial drive": words that are also ordinary English ("drive sales") follow only one word.
+_ADDRESS_SHORT = re.compile(
+    rf"{_NOT_A_YEAR}\s+[a-z]+\s+(?:lane|ln|drive|dr|court|ct|place|pl|way)\b"
+)
+_STREET_NAME = re.compile(r"\b[a-z]+\s+(?:street|avenue|boulevard|blvd)\b")
+_UNIT = re.compile(r"\b(?:po box|p o box|suite|apt|apartment|unit)\s+\w*\d\w*\b")
+_PHONE = re.compile(r"\b\d{3}\s+\d{3}\s+\d{4}\b")
+# A web or e-mail address after punctuation was deleted: "janedoegmailcom", "wwwexamplecom".
+_SITE = re.compile(r"[a-z0-9]{6,}(?:com|net|org|edu|gov)")
+_PROFILE = re.compile(r"(?:linkedin|github|twitter|facebook|instagram)com\w*")
+_PROVIDERS = frozenset({"gmail", "yahoo", "hotmail", "aol", "icloud"})
+MAX_DIGITS = (
+    4  # a token with more digits than this is an identifier, a phone number or a date range
+)
+
+
+def personal_token(token: str) -> bool:
+    """True for a token the classifier must never see: it could identify someone or a template."""
+    return (
+        sum(c.isdigit() for c in token) > MAX_DIGITS
+        or token in _PROVIDERS
+        or token.startswith("www")
+        or _SITE.fullmatch(token) is not None
+        or _PROFILE.fullmatch(token) is not None
+    )
+
+
+def strip_personal(text: str) -> str:
+    """Remove addresses, phone numbers, site and e-mail fragments and long digit strings.
+
+    Works on lowercase text with punctuation already deleted.
+    """
+    for pattern in (_ADDRESS, _ADDRESS_SHORT, _UNIT, _PHONE, _STREET_NAME):
+        text = pattern.sub(" ", text)
+    return " ".join(t for t in text.split() if not personal_token(t))
+
 
 def clean_text(text: str) -> str:
-    """Lowercase, drop links and e-mail addresses, delete punctuation, collapse white space.
+    """Lowercase, drop links and e-mail addresses, delete punctuation, strip personal strings.
 
     Punctuation is deleted, not replaced by a space, to match the training data ("node.js" becomes
-    "nodejs", "2016-2018" becomes "20162018").
+    "nodejs", "2016-2018" becomes "20162018", which is then dropped as a long digit string).
     """
     lowered = _LINK.sub(" ", text.lower())
-    return " ".join(_PUNCTUATION.sub("", lowered).split())
+    return strip_personal(" ".join(_PUNCTUATION.sub("", lowered).split()))
 
 
 # --------------------------------------------------------------------------- the trained model
