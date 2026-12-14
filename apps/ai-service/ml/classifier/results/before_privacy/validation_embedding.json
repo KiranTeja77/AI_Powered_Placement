@@ -1,0 +1,36 @@
+{
+  "embed_s": 1904.0,
+  "dims": 384,
+  "embedding_logreg": {
+    "grid": [
+      {
+        "C": 1.0,
+        "accuracy": 0.6841,
+        "macro_f1": 0.6704,
+        "weighted_f1": 0.6749,
+        "fit_s": 10.7
+      },
+      {
+        "C": 10.0,
+        "accuracy": 0.7045,
+        "macro_f1": 0.7017,
+        "weighted_f1": 0.7014,
+        "fit_s": 19.2
+      },
+      {
+        "C": 100.0,
+        "accuracy": 0.6835,
+        "macro_f1": 0.6806,
+        "weighted_f1": 0.6808,
+        "fit_s": 39.9
+      }
+    ],
+    "best": {
+      "C": 10.0,
+      "accuracy": 0.7045,
+      "macro_f1": 0.7017,
+      "weighted_f1": 0.7014,
+      "fit_s": 19.2
+    }
+  }
+}

@@ -8,12 +8,22 @@
     "classes": 43,
     "after_dropping_under_50_words": 13369,
     "ambiguous_documents_dropped": 396,
-    "after_removing_duplicates": 11731
+    "after_removing_duplicates": 11731,
+    "name_tokens_from_ner": 1121,
+    "name_tokens_from_name_lists_only": 7909,
+    "words_before_privacy_cleaning": 5499535,
+    "words_after_privacy_cleaning": 5279444,
+    "name_tokens_removed_everywhere": 9030
   },
   "split": {
     "train": 8211,
     "val": 1760,
     "test": 1760
+  },
+  "same_resumes_as_first_version": {
+    "train": true,
+    "val": true,
+    "test": true
   },
   "classes": [
     "Accountant",
@@ -243,7 +253,7 @@
     }
   },
   "words_per_resume": {
-    "median": 389,
-    "p95": 1012
+    "median": 371,
+    "p95": 982
   }
 }

@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Model | TF-IDF (1 to 2 word n-grams, 60,000 features) + linear SVM (C = 3), sigmoid-calibrated |
-| File | `classifier.joblib`, 17.4 MB (below the 50 MB Git LFS threshold, so stored in Git directly) |
+| File | `classifier.joblib`, 17.0 MB (below the 50 MB Git LFS threshold, so stored in Git directly) |
 | Trained | 2026-12-14, CPU only, fixed seed 42, scikit-learn 1.10.0 (pinned by `uv.lock`) |
 | Task | Predict one of 43 job-field categories from the text of a resume; top three shown with probabilities |
 | Feature flag | `ML_CLASSIFIER_ENABLED` (default `false`) |
@@ -22,8 +22,13 @@
   contains names, phone numbers and e-mail addresses.
 - **What was done here.** The raw data is **not committed** (`ml/classifier/data/` is git-ignored); only
   counts are (`ml/classifier/results/dataset.json`). The saved model holds words that appear in at least 5
-  resumes, never raw resume text. 161 of its 60,000 vocabulary entries contain 7 or more digits (mostly
-  placeholder numbers such as `0123456789`); the vocabulary was not audited entry by entry.
+  resumes, never raw resume text. The text was cleaned of personal strings before training (links, e-mail, phone numbers,
+  tokens with 5+ digits, addresses, and person names via spaCy NER plus public name lists; see
+  `docs/ml-report.md`, "Privacy audit"). Raw data, cleaned splits and the removed-names list are **not**
+  stored in the repository or in the Docker image; the model file holds only a 60,000-entry vocabulary and
+  weights. A test fails if any vocabulary entry matches an e-mail, link, site-fragment or 5+ digit pattern.
+  Residual risk: name removal is statistical, so a name absent from the public lists and never tagged by
+  NER can remain, and about 650 listed words (mostly common words that are also names) remain.
 - **Cleaning.** Lowercase, remove links and e-mail addresses, delete punctuation (the dataset's own text is
   already lowercased with punctuation removed), drop resumes under 50 words. Resumes whose first 100 tokens
   match are one document: if their labels disagree all copies are dropped (396 rows), otherwise one is kept.
@@ -32,12 +37,12 @@
 
 ## Metrics
 
-Chosen by macro F1 on the validation split from three models (TF-IDF + logistic regression 0.803, TF-IDF +
-linear SVM 0.817, MiniLM embeddings + logistic regression 0.702). Test split scored **once**:
+Chosen by macro F1 on the validation split from three models (TF-IDF + logistic regression 0.802, TF-IDF +
+linear SVM 0.816, MiniLM embeddings + logistic regression 0.702). Test split, final model after the privacy clean-up (first version, before cleaning: accuracy 0.835, macro F1 0.837; the split has been scored three times in total, all choices made on validation only):
 
 | Accuracy | Macro F1 | Weighted F1 | Top-3 accuracy | Expected calibration error |
 | --- | --- | --- | --- | --- |
-| 0.835 | 0.837 | 0.834 | 0.945 | 0.103 (under-confident: mean confidence 0.73) |
+| 0.832 | 0.834 | 0.831 | 0.944 | 0.099 (under-confident: mean confidence 0.73) |
 
 Full tables, the confusion matrix and the comparison are in `docs/ml-report.md`, section 3.
 
