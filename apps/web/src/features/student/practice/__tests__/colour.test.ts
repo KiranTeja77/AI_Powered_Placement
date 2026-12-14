@@ -23,4 +23,10 @@ describe('toHex', () => {
     expect(() => toHex('red')).toThrow(/Cannot turn/)
     expect(() => toHex('')).toThrow()
   })
+
+  it('reads the colour(srgb ...) form a browser gives for a colour mix', () => {
+    expect(toHex('color(srgb 1 1 1)')).toBe('#ffffff')
+    expect(toHex('color(srgb 0.0823529 0.133333 0.219608)')).toBe('#152238')
+    expect(toHex('color(srgb 0 0 0 / 0.5)')).toBe('#00000080')
+  })
 })

@@ -18,7 +18,13 @@ export type EditorLanguage = 'python' | 'java' | 'cpp' | 'javascript'
 
 /** Reads a design token. Monaco needs concrete colours, so they come from the same tokens. */
 function token(name: string): string {
-  return toHex(getComputedStyle(document.documentElement).getPropertyValue(name))
+  // A token can be a mix such as color-mix(...) in dark mode, so let the browser resolve it to a colour.
+  const probe = document.createElement('span')
+  probe.style.color = `var(${name})`
+  document.body.appendChild(probe)
+  const resolved = getComputedStyle(probe).color
+  probe.remove()
+  return toHex(resolved)
 }
 const noHash = (colour: string) => colour.replace('#', '')
 
