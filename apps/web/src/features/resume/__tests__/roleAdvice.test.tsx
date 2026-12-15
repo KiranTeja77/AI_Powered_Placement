@@ -19,13 +19,15 @@ vi.mock('@/lib/api/resume-api', () => ({
 const advice: RoleAdvice = {
   status: 'ok',
   dropped: 1,
+  downgraded: 1,
   provider: 'Gemini',
   model: 'gemini-3.8-flash',
   recommendations: [
     {
       title: 'Backend developer',
       catalogueRoleId: 'backend-developer',
-      fit: 'strong',
+      fit: 'possible',
+      downgradedFrom: 'strong',
       reasons: [
         {
           text: 'Docker is used in a project.',
@@ -40,6 +42,7 @@ const advice: RoleAdvice = {
       title: 'Technical writer',
       catalogueRoleId: 'outside_catalogue',
       fit: 'stretch',
+      downgradedFrom: null,
       reasons: [
         { text: 'Clear project notes.', skillIds: ['docker'], quote: null },
         { text: 'No writing samples shown.', skillIds: ['python'], quote: null },
@@ -96,7 +99,8 @@ describe('RoleAdviceCard', () => {
     expect(resumeApi.generateRoleAdvice).toHaveBeenCalledWith(detail.id, false)
 
     expect(await screen.findByRole('heading', { name: 'Backend developer' })).toBeInTheDocument()
-    expect(screen.getByText('Strong fit')).toBeInTheDocument()
+    expect(screen.getByText('Possible fit')).toBeInTheDocument()
+    expect(screen.getByText(/Lowered from strong fit to match the rule engine/)).toBeInTheDocument()
     // the cited skills are shown by name, and a quotation from the analysis
     const item = screen.getByRole('heading', { name: 'Backend developer' }).closest('li')!
     expect(within(item).getByText('Docker')).toBeInTheDocument()

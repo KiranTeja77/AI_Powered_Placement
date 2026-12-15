@@ -4,6 +4,7 @@ import com.placewise.api.common.ApiException;
 import com.placewise.api.resume.AiServiceClient.AdviceCategoryCall;
 import com.placewise.api.resume.AiServiceClient.AdviceRoleCall;
 import com.placewise.api.resume.AiServiceClient.AdviceSkillCall;
+import com.placewise.api.resume.AiServiceClient.AdviceSnippetCall;
 import com.placewise.api.resume.AiServiceClient.AiUnavailableException;
 import com.placewise.api.resume.AiServiceClient.Health;
 import com.placewise.api.resume.AiServiceClient.RecommendCall;
@@ -33,7 +34,7 @@ import tools.jackson.databind.json.JsonMapper;
 class RoleAdviceService {
 
     private static final Duration WINDOW = Duration.ofHours(24);
-    private static final int MAX_SKILL_SENTENCES = 2;
+    private static final int MAX_SKILL_SENTENCES = 5;
 
     private final ResumeService resumes;
     private final AiServiceClient ai;
@@ -84,7 +85,7 @@ class RoleAdviceService {
             result = ai.recommendRoles(request(detail));
         } catch (AiUnavailableException e) {
             // The page works without advice, so an analyzer problem is a state of the card, not an error.
-            return view(studentId, detail, current, new RoleAdviceResult("unavailable", List.of(), 0, null, null));
+            return view(studentId, detail, current, new RoleAdviceResult("unavailable", List.of(), 0, 0, null, null));
         }
         if (!"ok".equals(result.status())) {
             // Disabled, unavailable or out of provider quota: nothing is saved and nothing is counted.
@@ -144,12 +145,15 @@ class RoleAdviceService {
         return new RecommendCall(skills, sections, roles, categories);
     }
 
-    private static List<String> sentences(AnalysisSkill skill) {
+    private static List<AdviceSnippetCall> sentences(AnalysisSkill skill) {
         if (skill == null || skill.evidence() == null) {
             return List.of();
         }
-        return skill.evidence().stream().map(AnalysisResult.AnalysisEvidence::snippet).distinct()
-                .limit(MAX_SKILL_SENTENCES).toList();
+        // Several mentions can share a sentence; the analyzer keeps the ones from sections that show
+        // what the student has done, and caps the number.
+        return skill.evidence().stream()
+                .map(e -> new AdviceSnippetCall(e.snippet(), e.section()))
+                .distinct().limit(MAX_SKILL_SENTENCES).toList();
     }
 
     private String write(RoleAdviceResult result) {

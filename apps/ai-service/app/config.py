@@ -125,3 +125,16 @@ ADVICE_SNIPPETS_PER_SKILL = 2
 ADVICE_SNIPPET_CHARS = 240
 ADVICE_MAX_RECOMMENDATIONS = 5
 ADVICE_MIN_QUOTE_CHARS = 8
+
+# Readiness (0 to 100) that a catalogue role needs for each fit level. The model may write a lower
+# level, never a higher one: the rule engine decides what the numbers allow.
+ADVICE_STRONG_MIN_READINESS = 60.0
+ADVICE_POSSIBLE_MIN_READINESS = 35.0
+# A role outside the catalogue has no readiness, so it is capped at "possible" unless at least this
+# many of the skills its reasons cite are graded "applied".
+ADVICE_OUTSIDE_STRONG_MIN_APPLIED = 3
+# Reasons may only rest on evidence from these sections. A summary or objective states what a
+# student hopes for ("eager to learn X"), not what they have done.
+ADVICE_EVIDENCE_SECTIONS = frozenset(
+    {"projects", "experience", "skills", "education", "certifications"}
+)

@@ -132,7 +132,11 @@ public class AiServiceClient {
             @JsonProperty("name") String name,
             @JsonProperty("strength") double strength,
             @JsonProperty("grade") String grade,
-            @JsonProperty("snippets") List<String> snippets) {}
+            @JsonProperty("snippets") List<AdviceSnippetCall> snippets) {}
+
+    /** A sentence of the resume and the section it was in. */
+    public record AdviceSnippetCall(
+            @JsonProperty("text") String text, @JsonProperty("section") String section) {}
 
     public record AdviceRoleCall(
             @JsonProperty("role_id") String roleId,

@@ -11,6 +11,8 @@ public record RoleAdviceResult(
         String status,
         List<Recommendation> recommendations,
         int dropped,
+        /** Recommendations whose fit level was lowered to agree with the rule engine's readiness. */
+        Integer downgraded,
         String provider,
         String model) {
 
@@ -20,6 +22,8 @@ public record RoleAdviceResult(
             String catalogueRoleId,
             /** strong, possible or stretch. */
             String fit,
+            /** The level the model asked for, when the code lowered it. Otherwise null. */
+            String downgradedFrom,
             List<Reason> reasons,
             List<SkillToBuild> skillsToBuild) {}
 

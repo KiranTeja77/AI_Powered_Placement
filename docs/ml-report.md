@@ -1216,9 +1216,21 @@ Every answer is checked in code against what was sent, and anything that fails i
    sentence of **a skill that reason cites**;
 3. the role's catalogue id must be a real role id, or `outside_catalogue`;
 4. two or three reasons per role; a second recommendation for the same catalogue role is dropped;
-5. at most five roles are shown.
+5. at most five roles are shown;
+6. **evidence quality:** only sentences from the projects, experience, skills, education and
+   certifications sections are shown to the model, so a summary or objective ("eager to learn X")
+   can never support a reason, and a reason citing a skill with no such sentence is dropped;
+7. **applied evidence:** each recommendation needs a cited skill graded "applied", or a quotation
+   that states a figure (a number); otherwise it is dropped. "States a figure" means the quotation
+   contains a digit, which is a rough stand-in for a concrete achievement;
+8. **the fit level may not exceed what the rule engine allows**, and the code lowers it (and records
+   the level the model asked for, shown to the student as "Lowered from ...") when it does. For a
+   catalogue role: readiness 60 or more allows "strong", 35 to 59 "possible", below 35 "stretch". A
+   role outside the catalogue, or one that was not scored in this analysis, is capped at
+   "possible" unless at least three cited skills are graded "applied".
 
-A recommendation with any failing reason is dropped whole, not repaired. If the key is missing, the
+A recommendation that fails 1 to 7 is dropped whole, not repaired. A fit level that fails 8 is
+lowered, and the recommendation is kept. If the key is missing, the
 quota is used up or the provider fails, the endpoint returns no recommendations and a status, and the
 page works as before. Roles outside the catalogue are shown as "Suggested by AI, not scored". The
 checks verify that the text is grounded in the analysis. They do not verify that a recommendation is
@@ -1233,7 +1245,8 @@ kind (`rate_limited` or `error`). Tests assert that no sentence reaches the logs
 
 ### Tests (all with the Gemini client faked)
 
-- ai-service: 22 tests in `tests/test_advisor.py` for each check above, the scrubbing of e-mails, phone
+- ai-service: 51 tests in `tests/test_advisor.py` for each check above (including both fit and
+  evidence rules at every threshold), the scrubbing of e-mails, phone
   numbers and links, the cap on skills and sentences, the failure kinds without the provider message,
   the endpoint and the structured-output request to the SDK.
 - API: 10 integration tests (`RoleAdviceControllerIntegrationTest`) for owner-only access, the cache,
@@ -1243,14 +1256,83 @@ kind (`rate_limited` or `error`). Tests assert that no sentence reaches the logs
 - Web: 10 tests for the card's states (hidden, not asked until pressed, saved advice, add to interests,
   provider limit, all dropped, daily limit, 429, error).
 
-### Evaluation on the development set: **not run yet**
+### Evaluation on the development set
 
-The plan is to run `ml/advisor/evaluate.py` on all 15 `ml/dev` resumes (which already include the 3
-non-technical ones) and report the verification drop rate, latency, the free-tier calls used, and a
-hand-review table of 10 resumes (was the top recommendation sensible: yes, partly or no, and why).
-The prompt may be changed only against `ml/dev`; `ml/eval` is never used.
+`apps/ai-service/ml/advisor/evaluate.py` ran the advisor on all 15 `ml/dev` resumes (which include the
+3 non-technical ones), through the same request the product builds. Model: `gemini-3.1-flash-lite`
+(see "Which model", below). `ml/eval` was not used. Results are in `ml/advisor/results/`.
 
-It has not been run because `GEMINI_API_KEY` was not in `.env` when this was written, so no real call
-to Gemini has been made. Until it is run, nothing in this document says how often Gemini's answers pass
-the checks or whether they are sensible, and the structured-output request has only been tested against
-a fake client.
+| Run | What it is | Produced | Dropped | Drop rate | Fit lowered | p50 / p95 latency |
+| --- | --- | --- | --- | --- | --- | --- |
+| before | grounding checks only (items 1 to 5) | 58 | 9 | 15.5% | n/a | 3.6 s / 9.8 s |
+| a | + rules 6 to 8, first prompt | 47 | 15 | 31.9% | 8 | 4.1 s / 14.3 s |
+| b | same code, finer drop reasons | 48 | 16 | 33.3% | 8 | 3.8 s / 10.2 s |
+| **final** | + prompt change on `ml/dev` | **31** | **6** | **19.4%** | **9** | **5.2 s / 6.9 s** |
+
+Calls to Gemini used in this evaluation: 60 (four runs of 15, no retries needed), plus a handful of
+small probes. Run b has the same code as run a, so a to b shows the run-to-run noise (temperature
+0.2). The "before" run was the earlier prompt and checks, so its drop rate is not comparable in kind
+with the others: it did not have the new rules.
+
+Drop reasons, final run: 5 with no applied evidence, 1 wrong number of reasons. None dropped for an
+unknown skill id, a quotation that is not in the evidence, or an unknown role. In run a the reasons
+were 9 no applied evidence and 6 wrong shape; in run b 8 wrong number of reasons, 6 no applied
+evidence and 2 quotations not in the evidence. One prompt change was made, after run b ("exactly 2 or
+3 reasons", "leave the role out if it has no applied evidence", "copy quotations exactly"). The model
+then wrote fewer roles (31 against 48), most of them better supported.
+
+**What the fit rule did.** Before it, the model's fit levels were 22 strong, 20 possible and 7
+stretch (49 shown). After it, all 25 shown are **stretch**. The highest rule readiness for any dev
+resume is 25.5, so with the thresholds 60 and 35 nothing can be "strong" or "possible" for these
+resumes. That is the rule working as written, but it means the fit label carries almost no
+information on resumes like these, and it is worth deciding whether the thresholds suit the way the
+rule engine scores (it scores against every skill a role lists, so short student resumes sit low).
+The thresholds were not changed.
+
+### Hand review: was the top recommendation sensible?
+
+I read 10 of the 15 dev resumes (the first of each branch plus the non-technical ones) against the
+top recommendation of the final run. This is one reviewer's judgement, so treat it as a rough check.
+
+| Resume | Top recommendation (fit) | Sensible? | Why |
+| --- | --- | --- | --- |
+| d01 web full stack | Frontend Developer (stretch) | Yes | Figma, HTML, CSS and responsive pages are real, quoted work |
+| d02 computer vision | none returned | No result | A strong project (82% to 91%), but every skill the rules found is only listed (none graded applied) |
+| d04 messy formatting | Backend Developer (stretch, lowered from strong) | Yes | Java and MySQL voting system |
+| d05 LoRa and ECE | Embedded Systems Engineer (stretch, lowered from possible) | Yes | ESP32 and LoRa nodes |
+| d07 substation design | none returned | No result | A clear electrical design project, but every skill the rules found is only listed |
+| d09 CNC and workshop | Mechanical Design/CAD Engineer (stretch, lowered from strong) | Yes | SolidWorks fixture design |
+| d11 highway | Site/Structural Engineer (stretch) | Yes | Road survey in Civil 3D |
+| d13 HR | Graduate Engineer Trainee (stretch) | No | An HR intern told to be an engineer trainee: the catalogue has no HR role |
+| d14 sales | Business Analyst (stretch) | Partly | Salesforce and Excel are real, but the evidence for "analyst" is thin |
+| d15 content and media | none returned | No result | No catalogue role fits, and every skill the rules found is only listed, so nothing had applied evidence |
+
+Yes 5, partly 1, no 1, nothing returned 3.
+
+What this shows:
+
+- For the engineering resumes the advice was sensible and grounded.
+- **The catalogue is the limit for the non-technical resumes.** There are no HR, sales or content
+  roles, so the model either picks an engineering role or, when it suggests a role outside the
+  catalogue, loses it to the rules. The final run shows no outside-catalogue recommendation at all
+  (the earlier run had 3 in 49).
+- Three resumes got nothing. For each, the rule engine graded every skill "listed" (checked), because
+  it grades a skill "applied" only when the skill is named inside a project or job. "Trained a
+  convolutional network" does not name PyTorch. The advisor rule then has no applied skill to rest on.
+- The "eager to learn Workday and Confluence" example from a real resume can no longer be cited:
+  summary sentences are not shown to the model.
+
+### Which model
+
+`gemini-3.8-flash`, `gemini-3.7-flash` and `gemini-3.6-flash` were overloaded when this was run
+(HTTP 503 "high demand" and 504 deadline errors, some after 60 to 90 seconds). The same real request
+took 3.5 s on `gemini-3.1-flash-lite`, 2.8 s on `gemini-2.5-flash` and 31 s on `gemini-3.5-flash`.
+The development `.env` uses `gemini-3.1-flash-lite`. The code default is still `gemini-3.8-flash`.
+This is a one-afternoon observation of Google's capacity and may not hold later.
+
+### Limits of this evaluation
+
+- 15 synthetic resumes, one reviewer, one model, free-tier quota, runs that differ by noise.
+- The checks prove that a reason is grounded in the analysis, not that it is wise. Quality was judged
+  by hand on 10 resumes only.
+- The prompt was changed once, on `ml/dev`. `ml/eval` was never used.

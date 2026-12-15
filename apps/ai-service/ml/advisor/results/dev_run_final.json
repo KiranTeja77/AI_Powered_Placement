@@ -1,0 +1,1238 @@
+{
+  "summary": {
+    "model": "gemini-3.1-flash-lite",
+    "resumes": 15,
+    "answered": 15,
+    "calls_made": 15,
+    "recommendations_produced": 31,
+    "dropped": 6,
+    "downgraded": 9,
+    "drop_reasons": {
+      "no_applied_evidence": 5,
+      "reason_count": 1
+    },
+    "drop_rate": 0.194,
+    "latency_p50_s": 5.15,
+    "latency_p95_s": 6.91,
+    "statuses": {
+      "ok": 15
+    }
+  },
+  "rows": [
+    {
+      "resume": "d01_cse_web_fullstack",
+      "status": "ok",
+      "seconds": 5.99,
+      "kept": 3,
+      "dropped": 0,
+      "downgraded": 0,
+      "drop_reasons": {},
+      "recommendations": [
+        {
+          "title": "Frontend Developer",
+          "catalogue_role_id": "frontend-developer",
+          "fit": "stretch",
+          "downgraded_from": null,
+          "reasons": [
+            {
+              "text": "You have applied experience in UI design using Figma for responsive layouts.",
+              "skill_ids": [
+                "figma"
+              ],
+              "quote": "Designed the screens in Figma first and then turned them into pages that adapt to phones and laptops"
+            },
+            {
+              "text": "You have listed foundational skills in HTML and CSS necessary for frontend development.",
+              "skill_ids": [
+                "html",
+                "css"
+              ],
+              "quote": "JavaScript, Node, MongoDB, Git, HTML, CSS"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "React",
+              "skill_id": "react"
+            },
+            {
+              "name": "TypeScript",
+              "skill_id": "typescript"
+            }
+          ]
+        },
+        {
+          "title": "Backend Developer",
+          "catalogue_role_id": "backend-developer",
+          "fit": "stretch",
+          "downgraded_from": null,
+          "reasons": [
+            {
+              "text": "You have applied experience implementing real-time communication features using WebSockets.",
+              "skill_ids": [
+                "websocket"
+              ],
+              "quote": "Built real time messaging with WebSockets and stored history in the database"
+            },
+            {
+              "text": "You have applied experience managing code repositories with Git.",
+              "skill_ids": [
+                "git"
+              ],
+              "quote": "Deployed the app on a cloud virtual machine and kept the code in a Git repository"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "Express.js",
+              "skill_id": null
+            },
+            {
+              "name": "SQL",
+              "skill_id": "sql"
+            }
+          ]
+        },
+        {
+          "title": "Software Developer",
+          "catalogue_role_id": "software-developer",
+          "fit": "stretch",
+          "downgraded_from": null,
+          "reasons": [
+            {
+              "text": "You have applied experience deploying applications on cloud virtual machines.",
+              "skill_ids": [
+                "git"
+              ],
+              "quote": "Deployed the app on a cloud virtual machine and kept the code in a Git repository"
+            },
+            {
+              "text": "You have demonstrated backend integration skills by building real-time messaging systems.",
+              "skill_ids": [
+                "websocket"
+              ],
+              "quote": "Built real time messaging with WebSockets and stored history in the database"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "Data Structures",
+              "skill_id": "data-structures"
+            },
+            {
+              "name": "Algorithms",
+              "skill_id": "algorithms"
+            }
+          ]
+        }
+      ],
+      "top_readiness": [
+        {
+          "role": "Frontend Developer",
+          "score": 20.7
+        },
+        {
+          "role": "Backend Developer",
+          "score": 8.7
+        },
+        {
+          "role": "Software Developer",
+          "score": 7.8
+        }
+      ]
+    },
+    {
+      "resume": "d02_cse_vision",
+      "status": "ok",
+      "seconds": 6.91,
+      "kept": 0,
+      "dropped": 3,
+      "downgraded": 0,
+      "drop_reasons": {
+        "no_applied_evidence": 3
+      },
+      "recommendations": [],
+      "top_readiness": [
+        {
+          "role": "ML Engineer",
+          "score": 13.7
+        },
+        {
+          "role": "DevOps Engineer",
+          "score": 7.7
+        },
+        {
+          "role": "Software Developer",
+          "score": 6.7
+        }
+      ]
+    },
+    {
+      "resume": "d03_it_database",
+      "status": "ok",
+      "seconds": 6.51,
+      "kept": 3,
+      "dropped": 0,
+      "downgraded": 3,
+      "drop_reasons": {},
+      "recommendations": [
+        {
+          "title": "Backend Developer",
+          "catalogue_role_id": "backend-developer",
+          "fit": "stretch",
+          "downgraded_from": "strong",
+          "reasons": [
+            {
+              "text": "You have applied experience in writing database logic for backend systems.",
+              "skill_ids": [
+                "sql",
+                "pl-sql"
+              ],
+              "quote": "Wrote SQL queries and stored procedures in Oracle to generate month end reports"
+            },
+            {
+              "text": "You possess foundational knowledge of database management systems.",
+              "skill_ids": [
+                "oracle-database",
+                "mysql"
+              ],
+              "quote": "Oracle, MySQL, PL/SQL, SQL, Data modelling, Linux"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "API Development",
+              "skill_id": null
+            },
+            {
+              "name": "System Architecture",
+              "skill_id": null
+            }
+          ]
+        },
+        {
+          "title": "Data Analyst",
+          "catalogue_role_id": "data-analyst",
+          "fit": "stretch",
+          "downgraded_from": "strong",
+          "reasons": [
+            {
+              "text": "You have practical experience in data extraction and reporting.",
+              "skill_ids": [
+                "sql"
+              ],
+              "quote": "Wrote SQL queries and stored procedures in Oracle to generate month end reports"
+            },
+            {
+              "text": "You are familiar with the core concepts of data organization.",
+              "skill_ids": [
+                "data-modeling"
+              ],
+              "quote": "Oracle, MySQL, PL/SQL, SQL, Data modelling, Linux"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "Data Visualization",
+              "skill_id": "data-visualization"
+            },
+            {
+              "name": "Statistical Analysis",
+              "skill_id": null
+            }
+          ]
+        },
+        {
+          "title": "Software Developer",
+          "catalogue_role_id": "software-developer",
+          "fit": "stretch",
+          "downgraded_from": "strong",
+          "reasons": [
+            {
+              "text": "You have demonstrated technical proficiency in database programming.",
+              "skill_ids": [
+                "sql",
+                "pl-sql"
+              ],
+              "quote": "Wrote SQL queries and stored procedures in Oracle to generate month end reports"
+            },
+            {
+              "text": "You have exposure to the Linux environment which is essential for software development.",
+              "skill_ids": [
+                "linux"
+              ],
+              "quote": "Oracle, MySQL, PL/SQL, SQL, Data modelling, Linux"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "Version Control",
+              "skill_id": "version-control"
+            },
+            {
+              "name": "Software Testing",
+              "skill_id": null
+            }
+          ]
+        }
+      ],
+      "top_readiness": [
+        {
+          "role": "Backend Developer",
+          "score": 8.7
+        },
+        {
+          "role": "Data Analyst",
+          "score": 8.2
+        },
+        {
+          "role": "Software Developer",
+          "score": 7.8
+        }
+      ]
+    },
+    {
+      "resume": "d04_cse_messy",
+      "status": "ok",
+      "seconds": 5.02,
+      "kept": 2,
+      "dropped": 0,
+      "downgraded": 2,
+      "drop_reasons": {},
+      "recommendations": [
+        {
+          "title": "Backend Developer",
+          "catalogue_role_id": "backend-developer",
+          "fit": "stretch",
+          "downgraded_from": "strong",
+          "reasons": [
+            {
+              "text": "The student has applied experience building database-backed applications.",
+              "skill_ids": [
+                "mysql",
+                "java"
+              ],
+              "quote": "Online voting system - made with Java and Mysql"
+            },
+            {
+              "text": "The student demonstrates proficiency in core programming languages used for backend development.",
+              "skill_ids": [
+                "java",
+                "cpp"
+              ],
+              "quote": "Skills :- Pyton , C++ , Java , Mysql , Html , Cs s , GitHub"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "API Development",
+              "skill_id": null
+            },
+            {
+              "name": "System Design",
+              "skill_id": "system-design"
+            }
+          ]
+        },
+        {
+          "title": "Software Developer",
+          "catalogue_role_id": "software-developer",
+          "fit": "stretch",
+          "downgraded_from": "strong",
+          "reasons": [
+            {
+              "text": "The student has applied object-oriented programming skills through project work.",
+              "skill_ids": [
+                "cpp"
+              ],
+              "quote": "Snake game - made with C++ using object oriented concepts like classes and inheritance"
+            },
+            {
+              "text": "The student has practical experience integrating databases with application logic.",
+              "skill_ids": [
+                "mysql",
+                "java"
+              ],
+              "quote": "Online voting system - made with Java and Mysql. has admin login, voter registration and result page"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "Software Testing",
+              "skill_id": null
+            },
+            {
+              "name": "Data Structures and Algorithms",
+              "skill_id": null
+            }
+          ]
+        }
+      ],
+      "top_readiness": [
+        {
+          "role": "Backend Developer",
+          "score": 7.7
+        },
+        {
+          "role": "Software Developer",
+          "score": 6.7
+        },
+        {
+          "role": "Frontend Developer",
+          "score": 3.7
+        }
+      ]
+    },
+    {
+      "resume": "d05_ece_lora",
+      "status": "ok",
+      "seconds": 3.93,
+      "kept": 2,
+      "dropped": 0,
+      "downgraded": 2,
+      "drop_reasons": {},
+      "recommendations": [
+        {
+          "title": "Embedded Systems Engineer",
+          "catalogue_role_id": "embedded-systems-engineer",
+          "fit": "stretch",
+          "downgraded_from": "possible",
+          "reasons": [
+            {
+              "text": "You have applied experience programming microcontrollers for wireless sensor applications.",
+              "skill_ids": [
+                "esp32",
+                "lora"
+              ],
+              "quote": "Programmed the nodes on an ESP32."
+            },
+            {
+              "text": "You have practical experience in wireless sensor networks and data transmission.",
+              "skill_ids": [
+                "lora"
+              ],
+              "quote": "Set up LoRa nodes that send soil temperature readings to a gateway kilometres away"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "RTOS",
+              "skill_id": "rtos"
+            },
+            {
+              "name": "C++",
+              "skill_id": "cpp"
+            }
+          ]
+        },
+        {
+          "title": "Electrical Design Engineer",
+          "catalogue_role_id": "electrical-design-engineer",
+          "fit": "stretch",
+          "downgraded_from": "possible",
+          "reasons": [
+            {
+              "text": "You have applied experience using MATLAB for signal processing and communication system analysis.",
+              "skill_ids": [
+                "matlab"
+              ],
+              "quote": "Compared how well different error correcting codes reduce bit errors over a noisy channel, using MATLAB."
+            },
+            {
+              "text": "You have demonstrated knowledge of digital communication principles.",
+              "skill_ids": [
+                "digital-communication"
+              ],
+              "quote": "Digital communication"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "PCB Design",
+              "skill_id": "pcb-design"
+            },
+            {
+              "name": "Circuit Simulation",
+              "skill_id": null
+            }
+          ]
+        }
+      ],
+      "top_readiness": [
+        {
+          "role": "Embedded Systems Engineer",
+          "score": 4.3
+        },
+        {
+          "role": "Electrical Design Engineer",
+          "score": 3.6
+        },
+        {
+          "role": "ML Engineer",
+          "score": 2.9
+        }
+      ]
+    },
+    {
+      "resume": "d06_ece_verification",
+      "status": "ok",
+      "seconds": 5.75,
+      "kept": 2,
+      "dropped": 0,
+      "downgraded": 1,
+      "drop_reasons": {},
+      "recommendations": [
+        {
+          "title": "VLSI Design Engineer",
+          "catalogue_role_id": "vlsi-design-engineer",
+          "fit": "stretch",
+          "downgraded_from": null,
+          "reasons": [
+            {
+              "text": "Experience in RTL design and implementation for FPGA targets.",
+              "skill_ids": [
+                "rtl-design",
+                "fpga"
+              ],
+              "quote": "Wrote the RTL for an I2C master in Verilog and checked it with simulation waveforms; synthesised it for an FPGA board."
+            },
+            {
+              "text": "Proficiency in advanced verification methodologies using SystemVerilog and UVM.",
+              "skill_ids": [
+                "systemverilog",
+                "uvm"
+              ],
+              "quote": "Built a testbench with driver, monitor and scoreboard classes in SystemVerilog UVM"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "Static Timing Analysis",
+              "skill_id": "static-timing-analysis"
+            },
+            {
+              "name": "Physical Design",
+              "skill_id": "physical-design"
+            }
+          ]
+        },
+        {
+          "title": "Embedded Systems Engineer",
+          "catalogue_role_id": "embedded-systems-engineer",
+          "fit": "stretch",
+          "downgraded_from": "possible",
+          "reasons": [
+            {
+              "text": "Applied knowledge of I2C protocol implementation in hardware.",
+              "skill_ids": [
+                "i2c"
+              ],
+              "quote": "I2C Controller RTL"
+            },
+            {
+              "text": "Practical experience with Verilog for hardware synthesis.",
+              "skill_ids": [
+                "verilog"
+              ],
+              "quote": "Wrote the RTL for an I2C master in Verilog"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "C/C++",
+              "skill_id": null
+            },
+            {
+              "name": "RTOS",
+              "skill_id": "rtos"
+            }
+          ]
+        }
+      ],
+      "top_readiness": [
+        {
+          "role": "VLSI Design Engineer",
+          "score": 25.5
+        },
+        {
+          "role": "DevOps Engineer",
+          "score": 4.8
+        },
+        {
+          "role": "Embedded Systems Engineer",
+          "score": 4.3
+        }
+      ]
+    },
+    {
+      "resume": "d07_eee_substation",
+      "status": "ok",
+      "seconds": 2.08,
+      "kept": 0,
+      "dropped": 1,
+      "downgraded": 0,
+      "drop_reasons": {
+        "no_applied_evidence": 1
+      },
+      "recommendations": [],
+      "top_readiness": [
+        {
+          "role": "Electrical Design Engineer",
+          "score": 11.6
+        },
+        {
+          "role": "Site/Structural Engineer",
+          "score": 3.4
+        },
+        {
+          "role": "Data Analyst",
+          "score": 3.1
+        }
+      ]
+    },
+    {
+      "resume": "d08_eee_motor_embedded",
+      "status": "ok",
+      "seconds": 4.42,
+      "kept": 1,
+      "dropped": 0,
+      "downgraded": 0,
+      "drop_reasons": {},
+      "recommendations": [
+        {
+          "title": "Embedded Systems Engineer",
+          "catalogue_role_id": "embedded-systems-engineer",
+          "fit": "stretch",
+          "downgraded_from": null,
+          "reasons": [
+            {
+              "text": "The candidate has practical experience in programming microcontrollers for hardware projects.",
+              "skill_ids": [
+                "microcontrollers",
+                "c"
+              ],
+              "quote": "used light sensors and a microcontroller to turn a panel towards the sun; wrote the code in C"
+            },
+            {
+              "text": "The candidate has applied experience in designing and controlling motor drive systems.",
+              "skill_ids": [
+                "motor-drives"
+              ],
+              "quote": "built an inverter stage with IGBTs and controlled speed from a PIC controller."
+            },
+            {
+              "text": "The candidate has implemented wireless communication for data transmission in embedded projects.",
+              "skill_ids": [
+                "wi-fi",
+                "esp32"
+              ],
+              "quote": "sent the readings to a phone app over Wi-Fi using an ESP8266."
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "RTOS",
+              "skill_id": "rtos"
+            },
+            {
+              "name": "PCB Design",
+              "skill_id": "pcb-design"
+            }
+          ]
+        }
+      ],
+      "top_readiness": [
+        {
+          "role": "Embedded Systems Engineer",
+          "score": 14.7
+        },
+        {
+          "role": "Electrical Design Engineer",
+          "score": 3.6
+        },
+        {
+          "role": "Graduate Engineer Trainee",
+          "score": 0.9
+        }
+      ]
+    },
+    {
+      "resume": "d09_mech_cnc_workshop",
+      "status": "ok",
+      "seconds": 2.87,
+      "kept": 2,
+      "dropped": 0,
+      "downgraded": 1,
+      "drop_reasons": {},
+      "recommendations": [
+        {
+          "title": "Mechanical Design/CAD Engineer",
+          "catalogue_role_id": "mechanical-design-cad",
+          "fit": "stretch",
+          "downgraded_from": "strong",
+          "reasons": [
+            {
+              "text": "The candidate has applied experience in 3D modeling and mechanical design.",
+              "skill_ids": [
+                "solidworks"
+              ],
+              "quote": "Modelled the fixture in SolidWorks"
+            },
+            {
+              "text": "The candidate has practical experience in manufacturing processes and quality checks.",
+              "skill_ids": [
+                "solidworks",
+                "quality-control"
+              ],
+              "quote": "Checked dimensions"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "GD&T",
+              "skill_id": "gdandt"
+            },
+            {
+              "name": "Finite Element Analysis",
+              "skill_id": "finite-element-analysis"
+            }
+          ]
+        },
+        {
+          "title": "Graduate Engineer Trainee",
+          "catalogue_role_id": "graduate-engineer-trainee",
+          "fit": "stretch",
+          "downgraded_from": null,
+          "reasons": [
+            {
+              "text": "The candidate has hands-on experience in industrial welding techniques.",
+              "skill_ids": [
+                "welding"
+              ],
+              "quote": "MIG and TIG welding practice and weld inspection."
+            },
+            {
+              "text": "The candidate has applied knowledge of machining and CNC programming.",
+              "skill_ids": [
+                "solidworks",
+                "cnc-machining"
+              ],
+              "quote": "CNC programming, G-code"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "Project Management",
+              "skill_id": "project-management"
+            },
+            {
+              "name": "Industrial Automation",
+              "skill_id": "industrial-automation"
+            }
+          ]
+        }
+      ],
+      "top_readiness": [
+        {
+          "role": "Mechanical Design/CAD Engineer",
+          "score": 7.3
+        },
+        {
+          "role": "Graduate Engineer Trainee",
+          "score": 0.9
+        },
+        {
+          "role": "Software Developer",
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "resume": "d10_mech_hvac",
+      "status": "ok",
+      "seconds": 5.15,
+      "kept": 3,
+      "dropped": 0,
+      "downgraded": 0,
+      "drop_reasons": {},
+      "recommendations": [
+        {
+          "title": "Mechanical Design/CAD Engineer",
+          "catalogue_role_id": "mechanical-design-cad",
+          "fit": "stretch",
+          "downgraded_from": null,
+          "reasons": [
+            {
+              "text": "The candidate has applied experience in AutoCAD for technical drawing.",
+              "skill_ids": [
+                "autocad"
+              ],
+              "quote": "Prepared drawings in AutoCAD"
+            },
+            {
+              "text": "The candidate possesses applied knowledge of HVAC design and thermodynamics.",
+              "skill_ids": [
+                "hvac",
+                "thermodynamics"
+              ],
+              "quote": "Skills: HVAC design, Heat load calculation, AutoCAD, MS Excel, Thermodynamics, Refrigeration"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "SolidWorks",
+              "skill_id": "solidworks"
+            },
+            {
+              "name": "ANSYS",
+              "skill_id": "ansys"
+            }
+          ]
+        },
+        {
+          "title": "Site/Structural Engineer",
+          "catalogue_role_id": "site-structural-engineer",
+          "fit": "stretch",
+          "downgraded_from": null,
+          "reasons": [
+            {
+              "text": "The candidate has applied experience in quantity surveying through bill of quantities preparation.",
+              "skill_ids": [
+                "quantity-surveying",
+                "microsoft-excel"
+              ],
+              "quote": "Prepared drawings in AutoCAD and a bill of quantities in Excel"
+            },
+            {
+              "text": "The candidate has applied experience using AutoCAD for drafting.",
+              "skill_ids": [
+                "autocad"
+              ],
+              "quote": "Prepared drawings in AutoCAD"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "Structural Analysis Software",
+              "skill_id": null
+            },
+            {
+              "name": "Project Management",
+              "skill_id": "project-management"
+            }
+          ]
+        },
+        {
+          "title": "Data Analyst",
+          "catalogue_role_id": "data-analyst",
+          "fit": "stretch",
+          "downgraded_from": null,
+          "reasons": [
+            {
+              "text": "The candidate has applied experience using Microsoft Excel for data-related tasks.",
+              "skill_ids": [
+                "microsoft-excel"
+              ],
+              "quote": "a bill of quantities in Excel"
+            },
+            {
+              "text": "The candidate has applied experience in performing technical calculations.",
+              "skill_ids": [
+                "hvac"
+              ],
+              "quote": "Heat load calculation"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "SQL",
+              "skill_id": "sql"
+            },
+            {
+              "name": "Python",
+              "skill_id": "python"
+            }
+          ]
+        }
+      ],
+      "top_readiness": [
+        {
+          "role": "Site/Structural Engineer",
+          "score": 11.9
+        },
+        {
+          "role": "Electrical Design Engineer",
+          "score": 8.9
+        },
+        {
+          "role": "Mechanical Design/CAD Engineer",
+          "score": 8.1
+        }
+      ]
+    },
+    {
+      "resume": "d11_civil_highway",
+      "status": "ok",
+      "seconds": 6.34,
+      "kept": 1,
+      "dropped": 0,
+      "downgraded": 0,
+      "drop_reasons": {},
+      "recommendations": [
+        {
+          "title": "Site/Structural Engineer",
+          "catalogue_role_id": "site-structural-engineer",
+          "fit": "stretch",
+          "downgraded_from": null,
+          "reasons": [
+            {
+              "text": "The student has practical experience in surveying and road design using industry-standard software.",
+              "skill_ids": [
+                "civil-3d",
+                "total-station"
+              ],
+              "quote": "Assisted in survey of a 3 km rural road using a total station and drew the longitudinal section in Civil 3D"
+            },
+            {
+              "text": "The student possesses foundational knowledge in highway engineering and project management tools.",
+              "skill_ids": [
+                "highway-engineering",
+                "microsoft-project"
+              ],
+              "quote": "AutoCAD, Civil 3D, MS Project, Highway engineering, Surveying, Estimation and costing"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "Structural Analysis",
+              "skill_id": "structural-analysis"
+            },
+            {
+              "name": "Building Codes",
+              "skill_id": "building-codes"
+            }
+          ]
+        }
+      ],
+      "top_readiness": [
+        {
+          "role": "Site/Structural Engineer",
+          "score": 11.0
+        },
+        {
+          "role": "Electrical Design Engineer",
+          "score": 2.7
+        },
+        {
+          "role": "Mechanical Design/CAD Engineer",
+          "score": 2.4
+        }
+      ]
+    },
+    {
+      "resume": "d12_civil_seismic",
+      "status": "ok",
+      "seconds": 2.29,
+      "kept": 1,
+      "dropped": 0,
+      "downgraded": 0,
+      "drop_reasons": {},
+      "recommendations": [
+        {
+          "title": "Site/Structural Engineer",
+          "catalogue_role_id": "site-structural-engineer",
+          "fit": "stretch",
+          "downgraded_from": null,
+          "reasons": [
+            {
+              "text": "Experience in structural analysis software and building codes.",
+              "skill_ids": [
+                "etabs",
+                "building-codes"
+              ],
+              "quote": "Modelled 5, 8 and 12 storey frames in ETABS, carried out response spectrum and time history analysis as per IS 1893"
+            },
+            {
+              "text": "Practical experience with structural design projects.",
+              "skill_ids": [
+                "sap2000"
+              ],
+              "quote": "Mini project: Design of a footbridge truss in SAP2000."
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "Project Management",
+              "skill_id": "project-management"
+            },
+            {
+              "name": "Site Supervision",
+              "skill_id": "site-supervision"
+            }
+          ]
+        }
+      ],
+      "top_readiness": [
+        {
+          "role": "Site/Structural Engineer",
+          "score": 7.6
+        },
+        {
+          "role": "ML Engineer",
+          "score": 2.9
+        },
+        {
+          "role": "Software Developer",
+          "score": 2.2
+        }
+      ]
+    },
+    {
+      "resume": "d13_nt_hr",
+      "status": "ok",
+      "seconds": 2.24,
+      "kept": 3,
+      "dropped": 0,
+      "downgraded": 0,
+      "drop_reasons": {},
+      "recommendations": [
+        {
+          "title": "Graduate Engineer Trainee",
+          "catalogue_role_id": "graduate-engineer-trainee",
+          "fit": "stretch",
+          "downgraded_from": null,
+          "reasons": [
+            {
+              "text": "The candidate has demonstrated professional reliability through experience in reporting.",
+              "skill_ids": [
+                "microsoft-excel"
+              ],
+              "quote": "Created a weekly attendance and leave report in Excel and presented it to the HR head"
+            },
+            {
+              "text": "The candidate possesses foundational soft skills necessary for collaborative engineering environments.",
+              "skill_ids": [
+                "teamwork",
+                "interpersonal-skills"
+              ],
+              "quote": "Recruitment, Interpersonal skills, Communication, MS Excel, MS PowerPoint, Teamwork, Time management"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "Technical Engineering Fundamentals",
+              "skill_id": null
+            },
+            {
+              "name": "Domain-specific Engineering Software",
+              "skill_id": null
+            }
+          ]
+        },
+        {
+          "title": "Business Analyst",
+          "catalogue_role_id": "business-analyst",
+          "fit": "stretch",
+          "downgraded_from": null,
+          "reasons": [
+            {
+              "text": "The candidate has applied data reporting skills in a professional setting.",
+              "skill_ids": [
+                "microsoft-excel"
+              ],
+              "quote": "Created a weekly attendance and leave report in Excel and presented it to the HR head"
+            },
+            {
+              "text": "The candidate lists relevant organizational skills required for business analysis tasks.",
+              "skill_ids": [
+                "time-management",
+                "microsoft-powerpoint"
+              ],
+              "quote": "Recruitment, Interpersonal skills, Communication, MS Excel, MS PowerPoint, Teamwork, Time management"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "SQL",
+              "skill_id": "sql"
+            },
+            {
+              "name": "Data Visualization Tools",
+              "skill_id": null
+            }
+          ]
+        },
+        {
+          "title": "Data Analyst",
+          "catalogue_role_id": "data-analyst",
+          "fit": "stretch",
+          "downgraded_from": null,
+          "reasons": [
+            {
+              "text": "The candidate has experience in data handling and reporting using spreadsheet software.",
+              "skill_ids": [
+                "microsoft-excel"
+              ],
+              "quote": "Created a weekly attendance and leave report in Excel and presented it to the HR head"
+            },
+            {
+              "text": "The candidate demonstrates basic professional communication skills.",
+              "skill_ids": [
+                "interpersonal-skills"
+              ],
+              "quote": "Recruitment, Interpersonal skills, Communication, MS Excel, MS PowerPoint, Teamwork, Time management"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "Python",
+              "skill_id": "python"
+            },
+            {
+              "name": "Statistics",
+              "skill_id": "statistics"
+            }
+          ]
+        }
+      ],
+      "top_readiness": [
+        {
+          "role": "Graduate Engineer Trainee",
+          "score": 12.1
+        },
+        {
+          "role": "Business Analyst",
+          "score": 7.7
+        },
+        {
+          "role": "Data Analyst",
+          "score": 6.1
+        }
+      ]
+    },
+    {
+      "resume": "d14_nt_sales",
+      "status": "ok",
+      "seconds": 5.56,
+      "kept": 2,
+      "dropped": 0,
+      "downgraded": 0,
+      "drop_reasons": {},
+      "recommendations": [
+        {
+          "title": "Business Analyst",
+          "catalogue_role_id": "business-analyst",
+          "fit": "stretch",
+          "downgraded_from": null,
+          "reasons": [
+            {
+              "text": "The candidate has applied experience with data management tools.",
+              "skill_ids": [
+                "microsoft-excel"
+              ],
+              "quote": "MS Excel"
+            },
+            {
+              "text": "The candidate demonstrates proficiency in managing customer data systems.",
+              "skill_ids": [
+                "salesforce"
+              ],
+              "quote": "Kept customer details and follow ups updated in Salesforce"
+            },
+            {
+              "text": "The candidate possesses strong interpersonal skills necessary for stakeholder engagement.",
+              "skill_ids": [
+                "communication-skills",
+                "negotiation"
+              ],
+              "quote": "Skills: Negotiation, Salesforce, Customer service, Communication skills"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "SQL",
+              "skill_id": "sql"
+            },
+            {
+              "name": "Tableau",
+              "skill_id": "tableau"
+            }
+          ]
+        },
+        {
+          "title": "Data Analyst",
+          "catalogue_role_id": "data-analyst",
+          "fit": "stretch",
+          "downgraded_from": null,
+          "reasons": [
+            {
+              "text": "The candidate has applied experience using spreadsheet software for data tasks.",
+              "skill_ids": [
+                "microsoft-excel"
+              ],
+              "quote": "MS Excel"
+            },
+            {
+              "text": "The candidate has experience maintaining and updating records in a CRM platform.",
+              "skill_ids": [
+                "salesforce"
+              ],
+              "quote": "Kept customer details and follow ups updated in Salesforce"
+            }
+          ],
+          "skills_to_build": [
+            {
+              "name": "Python",
+              "skill_id": "python"
+            },
+            {
+              "name": "SQL",
+              "skill_id": "sql"
+            }
+          ]
+        }
+      ],
+      "top_readiness": [
+        {
+          "role": "Graduate Engineer Trainee",
+          "score": 12.1
+        },
+        {
+          "role": "Business Analyst",
+          "score": 11.5
+        },
+        {
+          "role": "Data Analyst",
+          "score": 10.2
+        }
+      ]
+    },
+    {
+      "resume": "d15_nt_content",
+      "status": "ok",
+      "seconds": 5.75,
+      "kept": 0,
+      "dropped": 2,
+      "downgraded": 0,
+      "drop_reasons": {
+        "reason_count": 1,
+        "no_applied_evidence": 1
+      },
+      "recommendations": [],
+      "top_readiness": [
+        {
+          "role": "Graduate Engineer Trainee",
+          "score": 2.6
+        },
+        {
+          "role": "Data Analyst",
+          "score": 2.0
+        },
+        {
+          "role": "Business Analyst",
+          "score": 1.0
+        }
+      ]
+    }
+  ]
+}

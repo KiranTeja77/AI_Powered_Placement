@@ -472,6 +472,13 @@ OUTSIDE_CATALOGUE = "outside_catalogue"
 AdviceStatus = Literal["ok", "disabled", "unavailable", "rate_limited"]
 
 
+class AdviceSnippet(BaseModel):
+    """A sentence of the resume where a skill was found, and the section it was in."""
+
+    text: str
+    section: SectionName
+
+
 class AdviceSkill(BaseModel):
     """One skill that counts for the student, with the sentences it was found in."""
 
@@ -479,7 +486,7 @@ class AdviceSkill(BaseModel):
     name: str
     strength: float = Field(ge=0.0, le=1.0)
     grade: Grade
-    snippets: list[str] = Field(default_factory=list, max_length=5)
+    snippets: list[AdviceSnippet] = Field(default_factory=list, max_length=5)
 
 
 class AdviceRole(BaseModel):
@@ -536,6 +543,9 @@ class RoleRecommendation(BaseModel):
     # A catalogue role id, or "outside_catalogue" (suggested by AI and not scored).
     catalogue_role_id: str
     fit: FitLevel
+    # Set when the model's fit level was higher than the rule engine's readiness allows and the
+    # code lowered it: the level the model asked for.
+    downgraded_from: FitLevel | None = None
     reasons: list[AdviceReason]
     skills_to_build: list[SkillToBuild]
 
@@ -545,5 +555,9 @@ class RecommendRolesResponse(BaseModel):
     recommendations: list[RoleRecommendation] = []
     # Recommendations the model produced that failed the checks and were removed.
     dropped: int = 0
+    # Recommendations whose fit level was lowered to agree with the rule engine.
+    downgraded: int = 0
+    # Why recommendations were dropped, by rule (for evaluation; the page shows only the count).
+    drop_reasons: dict[str, int] = {}
     provider: str | None = None
     model: str | None = None

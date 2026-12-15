@@ -63,6 +63,12 @@ export function RoleAdviceItem({
           </Button>
         )}
       </div>
+      {rec.downgradedFrom && (
+        <p className="text-sm text-text-muted">
+          Lowered from {FIT[rec.downgradedFrom].label.toLowerCase()} to match the rule engine’s
+          readiness for this role.
+        </p>
+      )}
       {inCatalogue && (
         <p className="text-sm text-text-muted">
           {readiness ? (
