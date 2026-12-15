@@ -40,6 +40,11 @@ services:
       ML_CLASSIFIER_ENABLED: ${ML_CLASSIFIER_ENABLED:-true}
       # Trained skill NER model: AI suggestions to confirm, and new-skill candidates. Off by default.
       ML_NER_ENABLED: ${ML_NER_ENABLED:-false}
+      # AI career advice (Gemini). On whenever GEMINI_API_KEY is set; the key is read from .env and
+      # never written anywhere. Only the structured, de-identified analysis is sent, never the text.
+      LLM_ENABLED: ${GEMINI_API_KEY:+true}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
       # Torch uses every logical CPU by default, which oversubscribes the cores inside Docker's VM.
       # Set this to the number of physical cores.
       OMP_NUM_THREADS: ${OMP_NUM_THREADS:-4}

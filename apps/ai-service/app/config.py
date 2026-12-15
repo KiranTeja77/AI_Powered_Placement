@@ -115,7 +115,9 @@ def llm_enabled() -> bool:
 
 
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.8-flash"
-GEMINI_TIMEOUT_SECONDS = float(os.environ.get("GEMINI_TIMEOUT_SECONDS", "30"))
+# Shorter than the API's wait for the analyzer (AI_SERVICE_TIMEOUT, 20 s), so a slow model is a
+# "temporarily unavailable" card rather than a failed request.
+GEMINI_TIMEOUT_SECONDS = float(os.environ.get("GEMINI_TIMEOUT_SECONDS", "15"))
 
 # What the advisor may be shown: enough to ground the answer, and no more.
 ADVICE_MAX_SKILLS = 60
