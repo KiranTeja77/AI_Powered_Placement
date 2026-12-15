@@ -72,19 +72,23 @@ def main() -> int:
         "--sleep", type=float, default=8.0, help="seconds between calls (free tier)"
     )
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--limit", type=int, default=0, help="only the first N resumes (0 = all)")
+    parser.add_argument("--timeout", type=float, default=GEMINI_TIMEOUT_SECONDS)
+    parser.add_argument("--model", default=GEMINI_MODEL, help="Gemini model code")
     args = parser.parse_args()
 
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         print("GEMINI_API_KEY is not set: nothing was run.", file=sys.stderr)
         return 2
-    provider = GeminiProvider(key, GEMINI_MODEL, GEMINI_TIMEOUT_SECONDS)
+    provider = GeminiProvider(key, args.model, args.timeout)
     taxonomy, catalogue = load_data()
     target_roles = [r.id for r in catalogue.roles]
 
     rows: list[dict[str, object]] = []
     calls = 0
-    for path in sorted(DEV.glob("*.txt")):
+    paths = sorted(DEV.glob("*.txt"))
+    for path in paths[: args.limit or None]:
         analysis = analyze(path.read_text(encoding="utf-8"), target_roles)
         request = request_from(analysis)
         started = time.perf_counter()
