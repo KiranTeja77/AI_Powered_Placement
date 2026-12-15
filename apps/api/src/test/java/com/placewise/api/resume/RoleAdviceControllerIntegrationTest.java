@@ -75,6 +75,9 @@ class RoleAdviceControllerIntegrationTest extends IntegrationTestBase {
                 .andExpect(jsonPath("$.advice.recommendations[0].reasons[0].skillIds[0]").value("python"))
                 .andExpect(jsonPath("$.advice.recommendations[1].catalogueRoleId").value("outside_catalogue"))
                 .andExpect(jsonPath("$.advice.dropped").value(1))
+                .andExpect(jsonPath("$.advice.downgraded").value(1))
+                .andExpect(jsonPath("$.advice.recommendations[0].fit").value("possible"))
+                .andExpect(jsonPath("$.advice.recommendations[0].downgradedFrom").value("strong"))
                 .andExpect(jsonPath("$.generatedAt").isNotEmpty())
                 .andExpect(jsonPath("$.remainingToday").value(2));
 
@@ -94,10 +97,11 @@ class RoleAdviceControllerIntegrationTest extends IntegrationTestBase {
         advice(token, id, false).andExpect(status().isOk());
 
         String sent = AiStub.SHARED.adviceRequests().get(0);
-        assertThat(sent).contains("\"skills\":[").contains("\"id\":\"python\"").contains("\"snippets\":[")
+        assertThat(sent).contains("\"skills\":[").contains("\"id\":\"python\"").contains("\"snippets\":[").contains("\"section\":\"projects\"")
                 .contains("\"best_fit\":[").contains("\"role_id\":\"backend-developer\"")
                 .contains("\"sections\":[");
-        assertThat(sent).doesNotContain("\"text\"").doesNotContain("\"resume_text\"")
+        // each sentence is {"text", "section"}; there is no top-level resume text field
+        assertThat(sent).doesNotContain("\"resume_text\"").doesNotContain("\"raw_text\"")
                 .doesNotContain(AiStub.sampleResume().substring(0, 60));
     }
 

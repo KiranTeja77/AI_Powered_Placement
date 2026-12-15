@@ -4,7 +4,8 @@
     {
       "title": "Backend developer",
       "catalogue_role_id": "backend-developer",
-      "fit": "strong",
+      "fit": "possible",
+      "downgraded_from": "strong",
       "reasons": [
         {"text": "Python is used in a project.", "skill_ids": ["python"], "quote": "Python"},
         {"text": "SQL is listed.", "skill_ids": ["sql"], "quote": null}
@@ -23,6 +24,7 @@
     }
   ],
   "dropped": 1,
+  "downgraded": 1,
   "provider": "Gemini",
   "model": "gemini-test"
 }

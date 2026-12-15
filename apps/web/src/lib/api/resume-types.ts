@@ -151,6 +151,8 @@ export interface RoleRecommendation {
   /** A catalogue role id, or "outside_catalogue". */
   catalogueRoleId: string
   fit: AdviceFit
+  /** The level the model asked for, when it was lowered to agree with the rule engine's readiness. */
+  downgradedFrom: AdviceFit | null
   reasons: AdviceReason[]
   skillsToBuild: AdviceSkillToBuild[]
 }
@@ -163,6 +165,8 @@ export interface RoleAdvice {
   recommendations: RoleRecommendation[]
   /** Recommendations the model wrote that failed the checks and were removed. */
   dropped: number
+  /** Recommendations whose fit level was lowered to agree with the readiness. */
+  downgraded?: number
   provider: string | null
   model: string | null
 }

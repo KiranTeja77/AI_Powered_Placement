@@ -13,7 +13,9 @@ from app.llm.provider import GeminiProvider, LlmError
 from app.llm.state import set_active_provider
 from app.main import app
 from app.schemas import (
+    AdviceRole,
     AdviceSkill,
+    AdviceSnippet,
     ModelAdvice,
     ModelReason,
     ModelRecommendation,
@@ -24,18 +26,38 @@ SNIPPET = "Built a REST API with Node.js and MySQL used by 300 students."
 EMAIL_SNIPPET = "Reach me at rahul.verma@example.com or +91 98450 12345 about the Node.js project."
 
 
-def request() -> RecommendRolesRequest:
+def snip(text: str, section: str = "projects") -> AdviceSnippet:
+    return AdviceSnippet(text=text, section=section)  # type: ignore[arg-type]
+
+
+def skill(sid: str, grade: str = "applied", *snippets: AdviceSnippet) -> AdviceSkill:
+    return AdviceSkill(
+        id=sid,
+        name=sid.title(),
+        strength=1.0 if grade == "applied" else 0.5,
+        grade=grade,  # type: ignore[arg-type]
+        snippets=list(snippets),
+    )
+
+
+def request(backend: float = 72.0, analyst: float = 22.0) -> RecommendRolesRequest:
     return RecommendRolesRequest(
         skills=[
-            AdviceSkill(
-                id="nodejs", name="Node.js", strength=1.0, grade="applied", snippets=[SNIPPET]
-            ),
-            AdviceSkill(id="mysql", name="MySQL", strength=0.5, grade="listed", snippets=[]),
-            AdviceSkill(
-                id="python", name="Python", strength=1.0, grade="applied", snippets=[EMAIL_SNIPPET]
+            skill("nodejs", "applied", snip(SNIPPET)),
+            skill("mysql", "listed", snip("Databases: MySQL, PostgreSQL", "skills")),
+            skill("python", "applied", snip(EMAIL_SNIPPET)),
+            skill("docker", "applied", snip("Packaged the service with Docker.", "experience")),
+            skill("git", "applied", snip("Used Git for every project in the team.")),
+            # Named only in the summary: what the student hopes for, not what they have done.
+            skill(
+                "confluence", "listed", snip("Eager to learn Workday and Confluence.", "summary")
             ),
         ],
         sections=["skills", "projects"],
+        best_fit=[
+            AdviceRole(role_id="backend-developer", name="Backend Developer", score=backend),
+            AdviceRole(role_id="data-analyst", name="Data Analyst", score=analyst),
+        ],
     )
 
 
@@ -74,10 +96,14 @@ class FakeProvider:
         return self.advice
 
 
-def run(*recs: ModelRecommendation, provider: FakeProvider | None = None):
+def run(
+    *recs: ModelRecommendation,
+    provider: FakeProvider | None = None,
+    req: RecommendRolesRequest | None = None,
+):
     taxonomy, catalogue = load_data()
     fake = provider or FakeProvider(ModelAdvice(recommendations=list(recs)))
-    return recommend_roles(request(), fake, taxonomy, catalogue)
+    return recommend_roles(req or request(), fake, taxonomy, catalogue)
 
 
 def test_disabled_without_a_provider() -> None:
@@ -163,19 +189,28 @@ def test_personal_strings_never_reach_the_model() -> None:
     sent = fake.prompts[0]
     assert "example.com" not in sent and "98450" not in sent
     payload = json.loads(sent)
-    assert {s["id"] for s in payload["analysis"]["skills"]} == {"nodejs", "mysql", "python"}
+    assert {s["id"] for s in payload["analysis"]["skills"]} == {
+        "nodejs",
+        "mysql",
+        "python",
+        "docker",
+        "git",
+        "confluence",
+    }
     assert any(r["id"] == "backend-developer" for r in payload["catalogue_roles"])
 
 
 def test_prepare_caps_snippets_and_skills() -> None:
     long = "Wrote " + "very " * 100 + "long text about Node.js."
     skills = [
-        AdviceSkill(id=f"s{i}", name=f"S{i}", strength=1.0, grade="applied", snippets=[long] * 5)
+        AdviceSkill(
+            id=f"s{i}", name=f"S{i}", strength=1.0, grade="applied", snippets=[snip(long)] * 5
+        )
         for i in range(90)
     ]
     out = prepare(RecommendRolesRequest(skills=skills))
     assert len(out.skills) == 60 and all(len(s.snippets) == 2 for s in out.skills)
-    assert all(len(sn) <= 240 for s in out.skills for sn in s.snippets)
+    assert all(len(sn.text) <= 240 for s in out.skills for sn in s.snippets)
 
 
 def test_no_skills_means_no_model_call() -> None:
@@ -211,6 +246,8 @@ def test_endpoint_answers_disabled_when_off() -> None:
         "status": "disabled",
         "recommendations": [],
         "dropped": 0,
+        "downgraded": 0,
+        "drop_reasons": {},
         "provider": None,
         "model": None,
     }
@@ -273,3 +310,182 @@ def test_gemini_failures_become_a_kind_without_the_message() -> None:
             "s", "p", ModelAdvice
         )
     assert bad.value.kind == "error"
+
+
+# ------------------------------------------------------------ fit agrees with readiness
+
+
+def fit_rec(
+    role: str, fit: str, ids: list[str] | None = None, title: str = "Role"
+) -> ModelRecommendation:
+    return ModelRecommendation(
+        title=title,
+        catalogue_role_id=role,
+        fit=fit,  # type: ignore[arg-type]
+        reasons=[
+            reason(ids or ["nodejs"]),
+            reason(ids or ["nodejs"], quote="Databases: MySQL")
+            if False
+            else reason(ids or ["nodejs"]),
+        ],
+        skills_to_build=[],
+    )
+
+
+@pytest.mark.parametrize(
+    ("readiness", "asked", "shown"),
+    [
+        (72.0, "strong", "strong"),
+        (60.0, "strong", "strong"),
+        (59.9, "strong", "possible"),
+        (35.0, "possible", "possible"),
+        (34.9, "possible", "stretch"),
+        (22.1, "strong", "stretch"),
+        (40.0, "strong", "possible"),
+        (80.0, "stretch", "stretch"),  # a lower level than allowed is the model's call
+        (80.0, "possible", "possible"),
+    ],
+)
+def test_fit_never_exceeds_what_readiness_allows(readiness: float, asked: str, shown: str) -> None:
+    out = run(fit_rec("backend-developer", asked), req=request(backend=readiness))
+    rec_out = out.recommendations[0]
+    assert rec_out.fit == shown
+    if asked == shown:
+        assert rec_out.downgraded_from is None and out.downgraded == 0
+    else:
+        assert rec_out.downgraded_from == asked and out.downgraded == 1
+
+
+def test_a_downgrade_does_not_drop_the_recommendation() -> None:
+    out = run(fit_rec("backend-developer", "strong"), req=request(backend=22.1))
+    assert out.dropped == 0 and len(out.recommendations) == 1
+
+
+def test_outside_catalogue_is_capped_at_possible_without_three_applied_skills() -> None:
+    out = run(fit_rec("outside_catalogue", "strong", ["nodejs", "python"]))
+    assert out.recommendations[0].fit == "possible"
+    assert out.recommendations[0].downgraded_from == "strong"
+
+
+def test_outside_catalogue_may_be_strong_with_three_applied_skills() -> None:
+    out = run(fit_rec("outside_catalogue", "strong", ["nodejs", "python", "docker"]))
+    assert out.recommendations[0].fit == "strong" and out.downgraded == 0
+
+
+def test_outside_catalogue_listed_skills_do_not_count_as_applied() -> None:
+    # nodejs and python are applied, mysql is only listed: two applied, so still capped.
+    ids = ["nodejs", "python", "mysql"]
+    out = run(
+        ModelRecommendation(
+            title="Writer",
+            catalogue_role_id="outside_catalogue",
+            fit="strong",
+            reasons=[
+                reason(["nodejs", "python"]),
+                reason(["mysql"], quote="Databases: MySQL"),
+            ],
+            skills_to_build=[],
+        )
+    )
+    assert ids and out.recommendations[0].fit == "possible"
+
+
+def test_a_catalogue_role_with_no_readiness_is_capped_like_an_outside_one() -> None:
+    out = run(fit_rec("devops-engineer", "strong", ["nodejs", "python"]))
+    assert out.recommendations[0].fit == "possible"
+
+
+# ------------------------------------------------------------------ evidence quality
+
+
+def test_the_summary_is_never_shown_to_the_model() -> None:
+    fake = FakeProvider(ModelAdvice(recommendations=[]))
+    run(provider=fake)
+    sent = json.loads(fake.prompts[0])
+    skills = {s["id"]: s for s in sent["analysis"]["skills"]}
+    assert skills["confluence"]["snippets"] == []
+    assert "Eager to learn" not in fake.prompts[0]
+    assert skills["nodejs"]["snippets"][0]["section"] == "projects"
+
+
+@pytest.mark.parametrize("section", ["summary", "header", "achievements", "interests", "other"])
+def test_prepare_drops_sentences_from_sections_that_show_no_work(section: str) -> None:
+    req = RecommendRolesRequest(skills=[skill("python", "applied", snip(SNIPPET, section))])
+    assert prepare(req).skills[0].snippets == []
+
+
+@pytest.mark.parametrize(
+    "section", ["projects", "experience", "skills", "education", "certifications"]
+)
+def test_prepare_keeps_sentences_from_sections_that_show_work(section: str) -> None:
+    req = RecommendRolesRequest(skills=[skill("python", "applied", snip(SNIPPET, section))])
+    assert len(prepare(req).skills[0].snippets) == 1
+
+
+def test_citing_a_skill_that_has_only_summary_evidence_drops_the_recommendation() -> None:
+    out = run(
+        ModelRecommendation(
+            title="Tools",
+            catalogue_role_id="data-analyst",
+            fit="possible",
+            reasons=[
+                ModelReason(text="Knows Confluence.", skill_ids=["confluence"], quote=""),
+                reason(["nodejs"]),
+            ],
+            skills_to_build=[],
+        )
+    )
+    assert out.recommendations == [] and out.dropped == 1
+    assert out.drop_reasons == {"weak_evidence": 1}
+
+
+def test_a_recommendation_with_no_applied_skill_and_no_figure_is_dropped() -> None:
+    out = run(
+        ModelRecommendation(
+            title="Databases",
+            catalogue_role_id="data-analyst",
+            fit="possible",
+            reasons=[
+                ModelReason(text="Lists MySQL.", skill_ids=["mysql"], quote=""),
+                ModelReason(text="Lists PostgreSQL.", skill_ids=["mysql"], quote="PostgreSQL"),
+            ],
+            skills_to_build=[],
+        )
+    )
+    assert out.recommendations == [] and out.drop_reasons == {"no_applied_evidence": 1}
+
+
+def test_listed_skills_are_enough_when_a_quotation_states_a_figure() -> None:
+    req = RecommendRolesRequest(
+        skills=[
+            skill(
+                "mysql", "listed", snip("Managed a MySQL database of 12,000 records", "experience")
+            )
+        ],
+        best_fit=[AdviceRole(role_id="data-analyst", name="Data Analyst", score=50.0)],
+    )
+    out = run(
+        ModelRecommendation(
+            title="Data",
+            catalogue_role_id="data-analyst",
+            fit="possible",
+            reasons=[
+                ModelReason(text="Ran a database.", skill_ids=["mysql"], quote="12,000 records"),
+                ModelReason(text="Uses MySQL.", skill_ids=["mysql"], quote="Managed a MySQL"),
+            ],
+            skills_to_build=[],
+        ),
+        req=req,
+    )
+    assert len(out.recommendations) == 1 and out.dropped == 0
+
+
+def test_drops_are_counted_by_rule() -> None:
+    out = run(
+        fit_rec("backend-developer", "strong"),
+        fit_rec("astronaut", "strong"),
+        fit_rec("backend-developer", "strong", title="Again"),
+        fit_rec("data-analyst", "strong", ["rust"]),
+    )
+    assert out.dropped == 3 and out.downgraded == 0
+    assert out.drop_reasons == {"unknown_role": 1, "duplicate_role": 1, "unknown_skill": 1}

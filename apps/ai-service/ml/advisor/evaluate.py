@@ -30,6 +30,7 @@ from app.pipeline.analyze import analyze
 from app.schemas import (
     AdviceRole,
     AdviceSkill,
+    AdviceSnippet,
     AnalyzeResponse,
     CategoryScore,
     RecommendRolesRequest,
@@ -47,7 +48,10 @@ def request_from(analysis: AnalyzeResponse) -> RecommendRolesRequest:
             name=s.name,
             strength=s.strength,
             grade=s.grade,
-            snippets=list(dict.fromkeys(e.snippet for e in s.evidence))[:2],
+            snippets=[
+                AdviceSnippet(text=text, section=section)
+                for text, section in dict.fromkeys((e.snippet, e.section) for e in s.evidence)
+            ][:5],
         )
         for s in analysis.skills
         if s.counts_toward_score
@@ -109,6 +113,8 @@ def main() -> int:
                 "seconds": round(seconds, 2),
                 "kept": len(result.recommendations),
                 "dropped": result.dropped,
+                "downgraded": result.downgraded,
+                "drop_reasons": result.drop_reasons,
                 "recommendations": [r.model_dump() for r in result.recommendations],
                 "top_readiness": [
                     {"role": r.name, "score": round(r.score, 1)}
@@ -118,13 +124,18 @@ def main() -> int:
         )
         print(
             f"{path.stem}: {result.status}, kept {len(result.recommendations)}, "
-            f"dropped {result.dropped}, {seconds:.1f}s"
+            f"dropped {result.dropped}, downgraded {result.downgraded}, {seconds:.1f}s",
+            flush=True,
         )
         time.sleep(args.sleep)
 
     ok = [r for r in rows if r["status"] == "ok"]
     produced = sum(int(r["kept"]) + int(r["dropped"]) for r in ok)  # type: ignore[call-overload]
     dropped = sum(int(r["dropped"]) for r in ok)  # type: ignore[call-overload]
+    drop_reasons: dict[str, int] = {}
+    for r in ok:
+        for reason, n in r["drop_reasons"].items():  # type: ignore[attr-defined]
+            drop_reasons[reason] = drop_reasons.get(reason, 0) + n
     times = sorted(float(r["seconds"]) for r in ok)  # type: ignore[arg-type]
     summary = {
         "model": provider.model,
@@ -133,6 +144,8 @@ def main() -> int:
         "calls_made": calls,
         "recommendations_produced": produced,
         "dropped": dropped,
+        "downgraded": sum(int(r["downgraded"]) for r in ok),  # type: ignore[call-overload]
+        "drop_reasons": drop_reasons,
         "drop_rate": round(dropped / produced, 3) if produced else None,
         "latency_p50_s": round(statistics.median(times), 2) if times else None,
         "latency_p95_s": round(times[min(len(times) - 1, int(0.95 * len(times)))], 2)
