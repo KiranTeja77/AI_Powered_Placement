@@ -51,7 +51,9 @@ services:
     # No published ports: reachable only from the api container on the internal network.
     expose:
       - "8000"
-    networks: [internal]
+    # `internal` has no route out. `egress` is joined by this service alone, so it can reach the
+    # Gemini API for career advice while nothing else on the internal network gains internet access.
+    networks: [internal, egress]
 
   api:
     &api
@@ -112,3 +114,5 @@ networks:
   backend:
   internal:
     internal: true
+  # Outbound access for the analyzer only (career advice calls the Gemini API).
+  egress:
