@@ -25,7 +25,7 @@ Status: **final.** Phases 1 to 4, 6 and 7 are done. Phase 5 (LLM features) was *
 2. Phase 2: semantic skill matching (below); 2b: two stronger embedding models
 3. Phase 3: resume category classifier, with the privacy audit
 4. Phase 4: skill NER via weak supervision
-5. Phase 5: LLM features: **not built**, see section 7 (future work) and "Planned: Phase 5a" at the end
+5. Phase 5: LLM features: the Claude features are **not built** (future work, "Planned: Phase 5a" at the end). A Gemini **career advisor** is built, see section 8
 6. Phase 6: product integration (section 6)
 7. Phase 7: final comparison, architecture, limitations and next steps (sections 5 to 7, after the phase sections)
 
@@ -1174,3 +1174,83 @@ What a student sees on `/s/resume/:id`, with no layer able to change a score:
 
 ---
 
+---
+
+## 8. AI career advisor (Gemini)
+
+*Added after the phases above. It is a generative layer, so it is described separately.*
+
+### What it is
+
+For one analysis, a Gemini Flash model suggests up to five roles the student could aim for, each with
+two or three reasons, the two most useful skills to build, and a fit level (strong, possible,
+stretch). It is **type: generative AI, used as a writer**. It does not score, and it does not change the
+skills, the readiness or the quality score, which stay with the rule engine.
+
+There is no fine-tuning. The model is grounded in the analyzer's own output: the request carries the
+skills that count (id, name, strength, applied or listed, and up to two evidence sentences each), the
+sections found, the rule readiness for each role, the classifier's top categories and the list of
+catalogue roles. The resume text is never sent. E-mail addresses, phone numbers and links are removed
+from the evidence sentences first (`scrub` in `app/llm/advisor.py`). A person's name can still appear
+inside a sentence if the resume names one there.
+
+| Part | Where |
+| --- | --- |
+| Provider interface and the Gemini adapter (`google-genai`, structured JSON output from a Pydantic schema) | `apps/ai-service/app/llm/provider.py` |
+| Prompt, request preparation, checks | `apps/ai-service/app/llm/advisor.py` |
+| Endpoint `POST /recommend-roles`, `llm_enabled` in `GET /health` | `apps/ai-service/app/main.py` |
+| Cache per analysis, 20 requests per student per day, owner check | `apps/api/.../resume/RoleAdviceService.java`, migration `V8__role_advice.sql` |
+| Card on the analysis page | `apps/web/src/features/resume/report/RoleAdviceCard.tsx` |
+| Evaluation script (dev set only) | `apps/ai-service/ml/advisor/evaluate.py` |
+
+Settings: `LLM_ENABLED` (off in code; docker-compose turns it on when `GEMINI_API_KEY` is set),
+`GEMINI_API_KEY` (environment only), `GEMINI_MODEL` (default `gemini-3.8-flash`, a stable, non-preview
+Flash model according to the Gemini model list when this was written).
+
+### How a bad answer is stopped
+
+Every answer is checked in code against what was sent, and anything that fails is dropped and counted:
+
+1. each reason cites skill ids, and every id must be one of the skills sent;
+2. each reason's quotation must be a word-for-word piece (at least 8 characters) of an evidence
+   sentence of **a skill that reason cites**;
+3. the role's catalogue id must be a real role id, or `outside_catalogue`;
+4. two or three reasons per role; a second recommendation for the same catalogue role is dropped;
+5. at most five roles are shown.
+
+A recommendation with any failing reason is dropped whole, not repaired. If the key is missing, the
+quota is used up or the provider fails, the endpoint returns no recommendations and a status, and the
+page works as before. Roles outside the catalogue are shown as "Suggested by AI, not scored". The
+checks verify that the text is grounded in the analysis. They do not verify that a recommendation is
+wise, which is why the evaluation below includes a human review.
+
+### Privacy
+
+On Gemini's free tier, Google may use requests to improve its products. That is why only the
+structured, de-identified analysis is sent and never the resume text, and why a paid key is the
+better choice for real student data. Prompts and responses are never logged; a failure logs only its
+kind (`rate_limited` or `error`). Tests assert that no sentence reaches the logs.
+
+### Tests (all with the Gemini client faked)
+
+- ai-service: 22 tests in `tests/test_advisor.py` for each check above, the scrubbing of e-mails, phone
+  numbers and links, the cap on skills and sentences, the failure kinds without the provider message,
+  the endpoint and the structured-output request to the SDK.
+- API: 10 integration tests (`RoleAdviceControllerIntegrationTest`) for owner-only access, the cache,
+  the daily limit (per student, refresh counts, refused with 429 and `Retry-After`), no resume text in
+  the analyzer request, provider limits not being saved or counted, edits making saved advice stale,
+  and cascade delete.
+- Web: 10 tests for the card's states (hidden, not asked until pressed, saved advice, add to interests,
+  provider limit, all dropped, daily limit, 429, error).
+
+### Evaluation on the development set: **not run yet**
+
+The plan is to run `ml/advisor/evaluate.py` on all 15 `ml/dev` resumes (which already include the 3
+non-technical ones) and report the verification drop rate, latency, the free-tier calls used, and a
+hand-review table of 10 resumes (was the top recommendation sensible: yes, partly or no, and why).
+The prompt may be changed only against `ml/dev`; `ml/eval` is never used.
+
+It has not been run because `GEMINI_API_KEY` was not in `.env` when this was written, so no real call
+to Gemini has been made. Until it is run, nothing in this document says how often Gemini's answers pass
+the checks or whether they are sensible, and the structured-output request has only been tested against
+a fake client.

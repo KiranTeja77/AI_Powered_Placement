@@ -48,6 +48,19 @@ reported as a negative result; it also lists new-skill candidates for the team t
 anything. The product integration is done: the report has an "AI insights" tab (predicted field with its top words, meaning-level fit beside the rule readiness, how the layers work) and the job match shows semantic similarity and the closest resume sentence per requirement. The final comparison and the negative results are in `docs/ml-report.md`. The LLM layer is not built and is future work; LLM skill extraction (verbatim-evidence check) comes first in that phase. The API waits
 10 s for the analyzer, or `AI_SERVICE_TIMEOUT` (20 s whenever an ML or LLM flag is on).
 
+**AI career advisor (Gemini).** `POST /recommend-roles` in `ai-service` asks a Gemini Flash model
+(`GEMINI_MODEL`, default `gemini-3.8-flash`, key from `GEMINI_API_KEY`) for up to five role
+recommendations, grounded only in the structured analysis (skills with strength and evidence sentences,
+sections, readiness, the classifier's categories), with e-mails, phone numbers and links removed. The
+resume text is never sent. Behind `LLM_ENABLED` (off in code; on in docker-compose when `GEMINI_API_KEY`
+is set), through a provider interface (`app/llm/provider.py`). Every cited skill id, every quotation and
+every catalogue role id is checked in code against the input; a recommendation that fails is dropped and
+counted, and a missing key, quota or outage returns nothing so the page works without it. The API caches
+the advice per analysis, allows 20 requests per student per day (`app.llm.daily-limit`), and the card on
+`/s/resume/:id` is hidden when the model is off. On Gemini's free tier Google may use requests to improve
+its products, which is why only the de-identified structured analysis is sent. Scores still come only
+from the rule engine. The Anthropic-based rewrite and skill extraction remain future work.
+
 Out of scope now: PDF/image resume upload and OCR, question bank logic, scoring, proctoring logic,
 eligibility engine, exports, recruiter access control, notifications delivery.
 
@@ -89,7 +102,7 @@ docker-compose.yml   postgres:18, mailpit, api, ai-service
   lucide-react, Monaco editor (coding screen only), sonner (toasts). Fonts: Inter, JetBrains Mono.
 - **API**: Java 21, Spring Boot 4.1, Spring Web, Spring Security, Spring Data JPA, Flyway,
   Bean Validation, springdoc-openapi, JJWT (or Spring's resource-server JWT), Testcontainers.
-- **AI service**: Python 3.12, FastAPI, Pydantic v2, spaCy (PhraseMatcher), RapidFuzz, Anthropic SDK (LLM features only), pytest. uv for deps. Approved for the hybrid AI program, to be added only in the phase that needs them: sentence-transformers and torch (CPU wheels) and numpy (added in Phase 2), scikit-learn and joblib (Phase 3, runtime), pandas and matplotlib (Phase 3, training only, in the `ml` dependency group so they stay out of the image), datasets and spaCy training extras (not yet added). Ask before adding anything else.
+- **AI service**: Python 3.12, FastAPI, Pydantic v2, spaCy (PhraseMatcher), RapidFuzz, Anthropic SDK (LLM features only), Google Gen AI SDK `google-genai` (the career advisor, approved), pytest. uv for deps. Approved for the hybrid AI program, to be added only in the phase that needs them: sentence-transformers and torch (CPU wheels) and numpy (added in Phase 2), scikit-learn and joblib (Phase 3, runtime), pandas and matplotlib (Phase 3, training only, in the `ml` dependency group so they stay out of the image), datasets and spaCy training extras (not yet added). Ask before adding anything else.
 - **DB**: PostgreSQL 18. UUID primary keys `DEFAULT uuidv7()`. All schema changes via Flyway.
 - **Dev**: Docker Compose, Mailpit for emails, GitHub Actions.
 
