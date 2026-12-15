@@ -5,6 +5,7 @@ validation errors are rewritten to carry only the field and the rule that failed
 """
 
 import logging
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -15,13 +16,19 @@ from fastapi.responses import JSONResponse
 from app.config import (
     CLASSIFIER_PATH,
     ENGINE_VERSION,
+    GEMINI_MODEL,
+    GEMINI_TIMEOUT_SECONDS,
     NER_PATH,
     classifier_enabled,
+    llm_enabled,
     ner_enabled,
     semantic_model_needed,
     semantic_similarity_enabled,
 )
 from app.data import load_data
+from app.llm.advisor import recommend_roles
+from app.llm.provider import GeminiProvider
+from app.llm.state import active_provider, set_active_provider
 from app.pipeline.analyze import analyze, compare_skills
 from app.pipeline.category import load_model, set_active_model
 from app.pipeline.compare import UnknownRoleError
@@ -44,6 +51,8 @@ from app.schemas import (
     CompareResponse,
     JdMatchRequest,
     JdMatchResponse,
+    RecommendRolesRequest,
+    RecommendRolesResponse,
     ReviseRequest,
     ReviseResponse,
 )
@@ -65,7 +74,15 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     if ner_enabled():
         # Loaded once, here. A missing model stops the service from starting.
         set_active_ner(load_ner(NER_PATH, taxonomy))
+    if llm_enabled():
+        # The key comes only from the environment. Without one the advisor is simply unavailable.
+        key = os.environ.get("GEMINI_API_KEY", "").strip()
+        if key:
+            set_active_provider(GeminiProvider(key, GEMINI_MODEL, GEMINI_TIMEOUT_SECONDS))
+        else:
+            log.warning("LLM_ENABLED is on but GEMINI_API_KEY is not set: career advice is off")
     yield
+    set_active_provider(None)
     set_active_index(None)
     set_active_model(None)
     set_active_ner(None)
@@ -110,9 +127,14 @@ async def unexpected_error(_: Request, exc: Exception) -> JSONResponse:
 
 
 @app.get("/health")
-def health() -> dict[str, str]:
-    # The engine version lets the API tell a student that an analysis came from an older analyzer.
-    return {"status": "ok", "engine_version": ENGINE_VERSION}
+def health() -> dict[str, str | bool]:
+    # The engine version lets the API tell a student that an analysis came from an older analyzer;
+    # llm_enabled lets it hide the career advice card when no model is available.
+    return {
+        "status": "ok",
+        "engine_version": ENGINE_VERSION,
+        "llm_enabled": active_provider() is not None,
+    }
 
 
 @app.post("/analyze")
@@ -145,3 +167,12 @@ def jd_match(request: JdMatchRequest) -> JdMatchResponse:
     if index is not None and request.resume_text and semantic_similarity_enabled():
         result = add_jd_semantics(result, index, request.jd_text, request.resume_text)
     return result
+
+
+@app.post("/recommend-roles")
+def recommend(request: RecommendRolesRequest) -> RecommendRolesResponse:
+    """Role recommendations from the structured analysis, each checked against it.
+
+    With the model off, out of quota or down it answers with a status and no recommendations."""
+    taxonomy, catalogue = load_data()
+    return recommend_roles(request, active_provider(), taxonomy, catalogue)

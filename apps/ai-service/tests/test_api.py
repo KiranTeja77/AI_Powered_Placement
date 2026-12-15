@@ -147,4 +147,8 @@ def test_compare_rejects_out_of_range_strengths(client: TestClient) -> None:
 
 
 def test_health(client: TestClient) -> None:
-    assert client.get("/health").json() == {"status": "ok", "engine_version": ENGINE_VERSION}
+    assert client.get("/health").json() == {
+        "status": "ok",
+        "engine_version": ENGINE_VERSION,
+        "llm_enabled": False,
+    }

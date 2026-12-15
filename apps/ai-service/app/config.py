@@ -104,3 +104,22 @@ SEMANTIC_PER_SENTENCE = 1
 # Sentences with fewer words than this are ignored when looking for skills (mostly titles).
 SEMANTIC_MIN_WORDS = int(os.environ.get("SEMANTIC_MIN_WORDS", "4"))
 SEMANTIC_MAX_SUGGESTIONS = 15
+
+# --------------------------------------------------------------------------- generative layer
+# The career advisor asks a language model about the *structured* analysis (never the resume text).
+
+
+def llm_enabled() -> bool:
+    """The career advisor. Off unless switched on and a key is set."""
+    return flag("LLM_ENABLED")
+
+
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.8-flash"
+GEMINI_TIMEOUT_SECONDS = float(os.environ.get("GEMINI_TIMEOUT_SECONDS", "30"))
+
+# What the advisor may be shown: enough to ground the answer, and no more.
+ADVICE_MAX_SKILLS = 60
+ADVICE_SNIPPETS_PER_SKILL = 2
+ADVICE_SNIPPET_CHARS = 240
+ADVICE_MAX_RECOMMENDATIONS = 5
+ADVICE_MIN_QUOTE_CHARS = 8

@@ -461,3 +461,89 @@ class JdMatchResponse(BaseModel):
     extra: list[JdExtraSkill]
     # Cosine similarity (0 to 1) between the whole resume and the whole job description.
     semantic_similarity: float | None = None
+
+
+# --------------------------------------------------------------------------- career advisor
+# The advisor is shown the structured analysis, never the resume text. Everything it may cite is in
+# the request, which is how the answer can be checked afterwards.
+
+FitLevel = Literal["strong", "possible", "stretch"]
+OUTSIDE_CATALOGUE = "outside_catalogue"
+AdviceStatus = Literal["ok", "disabled", "unavailable", "rate_limited"]
+
+
+class AdviceSkill(BaseModel):
+    """One skill that counts for the student, with the sentences it was found in."""
+
+    id: str
+    name: str
+    strength: float = Field(ge=0.0, le=1.0)
+    grade: Grade
+    snippets: list[str] = Field(default_factory=list, max_length=5)
+
+
+class AdviceRole(BaseModel):
+    """A catalogue role and the rule engine's readiness for it."""
+
+    role_id: str
+    name: str
+    score: float = Field(ge=0.0, le=100.0)
+
+
+class RecommendRolesRequest(BaseModel):
+    skills: list[AdviceSkill] = Field(max_length=200)
+    sections: list[str] = Field(default_factory=list, max_length=20)
+    best_fit: list[AdviceRole] = Field(default_factory=list, max_length=20)
+    categories: list[CategoryScore] = Field(default_factory=list, max_length=5)
+
+
+class ModelReason(BaseModel):
+    """What the language model returns for one reason. Every field is checked in code."""
+
+    text: str
+    skill_ids: list[str]
+    quote: str
+
+
+class ModelRecommendation(BaseModel):
+    title: str
+    catalogue_role_id: str
+    fit: FitLevel
+    reasons: list[ModelReason]
+    skills_to_build: list[str]
+
+
+class ModelAdvice(BaseModel):
+    """The shape the language model must answer in (sent to it as a JSON schema)."""
+
+    recommendations: list[ModelRecommendation]
+
+
+class AdviceReason(BaseModel):
+    text: str
+    skill_ids: list[str]
+    quote: str | None = None
+
+
+class SkillToBuild(BaseModel):
+    name: str
+    # The taxonomy id when the name is one of our skills, otherwise None.
+    skill_id: str | None = None
+
+
+class RoleRecommendation(BaseModel):
+    title: str
+    # A catalogue role id, or "outside_catalogue" (suggested by AI and not scored).
+    catalogue_role_id: str
+    fit: FitLevel
+    reasons: list[AdviceReason]
+    skills_to_build: list[SkillToBuild]
+
+
+class RecommendRolesResponse(BaseModel):
+    status: AdviceStatus
+    recommendations: list[RoleRecommendation] = []
+    # Recommendations the model produced that failed the checks and were removed.
+    dropped: int = 0
+    provider: str | None = None
+    model: str | None = None
