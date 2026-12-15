@@ -113,3 +113,20 @@ export function useDeleteJdMatch(analysisId: string) {
     onSuccess: () => client.invalidateQueries({ queryKey: ['jd-matches', analysisId] }),
   })
 }
+
+/** The saved AI career advice of an analysis. It never asks the model: only the button does. */
+export function useRoleAdvice(analysisId: string) {
+  return useQuery({
+    queryKey: ['role-advice', analysisId],
+    queryFn: () => resumeApi.roleAdvice(analysisId),
+    retry: false,
+  })
+}
+
+export function useGenerateRoleAdvice(analysisId: string) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (refresh: boolean) => resumeApi.generateRoleAdvice(analysisId, refresh),
+    onSuccess: (view) => client.setQueryData(['role-advice', analysisId], view),
+  })
+}

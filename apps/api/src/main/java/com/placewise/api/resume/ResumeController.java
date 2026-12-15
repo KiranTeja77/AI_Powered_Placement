@@ -31,9 +31,11 @@ import org.springframework.web.bind.annotation.RestController;
 class ResumeController {
 
     private final ResumeService resumes;
+    private final RoleAdviceService roleAdvice;
 
-    ResumeController(ResumeService resumes) {
+    ResumeController(ResumeService resumes, RoleAdviceService roleAdvice) {
         this.resumes = resumes;
+        this.roleAdvice = roleAdvice;
     }
 
     @PostMapping("/analyze")
@@ -90,6 +92,22 @@ class ResumeController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void deleteJdMatch(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @PathVariable UUID matchId) {
         resumes.deleteJdMatch(studentId(jwt), id, matchId);
+    }
+
+    /** The saved AI career advice for an analysis, and whether advice is available. Never calls the model. */
+    @GetMapping("/analyses/{id}/role-advice")
+    RoleAdviceView roleAdvice(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
+        return roleAdvice.get(studentId(jwt), id);
+    }
+
+    /**
+     * Returns the saved advice, or generates it when there is none. With refresh it always asks for
+     * new advice. Generating counts toward the student's daily limit.
+     */
+    @PostMapping("/analyses/{id}/role-advice")
+    RoleAdviceView generateRoleAdvice(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id,
+            @RequestParam(defaultValue = "false") boolean refresh) {
+        return roleAdvice.generate(studentId(jwt), id, refresh);
     }
 
     private static UUID studentId(Jwt jwt) {

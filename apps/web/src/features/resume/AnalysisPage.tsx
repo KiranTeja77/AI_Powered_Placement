@@ -19,6 +19,7 @@ import { OutdatedNotice } from './OutdatedNotice'
 import { formatDateTime, formatPercent } from './format'
 import { PrintReport } from './report/PrintReport'
 import { ReportTabs } from './report/ReportTabs'
+import { RoleAdviceCard } from './report/RoleAdviceCard'
 import { ResumePanel } from './report/ResumePanel'
 import type { Focus } from './report/ResumeViewer'
 import { ScoreHeader } from './report/ScoreHeader'
@@ -120,6 +121,7 @@ function AnalysisView({ detail }: { detail: AnalysisDetail }) {
           progress={progress}
           fits={fits}
         />
+        <RoleAdviceCard detail={detail} />
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <ResumePanel
             text={detail.text}

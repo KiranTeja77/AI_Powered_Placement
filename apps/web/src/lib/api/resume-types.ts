@@ -131,6 +131,51 @@ export interface CareerInterests {
   roleSlugs: string[]
 }
 
+/** How sure the advisor is that the student could aim for a role. */
+export type AdviceFit = 'strong' | 'possible' | 'stretch'
+
+/** One checked reason. Every skill id and the quotation come from the student's own analysis. */
+export interface AdviceReason {
+  text: string
+  skillIds: string[]
+  quote: string | null
+}
+
+export interface AdviceSkillToBuild {
+  name: string
+  skillId: string | null
+}
+
+export interface RoleRecommendation {
+  title: string
+  /** A catalogue role id, or "outside_catalogue". */
+  catalogueRoleId: string
+  fit: AdviceFit
+  reasons: AdviceReason[]
+  skillsToBuild: AdviceSkillToBuild[]
+}
+
+export const OUTSIDE_CATALOGUE = 'outside_catalogue'
+
+export interface RoleAdvice {
+  /** ok, or why there is none: disabled, unavailable, or rate_limited (the model provider's limit). */
+  status: 'ok' | 'disabled' | 'unavailable' | 'rate_limited'
+  recommendations: RoleRecommendation[]
+  /** Recommendations the model wrote that failed the checks and were removed. */
+  dropped: number
+  provider: string | null
+  model: string | null
+}
+
+/** The career advice card's data: whether advice is available, the saved advice and the calls left. */
+export interface RoleAdviceView {
+  enabled: boolean
+  advice: RoleAdvice | null
+  generatedAt: string | null
+  remainingToday: number
+  dailyLimit: number
+}
+
 export interface AnalyzeInput {
   text: string
   targetRoles: string[]

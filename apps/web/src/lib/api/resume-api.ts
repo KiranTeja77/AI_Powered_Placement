@@ -7,6 +7,7 @@ import type {
   JdMatchDetail,
   JdMatchSummary,
   Page,
+  RoleAdviceView,
   RoleDefinition,
   SkillDefinition,
   SkillEditsInput,
@@ -33,6 +34,14 @@ export const resumeApi = {
     }),
   deleteJdMatch: (id: string, matchId: string) =>
     apiRequest<void>(`/resumes/analyses/${id}/jd-matches/${matchId}`, { method: 'DELETE' }),
+  roleAdvice: (id: string) => apiRequest<RoleAdviceView>(`/resumes/analyses/${id}/role-advice`),
+  generateRoleAdvice: (id: string, refresh: boolean) =>
+    apiRequest<RoleAdviceView>(
+      `/resumes/analyses/${id}/role-advice${refresh ? '?refresh=true' : ''}`,
+      {
+        method: 'POST',
+      },
+    ),
   careerInterests: () => apiRequest<CareerInterests>('/me/career-interests'),
   saveCareerInterests: (roleSlugs: string[]) =>
     apiRequest<CareerInterests>('/me/career-interests', { method: 'PUT', body: { roleSlugs } }),
