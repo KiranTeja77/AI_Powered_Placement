@@ -46,6 +46,10 @@ public final class AiStub implements AutoCloseable {
     private final List<String> analyzeRequests = new CopyOnWriteArrayList<>();
     private final List<String> reviseRequests = new CopyOnWriteArrayList<>();
     private final List<String> jdMatchRequests = new CopyOnWriteArrayList<>();
+    private final List<String> adviceRequests = new CopyOnWriteArrayList<>();
+    /** Whether /health says career advice is available, and the status /recommend-roles answers with. */
+    private volatile boolean llmEnabled = false;
+    private volatile String adviceStatus = "ok";
 
     public AiStub() {
         try {
@@ -57,12 +61,14 @@ public final class AiStub implements AutoCloseable {
                     exchange.close();
                     return;
                 }
-                respond(exchange, 200, "{\"status\":\"ok\",\"engine_version\":\"" + engineVersion + "\"}");
+                respond(exchange, 200, "{\"status\":\"ok\",\"engine_version\":\"" + engineVersion
+                        + "\",\"llm_enabled\":" + llmEnabled + "}");
             });
             server.createContext("/analyze", exchange -> handle(exchange, true));
             server.createContext("/revise", exchange -> handle(exchange, false));
             // Several requests at once: a deliberately slow one must not block the next test's.
             server.createContext("/jd-match", this::handleJdMatch);
+            server.createContext("/recommend-roles", this::handleAdvice);
             server.setExecutor(Executors.newCachedThreadPool());
             server.start();
         } catch (IOException e) {
@@ -89,6 +95,24 @@ public final class AiStub implements AutoCloseable {
         analyzeRequests.clear();
         reviseRequests.clear();
         jdMatchRequests.clear();
+        adviceRequests.clear();
+        llmEnabled = false;
+        adviceStatus = "ok";
+    }
+
+    /** Turns career advice on in /health, as when the analyzer has a model key. */
+    public void llmEnabled(boolean enabled) {
+        this.llmEnabled = enabled;
+    }
+
+    /** The status /recommend-roles answers with: ok, rate_limited, unavailable. */
+    public void adviceStatus(String status) {
+        this.adviceStatus = status;
+    }
+
+    /** The JSON bodies the API sent to /recommend-roles. */
+    public List<String> adviceRequests() {
+        return new ArrayList<>(adviceRequests);
     }
 
     /** The JSON bodies the API sent to /jd-match. */
@@ -119,6 +143,17 @@ public final class AiStub implements AutoCloseable {
             case DROP -> exchange.close();
             case ERROR_500 -> respond(exchange, 500, "{\"detail\":\"The analysis could not be completed.\"}");
             default -> respond(exchange, 200, readResource("/ai/jd-match.json"));
+        }
+    }
+
+    private void handleAdvice(HttpExchange exchange) throws IOException {
+        adviceRequests.add(new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+        switch (mode) {
+            case DROP -> exchange.close();
+            case ERROR_500 -> respond(exchange, 500, "{\"detail\":\"The analysis could not be completed.\"}");
+            default -> respond(exchange, 200, "ok".equals(adviceStatus) ? readResource("/ai/role-advice.json")
+                    : "{\"status\":\"" + adviceStatus + "\",\"recommendations\":[],\"dropped\":0,"
+                            + "\"provider\":\"Gemini\",\"model\":\"gemini-test\"}");
         }
     }
 

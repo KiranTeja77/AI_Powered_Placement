@@ -69,22 +69,37 @@ public class AiServiceClient {
     private static final java.time.Duration BACKOFF = java.time.Duration.ofSeconds(15);
     private volatile java.time.Instant unreadableUntil = java.time.Instant.MIN;
 
+    /** What the analyzer reports about itself: its engine version and whether career advice is available. */
+    public record Health(String engineVersion, boolean llmEnabled) {}
+
     /**
-     * The analyzer's current engine version, or null when it cannot be read. After a failure it is
-     * not asked again for a few seconds, so a slow or stopped analyzer cannot stall every page view.
+     * The analyzer's health, or null when it cannot be read. After a failure it is not asked again
+     * for a few seconds, so a slow or stopped analyzer cannot stall every page view.
      */
-    public String engineVersion() {
+    public Health health() {
         if (java.time.Instant.now().isBefore(unreadableUntil)) {
             return null;
         }
         try {
             String body = client.get().uri("/health").retrieve().body(String.class);
-            var version = body == null ? null : snakeCase.readTree(body).get("engine_version");
-            return version == null || version.isNull() ? null : version.asString();
+            if (body == null) {
+                return null;
+            }
+            var tree = snakeCase.readTree(body);
+            var version = tree.get("engine_version");
+            var llm = tree.get("llm_enabled");
+            return new Health(version == null || version.isNull() ? null : version.asString(),
+                    llm != null && llm.asBoolean(false));
         } catch (RuntimeException e) {
             unreadableUntil = java.time.Instant.now().plus(BACKOFF);
             return null;
         }
+    }
+
+    /** The analyzer's current engine version, or null when it cannot be read. */
+    public String engineVersion() {
+        Health health = health();
+        return health == null ? null : health.engineVersion();
     }
 
     /** Forgets an earlier failure to read the version (used by tests that stop the analyzer). */
@@ -102,6 +117,41 @@ public class AiServiceClient {
         String body = post("/jd-match", new JdMatchCall(jdText,
                 skills.stream().map(s -> new SkillStrengthCall(s.id(), s.strength())).toList(), resumeText));
         return parse(body, JdMatchResult.class);
+    }
+
+    /**
+     * Asks the analyzer for career recommendations from the structured analysis. Only skill ids,
+     * strengths and evidence sentences go out: never the resume text.
+     */
+    public RoleAdviceResult recommendRoles(RecommendCall call) {
+        return parse(post("/recommend-roles", call), RoleAdviceResult.class);
+    }
+
+    public record AdviceSkillCall(
+            @JsonProperty("id") String id,
+            @JsonProperty("name") String name,
+            @JsonProperty("strength") double strength,
+            @JsonProperty("grade") String grade,
+            @JsonProperty("snippets") List<String> snippets) {}
+
+    public record AdviceRoleCall(
+            @JsonProperty("role_id") String roleId,
+            @JsonProperty("name") String name,
+            @JsonProperty("score") double score) {}
+
+    public record AdviceCategoryCall(
+            @JsonProperty("label") String label, @JsonProperty("probability") double probability) {}
+
+    /** The request body of /recommend-roles. Its toString prints counts, never evidence sentences. */
+    public record RecommendCall(
+            @JsonProperty("skills") List<AdviceSkillCall> skills,
+            @JsonProperty("sections") List<String> sections,
+            @JsonProperty("best_fit") List<AdviceRoleCall> bestFit,
+            @JsonProperty("categories") List<AdviceCategoryCall> categories) {
+        @Override
+        public String toString() {
+            return "RecommendCall[skills=" + skills.size() + ", roles=" + bestFit.size() + "]";
+        }
     }
 
     /** The student's corrections, relative to the analyzer's own answer. */

@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "recommendations": [
+    {
+      "title": "Backend developer",
+      "catalogue_role_id": "backend-developer",
+      "fit": "strong",
+      "reasons": [
+        {"text": "Python is used in a project.", "skill_ids": ["python"], "quote": "Python"},
+        {"text": "SQL is listed.", "skill_ids": ["sql"], "quote": null}
+      ],
+      "skills_to_build": [{"name": "Docker", "skill_id": "docker"}]
+    },
+    {
+      "title": "Technical writer",
+      "catalogue_role_id": "outside_catalogue",
+      "fit": "stretch",
+      "reasons": [
+        {"text": "Clear project descriptions.", "skill_ids": ["python"], "quote": null},
+        {"text": "Documentation experience is not shown.", "skill_ids": ["sql"], "quote": null}
+      ],
+      "skills_to_build": [{"name": "Technical writing", "skill_id": null}]
+    }
+  ],
+  "dropped": 1,
+  "provider": "Gemini",
+  "model": "gemini-test"
+}
