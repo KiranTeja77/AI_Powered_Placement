@@ -80,6 +80,10 @@ services:
       WEB_ORIGIN: ${WEB_ORIGIN}
       # Local demo accounts (docs: README, "Demo accounts"). Set to false in .env to turn them off.
       APP_SEED_DEMO_ACCOUNTS: ${APP_SEED_DEMO_ACCOUNTS:-true}
+      # Uploaded resume files live on a private volume, not in the database.
+      UPLOAD_STORAGE_PATH: /data/resume-files
+    volumes:
+      - resume-files:/data/resume-files
     ports:
       - "8080:8080"
     networks: [backend, internal]
@@ -104,11 +108,16 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
       # The tests open the app on 5174 (the development app stays on 5173).
       WEB_ORIGIN: http://localhost:5174
+      UPLOAD_STORAGE_PATH: /data/resume-files
+    volumes:
+      - resume-files-e2e:/data/resume-files
     ports:
       - "8081:8080"
 
 volumes:
   pgdata:
+  resume-files:
+  resume-files-e2e:
 
 networks:
   backend:

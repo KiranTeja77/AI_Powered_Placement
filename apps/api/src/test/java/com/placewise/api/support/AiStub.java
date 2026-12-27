@@ -50,6 +50,9 @@ public final class AiStub implements AutoCloseable {
     /** Whether /health says career advice is available, and the status /recommend-roles answers with. */
     private volatile boolean llmEnabled = false;
     private volatile String adviceStatus = "ok";
+    /** The bytes the API sent to /extract, one entry per call, and an optional refusal to answer with. */
+    private final List<byte[]> extractRequests = new CopyOnWriteArrayList<>();
+    private volatile String[] extractRefusal;
 
     public AiStub() {
         try {
@@ -69,6 +72,7 @@ public final class AiStub implements AutoCloseable {
             // Several requests at once: a deliberately slow one must not block the next test's.
             server.createContext("/jd-match", this::handleJdMatch);
             server.createContext("/recommend-roles", this::handleAdvice);
+            server.createContext("/extract", this::handleExtract);
             server.setExecutor(Executors.newCachedThreadPool());
             server.start();
         } catch (IOException e) {
@@ -98,6 +102,18 @@ public final class AiStub implements AutoCloseable {
         adviceRequests.clear();
         llmEnabled = false;
         adviceStatus = "ok";
+        extractRequests.clear();
+        extractRefusal = null;
+    }
+
+    /** The files the API sent to /extract. */
+    public List<byte[]> extractRequests() {
+        return new ArrayList<>(extractRequests);
+    }
+
+    /** Makes /extract refuse the file the way the real service does: a status, a code and a sentence. */
+    public void refuseExtract(int status, String code, String message) {
+        this.extractRefusal = new String[] {String.valueOf(status), code, message};
     }
 
     /** Turns career advice on in /health, as when the analyzer has a model key. */
@@ -143,6 +159,36 @@ public final class AiStub implements AutoCloseable {
             case DROP -> exchange.close();
             case ERROR_500 -> respond(exchange, 500, "{\"detail\":\"The analysis could not be completed.\"}");
             default -> respond(exchange, 200, readResource("/ai/jd-match.json"));
+        }
+    }
+
+    /** /extract answers with the sample resume as the text read from the file. */
+    private void handleExtract(HttpExchange exchange) throws IOException {
+        extractRequests.add(exchange.getRequestBody().readAllBytes());
+        String[] refusal = extractRefusal;
+        if (mode == Mode.DROP) {
+            exchange.close();
+        } else if (mode == Mode.ERROR_500) {
+            respond(exchange, 500, "{\"detail\":\"The analysis could not be completed.\"}");
+        } else if (refusal != null) {
+            ObjectNode error = MAPPER.createObjectNode();
+            error.put("code", refusal[1]);
+            error.put("message", refusal[2]);
+            respond(exchange, Integer.parseInt(refusal[0]), MAPPER.writeValueAsString(error));
+        } else {
+            String text = sampleResume();
+            ObjectNode body = MAPPER.createObjectNode();
+            body.put("text", text);
+            body.put("file_type", "pdf");
+            body.put("method", "ocr");
+            body.put("page_count", 1);
+            body.put("ocr_confidence", 72.5);
+            ObjectNode page = body.putArray("pages").addObject();
+            page.put("page", 1).put("method", "ocr").put("characters", text.length()).put("confidence", 72.5);
+            page.putNull("note");
+            ObjectNode low = body.putArray("low_confidence_lines").addObject();
+            low.put("page", 1).put("text", text.lines().findFirst().orElse("")).put("confidence", 41.0);
+            respond(exchange, 200, MAPPER.writeValueAsString(body));
         }
     }
 

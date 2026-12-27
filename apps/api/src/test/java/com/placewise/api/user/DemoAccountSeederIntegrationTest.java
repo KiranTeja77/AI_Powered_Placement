@@ -28,7 +28,7 @@ class DemoAccountSeederIntegrationTest extends IntegrationTestBase {
 
     private DemoAccountSeeder seederWith(boolean enabled, String... profiles) {
         AppProperties p = new AppProperties(props.webOrigin(), props.jwt(), props.auth(), props.cookie(),
-                props.mail(), props.admin(), props.ai(), enabled);
+                props.mail(), props.admin(), props.ai(), enabled, props.upload());
         MockEnvironment env = new MockEnvironment();
         env.setActiveProfiles(profiles);
         return new DemoAccountSeeder(p, env, users, students, departments, encoder, clock);

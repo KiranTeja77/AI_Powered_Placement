@@ -43,10 +43,20 @@ public class AiServiceClient {
     private static final Logger log = LoggerFactory.getLogger(AiServiceClient.class);
 
     private final RestClient client;
+    /** Same service, longer read time: reading a scanned file with OCR is slow. */
+    private final RestClient extractClient;
     private final JsonMapper snakeCase;
 
     AiServiceClient(AppProperties props, JsonMapper json) {
-        var timeout = props.ai().timeout();
+        this.client = restClient(props.ai().baseUrl(), props.ai().timeout());
+        this.extractClient = restClient(props.ai().baseUrl(), props.upload().extractTimeout());
+        this.snakeCase = json.rebuild()
+                .propertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE)
+                .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+                .build();
+    }
+
+    private static RestClient restClient(String baseUrl, java.time.Duration timeout) {
         // HTTP/1.1 only: the JDK client otherwise tries an HTTP/2 upgrade on plain connections, which
         // the Python server (uvicorn) does not support and answers by mishandling the request.
         HttpClient http = HttpClient.newBuilder()
@@ -55,14 +65,10 @@ public class AiServiceClient {
                 .build();
         JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory(http);
         factory.setReadTimeout(timeout);
-        this.client = RestClient.builder()
-                .baseUrl(props.ai().baseUrl())
+        return RestClient.builder()
+                .baseUrl(baseUrl)
                 .requestFactory(factory)
                 .defaultHeader("Accept", MediaType.APPLICATION_JSON_VALUE)
-                .build();
-        this.snakeCase = json.rebuild()
-                .propertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE)
-                .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
                 .build();
     }
 
@@ -105,6 +111,70 @@ public class AiServiceClient {
     /** Forgets an earlier failure to read the version (used by tests that stop the analyzer). */
     void forgetUnreadable() {
         unreadableUntil = java.time.Instant.MIN;
+    }
+
+    /** The analyzer refused a file (type, size, pages, password). The message is a fixed sentence. */
+    public static class ExtractRejectedException extends RuntimeException {
+        private final int status;
+        private final String code;
+
+        public ExtractRejectedException(int status, String code, String message) {
+            super(message);
+            this.status = status;
+            this.code = code;
+        }
+
+        public int status() {
+            return status;
+        }
+
+        public String code() {
+            return code;
+        }
+    }
+
+    /**
+     * Sends an uploaded file to the analyzer to be read (text layer, Word, or OCR). The file is the
+     * request body; it is not logged, and the analyzer keeps nothing.
+     */
+    public ExtractionResult extract(byte[] content) {
+        try {
+            String body = extractClient.post().uri("/extract").contentType(MediaType.APPLICATION_OCTET_STREAM)
+                    .body(content).retrieve().body(String.class);
+            if (body == null || body.isBlank()) {
+                throw new AiUnavailableException("The analyzer returned an empty answer", null);
+            }
+            return parse(body, ExtractionResult.class);
+        } catch (AiUnavailableException e) {
+            throw e;
+        } catch (RestClientResponseException e) {
+            int status = e.getStatusCode().value();
+            if (status == 413 || status == 415 || status == 422) {
+                throw rejected(status, e.getResponseBodyAsString());
+            }
+            log.warn("Resume analyzer call to /extract failed with status {}", status);
+            throw new AiUnavailableException("The analyzer could not read the file", e);
+        } catch (RuntimeException e) {
+            log.warn("Resume analyzer call to /extract failed: {}", e.getClass().getSimpleName());
+            throw new AiUnavailableException("The analyzer could not be reached or answered with an error", e);
+        }
+    }
+
+    private ExtractRejectedException rejected(int status, String body) {
+        String code = "file_rejected";
+        String message = "This file could not be used.";
+        try {
+            var tree = snakeCase.readTree(body);
+            if (tree.get("code") != null && tree.get("code").isString()) {
+                code = tree.get("code").asString();
+            }
+            if (tree.get("message") != null && tree.get("message").isString()) {
+                message = tree.get("message").asString();
+            }
+        } catch (RuntimeException ignored) {
+            // Keep the generic answer.
+        }
+        return new ExtractRejectedException(status, code, message);
     }
 
     public AnalysisResult analyze(String text, List<String> targetRoles) {
