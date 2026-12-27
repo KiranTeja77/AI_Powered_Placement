@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.3.0",
   "skills": [
     {
       "id": "python",
@@ -3596,9 +3596,23 @@
       "category": "Mechanical design and manufacturing",
       "description": "Managing the flow of materials, inventory, suppliers and deliveries",
       "aliases": [
+        "freight",
+        "inventory control",
         "inventory management",
+        "inventory planning",
+        "inventory tracking",
+        "last mile delivery",
         "logistics",
-        "supply chain"
+        "logistics coordination",
+        "logistics management",
+        "order fulfillment",
+        "order fulfilment",
+        "shipment tracking",
+        "stock control",
+        "stock management",
+        "stores management",
+        "supply chain",
+        "warehouse management"
       ]
     },
     {
@@ -4055,10 +4069,16 @@
       "description": "Drawing process flow diagrams of how work currently happens or should happen",
       "aliases": [
         "bpmn",
+        "continuous improvement",
         "process improvement",
+        "process improvements",
         "process modeling",
         "process modelling",
-        "workflow design"
+        "process optimisation",
+        "process standardization",
+        "standard operating procedures",
+        "workflow design",
+        "workflow improvement"
       ]
     },
     {
@@ -4077,9 +4097,16 @@
       "category": "Business and analysis",
       "description": "Planning, scheduling and delivering projects on time and budget",
       "aliases": [
+        "coordinating projects",
         "pmp",
         "project coordination",
-        "project planning"
+        "project coordinator",
+        "project follow-up",
+        "project planning",
+        "project planning and coordination",
+        "project tracking",
+        "status reporting",
+        "task tracking"
       ]
     },
     {
@@ -4130,10 +4157,19 @@
       "category": "Business and analysis",
       "description": "Recording transactions, ledgers, reconciliations and financial statements",
       "aliases": [
+        "book keeping",
         "bookkeeping",
+        "books of accounts",
+        "day book",
         "financial accounting",
+        "general ledger",
+        "journal entries",
+        "ledger entries",
+        "ledger maintenance",
+        "ledger posting",
         "tally erp",
-        "tally prime"
+        "tally prime",
+        "voucher entry"
       ],
       "exact_case": [
         "Tally"
@@ -4321,9 +4357,27 @@
       "category": "Business and analysis",
       "description": "Promoting products online through social media, search and email campaigns",
       "aliases": [
+        "community management",
+        "content calendar",
+        "content distribution",
         "content marketing",
+        "content planning",
+        "content strategy",
+        "facebook marketing",
+        "instagram marketing",
+        "keyword research",
+        "linkedin marketing",
+        "off-page seo",
+        "on-page seo",
+        "search engine optimisation",
+        "search engine optimization",
         "seo",
-        "social media marketing"
+        "social media campaigns",
+        "social media content",
+        "social media handling",
+        "social media management",
+        "social media marketing",
+        "social media strategy"
       ]
     },
     {
@@ -4492,9 +4546,15 @@
       "category": "Professional skills",
       "description": "Building good working relationships with other people",
       "aliases": [
+        "building relationships",
+        "client relationships",
         "interpersonal abilities",
         "people skills",
-        "relationship building"
+        "rapport building",
+        "relationship building",
+        "relationship development",
+        "relationship management",
+        "stakeholder relationships"
       ]
     },
     {
@@ -4566,9 +4626,18 @@
       "category": "Professional skills",
       "description": "Writing articles, blogs, captions and product descriptions",
       "aliases": [
+        "ad copy",
+        "ad copywriting",
         "blog writing",
+        "blogging",
+        "content creation",
+        "copywriter",
         "copywriting",
-        "creative writing"
+        "creative writing",
+        "marketing copy",
+        "sales copy",
+        "script writing",
+        "web copy"
       ]
     },
     {
@@ -4715,6 +4784,590 @@
       "aliases": [
         "construction quality inspection",
         "inspection of construction work"
+      ]
+    },
+    {
+      "id": "recruitment",
+      "name": "Recruitment",
+      "category": "HR and people",
+      "description": "Finding, screening and hiring candidates for open positions",
+      "aliases": [
+        "campus hiring",
+        "campus recruitment",
+        "end to end recruitment",
+        "end-to-end recruitment",
+        "full cycle recruitment",
+        "hiring process",
+        "recruiting",
+        "recruitment drive",
+        "recruitment drives",
+        "recruitment process"
+      ]
+    },
+    {
+      "id": "talent-acquisition",
+      "name": "Talent acquisition",
+      "category": "HR and people",
+      "description": "Planning and running the hiring of people into an organisation, from sourcing to offer",
+      "aliases": [
+        "talent acquisition",
+        "talent hiring",
+        "talent sourcing and hiring"
+      ]
+    },
+    {
+      "id": "candidate-sourcing",
+      "name": "Candidate sourcing",
+      "category": "HR and people",
+      "description": "Finding potential candidates through job portals, professional networks and referrals",
+      "aliases": [
+        "boolean search",
+        "candidate search",
+        "job portals",
+        "linkedin recruiter",
+        "naukri",
+        "naukri portal",
+        "resume screening",
+        "resume sourcing",
+        "sourcing candidates",
+        "sourced candidates"
+      ]
+    },
+    {
+      "id": "interview-coordination",
+      "name": "Interview coordination",
+      "category": "HR and people",
+      "description": "Scheduling interviews and keeping candidates and interviewers informed",
+      "aliases": [
+        "coordinating interviews",
+        "interview coordination",
+        "interview logistics",
+        "interview scheduling",
+        "scheduling interviews",
+        "scheduled interviews",
+        "coordinated interviews"
+      ]
+    },
+    {
+      "id": "onboarding",
+      "name": "Onboarding",
+      "category": "HR and people",
+      "description": "Welcoming new employees or customers and completing the steps that get them started",
+      "aliases": [
+        "client onboarding",
+        "customer onboarding",
+        "employee onboarding",
+        "induction program",
+        "induction programme",
+        "joining formalities",
+        "new hire onboarding",
+        "new joiner onboarding",
+        "onboarding checklist",
+        "onboarding process"
+      ],
+      "context_required": [
+        "Onboarding"
+      ]
+    },
+    {
+      "id": "hris",
+      "name": "HRIS",
+      "category": "HR and people",
+      "description": "Using HR information systems to keep employee records, leave and attendance",
+      "aliases": [
+        "hr information system",
+        "hr information systems",
+        "hr management system",
+        "hr software",
+        "hr systems",
+        "hrms"
+      ],
+      "exact_case": [
+        "HRIS"
+      ]
+    },
+    {
+      "id": "workday",
+      "name": "Workday",
+      "category": "HR and people",
+      "description": "Using the Workday cloud system for HR, payroll and finance records",
+      "aliases": [
+        "workday hcm",
+        "workday hr"
+      ],
+      "context_required": [
+        "Workday"
+      ]
+    },
+    {
+      "id": "bamboohr",
+      "name": "BambooHR",
+      "category": "HR and people",
+      "description": "Using the BambooHR system to manage employee records and time off",
+      "aliases": [
+        "bamboo hr"
+      ]
+    },
+    {
+      "id": "zoho-people",
+      "name": "Zoho People",
+      "category": "HR and people",
+      "description": "Using Zoho People to manage attendance, leave and employee records",
+      "aliases": [
+        "zoho hr",
+        "zoho people hr"
+      ]
+    },
+    {
+      "id": "payroll",
+      "name": "Payroll",
+      "category": "HR and people",
+      "description": "Calculating and processing employee salaries, deductions and payslips",
+      "aliases": [
+        "payroll administration",
+        "payroll coordination",
+        "payroll management",
+        "payroll processing",
+        "payslips",
+        "salary processing"
+      ]
+    },
+    {
+      "id": "employee-engagement",
+      "name": "Employee engagement",
+      "category": "HR and people",
+      "description": "Running activities and surveys that keep employees involved and motivated",
+      "aliases": [
+        "employee engagement activities",
+        "employee events",
+        "employee experience",
+        "employee satisfaction",
+        "engagement activities",
+        "engagement surveys"
+      ]
+    },
+    {
+      "id": "performance-management",
+      "name": "Performance management",
+      "category": "HR and people",
+      "description": "Running goal setting, reviews and appraisal cycles for employees",
+      "aliases": [
+        "appraisal cycle",
+        "appraisal process",
+        "goal setting and reviews",
+        "kra and kpi",
+        "performance appraisal",
+        "performance appraisals",
+        "performance review",
+        "performance reviews"
+      ]
+    },
+    {
+      "id": "compensation-and-benefits",
+      "name": "Compensation and benefits",
+      "category": "HR and people",
+      "description": "Designing and administering pay structures, incentives and employee benefits",
+      "aliases": [
+        "benefits administration",
+        "c&b",
+        "employee benefits",
+        "rewards and recognition",
+        "salary benchmarking",
+        "salary structure"
+      ]
+    },
+    {
+      "id": "labour-law-compliance",
+      "name": "Labour law compliance",
+      "category": "HR and people",
+      "description": "Following labour laws and statutory rules such as PF, ESI and workplace regulations",
+      "aliases": [
+        "hr compliance",
+        "labor law",
+        "labor laws",
+        "labour law",
+        "labour laws",
+        "pf and esi",
+        "pf esi",
+        "posh compliance",
+        "shops and establishment act",
+        "statutory compliance"
+      ]
+    },
+    {
+      "id": "hr-policies",
+      "name": "HR policies",
+      "category": "HR and people",
+      "description": "Writing and maintaining the rules and guidelines that govern employment",
+      "aliases": [
+        "employee handbook",
+        "hr documentation",
+        "hr generalist",
+        "hr operations",
+        "hr policy",
+        "hr policy drafting",
+        "hr processes",
+        "policy drafting"
+      ]
+    },
+    {
+      "id": "employee-relations",
+      "name": "Employee relations",
+      "category": "HR and people",
+      "description": "Handling grievances, discipline and day-to-day relationships between staff and management",
+      "aliases": [
+        "disciplinary actions",
+        "employee grievances",
+        "employee support",
+        "employee welfare",
+        "exit interviews",
+        "grievance handling",
+        "grievance redressal"
+      ]
+    },
+    {
+      "id": "learning-and-development",
+      "name": "Learning and development",
+      "category": "HR and people",
+      "description": "Planning and coordinating training programmes that build employee skills",
+      "aliases": [
+        "employee training",
+        "l&d",
+        "training and development",
+        "training calendar",
+        "training coordination",
+        "training needs analysis",
+        "training programmes",
+        "training programs"
+      ]
+    },
+    {
+      "id": "hr-analytics",
+      "name": "HR analytics",
+      "category": "HR and people",
+      "description": "Using data on attrition, hiring and engagement to guide people decisions",
+      "aliases": [
+        "attrition analysis",
+        "hr dashboards",
+        "hr metrics",
+        "hr reports",
+        "people analytics",
+        "workforce analytics"
+      ]
+    },
+    {
+      "id": "sales",
+      "name": "Sales",
+      "category": "Sales, marketing and operations",
+      "description": "Selling products or services to customers and meeting revenue targets",
+      "aliases": [
+        "b2b sales",
+        "b2c sales",
+        "direct sales",
+        "field sales",
+        "inside sales",
+        "sales executive",
+        "sales funnel",
+        "sales operations",
+        "sales pipeline",
+        "sales strategy",
+        "sales target",
+        "sales targets"
+      ],
+      "context_required": [
+        "Sales"
+      ]
+    },
+    {
+      "id": "business-development",
+      "name": "Business development",
+      "category": "Sales, marketing and operations",
+      "description": "Finding new customers, partners and markets to grow a business",
+      "aliases": [
+        "bd executive",
+        "bizdev",
+        "business development",
+        "client acquisition",
+        "market expansion",
+        "new business development",
+        "partnership development"
+      ]
+    },
+    {
+      "id": "lead-generation",
+      "name": "Lead generation",
+      "category": "Sales, marketing and operations",
+      "description": "Finding and qualifying potential customers for the sales team",
+      "aliases": [
+        "cold calling",
+        "cold emailing",
+        "lead gen",
+        "lead qualification",
+        "lead sourcing",
+        "outbound calls",
+        "prospecting"
+      ]
+    },
+    {
+      "id": "account-management",
+      "name": "Account management",
+      "category": "Sales, marketing and operations",
+      "description": "Looking after existing client accounts and growing the relationship",
+      "aliases": [
+        "account handling",
+        "client management",
+        "client relations",
+        "client relationship management",
+        "client retention",
+        "client servicing",
+        "key account management"
+      ]
+    },
+    {
+      "id": "customer-success",
+      "name": "Customer success",
+      "category": "Sales, marketing and operations",
+      "description": "Helping customers get value from a product so they stay and grow",
+      "aliases": [
+        "churn reduction",
+        "customer experience",
+        "customer health",
+        "customer onboarding and retention",
+        "customer retention",
+        "customer satisfaction"
+      ]
+    },
+    {
+      "id": "google-ads",
+      "name": "Google Ads",
+      "category": "Sales, marketing and operations",
+      "description": "Running paid search and display advertising campaigns",
+      "aliases": [
+        "adwords",
+        "facebook ads",
+        "google adwords",
+        "meta ads",
+        "paid campaigns",
+        "paid search",
+        "performance marketing",
+        "ppc",
+        "search engine marketing"
+      ]
+    },
+    {
+      "id": "email-marketing",
+      "name": "Email marketing",
+      "category": "Sales, marketing and operations",
+      "description": "Planning and sending email campaigns and measuring how they perform",
+      "aliases": [
+        "drip campaigns",
+        "email automation",
+        "email campaigns",
+        "email newsletters",
+        "hubspot",
+        "mailchimp",
+        "newsletters"
+      ]
+    },
+    {
+      "id": "canva",
+      "name": "Canva",
+      "category": "Sales, marketing and operations",
+      "description": "Designing posts, posters and presentations with Canva",
+      "aliases": [
+        "canva design",
+        "canva pro"
+      ]
+    },
+    {
+      "id": "operations-management",
+      "name": "Operations management",
+      "category": "Sales, marketing and operations",
+      "description": "Running the day-to-day activities that keep a business or team working",
+      "aliases": [
+        "back office",
+        "back office operations",
+        "business operations",
+        "day-to-day operations",
+        "operations coordination",
+        "operations executive",
+        "operations support"
+      ]
+    },
+    {
+      "id": "vendor-management",
+      "name": "Vendor management",
+      "category": "Sales, marketing and operations",
+      "description": "Selecting, coordinating and reviewing outside suppliers and service providers",
+      "aliases": [
+        "supplier coordination",
+        "supplier management",
+        "vendor coordination",
+        "vendor development",
+        "vendor negotiation",
+        "vendor onboarding",
+        "vendor relations"
+      ]
+    },
+    {
+      "id": "procurement",
+      "name": "Procurement",
+      "category": "Sales, marketing and operations",
+      "description": "Buying goods and services, comparing quotes and raising purchase orders",
+      "aliases": [
+        "purchase order",
+        "purchase orders",
+        "purchase requisition",
+        "purchasing",
+        "request for quotation",
+        "rfq",
+        "sourcing and procurement",
+        "strategic sourcing"
+      ]
+    },
+    {
+      "id": "gst",
+      "name": "GST",
+      "category": "Finance and accounts",
+      "description": "Handling goods and services tax returns, invoices and input credit",
+      "aliases": [
+        "e-way bill",
+        "goods and services tax",
+        "gst compliance",
+        "gst filing",
+        "gst returns",
+        "gstr",
+        "gstr-1",
+        "gstr-3b",
+        "input tax credit"
+      ],
+      "exact_case": [
+        "GST"
+      ]
+    },
+    {
+      "id": "reconciliation",
+      "name": "Reconciliation",
+      "category": "Finance and accounts",
+      "description": "Matching two sets of financial records and resolving differences",
+      "aliases": [
+        "account reconciliation",
+        "bank reconciliation",
+        "brs",
+        "ledger reconciliation",
+        "reconciliation statements",
+        "reconciliations",
+        "vendor reconciliation"
+      ]
+    },
+    {
+      "id": "accounts-payable",
+      "name": "Accounts payable",
+      "category": "Finance and accounts",
+      "description": "Recording and paying what a business owes its suppliers",
+      "aliases": [
+        "accounts payable",
+        "bill processing",
+        "payables",
+        "payment processing",
+        "supplier payments",
+        "vendor invoices",
+        "vendor payments"
+      ]
+    },
+    {
+      "id": "accounts-receivable",
+      "name": "Accounts receivable",
+      "category": "Finance and accounts",
+      "description": "Recording and collecting what customers owe a business",
+      "aliases": [
+        "accounts receivable",
+        "credit control",
+        "customer payments",
+        "debtors",
+        "outstanding payments",
+        "receivables"
+      ]
+    },
+    {
+      "id": "financial-reporting",
+      "name": "Financial reporting",
+      "category": "Finance and accounts",
+      "description": "Preparing statements such as the balance sheet and profit and loss account",
+      "aliases": [
+        "balance sheet",
+        "financial reports",
+        "mis and financial reports",
+        "month end closing",
+        "month-end close",
+        "monthly closing",
+        "profit and loss",
+        "profit and loss account",
+        "trial balance"
+      ]
+    },
+    {
+      "id": "invoicing",
+      "name": "Invoicing",
+      "category": "Finance and accounts",
+      "description": "Preparing and sending invoices and following up on them",
+      "aliases": [
+        "credit notes",
+        "e-invoicing",
+        "invoice generation",
+        "invoice management",
+        "invoice preparation",
+        "invoice processing",
+        "raised invoices",
+        "raising invoices",
+        "prepared invoices",
+        "preparing invoices"
+      ]
+    },
+    {
+      "id": "mis-reporting",
+      "name": "MIS reporting",
+      "category": "Finance and accounts",
+      "description": "Preparing regular management reports from business data",
+      "aliases": [
+        "management reporting",
+        "management reports",
+        "mis",
+        "mis preparation",
+        "mis report",
+        "mis reports"
+      ],
+      "exact_case": [
+        "MIS"
+      ]
+    },
+    {
+      "id": "data-entry",
+      "name": "Data entry",
+      "category": "Finance and accounts",
+      "description": "Typing records into systems accurately and quickly",
+      "aliases": [
+        "data entry operator",
+        "data entry work",
+        "data updating",
+        "database updating",
+        "record keeping",
+        "records management",
+        "typing speed"
+      ]
+    },
+    {
+      "id": "confidentiality",
+      "name": "Confidentiality",
+      "category": "Professional skills",
+      "description": "Handling private and sensitive information with discretion",
+      "aliases": [
+        "confidential records",
+        "data confidentiality",
+        "handling confidential information",
+        "maintaining confidentiality",
+        "privacy and confidentiality",
+        "sensitive information"
       ]
     }
   ]
