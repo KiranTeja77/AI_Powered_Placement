@@ -34,18 +34,18 @@ test('an admin switches Mock tests off and a student loses it, then a preset res
   await expect(admin.getByRole('button', { name: `Apply ${presetName}` })).toBeVisible()
 
   // Mock tests has features that rely on it, so turning it off asks first and names them.
-  await admin.getByRole('switch', { name: /^Mock tests:/ }).click()
+  await admin.getByRole('switch', { name: 'Mock tests', exact: true }).click()
   const confirm = admin.getByRole('dialog', { name: 'Turn off Mock tests?' })
   await expect(confirm.getByText('Results and progress')).toBeVisible()
   await expect(confirm.getByText('Proctoring', { exact: true })).toBeVisible()
   await confirm.getByRole('button', { name: /^Turn off \d+ features$/ }).click()
-  await expect(admin.getByRole('switch', { name: /^Mock tests:/ })).toHaveAttribute(
+  await expect(admin.getByRole('switch', { name: 'Mock tests', exact: true })).toHaveAttribute(
     'aria-checked',
     'false',
   )
   await expect(admin.getByText(/turned off Mock tests/)).toBeVisible()
   // A feature that needs Mock tests cannot be switched back on by itself.
-  await expect(admin.getByRole('switch', { name: /^Proctoring:/ })).toBeDisabled()
+  await expect(admin.getByRole('switch', { name: 'Proctoring', exact: true })).toBeDisabled()
 
   // The student loses the screen: no link, and the page is a 404.
   await student.reload()
@@ -64,11 +64,11 @@ test('an admin switches Mock tests off and a student loses it, then a preset res
   const apply = admin.getByRole('dialog', { name: `Apply ${presetName}?` })
   await expect(apply.getByText('Mock tests')).toBeVisible()
   await apply.getByRole('button', { name: 'Apply preset' }).click()
-  await expect(admin.getByRole('switch', { name: /^Mock tests:/ })).toHaveAttribute(
+  await expect(admin.getByRole('switch', { name: 'Mock tests', exact: true })).toHaveAttribute(
     'aria-checked',
     'true',
   )
-  await expect(admin.getByRole('switch', { name: /^Proctoring:/ })).toHaveAttribute(
+  await expect(admin.getByRole('switch', { name: 'Proctoring', exact: true })).toHaveAttribute(
     'aria-checked',
     'true',
   )

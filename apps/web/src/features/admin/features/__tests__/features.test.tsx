@@ -108,7 +108,7 @@ beforeEach(() => {
 })
 
 const open = () => renderScreen(<FeaturesPage />, { user: admin })
-const toggleFor = (name: string) => screen.findByRole('switch', { name: new RegExp(`^${name}:`) })
+const toggleFor = (name: string) => screen.findByRole('switch', { name })
 
 describe('the cascade helpers', () => {
   it('finds every enabled flag that relies on a flag, however indirectly', () => {

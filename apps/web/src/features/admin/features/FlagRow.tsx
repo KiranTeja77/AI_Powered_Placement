@@ -45,7 +45,7 @@ export function FlagRow({ flag, needs, blockedBy, pending, onToggle }: FlagRowPr
         <Switch
           checked={flag.enabled}
           disabled={pending || locked}
-          aria-label={`${flag.name}: ${flag.enabled ? 'on' : 'off'}`}
+          aria-label={flag.name}
           onCheckedChange={(checked) => onToggle(flag, checked)}
         />
       </div>
