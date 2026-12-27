@@ -9,6 +9,8 @@ import com.placewise.api.resume.ResumeDtos.UploadedFile;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Clock;
+import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.slf4j.Logger;
@@ -97,6 +99,21 @@ class ResumeFileService {
         files.delete(file);
         files.flush();
         deleteQuietly(file.getStorageKey());
+    }
+
+    /**
+     * Removes files uploaded before the cutoff that no analysis was made from, bytes and row. Returns how
+     * many were removed. A file whose analysis was deleted later counts as unused, since nothing links to
+     * it and the student has no way to reach it.
+     */
+    int purgeUnused(Instant cutoff) {
+        List<ResumeFile> unused = files.findUnusedBefore(cutoff);
+        for (ResumeFile file : unused) {
+            files.delete(file);
+            files.flush();
+            deleteQuietly(file.getStorageKey());
+        }
+        return unused.size();
     }
 
     /** The file if it belongs to the student; used when an analysis is made from an upload. */

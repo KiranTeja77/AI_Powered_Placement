@@ -225,6 +225,22 @@ class ResumeControllerIntegrationTest extends IntegrationTestBase {
         assertThat(AiStub.SHARED.analyzeRequests()).singleElement().satisfies(sent -> assertThat(sent).contains("\"target_roles\":[]"));
     }
 
+    @Test
+    void anAnalysisReadsBackWithTheSameTimeItWasCreatedWith() throws Exception {
+        // The page decides whether an analysis changed by comparing this value, so the answer to the
+        // analyze request and a later read must carry exactly the same one.
+        String token = student("time@college.edu", "21CS909");
+        String created = analyze(token, SAMPLE).andExpect(status().isCreated()).andReturn().getResponse()
+                .getContentAsString();
+        String id = JsonPath.read(created, "$.id");
+
+        String read = mvc.perform(auth(get("/api/v1/resumes/analyses/" + id), token)).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+
+        assertThat((String) JsonPath.read(read, "$.updatedAt")).isEqualTo(JsonPath.read(created, "$.updatedAt"));
+        assertThat((String) JsonPath.read(read, "$.createdAt")).isEqualTo(JsonPath.read(created, "$.createdAt"));
+    }
+
     // ------------------------------------------------------------------ validation
 
     @Test

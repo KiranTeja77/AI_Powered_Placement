@@ -1,6 +1,6 @@
 # PlaceWise hybrid AI: evaluation report
 
-Status: **final.** Phases 1 to 4, 6 and 7 are done. Phase 5 (LLM features) was **not built**: it was deliberately skipped to finish sooner and is listed as future work (section 7). What ships is a hybrid analyzer in which the rule engine stays the base, two extra layers are on by default and only add information beside the rule scores (semantic similarity and the category classifier), and two layers are built, measured and **switched off** because they did not beat the rules on the held-out set (semantic skill suggestions and skill NER). Every number below is reproducible from the scripts under `apps/ai-service/ml/`.
+Status: **final.** Phases 1 to 4, 6 and 7 are done. The language-model layer is the Gemini career advisor (section 8); there is no other LLM feature. What ships is a hybrid analyzer in which the rule engine stays the base, two extra layers are on by default and only add information beside the rule scores (semantic similarity and the category classifier), and two layers are built, measured and **switched off** because they did not beat the rules on the held-out set (semantic skill suggestions and skill NER). Every number below is reproducible from the scripts under `apps/ai-service/ml/`.
 
 ## Panel summary
 
@@ -13,7 +13,7 @@ Status: **final.** Phases 1 to 4, 6 and 7 are done. Phase 5 (LLM features) was *
 | 2b. Semantic skill suggestions | Proposes skills the rules missed | Pre-trained deep learning | Built, **off**. Negative result, three models | Rules + semantic F1 **0.906** against 0.917 for the rules |
 | 3. Category classifier | Predicts the field a resume reads like (top three, with the words behind it) | Trained classic ML (TF-IDF + calibrated linear SVM), trained here on ResumeAtlas | **On in docker-compose**, off in code defaults (`ML_CLASSIFIER_ENABLED`); read-only signal, changes no score | Test accuracy **0.832**, macro F1 **0.834**, top-3 accuracy 0.944 |
 | 4. Skill NER | Marks skill mentions the rules missed; lists phrases outside the taxonomy for review | Trained ML (spaCy NER, weak supervision from the rule dictionary) | Built, **off** (`ML_NER_ENABLED`). Negative result | Rules + NER F1 **0.919** against 0.917: one extra skill in 347 |
-| 5. LLM feedback | Rewrite weak bullets, summarise the analysis, extract skills | Generative AI (Claude API) | **Not built.** Future work | none |
+| 5. Career advisor | Suggests roles to consider, with reasons that cite the analysis (section 8) | Generative AI (Gemini), as a writer only | Built, on when a Gemini key is set | none |
 
 **Headline numbers.** On a held-out set of 40 synthetic resumes (347 hand-labelled skills) that no rule or model was tuned on, the rule engine (v1.2, as shipped) scores precision 0.980, recall 0.865 and F1 0.919, against 1.0 on its own regression fixtures. (Rules v1.0 and v1.1 scored 0.977, 0.865 and 0.917; the ML layers below were all measured against that 0.917 baseline and were not re-run.) Recall on skills a resume only paraphrases or misspells is **0.532**: this gap is the reason the ML layers were tried, and none of them closed it. The best any layer achieved was 0.557, at the cost of 12 false suggestions. The trained classifier reaches 0.832 accuracy on 1,760 public resumes it never saw, on 43 US-style job-title labels that do not map to PlaceWise's 14 roles.
 
@@ -25,7 +25,7 @@ Status: **final.** Phases 1 to 4, 6 and 7 are done. Phase 5 (LLM features) was *
 2. Phase 2: semantic skill matching (below); 2b: two stronger embedding models
 3. Phase 3: resume category classifier, with the privacy audit
 4. Phase 4: skill NER via weak supervision
-5. Phase 5: LLM features: the Claude features are **not built** (future work, "Planned: Phase 5a" at the end). A Gemini **career advisor** is built, see section 8
+5. Phase 5: the LLM layer is a Gemini **career advisor**, see section 8
 6. Phase 6: product integration (section 6)
 7. Phase 7: final comparison, architecture, limitations and next steps (sections 5 to 7, after the phase sections)
 
@@ -527,7 +527,7 @@ each other and not with the earlier host figures): MiniLM p50 73 ms, bge-small 1
   and one prefix if you want to pursue it; the next step would be a larger development set, not a different
   model.
 - **What did not change.** Paraphrase recall is 0.53 to 0.57 with every model. Closing that gap needs a
-  model that is trained on the task (Phase 4) or one that reads the sentence in context (Phase 5a), not a
+  model that is trained on the task (Phase 4) or one that reads the sentence in context, not a
   larger general-purpose embedding.
 
 ---
@@ -1152,27 +1152,9 @@ What a student sees on `/s/resume/:id`, with no layer able to change a score:
 ### Next steps
 
 1. **Evaluate on real student resumes, with consent**, labelled by a second person who did not write the engine. This is the single most valuable next piece of work.
-2. **Phase 5 (LLM)**, with the design already agreed (section "Planned: Phase 5a"): skill extraction with verbatim evidence checks, bullet rewrites and an analysis summary that may not add a fact. Its target is paraphrase recall above 0.532 at an acceptable cost per resume.
+2. **Check the career advisor on real resumes**: how often a person finds its top role sensible, using the hand-review table in section 8.
 3. Grow the taxonomy from reviewed NER candidates, then re-run the held-out comparison.
 4. Retrain the classifier on resumes from our own branches, with consent, so that its labels can map to our roles.
-
----
-
-## Planned: Phase 5a, LLM skill extraction (before the bullet rewrite)
-
-**Not built (future work).** Agreed design, so a later phase can be measured against it:
-
-- Claude receives the resume text and the list of taxonomy skill ids and names, and returns only skills from
-  that list, each with the exact evidence sentence copied from the resume.
-- Code then checks that every evidence sentence appears **verbatim** in the resume and that every skill id
-  exists. Anything that fails is dropped.
-- Results are AI suggestions (they count only after the student confirms), like the other layers.
-- Evaluated on `ml/eval`: precision, recall, F1 and, above all, **paraphrased-skill recall against the rules
-  alone** (0.532). Cost per resume and latency are reported.
-- Prompt changes are tested on `ml/dev` only, never on `ml/eval`.
-- The API timeout (`AI_SERVICE_TIMEOUT`) is 20 s whenever any ML or LLM flag is on.
-
----
 
 ---
 

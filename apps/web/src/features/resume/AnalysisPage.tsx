@@ -209,5 +209,8 @@ export default function AnalysisPage() {
     )
   }
 
-  return <AnalysisView key={query.data.updatedAt} detail={query.data} />
+  // Restart the view only when the analysis itself changed (a saved edit). The instant is compared as a
+  // number, so the same time written with more or fewer decimals does not count as a change.
+  const version = `${query.data.id}:${Date.parse(query.data.updatedAt)}`
+  return <AnalysisView key={version} detail={query.data} />
 }

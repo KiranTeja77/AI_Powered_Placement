@@ -2,10 +2,9 @@
 
 from collections import defaultdict
 
-import cv2
 import numpy as np
 import pytesseract
-from PIL import Image
+from PIL import Image, ImageFilter
 from pytesseract import Output
 
 from app.config import OCR_LOW_CONFIDENCE
@@ -18,43 +17,64 @@ from app.extract.types import LowLine, Method, PageResult
 _MIN_WIDTH = 1600
 _MAX_SIDE = 3500
 _TESSERACT_TIMEOUT_SECONDS = 90
+# A pixel counts as ink when it is this much darker than the average around it. Chosen so that the
+# Pillow blur reads as well as the OpenCV one did on the test photos (scripts/ocr_bench.py).
+_THRESHOLD_OFFSET = 8
+# The tilt search runs on a copy this wide, and turns the page only when the lines get this much
+# sharper.
+_DESKEW_WIDTH = 700
+_DESKEW_GAIN = 1.05
 
 
 def preprocess(image: Image.Image) -> np.ndarray:
     """Greyscale, size, remove uneven lighting, straighten a slightly tilted page."""
-    gray = cv2.cvtColor(np.array(image.convert("RGB")), cv2.COLOR_RGB2GRAY)
-    height, width = gray.shape
+    gray = image.convert("L")
+    width, height = gray.size
     scale = 1.0
     if width < _MIN_WIDTH:
         scale = _MIN_WIDTH / width
     if max(height, width) * scale > _MAX_SIDE:
         scale = _MAX_SIDE / max(height, width)
     if abs(scale - 1.0) > 0.01:
-        interpolation = cv2.INTER_CUBIC if scale > 1 else cv2.INTER_AREA
-        gray = cv2.resize(gray, None, fx=scale, fy=scale, interpolation=interpolation)
-    gray = cv2.medianBlur(gray, 3)
-    block = max(15, (min(gray.shape) // 40) | 1)
-    binary = cv2.adaptiveThreshold(
-        gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, block, 12
-    )
-    return _deskew(binary)
+        resample = Image.Resampling.BICUBIC if scale > 1 else Image.Resampling.BOX
+        gray = gray.resize((round(width * scale), round(height * scale)), resample)
+    gray = gray.filter(ImageFilter.MedianFilter(3))
+    return _deskew(_adaptive_threshold(gray))
+
+
+def _adaptive_threshold(gray: Image.Image) -> np.ndarray:
+    """Ink is a pixel darker than the Gaussian-weighted average around it, which removes shading."""
+    block = max(15, (min(gray.size) // 40) | 1)
+    sigma = 0.3 * ((block - 1) * 0.5 - 1) + 0.8
+    local = np.asarray(gray.filter(ImageFilter.GaussianBlur(sigma)), dtype=np.int16)
+    pixels = np.asarray(gray, dtype=np.int16)
+    return np.where(pixels > local - _THRESHOLD_OFFSET, 255, 0).astype(np.uint8)
+
+
+def _line_sharpness(ink: Image.Image, angle: float) -> float:
+    """How strongly the dark pixels gather in rows once the page is turned by this angle."""
+    rows = np.asarray(ink.rotate(angle, resample=Image.Resampling.BILINEAR), dtype=np.float32)
+    return float(rows.sum(axis=1).var())
 
 
 def _deskew(binary: np.ndarray) -> np.ndarray:
-    ink = np.column_stack(np.where(binary < 128))
-    if len(ink) < 500:
+    if int((binary < 128).sum()) < 500:
         return binary
-    # minAreaRect on all dark pixels follows the page edge or the text block, whichever dominates.
-    angle = cv2.minAreaRect(ink[:, ::-1].astype(np.float32))[-1]
-    if angle > 45:
-        angle -= 90
-    elif angle < -45:
-        angle += 90
-    if not 0.3 <= abs(angle) <= 15:
+    # Text lines are sharpest, row by row, when the page is level. Search a coarse range of angles
+    # on a small copy, then refine around the best one.
+    ink = Image.fromarray(255 - binary)
+    ink.thumbnail((_DESKEW_WIDTH, _DESKEW_WIDTH), Image.Resampling.BOX)
+    coarse = {float(a): _line_sharpness(ink, float(a)) for a in range(-15, 16)}
+    best = max(coarse, key=lambda a: coarse[a])
+    fine = {best + step / 10: _line_sharpness(ink, best + step / 10) for step in range(-10, 11)}
+    angle = max(fine, key=lambda a: fine[a])
+    # Turn the page only when it is clearly tilted and straightening clearly helps.
+    if not 0.3 <= abs(angle) <= 15 or fine[angle] < _DESKEW_GAIN * _line_sharpness(ink, 0.0):
         return binary
-    height, width = binary.shape
-    matrix = cv2.getRotationMatrix2D((width / 2, height / 2), angle, 1.0)
-    return cv2.warpAffine(binary, matrix, (width, height), flags=cv2.INTER_CUBIC, borderValue=255)
+    page = Image.fromarray(binary)
+    return np.asarray(
+        page.rotate(angle, resample=Image.Resampling.BICUBIC, fillcolor=255), dtype=np.uint8
+    )
 
 
 def ocr_page(image: Image.Image, page: int, method: Method) -> PageResult:
