@@ -35,6 +35,9 @@ app:
     extract-timeout: ${UPLOAD_EXTRACT_TIMEOUT:60s}
     max-files-per-student: ${UPLOAD_MAX_FILES:20}
     storage-path: ${UPLOAD_STORAGE_PATH:./data/resume-files}
+    # A daily job removes uploaded files that no analysis was made from after this long.
+    unused-retention: ${UPLOAD_UNUSED_RETENTION:7d}
+    cleanup-cron: ${UPLOAD_CLEANUP_CRON:0 30 3 * * *}
   admin:
     email: ${ADMIN_EMAIL:}
     password: ${ADMIN_PASSWORD:}
