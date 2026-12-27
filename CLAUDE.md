@@ -10,7 +10,7 @@ approved candidates.
 
 ---
 
-## Milestone 1 scope (current) — read before every task
+## Milestone scope (Milestone 1 table below; Milestone 2 plan after it) — read before every task
 
 | Area             | What to build now                                                                                                                                                  |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -61,8 +61,33 @@ the advice per analysis, allows 20 requests per student per day (`app.llm.daily-
 its products, which is why only the de-identified structured analysis is sent. Scores still come only
 from the rule engine. The Anthropic-based rewrite and skill extraction remain future work.
 
-Out of scope now: PDF/image resume upload and OCR, question bank logic, scoring, proctoring logic,
-eligibility engine, exports, recruiter access control, notifications delivery.
+**Milestone 2: full functionality, module by module (in progress).** The project now moves from "UI only"
+to real backends, one phase at a time, in this order: 0 feature manager, 1 resume upload with OCR,
+2 question bank and mock tests, 3 coding practice, 4 proctoring, 5 roadmap and learning, 6 AI mock
+interviews, 7 faculty mentoring, 8 T&P drives and eligibility, 9 recruiter, notifications, audit and
+settings, 10 demo data and release. Rules for it:
+
+- **Every new feature sits behind a feature flag** (Phase 0: `feature_flag` table, `@RequiresFeature`
+  on the backend, `FeatureGate` / `useFeature` on the web). A flag is registered when its phase is
+  merged and is **off by default**; an admin switches it on at `/admin/features`. A disabled feature is
+  unreachable (the API answers 404, the web shows the normal 404 page), not just hidden. Features that
+  already exist are on. Flags can depend on other flags; the API refuses to turn a flag on while a
+  dependency is off, and turning a parent off turns its children off.
+- **Real backends only.** When a feature is built, replace its `pending.ts` hook with a real API call.
+  A screen whose flag is off still follows the "no mock data" rule below.
+- Owner and role checks on every endpoint. Never log resume text, answers, code submissions or
+  proctoring details beyond what a feature needs.
+- Libraries approved for Milestone 2, to be added only in the phase that needs them: ai-service
+  `pdfplumber`, `python-docx`, `pypdfium2`, `pytesseract`, `Pillow`, `opencv-python-headless`; API Apache
+  POI (Excel export), OpenPDF or similar (PDF export), Spring WebSocket only if needed; Docker images
+  tesseract (inside the ai-service image) and Piston (`engineer-man/piston`, code execution). Ask before
+  adding anything else.
+- Each phase ends with a stop: a summary and screenshots of the main new screens, then the next phase
+  starts only on the user's word.
+
+Not built yet (each arrives with its phase and flag): PDF/image resume upload and OCR, question bank
+logic, scoring, coding execution, proctoring logic, roadmap, mock interviews, mentoring, eligibility
+engine, exports, recruiter access control, notification delivery, audit log page, settings.
 
 ### The "no mock data" rule
 
