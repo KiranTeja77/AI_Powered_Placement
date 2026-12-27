@@ -1,0 +1,108 @@
+# Feature flags
+
+PlaceWise has a feature manager. Every feature an admin can switch is one row in the `feature_flag`
+table. A feature that is off is **unreachable**: the API answers 404 and the web app shows its normal
+404 page, so it is not merely hidden. Admins switch features at **`/admin/features`**.
+
+Features that already work (resume analyzer, job match, AI insights, Gemini advice, career
+interests, admin charts) are **on**. Every feature planned for the later phases of Milestone 2 is
+**off** until an admin turns it on. A flag is registered when its phase is merged.
+
+## All flags
+
+| Module | Key | Name | Default | Roles | Needs |
+| --- | --- | --- | --- | --- | --- |
+| Resume and career | `resume.analyzer` | Resume analyzer | On | Student | — |
+| Resume and career | `resume.jd_match` | Job description match | On | Student | Resume analyzer |
+| Resume and career | `resume.ai_insights` | AI insights | On | Student | Resume analyzer |
+| Resume and career | `resume.ai_advice` | Gemini career advice | On | Student | Resume analyzer |
+| Resume and career | `career.interests` | Career interests | On | Student | — |
+| Resume and career | `resume.upload` | Resume upload (PDF/OCR) | Off | Student | Resume analyzer |
+| Administration | `admin.charts` | Admin overview charts | On | Admin | — |
+| Administration | `admin.audit` | Audit log | Off | Admin | — |
+| Administration | `admin.settings` | Platform settings | Off | Admin | — |
+| Administration | `admin.departments` | Department management | Off | Admin | — |
+| Assessments | `assessments.question_bank` | Question bank | Off | Faculty | — |
+| Assessments | `assessments.mock_tests` | Mock tests | Off | Faculty, Student | Question bank |
+| Assessments | `assessments.results` | Results and progress | Off | Student | Mock tests |
+| Coding | `coding.practice` | Coding practice | Off | Student | — |
+| Coding | `coding.in_assessments` | Coding questions in tests | Off | Faculty, Student | Coding practice, Mock tests |
+| Proctoring | `proctoring.monitoring` | Proctoring | Off | Faculty, Student | Mock tests |
+| Proctoring | `proctoring.review` | Proctoring review queue | Off | Faculty | Proctoring |
+| Proctoring | `proctoring.camera_check` | Camera presence check | Off | Student | Proctoring |
+| Learning | `learning.catalogue` | Training catalogue | Off | Student | — |
+| Learning | `learning.roadmap` | Learning roadmap | Off | Student | Training catalogue |
+| Learning | `learning.ai_plan` | AI-written roadmap text | Off | Student | Learning roadmap |
+| Interviews | `interviews.mock` | AI mock interviews | Off | Student | — |
+| Interviews | `interviews.voice` | Voice answers | Off | Student | AI mock interviews |
+| Mentoring | `mentoring.assignments` | Mentor assignment | Off | Admin | — |
+| Mentoring | `mentoring.faculty` | Faculty mentoring | Off | Faculty, Student | Mentor assignment |
+| Placements | `tp.academic_import` | Academic data import | Off | T&P | — |
+| Placements | `tp.drives` | Drives and eligibility | Off | T&P, Student | — |
+| Placements | `tp.shortlists` | Shortlists and exports | Off | T&P | Drives and eligibility |
+| Placements | `tp.placements` | Placement tracking | Off | T&P | Drives and eligibility |
+| Placements | `tp.analytics` | Placement analytics | Off | T&P | — |
+| Recruiter and platform | `recruiter.portal` | Recruiter portal | Off | Recruiter, T&P | Drives and eligibility, Shortlists and exports |
+| Recruiter and platform | `notifications.inbox` | Notifications | Off | All | — |
+| Recruiter and platform | `notifications.email` | Notification emails | Off | All | Notifications |
+
+"On" means switched on in a fresh database. The roles column says who sees the feature; "All" means
+every role. A feature is available to a person only when it is on, their role is listed, and
+everything it needs is on too.
+
+## Rules
+
+- **Dependencies are enforced by the API.** A flag cannot be turned on while something it needs is
+  off (409 `dependency_off`). Proctoring, for example, needs Mock tests, and Mock tests needs the
+  Question bank.
+- **Turning a parent off turns its children off.** The API answers 409 `cascade_required` with the
+  list of affected flags until the request repeats with `confirmCascade: true`. The admin page shows
+  a confirmation dialog that names everything that goes with it.
+- **Every change is written to the audit trail** (`audit_event`): who, when, and old to new. The page
+  shows the latest changes under "Recent changes".
+- **Presets** are named snapshots of every switch, such as "Review 1". Applying one shows exactly what
+  will change first. A flag a preset leaves on while something it needs is off stays off, and the
+  preview says so. Flags a preset does not mention keep their state.
+
+## What is gated today
+
+| Layer | How |
+| --- | --- |
+| API | `@RequiresFeature("key")` on a controller or a method. A method's annotation wins over its class's. The check runs after authentication and role checks, so a caller who is not allowed still gets 401 or 403, and an allowed caller of a feature that is off gets 404. |
+| Web routes | `<FeatureRoute flag=...>` around the route element. |
+| Web nav and search | Each nav item names its flag; items whose flag is off disappear from the sidebar, the mobile menu and the page search. A section heading with nothing visible disappears too. |
+| Cards and buttons | `<FeatureGate flag=...>`; `useFeature(key)` where a hook is needed. |
+
+Notes on three flags:
+
+- `resume.ai_insights` hides the "AI insights" tab. The data is part of the analysis response, so this
+  flag is a screen switch, not an endpoint switch.
+- `admin.departments` hides the "Add department" and "Edit" buttons. The department list itself is
+  real and always visible.
+- `notifications.inbox` hides the bell and `/notifications`.
+
+## Adding a flag
+
+1. Add a row in a new Flyway migration (`feature_flag`: key, name, description, module, enabled,
+   allowed roles, dependencies, sort order). New features start **off**. Never edit an applied
+   migration, and never re-seed `enabled`, because an admin may have changed it.
+2. Put `@RequiresFeature("your.key")` on the endpoint or controller.
+3. Add the key to `apps/web/src/features/flags/keys.ts`, then name it in `nav.ts`, wrap the route in
+   `FeatureRoute`, and wrap cards or buttons in `FeatureGate`.
+4. A dependency must have a smaller `sort_order` than the flags that need it.
+
+## How the web app learns the flags
+
+`GET /api/v1/features` returns the keys that are on for the signed-in user's role. The app loads it
+after sign-in, reloads it when the window regains focus and every minute, and refreshes it at once
+when an admin changes a flag in the same browser. A flag is treated as off until the answer arrives.
+
+## Tests
+
+- API: `FeatureControllerIntegrationTest` (404 when off, dependency and cascade rules, presets,
+  audit).
+- Web: `features/flags/__tests__` (gates, routes, nav) and `features/admin/features/__tests__` (the
+  admin page). Unit tests run with every flag on; the flag tests turn that off.
+- End to end: the e2e setup turns every flag on so the whole suite can visit every screen.
+  `e2e/features.spec.ts` runs alone, after the others, as the `features` project: an admin switches
+  Mock tests off, a student loses it, and a saved preset brings it back.
