@@ -107,6 +107,13 @@ flags above off and everything else on, then "Save current state" with the name
 A flag that is on because of this preset starts to show the real feature when its phase is
 merged, since the switch is the same one. Turn it off at `/admin/features` to hide it again.
 
+## Notes on single flags
+
+- **`resume.upload`** (Phase 1): adds "Upload resume" to `/s/resume` (PDF, DOCX, PNG, JPG, WEBP; 5 MB,
+  4 pages). The student must read and fix the extracted text before it is analyzed. With the flag off
+  the upload endpoints answer 404 and `/s/resume` shows only the paste form. Files live on the
+  `resume-files` Docker volume, never in the database.
+
 ## Adding a flag
 
 1. Add a row in a new Flyway migration (`feature_flag`: key, name, description, module, enabled,
