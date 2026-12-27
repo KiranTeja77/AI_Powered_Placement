@@ -81,6 +81,31 @@ Notes on three flags:
   real and always visible.
 - `notifications.inbox` hides the bell and `/notifications`.
 
+## Presets
+
+A preset is a saved set of switches that an admin can apply in one click from `/admin/features`
+(the page shows what will change first). Presets are stored in the database, not in the code, so a
+fresh database has none. These are the ones this project uses.
+
+### Review 0 — as last review
+
+Brings back what the review panel saw at the end of Milestone 1: the real features, plus every
+screen that was then a designed empty state (student, faculty, T&P, recruiter, notifications, audit
+log, settings). A UI-only screen that is switched on still shows its empty state until its phase is
+built. This preset is applied on the local dev database as the starting state.
+
+- **On (26):** every flag except the seven below.
+- **Off (7):** the flags that gate no screen that existed at that review and that belong to features
+  built in the phases: `resume.upload`, `coding.in_assessments`, `proctoring.camera_check`,
+  `learning.ai_plan`, `interviews.voice`, `mentoring.assignments`, `notifications.email`.
+
+To recreate it on another database: sign in as an admin, open `/admin/features`, switch the seven
+flags above off and everything else on, then "Save current state" with the name
+`Review 0 — as last review`.
+
+A flag that is on because of this preset starts to show the real feature when its phase is
+merged, since the switch is the same one. Turn it off at `/admin/features` to hide it again.
+
 ## Adding a flag
 
 1. Add a row in a new Flyway migration (`feature_flag`: key, name, description, module, enabled,
