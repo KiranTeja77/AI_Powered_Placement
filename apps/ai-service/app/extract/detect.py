@@ -2,14 +2,17 @@
 
 import io
 import zipfile
+from typing import Literal
 
 from app.config import MAX_DOCX_UNCOMPRESSED_BYTES
 from app.extract.errors import ExtractError
 
+FileType = Literal["pdf", "docx", "png", "jpeg", "webp"]
+
 _PNG = b"\x89PNG\r\n\x1a\n"
 
 
-def detect_kind(data: bytes) -> str:
+def detect_kind(data: bytes) -> FileType:
     """One of pdf, docx, png, jpeg, webp. Anything else is refused."""
     if data.startswith(b"%PDF-"):
         return "pdf"
@@ -26,7 +29,7 @@ def detect_kind(data: bytes) -> str:
     )
 
 
-def _zip_kind(data: bytes) -> str:
+def _zip_kind(data: bytes) -> FileType:
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as zf:
             names = set(zf.namelist())

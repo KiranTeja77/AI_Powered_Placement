@@ -583,6 +583,8 @@ class LowConfidenceLine(BaseModel):
 
 class ExtractResponse(BaseModel):
     text: str
+    # What the file turned out to be, from its first bytes (not from its name).
+    file_type: Literal["pdf", "docx", "png", "jpeg", "webp"]
     # One method for the whole file, or "mixed" when pages were read in different ways.
     method: Literal["text", "ocr", "docx", "image", "mixed"]
     page_count: int

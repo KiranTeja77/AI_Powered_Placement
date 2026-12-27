@@ -37,6 +37,7 @@ def refused(data: bytes) -> ExtractError:
 def test_text_pdf_is_read_from_its_text_layer() -> None:
     result = extract_resume(files.text_pdf())
     assert result.method == "text"
+    assert result.file_type == "pdf"
     assert result.page_count == 1
     assert result.ocr_confidence is None
     assert result.pages[0].method == "text"
@@ -86,6 +87,7 @@ def test_five_pages_are_refused() -> None:
 def test_docx_reads_paragraphs_tables_headers_and_bullets() -> None:
     result = extract_resume(files.docx_file())
     assert result.method == "docx"
+    assert result.file_type == "docx"
     text = result.text
     assert "asha.verma@example.com | 9876501234" in text  # from the page header
     assert "Python, Java, SQL" in text  # from a table cell

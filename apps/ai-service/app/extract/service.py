@@ -4,7 +4,7 @@ from typing import Literal
 
 from app.config import MAX_UPLOAD_BYTES
 from app.extract.clean import join_pages
-from app.extract.detect import detect_kind
+from app.extract.detect import FileType, detect_kind
 from app.extract.docx import extract_docx
 from app.extract.errors import ExtractError
 from app.extract.image import extract_image
@@ -18,7 +18,7 @@ def extract_resume(data: bytes) -> ExtractResponse:
         raise ExtractError("empty_file", "The file is empty.")
     if len(data) > MAX_UPLOAD_BYTES:
         raise ExtractError("too_large", "The file is larger than 5 MB.", 413)
-    kind = detect_kind(data)
+    kind: FileType = detect_kind(data)
     pages: list[PageResult]
     if kind == "pdf":
         pages = extract_pdf(data)
@@ -44,6 +44,7 @@ def extract_resume(data: bytes) -> ExtractResponse:
     )
     return ExtractResponse(
         text=text,
+        file_type=kind,
         method=overall,
         page_count=len(pages),
         ocr_confidence=confidence,
