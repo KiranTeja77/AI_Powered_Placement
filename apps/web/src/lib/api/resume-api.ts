@@ -1,4 +1,4 @@
-import { apiRequest } from './client'
+import { apiDownload, apiRequest, apiUpload, type UploadOptions } from './client'
 import type {
   AnalysisDetail,
   AnalysisSummary,
@@ -11,6 +11,7 @@ import type {
   RoleDefinition,
   SkillDefinition,
   SkillEditsInput,
+  UploadedFile,
 } from './resume-types'
 
 export const resumeApi = {
@@ -42,6 +43,13 @@ export const resumeApi = {
         method: 'POST',
       },
     ),
+  uploadFile: (file: File, options?: UploadOptions) => {
+    const form = new FormData()
+    form.append('file', file)
+    return apiUpload<UploadedFile>('/resumes/files', form, options)
+  },
+  deleteFile: (id: string) => apiRequest<void>(`/resumes/files/${id}`, { method: 'DELETE' }),
+  downloadFile: (id: string) => apiDownload(`/resumes/files/${id}/download`),
   careerInterests: () => apiRequest<CareerInterests>('/me/career-interests'),
   saveCareerInterests: (roleSlugs: string[]) =>
     apiRequest<CareerInterests>('/me/career-interests', { method: 'PUT', body: { roleSlugs } }),

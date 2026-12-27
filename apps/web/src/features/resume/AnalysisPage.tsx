@@ -16,6 +16,7 @@ import { EditBar } from './EditBar'
 import { EditLockContext } from './editLock'
 import { FoundFacts } from './FoundFacts'
 import { OutdatedNotice } from './OutdatedNotice'
+import { SourceFileNote } from './SourceFileNote'
 import { formatDateTime, formatPercent } from './format'
 import { PrintReport } from './report/PrintReport'
 import { ReportTabs } from './report/ReportTabs'
@@ -112,6 +113,7 @@ function AnalysisView({ detail }: { detail: AnalysisDetail }) {
       />
       <div className="space-y-6 pb-4 print:hidden">
         {detail.outdated && <OutdatedNotice detail={detail} />}
+        {detail.sourceFile && <SourceFileNote file={detail.sourceFile} />}
         {detail.edits !== null && (
           <p className="text-base text-text-muted">Recalculated with your changes.</p>
         )}

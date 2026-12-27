@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { chooseRole, registerViaApi, sampleResume, signIn } from './helpers.ts'
+import { chooseRole, openPasteTab, registerViaApi, sampleResume, signIn } from './helpers.ts'
 
 /** The row of one skill in the "Skills in your resume" section (matched by its exact name). */
 function skillRow(page: Page, name: string) {
@@ -36,6 +36,7 @@ test('student analyzes a resume, reads the result and corrects a skill', async (
   await expect(page.getByText('No analyses yet')).toBeVisible()
 
   // Live validation: too short shows how many characters are missing, and submitting says why not.
+  await openPasteTab(page)
   await page.getByLabel('Resume text').fill('Too short to analyze')
   await expect(page.getByText(/more characters needed/)).toBeVisible()
   await page.getByRole('button', { name: 'Analyze resume' }).click()
@@ -43,6 +44,7 @@ test('student analyzes a resume, reads the result and corrects a skill', async (
   await expect(page).toHaveURL(/\/s\/resume$/)
 
   // A valid resume and a target role.
+  await openPasteTab(page)
   await page.getByLabel('Resume text').fill(sampleResume())
   await expect(page.getByText(/of 20,000 characters/)).toContainText('1,329')
   await expect(page.getByText('Ready to analyze')).toBeVisible()
@@ -132,6 +134,7 @@ test('a possible match is confirmed before it counts, and a skill can be added b
   await signIn(page, student.email)
   await page.goto('/s/resume')
   const text = sampleResume('15_edge_cases')
+  await openPasteTab(page)
   await page.getByLabel('Resume text').fill(text)
   await chooseRole(page, 'DevOps Engineer')
   await page.getByRole('button', { name: 'Analyze resume' }).click()
@@ -180,6 +183,7 @@ test('one student cannot open another student analysis', async ({ page, request,
   const owner = await registerViaApi(request)
   await signIn(page, owner.email)
   await page.goto('/s/resume')
+  await openPasteTab(page)
   await page.getByLabel('Resume text').fill(sampleResume())
   await page.getByRole('button', { name: 'Analyze resume' }).click()
   await expect(page).toHaveURL(/\/s\/resume\/[0-9a-f-]{36}$/)
@@ -220,6 +224,7 @@ test('a role marked as an interest is pre-selected when analyzing a resume', asy
   await page.goto('/s/resume')
   await expect(page.getByText(/Pre-selected from your career interests/)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Target roles' })).toContainText('1 selected')
+  await openPasteTab(page)
   await page.getByLabel('Resume text').fill(sampleResume())
   await page.getByRole('button', { name: 'Analyze resume' }).click()
   await expect(page).toHaveURL(/\/s\/resume\/[0-9a-f-]{36}$/)
@@ -246,6 +251,7 @@ test('an analysis is deleted only after confirmation, from its page and from the
 
   async function analyze() {
     await page.goto('/s/resume')
+    await openPasteTab(page)
     await page.getByLabel('Resume text').fill(sampleResume())
     await page.getByRole('button', { name: 'Analyze resume' }).click()
     await expect(page).toHaveURL(/\/s\/resume\/[0-9a-f-]{36}$/)
