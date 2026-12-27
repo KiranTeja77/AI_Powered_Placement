@@ -1,0 +1,23 @@
+Meera Iyer
+meera.iyer@example.com | 98450 12345
+
+OBJECTIVE
+Commerce graduate looking for an accounts or operations role in a growing company.
+
+EDUCATION
+B.Com (Accounting & Finance), Example Arts and Commerce College, 2022-2025, CGPA 8.1
+
+WORK EXPERIENCE
+Accounts Trainee, Example Traders (6 months)
+Posted purchase and sales entries in Tally Prime every day and kept the ledgers up to date.
+Matched the bank statement with the books at month end and listed the entries that did not match.
+Prepared GST returns (GSTR-1 and GSTR-3B) with the senior accountant.
+Raised invoices for customers and followed up on payments that were still pending.
+Made a monthly MIS sheet of sales and expenses in Excel for the owner.
+
+PROJECT
+Stock Register for a Small Shop
+Set up a simple sheet to track stock coming in and going out and set a reorder level for each item, so the shop stopped running out of fast-moving products.
+
+SKILLS
+Tally, GST, MS Excel, Accounting, Reconciliation, Data entry, Attention to detail, Typing

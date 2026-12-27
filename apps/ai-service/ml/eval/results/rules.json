@@ -3,11 +3,11 @@
   "resumes": 40,
   "labelled_skills": 347,
   "overall": {
-    "precision": 0.9804,
+    "precision": 0.9646,
     "recall": 0.8646,
-    "f1": 0.9188,
+    "f1": 0.9119,
     "tp": 300,
-    "fp": 6,
+    "fp": 11,
     "fn": 47
   },
   "per_branch": {
@@ -36,11 +36,11 @@
       "fn": 7
     },
     "Mechanical": {
-      "precision": 0.9556,
+      "precision": 0.9348,
       "recall": 0.9348,
-      "f1": 0.9451,
+      "f1": 0.9348,
       "tp": 43,
-      "fp": 2,
+      "fp": 3,
       "fn": 3
     },
     "Civil": {
@@ -52,11 +52,11 @@
       "fn": 4
     },
     "Non-technical": {
-      "precision": 0.975,
+      "precision": 0.8864,
       "recall": 0.7959,
-      "f1": 0.8764,
+      "f1": 0.8387,
       "tp": 39,
-      "fp": 1,
+      "fp": 5,
       "fn": 10
     }
   },
@@ -66,8 +66,8 @@
   "n_indirect": 79,
   "grade_agreement": 0.86,
   "latency_ms": {
-    "p50": 5.4,
-    "p95": 7.6
+    "p50": 27.5,
+    "p95": 36.5
   },
   "per_resume": {
     "01_cse_backend_java": {
@@ -261,7 +261,9 @@
     },
     "28_mech_industrial_supply": {
       "branch": "Mechanical",
-      "extra": [],
+      "extra": [
+        "Procurement"
+      ],
       "missed": [
         "Communication Skills"
       ]
@@ -309,7 +311,9 @@
     },
     "35_nt_marketing": {
       "branch": "Non-technical",
-      "extra": [],
+      "extra": [
+        "Canva"
+      ],
       "missed": [
         "Communication Skills",
         "Content Writing"
@@ -317,7 +321,10 @@
     },
     "36_nt_finance_accounts": {
       "branch": "Non-technical",
-      "extra": [],
+      "extra": [
+        "GST",
+        "Reconciliation"
+      ],
       "missed": [
         "ERP"
       ]
@@ -331,7 +338,9 @@
     },
     "38_nt_events_leadership": {
       "branch": "Non-technical",
-      "extra": [],
+      "extra": [
+        "Canva"
+      ],
       "missed": [
         "Budgeting"
       ]

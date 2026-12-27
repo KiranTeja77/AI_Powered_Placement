@@ -101,6 +101,12 @@ class ResumeControllerIntegrationTest extends IntegrationTestBase {
                 .andExpect(jsonPath("$.result.predictedCategory.categories[0].label").value("Python Developer"))
                 .andExpect(jsonPath("$.result.predictedCategory.topWords.length()").value(8))
                 .andExpect(jsonPath("$.result.predictedCategory.note").isNotEmpty())
+                // the roles the resume fits best are passed through, with their group
+                .andExpect(jsonPath("$.result.bestFit.length()").value(2))
+                .andExpect(jsonPath("$.result.bestFit[1].roleId").value("people-operations-hr-associate"))
+                .andExpect(jsonPath("$.result.bestFit[1].group").value("non_technical"))
+                .andExpect(jsonPath("$.result.bestFit[1].mainMissing.skillId").value("recruitment"))
+                .andExpect(jsonPath("$.effective.bestFit.length()").value(2))
                 .andExpect(jsonPath("$.edits").doesNotExist())
                 // the quality checks are stored with the result, and the owner gets the text back
                 .andExpect(jsonPath("$.result.quality.score").value(62.5))
@@ -180,6 +186,11 @@ class ResumeControllerIntegrationTest extends IntegrationTestBase {
         // The suggestions were rebuilt for the edited skills and are stored with them.
         assertThat((List<String>) JsonPath.read(patchedBody, "$.effective.suggestions[*].message"))
                 .containsExactly("Stub suggestion for 11 skills");
+        // an edit re-ranks the best-fit roles from the edited skills; the original result keeps its own
+        assertThat((List<String>) JsonPath.read(patchedBody, "$.effective.bestFit[*].roleId"))
+                .containsExactly("backend-developer");
+        assertThat((List<String>) JsonPath.read(patchedBody, "$.result.bestFit[*].roleId"))
+                .containsExactly("backend-developer", "people-operations-hr-associate");
         Map<String, Object> after = jdbc.queryForMap(
                 "select top_score, skill_count, confirmed_skills is not null as edited from resume_analysis where id = ?::uuid", id);
         assertThat(after.get("top_score").toString()).isEqualTo("100.0");
@@ -279,10 +290,10 @@ class ResumeControllerIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
-    void rejectsMoreThanFourteenRoles() throws Exception {
+    void rejectsMoreThanThirtyRoles() throws Exception {
         String token = student("many@college.edu", "21CS907");
-        String[] fifteen = java.util.stream.IntStream.range(0, 15).mapToObj(i -> "backend-developer").toArray(String[]::new);
-        analyze(token, SAMPLE, fifteen).andExpect(status().isBadRequest()).andExpect(jsonPath("$.errors.targetRoles").exists());
+        String[] tooMany = java.util.stream.IntStream.range(0, 31).mapToObj(i -> "backend-developer").toArray(String[]::new);
+        analyze(token, SAMPLE, tooMany).andExpect(status().isBadRequest()).andExpect(jsonPath("$.errors.targetRoles").exists());
     }
 
     @Test

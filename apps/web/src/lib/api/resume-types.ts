@@ -80,11 +80,37 @@ export interface PredictedCategory {
   model: string
 }
 
+export type RoleGroup = 'technical' | 'non_technical'
+
+export interface BestFitSkill {
+  skillId: string
+  name: string
+  status: GapStatus
+}
+
+/** One of the roles of the whole catalogue the resume fits best, whichever roles were chosen. */
+export interface BestFitRole {
+  roleId: string
+  name: string
+  group: RoleGroup
+  /** Readiness, 0 to 100: the same figure the rule engine gives every role. */
+  score: number
+  /** The core skills of this role the resume shows. */
+  matchedCore: BestFitSkill[]
+  coreTotal: number
+  /** The first core or important skill still missing, or null when nothing is. */
+  mainMissing: BestFitSkill | null
+  /** The classifier category that points to this role. Supporting evidence only, no score. */
+  categoryMatch: string | null
+}
+
 export type ResumeResult = Omit<
   Strict<Schemas['AnalysisResult']>,
-  'skills' | 'sections' | 'fields' | 'quality' | 'roles'
+  'skills' | 'sections' | 'fields' | 'quality' | 'roles' | 'bestFit'
 > & {
   roles: RoleReadiness[]
+  /** Missing on analyses made before best-fit roles existed. */
+  bestFit?: BestFitRole[]
   /** Missing on analyses made before the classifier existed, and when the layer is off. */
   predictedCategory?: PredictedCategory | null
   /** Null on analyses made before the quality checks existed. */
@@ -98,8 +124,10 @@ export type ResumeResult = Omit<
 
 export type AnalysisDetail = Omit<
   Strict<Schemas['AnalysisDetail']>,
-  'result' | 'edits' | 'text' | 'outdated' | 'sourceFile'
+  'result' | 'edits' | 'text' | 'outdated' | 'sourceFile' | 'effective'
 > & {
+  /** What counts after the student's edits; bestFit is missing on older API builds. */
+  effective: Omit<Strict<Schemas['EffectiveAnalysis']>, 'bestFit'> & { bestFit?: BestFitRole[] }
   /** The uploaded file the text came from; null for pasted text or after the file was deleted. */
   sourceFile?: SourceFile | null
   /** True when the analyzer is newer than the one that made this analysis. Absent on older API builds. */
@@ -125,7 +153,10 @@ export interface Page<T> {
 }
 
 export type RoleSkill = Strict<Schemas['RoleSkillResponse']>
-export type RoleDefinition = Strict<Schemas['RoleResponse']>
+export type RoleDefinition = Omit<Strict<Schemas['RoleResponse']>, 'group'> & {
+  /** Technical or non-technical. Missing only on API builds from before roles were grouped. */
+  group?: RoleGroup
+}
 export type SkillDefinition = Strict<Schemas['SkillResponse']>
 
 /** The role slugs a student has marked as interests. */
@@ -246,7 +277,7 @@ export interface SkillEditsInput {
 
 export const MIN_TEXT = 200
 export const MAX_TEXT = 20_000
-export const MAX_ROLES = 14
+export const MAX_ROLES = 30
 
 /** How a job description asks for a skill, and how the resume answers it. */
 export type JdLevel = 'must' | 'nice'

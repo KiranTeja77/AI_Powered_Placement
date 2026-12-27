@@ -57,15 +57,17 @@ public class R__SeedCatalogue extends BaseJavaMigration {
 
         List<String> roleSlugs = new ArrayList<>();
         try (PreparedStatement upsert = connection.prepareStatement(
-                "INSERT INTO job_role (slug, name, summary, branches) VALUES (?, ?, ?, ?::jsonb) "
+                "INSERT INTO job_role (slug, name, summary, branches, role_group) VALUES (?, ?, ?, ?::jsonb, ?) "
                         + "ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, "
-                        + "summary = EXCLUDED.summary, branches = EXCLUDED.branches")) {
+                        + "summary = EXCLUDED.summary, branches = EXCLUDED.branches, "
+                        + "role_group = EXCLUDED.role_group")) {
             for (JsonNode role : roles.get("roles")) {
                 roleSlugs.add(role.get("id").asString());
                 upsert.setString(1, role.get("id").asString());
                 upsert.setString(2, role.get("name").asString());
                 upsert.setString(3, role.get("summary").asString());
                 upsert.setString(4, role.get("branches").toString());
+                upsert.setString(5, role.has("group") ? role.get("group").asString() : "technical");
                 upsert.addBatch();
             }
             upsert.executeBatch();

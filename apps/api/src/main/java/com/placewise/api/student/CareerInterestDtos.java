@@ -11,7 +11,7 @@ public final class CareerInterestDtos {
     /** The roles a student is interested in, as role slugs. Sending a list replaces the saved one. */
     public record CareerInterestsRequest(
             @NotNull(message = "Send the list of role slugs")
-            @Size(max = 14, message = "Choose up to 14 roles") List<String> roleSlugs) {}
+            @Size(max = 30, message = "Choose up to 30 roles") List<String> roleSlugs) {}
 
     public record CareerInterestsResponse(List<String> roleSlugs) {}
 }

@@ -1,14 +1,14 @@
 {
   "engine": "rules",
-  "resumes": 15,
-  "labelled_skills": 114,
+  "resumes": 18,
+  "labelled_skills": 148,
   "overall": {
-    "precision": 0.9684,
-    "recall": 0.807,
-    "f1": 0.8804,
-    "tp": 92,
-    "fp": 3,
-    "fn": 22
+    "precision": 0.952,
+    "recall": 0.8041,
+    "f1": 0.8718,
+    "tp": 119,
+    "fp": 6,
+    "fn": 29
   },
   "per_branch": {
     "CSE/IT": {
@@ -52,22 +52,22 @@
       "fn": 3
     },
     "Non-technical": {
-      "precision": 1.0,
-      "recall": 0.875,
-      "f1": 0.9333,
-      "tp": 14,
-      "fp": 0,
-      "fn": 2
+      "precision": 0.9318,
+      "recall": 0.82,
+      "f1": 0.8723,
+      "tp": 41,
+      "fp": 3,
+      "fn": 9
     }
   },
-  "recall_explicit": 0.9625,
-  "recall_indirect": 0.4412,
-  "n_explicit": 80,
-  "n_indirect": 34,
-  "grade_agreement": 0.837,
+  "recall_explicit": 0.9623,
+  "recall_indirect": 0.4048,
+  "n_explicit": 106,
+  "n_indirect": 42,
+  "grade_agreement": 0.7983,
   "latency_ms": {
-    "p50": 5.5,
-    "p95": 9.3
+    "p50": 25.3,
+    "p95": 36.8
   },
   "per_resume": {
     "d01_cse_web_fullstack": {
@@ -170,13 +170,17 @@
       "branch": "Non-technical",
       "extra": [],
       "missed": [
+        "Candidate sourcing",
         "Communication Skills"
       ]
     },
     "d14_nt_sales": {
       "branch": "Non-technical",
       "extra": [],
-      "missed": []
+      "missed": [
+        "Lead generation",
+        "Sales"
+      ]
     },
     "d15_nt_content": {
       "branch": "Non-technical",
@@ -184,6 +188,32 @@
       "missed": [
         "Digital Marketing"
       ]
+    },
+    "d16_nt_talent_acquisition": {
+      "branch": "Non-technical",
+      "extra": [
+        "Leadership",
+        "Talent acquisition"
+      ],
+      "missed": [
+        "Communication Skills",
+        "HR analytics"
+      ]
+    },
+    "d17_nt_accounts_ops": {
+      "branch": "Non-technical",
+      "extra": [],
+      "missed": [
+        "Accounts receivable",
+        "Supply Chain Management"
+      ]
+    },
+    "d18_nt_digital_marketing": {
+      "branch": "Non-technical",
+      "extra": [
+        "Customer success"
+      ],
+      "missed": []
     }
   }
 }

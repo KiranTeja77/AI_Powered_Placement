@@ -15,6 +15,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Skeleton } from '@/components/ui/skeleton'
 import { MAX_ROLES, type RoleDefinition } from '@/lib/api/resume-types'
 import { cn } from '@/lib/utils'
+import { groupRoles } from './roleGroups'
 
 interface RolePickerProps {
   id: string
@@ -84,31 +85,33 @@ export function RolePicker({
             <CommandInput placeholder="Search roles" aria-label="Search roles" />
             <CommandList>
               <CommandEmpty>No roles match your search.</CommandEmpty>
-              <CommandGroup>
-                {roles.map((role) => {
-                  const selected = value.includes(role.slug)
-                  return (
-                    <CommandItem
-                      key={role.slug}
-                      value={role.name}
-                      onSelect={() => toggle(role.slug)}
-                      aria-selected={selected}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          'flex size-4 shrink-0 items-center justify-center rounded-sm border border-border',
-                          selected && 'border-primary bg-primary text-primary-foreground',
-                        )}
+              {groupRoles(roles).map(({ group, label, roles: inGroup }) => (
+                <CommandGroup key={group} heading={label}>
+                  {inGroup.map((role) => {
+                    const selected = value.includes(role.slug)
+                    return (
+                      <CommandItem
+                        key={role.slug}
+                        value={role.name}
+                        onSelect={() => toggle(role.slug)}
+                        aria-selected={selected}
                       >
-                        {selected && <Check className="size-3" />}
-                      </span>
-                      <span className="flex-1">{role.name}</span>
-                      <span className="text-xs text-text-muted">{role.branches.join(', ')}</span>
-                    </CommandItem>
-                  )
-                })}
-              </CommandGroup>
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            'flex size-4 shrink-0 items-center justify-center rounded-sm border border-border',
+                            selected && 'border-primary bg-primary text-primary-foreground',
+                          )}
+                        >
+                          {selected && <Check className="size-3" />}
+                        </span>
+                        <span className="flex-1">{role.name}</span>
+                        <span className="text-xs text-text-muted">{role.branches.join(', ')}</span>
+                      </CommandItem>
+                    )
+                  })}
+                </CommandGroup>
+              ))}
             </CommandList>
           </Command>
         </PopoverContent>

@@ -82,7 +82,7 @@ export function TargetRolesField<T extends RolesForm>({
       <p className="text-sm text-text-muted">
         {fromInterests
           ? 'Pre-selected from your career interests. Change them here for this analysis only.'
-          : 'Leave empty to compare your resume with all 14 roles.'}
+          : `Leave empty to compare your resume with all ${roles.data?.length ?? 'the'} roles.`}
       </p>
     </div>
   )

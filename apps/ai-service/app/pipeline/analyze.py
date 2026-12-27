@@ -10,10 +10,10 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from app.config import ENGINE_VERSION, semantic_enabled, semantic_similarity_enabled
-from app.data import load_data
+from app.data import load_category_roles, load_data
 from app.pipeline import ner as ner_layer
 from app.pipeline.category import CategoryModel, active_model
-from app.pipeline.compare import compare_roles
+from app.pipeline.compare import best_fit, compare_roles, with_category_match
 from app.pipeline.evidence import grade_evidence
 from app.pipeline.fields import extract_fields
 from app.pipeline.ner import NerModel
@@ -79,6 +79,7 @@ def analyze(
 
     strengths, possible = scoring_inputs(reading.skills)
     roles = compare_roles(strengths, possible, catalogue, taxonomy, target_roles)
+    ranked = best_fit(strengths, possible, catalogue, taxonomy)
     suggestions = build_suggestions(
         reading.text, reading.sections, reading.fields, reading.skills, roles, bool(target_roles)
     )
@@ -107,6 +108,7 @@ def analyze(
     # The trained category classifier: a separate, read-only signal that touches no score.
     model = classifier or active_model()
     predicted_category = model.predict(reading.text) if model is not None else None
+    ranked = with_category_match(ranked, predicted_category, load_category_roles())
 
     return AnalyzeResponse(
         engine_version=ENGINE_VERSION,
@@ -116,6 +118,7 @@ def analyze(
         fields=reading.fields,
         skills=reading.skills,
         roles=roles,
+        best_fit=ranked,
         suggestions=suggestions,
         quality=assess_quality(reading.text, reading.sections, reading.fields, reading.skills),
         semantic_suggestions=semantic_suggestions,
@@ -138,5 +141,8 @@ def compare_skills(
     strengths = {s.skill_id: s.strength for s in skills if s.skill_id in known}
     roles = compare_roles(strengths, frozenset(), catalogue, taxonomy, target_roles)
     return CompareResponse(
-        engine_version=ENGINE_VERSION, taxonomy_version=taxonomy.version, roles=roles
+        engine_version=ENGINE_VERSION,
+        taxonomy_version=taxonomy.version,
+        roles=roles,
+        best_fit=best_fit(strengths, frozenset(), catalogue, taxonomy),
     )

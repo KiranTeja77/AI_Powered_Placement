@@ -24,10 +24,10 @@ describe('analyzeSchema', () => {
     expect(analyzeSchema.safeParse({ text: padded, targetRoles: [] }).success).toBe(false)
   })
 
-  it('allows up to 14 roles and no more', () => {
+  it('allows up to 30 roles and no more', () => {
     const roles = (n: number) => Array.from({ length: n }, (_, i) => `role-${i}`)
-    expect(analyzeSchema.safeParse({ text: text(200), targetRoles: roles(14) }).success).toBe(true)
-    expect(analyzeSchema.safeParse({ text: text(200), targetRoles: roles(15) }).success).toBe(false)
+    expect(analyzeSchema.safeParse({ text: text(200), targetRoles: roles(30) }).success).toBe(true)
+    expect(analyzeSchema.safeParse({ text: text(200), targetRoles: roles(31) }).success).toBe(false)
   })
 })
 

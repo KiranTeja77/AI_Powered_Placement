@@ -10,10 +10,13 @@ breakdown it was calculated from, so the number can be checked by hand.
 from collections.abc import Mapping
 
 from app.schemas import (
+    BestFitRole,
+    BestFitSkill,
     GapItem,
     GapStatus,
     Importance,
     ImportanceBreakdown,
+    PredictedCategory,
     RoleCatalogue,
     RoleDefinition,
     RoleReadiness,
@@ -115,3 +118,77 @@ def compare_roles(
     if not target_roles:
         results.sort(key=lambda r: (-r.score, r.name))
     return results
+
+
+BEST_FIT_COUNT = 3
+
+
+def best_fit(
+    strengths: Mapping[str, float],
+    possible_ids: frozenset[str],
+    catalogue: RoleCatalogue,
+    taxonomy: Taxonomy,
+    limit: int = BEST_FIT_COUNT,
+) -> list[BestFitRole]:
+    """The roles of the whole catalogue that the skills fit best, whichever roles were chosen.
+
+    Every role is scored with the same readiness formula as above, so this adds a ranking and no new
+    number. A role the resume shows nothing of is never listed.
+    """
+    names = {s.id: s.name for s in taxonomy.skills}
+    scored = [
+        (role, compare_role(role, catalogue.importance_weights, strengths, possible_ids, names))
+        for role in catalogue.roles
+    ]
+    scored.sort(key=lambda pair: (-pair[1].score, pair[1].name))
+    ranked: list[BestFitRole] = []
+    for role, readiness in scored[:limit]:
+        if readiness.score <= 0:
+            break
+        core = [i for i in readiness.items if i.importance == "core"]
+        # Items are sorted core first, so the first missing one is the most important gap.
+        missing = next((i for i in readiness.items if i.status == "missing"), None)
+        ranked.append(
+            BestFitRole(
+                role_id=role.id,
+                name=role.name,
+                group=role.group,
+                score=readiness.score,
+                matched_core=[
+                    BestFitSkill(skill_id=i.skill_id, name=i.name, status=i.status)
+                    for i in core
+                    if i.status in ("matched", "partial")
+                ],
+                core_total=len(core),
+                main_missing=(
+                    BestFitSkill(
+                        skill_id=missing.skill_id, name=missing.name, status=missing.status
+                    )
+                    if missing
+                    else None
+                ),
+            )
+        )
+    return ranked
+
+
+def with_category_match(
+    ranked: list[BestFitRole],
+    predicted: PredictedCategory | None,
+    category_roles: Mapping[str, list[str]],
+) -> list[BestFitRole]:
+    """Note, beside each best-fit role, the classifier category (top three) that points to it."""
+    if predicted is None:
+        return ranked
+    out: list[BestFitRole] = []
+    for entry in ranked:
+        match = next(
+            (
+                c.label
+                for c in predicted.categories
+                if entry.role_id in category_roles.get(c.label, [])
+            ),
+            None,
+        )
+        out.append(entry.model_copy(update={"category_match": match}) if match else entry)
+    return out

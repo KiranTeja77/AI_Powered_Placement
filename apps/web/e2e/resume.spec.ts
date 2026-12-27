@@ -212,7 +212,7 @@ test('a role marked as an interest is pre-selected when analyzing a resume', asy
   await expect(
     page.getByRole('button', { name: /Remove interest in DevOps Engineer/ }),
   ).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByText('1 of 14 roles marked as interests.')).toBeVisible()
+  await expect(page.getByText('1 of 22 roles marked as interests.')).toBeVisible()
 
   // It is saved on the server, so it is still marked after a reload...
   await page.reload()
@@ -286,4 +286,71 @@ test('an analysis is deleted only after confirmation, from its page and from the
   await card.getByRole('button', { name: /Delete analysis from/ }).click()
   await dialog.getByRole('button', { name: 'Delete analysis' }).click()
   await expect(page.getByText('No analyses yet')).toBeVisible()
+})
+
+const HR_RESUME = `Anita Rao
+anita.rao@example.com | +91 98765 43210
+
+Summary
+Management graduate keen on people operations.
+
+Education
+MBA in Human Resources, Pune Institute, CGPA 8.1, 2025
+
+Skills
+Recruitment, Onboarding, HRIS, Payroll, Employee engagement, Microsoft Excel
+
+Experience
+HR intern, Sunrise Technologies
+- Ran recruitment for 12 openings, screening candidates and coordinating interviews.
+- Handled onboarding for 30 new joiners and kept employee records in the HRIS.
+- Prepared monthly payroll inputs and supported performance management reviews.
+- Organised employee engagement events and reported on HR analytics.
+`
+
+test('an HR resume with no chosen role is ranked into best-fit roles, and roles are grouped', async ({
+  page,
+  request,
+}) => {
+  test.setTimeout(180_000)
+  const student = await registerViaApi(request)
+  await signIn(page, student.email)
+
+  await page.goto('/s/resume')
+  await openPasteTab(page)
+  // The picker lists the 14 technical and the 8 non-technical roles under their own headings.
+  await page.getByRole('button', { name: 'Target roles' }).click()
+  await expect(page.getByRole('group', { name: 'Technical', exact: true })).toBeVisible()
+  await expect(page.getByRole('group', { name: 'Non-technical', exact: true })).toContainText(
+    'People Operations / HR Associate',
+  )
+  await page.keyboard.press('Escape')
+
+  await page.getByLabel('Resume text').fill(HR_RESUME)
+  await page.getByRole('button', { name: 'Analyze resume' }).click()
+  await expect(page).toHaveURL(/\/s\/resume\/[0-9a-f-]{36}$/)
+
+  const best = page.getByRole('list', { name: 'Best-fit roles' })
+  await expect(best).toBeVisible({ timeout: 60_000 })
+  await expect(
+    page.getByText(/^Your resume fits People Operations \/ HR Associate best/),
+  ).toBeVisible()
+  await expect(best.getByRole('listitem').first()).toContainText('People Operations / HR Associate')
+  await expect(best.getByRole('listitem').first()).toContainText('Non-technical')
+  await page.screenshot({
+    path: 'e2e/screenshots/review/phase15-people-ops-report-1280.png',
+    fullPage: true,
+  })
+
+  // One click adds the role to the interests, and the career page shows both groups.
+  await best
+    .getByRole('button', { name: /^Add People Operations \/ HR Associate to my interests/ })
+    .click()
+  await expect(
+    best.getByRole('button', { name: 'People Operations / HR Associate is in your interests' }),
+  ).toBeDisabled()
+  await page.goto('/s/career')
+  await expect(page.getByRole('heading', { name: /^Technical/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Non-technical/ })).toBeVisible()
+  await expect(page.getByText('1 of 22 roles marked as interests.')).toBeVisible()
 })

@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "note": "Which of our roles a label of the trained resume classifier points to. Only obvious matches are listed; the classifier's labels are US job titles, so most do not map. It is shown beside best-fit as supporting evidence and changes no score.",
+  "categories": {
+    "Accountant": ["finance-accounts-analyst"],
+    "Banking": ["finance-accounts-analyst"],
+    "Finance": ["finance-accounts-analyst"],
+    "Human Resources": ["people-operations-hr-associate", "talent-acquisition-specialist"],
+    "Sales": ["sales-business-development-executive"],
+    "Digital Media": ["digital-marketing-executive", "content-writer"],
+    "Public Relations": ["digital-marketing-executive", "content-writer"],
+    "Operations Manager": ["operations-executive"],
+    "PMO": ["operations-executive"],
+    "BPO": ["customer-success-associate", "operations-executive"],
+    "Business Analyst": ["business-analyst"],
+    "Data Science": ["data-analyst", "ml-engineer"],
+    "SQL Developer": ["data-analyst"],
+    "Python Developer": ["backend-developer"],
+    "Java Developer": ["backend-developer"],
+    "React Developer": ["frontend-developer"],
+    "Web Designing": ["frontend-developer"],
+    "DevOps": ["devops-engineer"],
+    "Testing": ["qa-engineer"],
+    "Information Technology": ["software-developer"],
+    "Electrical Engineering": ["electrical-design-engineer"],
+    "Mechanical Engineer": ["mechanical-design-cad"],
+    "Civil Engineer": ["site-structural-engineer"],
+    "Building and Construction": ["site-structural-engineer"]
+  }
+}

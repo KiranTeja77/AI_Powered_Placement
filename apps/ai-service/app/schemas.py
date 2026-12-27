@@ -58,9 +58,13 @@ class RoleSkill(Frozen):
     importance: Importance
 
 
+RoleGroup = Literal["technical", "non_technical"]
+
+
 class RoleDefinition(Frozen):
     id: str
     name: str
+    group: RoleGroup = "technical"
     branches: list[str]
     summary: str
     skills: list[RoleSkill]
@@ -182,6 +186,36 @@ class RoleReadiness(Frozen):
     semantic_fit: float | None = None
 
 
+class BestFitSkill(Frozen):
+    skill_id: str
+    name: str
+    status: GapStatus
+
+
+class BestFitRole(Frozen):
+    """One of the roles the resume fits best, out of the whole catalogue.
+
+    Ranked by the same readiness score as every other role, so it adds a view and no new number.
+    """
+
+    role_id: str
+    name: str
+    group: RoleGroup
+    score: float
+    matched_core: list[BestFitSkill] = Field(
+        description="Core skills of the role that the resume shows (applied or listed)."
+    )
+    core_total: int
+    main_missing: BestFitSkill | None = Field(
+        description="The most important skill of the role the resume does not show, if any."
+    )
+    category_match: str | None = Field(
+        default=None,
+        description="The classifier's category that points to this role, when one of its top three "
+        "does. Supporting evidence only; it changes no score.",
+    )
+
+
 class Suggestion(Frozen):
     id: str
     kind: Literal["skill_gap", "evidence", "confirm", "structure", "contact", "impact"]
@@ -285,7 +319,7 @@ class SkillCandidate(Frozen):
 
 class AnalyzeRequest(BaseModel):
     text: str
-    target_roles: list[str] = Field(default_factory=list, max_length=14)
+    target_roles: list[str] = Field(default_factory=list, max_length=30)
 
     @field_validator("text")
     @classmethod
@@ -330,6 +364,11 @@ class AnalyzeResponse(BaseModel):
     fields: Fields
     skills: list[DetectedSkill]
     roles: list[RoleReadiness]
+    best_fit: list[BestFitRole] = Field(
+        default_factory=list,
+        description="The three roles of the whole catalogue the resume fits best, whatever roles "
+        "were chosen. Empty when the resume shows no skill of any role.",
+    )
     suggestions: list[Suggestion]
     quality: Quality
     # Empty unless the semantic layer is on (ML_SEMANTIC_ENABLED).
@@ -353,13 +392,14 @@ class CompareRequest(BaseModel):
     """Recompute the skill gap from a (possibly edited) list of skills, without the resume text."""
 
     skills: list[SkillStrength] = Field(max_length=1000)
-    target_roles: list[str] = Field(default_factory=list, max_length=14)
+    target_roles: list[str] = Field(default_factory=list, max_length=30)
 
 
 class CompareResponse(BaseModel):
     engine_version: str
     taxonomy_version: str
     roles: list[RoleReadiness]
+    best_fit: list[BestFitRole] = Field(default_factory=list)
 
 
 class EffectiveSkill(Frozen):
@@ -391,6 +431,7 @@ class ReviseResponse(BaseModel):
     skills: list[EffectiveSkill]
     roles: list[RoleReadiness]
     suggestions: list[Suggestion]
+    best_fit: list[BestFitRole] = Field(default_factory=list)
 
 
 # --------------------------------------------------------------------------- job description match

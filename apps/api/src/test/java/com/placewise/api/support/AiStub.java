@@ -283,6 +283,11 @@ public final class AiStub implements AutoCloseable {
         ArrayNode skills = out.putArray("skills");
         effective.values().forEach(skills::add);
         out.set("roles", roles);
+        // Best fit follows the edit the same way the readiness does, so a test can see it was rebuilt.
+        ObjectNode fit = out.putArray("best_fit").addObject();
+        fit.put("role_id", "backend-developer").put("name", "Backend Developer").put("group", "technical")
+                .put("score", score).put("core_total", 6);
+        fit.putArray("matched_core");
         ObjectNode suggestion = out.putArray("suggestions").addObject();
         suggestion.put("id", "stub-edited").put("kind", "evidence").put("priority", "medium")
                 .put("message", "Stub suggestion for " + effective.size() + " skills")

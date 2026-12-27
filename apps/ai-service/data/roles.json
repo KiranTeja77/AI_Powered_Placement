@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "importance_weights": {
     "core": 3,
     "important": 2,
@@ -9,6 +9,7 @@
     {
       "id": "software-developer",
       "name": "Software Developer",
+      "group": "technical",
       "branches": [
         "CSE",
         "IT",
@@ -118,6 +119,7 @@
     {
       "id": "frontend-developer",
       "name": "Frontend Developer",
+      "group": "technical",
       "branches": [
         "CSE",
         "IT"
@@ -217,6 +219,7 @@
     {
       "id": "backend-developer",
       "name": "Backend Developer",
+      "group": "technical",
       "branches": [
         "CSE",
         "IT"
@@ -340,6 +343,7 @@
     {
       "id": "data-analyst",
       "name": "Data Analyst",
+      "group": "technical",
       "branches": [
         "CSE",
         "IT",
@@ -463,6 +467,7 @@
     {
       "id": "ml-engineer",
       "name": "ML Engineer",
+      "group": "technical",
       "branches": [
         "CSE",
         "IT",
@@ -587,6 +592,7 @@
     {
       "id": "qa-engineer",
       "name": "QA Engineer",
+      "group": "technical",
       "branches": [
         "CSE",
         "IT",
@@ -715,6 +721,7 @@
     {
       "id": "devops-engineer",
       "name": "DevOps Engineer",
+      "group": "technical",
       "branches": [
         "CSE",
         "IT"
@@ -838,6 +845,7 @@
     {
       "id": "business-analyst",
       "name": "Business Analyst",
+      "group": "technical",
       "branches": [
         "CSE",
         "IT",
@@ -969,6 +977,7 @@
     {
       "id": "embedded-systems-engineer",
       "name": "Embedded Systems Engineer",
+      "group": "technical",
       "branches": [
         "ECE",
         "EEE",
@@ -1125,6 +1134,7 @@
     {
       "id": "vlsi-design-engineer",
       "name": "VLSI Design Engineer",
+      "group": "technical",
       "branches": [
         "ECE",
         "EEE"
@@ -1252,6 +1262,7 @@
     {
       "id": "electrical-design-engineer",
       "name": "Electrical Design Engineer",
+      "group": "technical",
       "branches": [
         "EEE",
         "ECE"
@@ -1387,6 +1398,7 @@
     {
       "id": "mechanical-design-cad",
       "name": "Mechanical Design/CAD Engineer",
+      "group": "technical",
       "branches": [
         "MECH"
       ],
@@ -1541,6 +1553,7 @@
     {
       "id": "site-structural-engineer",
       "name": "Site/Structural Engineer",
+      "group": "technical",
       "branches": [
         "CIVIL"
       ],
@@ -1687,6 +1700,7 @@
     {
       "id": "graduate-engineer-trainee",
       "name": "Graduate Engineer Trainee",
+      "group": "technical",
       "branches": [
         "CSE",
         "IT",
@@ -1835,6 +1849,782 @@
         },
         {
           "skill": "project-management",
+          "importance": "bonus"
+        }
+      ]
+    },
+    {
+      "id": "people-operations-hr-associate",
+      "name": "People Operations / HR Associate",
+      "group": "non_technical",
+      "branches": [
+        "CSE",
+        "IT",
+        "ECE",
+        "EEE",
+        "MECH",
+        "CIVIL"
+      ],
+      "summary": "Looks after employees from joining to leaving: records, pay, policies and engagement.",
+      "skills": [
+        {
+          "skill": "onboarding",
+          "importance": "core"
+        },
+        {
+          "skill": "hris",
+          "importance": "core"
+        },
+        {
+          "skill": "employee-engagement",
+          "importance": "core"
+        },
+        {
+          "skill": "hr-policies",
+          "importance": "core"
+        },
+        {
+          "skill": "communication-skills",
+          "importance": "core"
+        },
+        {
+          "skill": "confidentiality",
+          "importance": "core"
+        },
+        {
+          "skill": "recruitment",
+          "importance": "important"
+        },
+        {
+          "skill": "payroll",
+          "importance": "important"
+        },
+        {
+          "skill": "performance-management",
+          "importance": "important"
+        },
+        {
+          "skill": "employee-relations",
+          "importance": "important"
+        },
+        {
+          "skill": "labour-law-compliance",
+          "importance": "important"
+        },
+        {
+          "skill": "microsoft-excel",
+          "importance": "important"
+        },
+        {
+          "skill": "interpersonal-skills",
+          "importance": "important"
+        },
+        {
+          "skill": "learning-and-development",
+          "importance": "bonus"
+        },
+        {
+          "skill": "hr-analytics",
+          "importance": "bonus"
+        },
+        {
+          "skill": "compensation-and-benefits",
+          "importance": "bonus"
+        },
+        {
+          "skill": "workday",
+          "importance": "bonus"
+        },
+        {
+          "skill": "bamboohr",
+          "importance": "bonus"
+        },
+        {
+          "skill": "zoho-people",
+          "importance": "bonus"
+        },
+        {
+          "skill": "documentation",
+          "importance": "bonus"
+        },
+        {
+          "skill": "time-management",
+          "importance": "bonus"
+        }
+      ]
+    },
+    {
+      "id": "talent-acquisition-specialist",
+      "name": "Talent Acquisition Specialist",
+      "group": "non_technical",
+      "branches": [
+        "CSE",
+        "IT",
+        "ECE",
+        "EEE",
+        "MECH",
+        "CIVIL"
+      ],
+      "summary": "Finds, screens and hires people for open positions and keeps candidates informed.",
+      "skills": [
+        {
+          "skill": "recruitment",
+          "importance": "core"
+        },
+        {
+          "skill": "talent-acquisition",
+          "importance": "core"
+        },
+        {
+          "skill": "candidate-sourcing",
+          "importance": "core"
+        },
+        {
+          "skill": "interview-coordination",
+          "importance": "core"
+        },
+        {
+          "skill": "communication-skills",
+          "importance": "core"
+        },
+        {
+          "skill": "stakeholder-management",
+          "importance": "core"
+        },
+        {
+          "skill": "onboarding",
+          "importance": "important"
+        },
+        {
+          "skill": "hris",
+          "importance": "important"
+        },
+        {
+          "skill": "negotiation",
+          "importance": "important"
+        },
+        {
+          "skill": "interpersonal-skills",
+          "importance": "important"
+        },
+        {
+          "skill": "microsoft-excel",
+          "importance": "important"
+        },
+        {
+          "skill": "time-management",
+          "importance": "important"
+        },
+        {
+          "skill": "hr-analytics",
+          "importance": "important"
+        },
+        {
+          "skill": "workday",
+          "importance": "bonus"
+        },
+        {
+          "skill": "bamboohr",
+          "importance": "bonus"
+        },
+        {
+          "skill": "zoho-people",
+          "importance": "bonus"
+        },
+        {
+          "skill": "labour-law-compliance",
+          "importance": "bonus"
+        },
+        {
+          "skill": "documentation",
+          "importance": "bonus"
+        },
+        {
+          "skill": "digital-marketing",
+          "importance": "bonus"
+        },
+        {
+          "skill": "active-listening",
+          "importance": "bonus"
+        },
+        {
+          "skill": "confidentiality",
+          "importance": "bonus"
+        }
+      ]
+    },
+    {
+      "id": "operations-executive",
+      "name": "Operations Executive",
+      "group": "non_technical",
+      "branches": [
+        "CSE",
+        "IT",
+        "ECE",
+        "EEE",
+        "MECH",
+        "CIVIL"
+      ],
+      "summary": "Keeps the daily work of a team or business running: coordination, vendors, reports and process fixes.",
+      "skills": [
+        {
+          "skill": "operations-management",
+          "importance": "core"
+        },
+        {
+          "skill": "process-mapping",
+          "importance": "core"
+        },
+        {
+          "skill": "project-management",
+          "importance": "core"
+        },
+        {
+          "skill": "communication-skills",
+          "importance": "core"
+        },
+        {
+          "skill": "microsoft-excel",
+          "importance": "core"
+        },
+        {
+          "skill": "problem-solving",
+          "importance": "core"
+        },
+        {
+          "skill": "vendor-management",
+          "importance": "important"
+        },
+        {
+          "skill": "supply-chain-management",
+          "importance": "important"
+        },
+        {
+          "skill": "mis-reporting",
+          "importance": "important"
+        },
+        {
+          "skill": "documentation",
+          "importance": "important"
+        },
+        {
+          "skill": "time-management",
+          "importance": "important"
+        },
+        {
+          "skill": "stakeholder-management",
+          "importance": "important"
+        },
+        {
+          "skill": "attention-to-detail",
+          "importance": "important"
+        },
+        {
+          "skill": "procurement",
+          "importance": "bonus"
+        },
+        {
+          "skill": "sap",
+          "importance": "bonus"
+        },
+        {
+          "skill": "erp",
+          "importance": "bonus"
+        },
+        {
+          "skill": "six-sigma",
+          "importance": "bonus"
+        },
+        {
+          "skill": "lean-manufacturing",
+          "importance": "bonus"
+        },
+        {
+          "skill": "google-sheets",
+          "importance": "bonus"
+        },
+        {
+          "skill": "data-entry",
+          "importance": "bonus"
+        },
+        {
+          "skill": "report-writing",
+          "importance": "bonus"
+        }
+      ]
+    },
+    {
+      "id": "sales-business-development-executive",
+      "name": "Sales / Business Development Executive",
+      "group": "non_technical",
+      "branches": [
+        "CSE",
+        "IT",
+        "ECE",
+        "EEE",
+        "MECH",
+        "CIVIL"
+      ],
+      "summary": "Finds new customers, presents the product and closes sales to meet revenue targets.",
+      "skills": [
+        {
+          "skill": "sales",
+          "importance": "core"
+        },
+        {
+          "skill": "business-development",
+          "importance": "core"
+        },
+        {
+          "skill": "lead-generation",
+          "importance": "core"
+        },
+        {
+          "skill": "communication-skills",
+          "importance": "core"
+        },
+        {
+          "skill": "negotiation",
+          "importance": "core"
+        },
+        {
+          "skill": "crm",
+          "importance": "core"
+        },
+        {
+          "skill": "account-management",
+          "importance": "important"
+        },
+        {
+          "skill": "market-research",
+          "importance": "important"
+        },
+        {
+          "skill": "interpersonal-skills",
+          "importance": "important"
+        },
+        {
+          "skill": "customer-service",
+          "importance": "important"
+        },
+        {
+          "skill": "microsoft-excel",
+          "importance": "important"
+        },
+        {
+          "skill": "public-speaking",
+          "importance": "important"
+        },
+        {
+          "skill": "microsoft-powerpoint",
+          "importance": "important"
+        },
+        {
+          "skill": "salesforce",
+          "importance": "bonus"
+        },
+        {
+          "skill": "digital-marketing",
+          "importance": "bonus"
+        },
+        {
+          "skill": "customer-success",
+          "importance": "bonus"
+        },
+        {
+          "skill": "report-writing",
+          "importance": "bonus"
+        },
+        {
+          "skill": "time-management",
+          "importance": "bonus"
+        },
+        {
+          "skill": "email-marketing",
+          "importance": "bonus"
+        },
+        {
+          "skill": "google-analytics",
+          "importance": "bonus"
+        }
+      ]
+    },
+    {
+      "id": "digital-marketing-executive",
+      "name": "Digital Marketing Executive",
+      "group": "non_technical",
+      "branches": [
+        "CSE",
+        "IT",
+        "ECE",
+        "EEE",
+        "MECH",
+        "CIVIL"
+      ],
+      "summary": "Plans and runs online campaigns, content and ads, and reports on what they achieve.",
+      "skills": [
+        {
+          "skill": "digital-marketing",
+          "importance": "core"
+        },
+        {
+          "skill": "content-writing",
+          "importance": "core"
+        },
+        {
+          "skill": "google-analytics",
+          "importance": "core"
+        },
+        {
+          "skill": "google-ads",
+          "importance": "core"
+        },
+        {
+          "skill": "email-marketing",
+          "importance": "core"
+        },
+        {
+          "skill": "creativity",
+          "importance": "core"
+        },
+        {
+          "skill": "market-research",
+          "importance": "important"
+        },
+        {
+          "skill": "canva",
+          "importance": "important"
+        },
+        {
+          "skill": "microsoft-excel",
+          "importance": "important"
+        },
+        {
+          "skill": "report-writing",
+          "importance": "important"
+        },
+        {
+          "skill": "communication-skills",
+          "importance": "important"
+        },
+        {
+          "skill": "analytical-skills",
+          "importance": "important"
+        },
+        {
+          "skill": "crm",
+          "importance": "important"
+        },
+        {
+          "skill": "power-bi",
+          "importance": "bonus"
+        },
+        {
+          "skill": "google-sheets",
+          "importance": "bonus"
+        },
+        {
+          "skill": "presentation-design",
+          "importance": "bonus"
+        },
+        {
+          "skill": "time-management",
+          "importance": "bonus"
+        },
+        {
+          "skill": "attention-to-detail",
+          "importance": "bonus"
+        },
+        {
+          "skill": "project-management",
+          "importance": "bonus"
+        }
+      ]
+    },
+    {
+      "id": "customer-success-associate",
+      "name": "Customer Success Associate",
+      "group": "non_technical",
+      "branches": [
+        "CSE",
+        "IT",
+        "ECE",
+        "EEE",
+        "MECH",
+        "CIVIL"
+      ],
+      "summary": "Helps customers get started and stay happy with a product, and solves their problems.",
+      "skills": [
+        {
+          "skill": "customer-success",
+          "importance": "core"
+        },
+        {
+          "skill": "customer-service",
+          "importance": "core"
+        },
+        {
+          "skill": "communication-skills",
+          "importance": "core"
+        },
+        {
+          "skill": "problem-solving",
+          "importance": "core"
+        },
+        {
+          "skill": "crm",
+          "importance": "core"
+        },
+        {
+          "skill": "active-listening",
+          "importance": "core"
+        },
+        {
+          "skill": "account-management",
+          "importance": "important"
+        },
+        {
+          "skill": "onboarding",
+          "importance": "important"
+        },
+        {
+          "skill": "emotional-intelligence",
+          "importance": "important"
+        },
+        {
+          "skill": "conflict-resolution",
+          "importance": "important"
+        },
+        {
+          "skill": "microsoft-excel",
+          "importance": "important"
+        },
+        {
+          "skill": "documentation",
+          "importance": "important"
+        },
+        {
+          "skill": "interpersonal-skills",
+          "importance": "important"
+        },
+        {
+          "skill": "salesforce",
+          "importance": "bonus"
+        },
+        {
+          "skill": "jira",
+          "importance": "bonus"
+        },
+        {
+          "skill": "report-writing",
+          "importance": "bonus"
+        },
+        {
+          "skill": "google-sheets",
+          "importance": "bonus"
+        },
+        {
+          "skill": "time-management",
+          "importance": "bonus"
+        },
+        {
+          "skill": "teamwork",
+          "importance": "bonus"
+        },
+        {
+          "skill": "data-entry",
+          "importance": "bonus"
+        }
+      ]
+    },
+    {
+      "id": "content-writer",
+      "name": "Content Writer",
+      "group": "non_technical",
+      "branches": [
+        "CSE",
+        "IT",
+        "ECE",
+        "EEE",
+        "MECH",
+        "CIVIL"
+      ],
+      "summary": "Researches and writes articles, web pages and posts that are clear, accurate and easy to find.",
+      "skills": [
+        {
+          "skill": "content-writing",
+          "importance": "core"
+        },
+        {
+          "skill": "research-skills",
+          "importance": "core"
+        },
+        {
+          "skill": "attention-to-detail",
+          "importance": "core"
+        },
+        {
+          "skill": "communication-skills",
+          "importance": "core"
+        },
+        {
+          "skill": "creativity",
+          "importance": "core"
+        },
+        {
+          "skill": "time-management",
+          "importance": "core"
+        },
+        {
+          "skill": "digital-marketing",
+          "importance": "important"
+        },
+        {
+          "skill": "report-writing",
+          "importance": "important"
+        },
+        {
+          "skill": "google-analytics",
+          "importance": "important"
+        },
+        {
+          "skill": "microsoft-word",
+          "importance": "important"
+        },
+        {
+          "skill": "adaptability",
+          "importance": "important"
+        },
+        {
+          "skill": "canva",
+          "importance": "important"
+        },
+        {
+          "skill": "email-marketing",
+          "importance": "important"
+        },
+        {
+          "skill": "market-research",
+          "importance": "bonus"
+        },
+        {
+          "skill": "google-sheets",
+          "importance": "bonus"
+        },
+        {
+          "skill": "presentation-design",
+          "importance": "bonus"
+        },
+        {
+          "skill": "teamwork",
+          "importance": "bonus"
+        },
+        {
+          "skill": "documentation",
+          "importance": "bonus"
+        },
+        {
+          "skill": "public-speaking",
+          "importance": "bonus"
+        }
+      ]
+    },
+    {
+      "id": "finance-accounts-analyst",
+      "name": "Finance / Accounts Analyst",
+      "group": "non_technical",
+      "branches": [
+        "CSE",
+        "IT",
+        "ECE",
+        "EEE",
+        "MECH",
+        "CIVIL"
+      ],
+      "summary": "Keeps the books, files taxes, matches records and prepares the reports management uses.",
+      "skills": [
+        {
+          "skill": "accounting",
+          "importance": "core"
+        },
+        {
+          "skill": "gst",
+          "importance": "core"
+        },
+        {
+          "skill": "financial-reporting",
+          "importance": "core"
+        },
+        {
+          "skill": "microsoft-excel",
+          "importance": "core"
+        },
+        {
+          "skill": "attention-to-detail",
+          "importance": "core"
+        },
+        {
+          "skill": "reconciliation",
+          "importance": "core"
+        },
+        {
+          "skill": "accounts-payable",
+          "importance": "important"
+        },
+        {
+          "skill": "accounts-receivable",
+          "importance": "important"
+        },
+        {
+          "skill": "budgeting",
+          "importance": "important"
+        },
+        {
+          "skill": "financial-analysis",
+          "importance": "important"
+        },
+        {
+          "skill": "mis-reporting",
+          "importance": "important"
+        },
+        {
+          "skill": "invoicing",
+          "importance": "important"
+        },
+        {
+          "skill": "data-entry",
+          "importance": "important"
+        },
+        {
+          "skill": "sap",
+          "importance": "bonus"
+        },
+        {
+          "skill": "erp",
+          "importance": "bonus"
+        },
+        {
+          "skill": "power-bi",
+          "importance": "bonus"
+        },
+        {
+          "skill": "google-sheets",
+          "importance": "bonus"
+        },
+        {
+          "skill": "report-writing",
+          "importance": "bonus"
+        },
+        {
+          "skill": "confidentiality",
+          "importance": "bonus"
+        },
+        {
+          "skill": "analytical-skills",
+          "importance": "bonus"
+        },
+        {
+          "skill": "time-management",
           "importance": "bonus"
         }
       ]

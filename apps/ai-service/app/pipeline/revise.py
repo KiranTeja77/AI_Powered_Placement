@@ -9,7 +9,7 @@ what comes back.
 from app.config import ENGINE_VERSION, STRENGTH_LISTED
 from app.data import load_data
 from app.pipeline.analyze import read_resume, scoring_inputs
-from app.pipeline.compare import compare_roles
+from app.pipeline.compare import best_fit, compare_roles
 from app.pipeline.skills import SkillMatcher, default_matcher
 from app.pipeline.suggestions import build_suggestions
 from app.schemas import (
@@ -147,4 +147,5 @@ def revise(
         skills=effective,
         roles=roles,
         suggestions=suggestions,
+        best_fit=best_fit(strengths, possible, catalogue, taxonomy),
     )

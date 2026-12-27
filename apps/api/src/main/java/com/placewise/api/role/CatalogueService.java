@@ -65,11 +65,12 @@ public class CatalogueService {
                                     rs.getString("category"), rs.getString("importance")));
                 });
 
-        List<RoleResponse> roles = jdbc.sql("select slug, name, summary, branches::text as branches from job_role order by name")
+        List<RoleResponse> roles = jdbc.sql("select slug, name, summary, role_group, branches::text as branches from job_role order by name")
                 .query((rs, n) -> new RoleResponse(
                         rs.getString("slug"),
                         rs.getString("name"),
                         rs.getString("summary"),
+                        rs.getString("role_group"),
                         json.readValue(rs.getString("branches"), new TypeReference<List<String>>() {}),
                         List.copyOf(skillsByRole.getOrDefault(rs.getString("slug"), List.of()))))
                 .list();
