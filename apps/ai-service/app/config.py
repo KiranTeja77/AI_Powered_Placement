@@ -138,3 +138,16 @@ ADVICE_OUTSIDE_STRONG_MIN_APPLIED = 3
 ADVICE_EVIDENCE_SECTIONS = frozenset(
     {"projects", "experience", "skills", "education", "certifications"}
 )
+
+# --------------------------------------------------------------------------- resume file extraction
+MAX_UPLOAD_BYTES = 5 * 1024 * 1024
+MAX_UPLOAD_PAGES = 4
+# A PDF page with fewer characters than this has no usable text layer and goes to OCR.
+MIN_PAGE_TEXT_CHARS = 50
+OCR_DPI = 300
+# An OCR line whose mean word confidence (0 to 100) is below this is flagged for review.
+OCR_LOW_CONFIDENCE = 60.0
+# Images larger than this are refused rather than decoded (a decompression-bomb guard).
+MAX_IMAGE_PIXELS = 40_000_000
+# A DOCX may expand to at most this many bytes when unzipped.
+MAX_DOCX_UNCOMPRESSED_BYTES = 50 * 1024 * 1024

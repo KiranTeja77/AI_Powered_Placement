@@ -10,6 +10,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
@@ -18,6 +19,7 @@ from app.config import (
     ENGINE_VERSION,
     GEMINI_MODEL,
     GEMINI_TIMEOUT_SECONDS,
+    MAX_UPLOAD_BYTES,
     NER_PATH,
     classifier_enabled,
     llm_enabled,
@@ -26,6 +28,7 @@ from app.config import (
     semantic_similarity_enabled,
 )
 from app.data import load_data
+from app.extract import ExtractError, extract_resume
 from app.llm.advisor import recommend_roles
 from app.llm.provider import GeminiProvider
 from app.llm.state import active_provider, set_active_provider
@@ -49,6 +52,7 @@ from app.schemas import (
     AnalyzeResponse,
     CompareRequest,
     CompareResponse,
+    ExtractResponse,
     JdMatchRequest,
     JdMatchResponse,
     RecommendRolesRequest,
@@ -120,6 +124,12 @@ async def invalid_edits(_: Request, exc: InvalidEditsError) -> JSONResponse:
     return JSONResponse(status_code=422, content={"detail": detail})
 
 
+@app.exception_handler(ExtractError)
+async def extract_error(_: Request, exc: ExtractError) -> JSONResponse:
+    # A code and a fixed sentence, never anything read from the file.
+    return JSONResponse(status_code=exc.status, content={"code": exc.code, "message": exc.message})
+
+
 @app.exception_handler(Exception)
 async def unexpected_error(_: Request, exc: Exception) -> JSONResponse:
     log.error("request failed: %s", type(exc).__name__)  # the type only, never the message
@@ -176,3 +186,21 @@ def recommend(request: RecommendRolesRequest) -> RecommendRolesResponse:
     With the model off, out of quota or down it answers with a status and no recommendations."""
     taxonomy, catalogue = load_data()
     return recommend_roles(request, active_provider(), taxonomy, catalogue)
+
+
+@app.post("/extract")
+async def extract(request: Request) -> ExtractResponse:
+    """Read a resume file sent as the raw request body (PDF, DOCX or image, at most 5 MB).
+
+    The type is taken from the first bytes. Nothing is stored or logged."""
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > MAX_UPLOAD_BYTES:
+        raise ExtractError("too_large", "The file is larger than 5 MB.", 413)
+    chunks: list[bytes] = []
+    size = 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > MAX_UPLOAD_BYTES:
+            raise ExtractError("too_large", "The file is larger than 5 MB.", 413)
+        chunks.append(chunk)
+    return await run_in_threadpool(extract_resume, b"".join(chunks))
