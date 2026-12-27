@@ -94,12 +94,13 @@ screen that was then a designed empty state (student, faculty, T&P, recruiter, n
 log, settings). A UI-only screen that is switched on still shows its empty state until its phase is
 built. This preset is applied on the local dev database as the starting state.
 
-- **On (26):** every flag except the seven below.
-- **Off (7):** the flags that gate no screen that existed at that review and that belong to features
+- **On (27):** every flag except the six below.
+- **Off (6):** the flags that gate no screen that existed at that review and that belong to features
   built in the phases: `resume.upload`, `coding.in_assessments`, `proctoring.camera_check`,
-  `learning.ai_plan`, `interviews.voice`, `mentoring.assignments`, `notifications.email`.
+  `learning.ai_plan`, `interviews.voice`, `notifications.email`.
+  `mentoring.assignments` is on because Faculty mentoring needs it; it gates no screen yet.
 
-To recreate it on another database: sign in as an admin, open `/admin/features`, switch the seven
+To recreate it on another database: sign in as an admin, open `/admin/features`, switch the six
 flags above off and everything else on, then "Save current state" with the name
 `Review 0 — as last review`.
 
