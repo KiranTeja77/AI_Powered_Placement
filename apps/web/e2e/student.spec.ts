@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { registerViaApi, signIn } from './helpers.ts'
+import { openPasteTab, registerViaApi, signIn } from './helpers.ts'
 
 test('the onboarding wizard validates early steps and saves career interests for real', async ({
   page,
@@ -36,6 +36,7 @@ test('the onboarding wizard validates early steps and saves career interests for
 
   // Step 4 is the real resume form.
   await expect(page.getByText('Step 4 of 4: Resume')).toBeVisible()
+  await openPasteTab(page)
   await expect(page.getByLabel('Resume text')).toBeVisible()
   await page.getByRole('button', { name: 'Finish without analyzing' }).click()
   await expect(page).toHaveURL(/\/s$/)
