@@ -21,7 +21,9 @@ public record AnalysisResult(
         /** Absent on analyses made before the quality checks existed. */
         AnalysisQuality quality,
         /** The trained classifier's guess at the resume's field. Absent when that layer is off. */
-        PredictedCategory predictedCategory) {
+        PredictedCategory predictedCategory,
+        /** The roles of the whole catalogue the resume fits best. Absent on analyses made before this existed. */
+        List<BestFitRole> bestFit) {
 
     /** Skills carry snippets of the resume, so only counts are printed. */
     @Override
@@ -111,6 +113,24 @@ public record AnalysisResult(
      */
     public record PredictedCategory(
             List<CategoryScore> categories, List<CategoryWord> topWords, String note, String model) {}
+
+    /** A skill named in a best-fit entry: a matched core skill, or the main one still missing. */
+    public record BestFitSkill(String skillId, String name, String status) {}
+
+    /**
+     * One of the roles the resume fits best, whichever roles the student chose. score is the same
+     * readiness figure the rule engine gives every role; categoryMatch is the classifier category
+     * that points to this role, shown as supporting evidence only.
+     */
+    public record BestFitRole(
+            String roleId,
+            String name,
+            String group,
+            double score,
+            List<BestFitSkill> matchedCore,
+            int coreTotal,
+            BestFitSkill mainMissing,
+            String categoryMatch) {}
 
     public record AnalysisSuggestion(
             String id, String kind, String priority, String message, String reason, List<String> skills) {}

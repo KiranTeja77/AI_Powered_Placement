@@ -235,7 +235,8 @@ public class AiServiceClient {
     public record Revision(
             List<ResumeDtos.EffectiveSkill> skills,
             List<RoleReadiness> roles,
-            List<AnalysisResult.AnalysisSuggestion> suggestions) {}
+            List<AnalysisResult.AnalysisSuggestion> suggestions,
+            List<AnalysisResult.BestFitRole> bestFit) {}
 
     /**
      * Re-reads the stored resume text, applies the edits and returns the new skills, role

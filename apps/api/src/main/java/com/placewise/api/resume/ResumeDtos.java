@@ -1,6 +1,7 @@
 package com.placewise.api.resume;
 
 import com.placewise.api.resume.AnalysisResult.AnalysisSuggestion;
+import com.placewise.api.resume.AnalysisResult.BestFitRole;
 import com.placewise.api.resume.AnalysisResult.RoleReadiness;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -20,7 +21,7 @@ public final class ResumeDtos {
     public record AnalyzeRequest(
             @NotNull(message = "Paste your resume text")
             @Size(max = 20_000, message = "Use 20,000 characters or fewer") String text,
-            @Size(max = 14, message = "Choose up to 14 roles") List<String> targetRoles,
+            @Size(max = 30, message = "Choose up to 30 roles") List<String> targetRoles,
             /** An uploaded file this text came from (after the student reviewed it), or null for pasted text. */
             UUID fileId) {
 
@@ -52,7 +53,10 @@ public final class ResumeDtos {
      * if there are none).
      */
     public record EffectiveAnalysis(
-            List<EffectiveSkill> skills, List<RoleReadiness> roles, List<AnalysisSuggestion> suggestions) {}
+            List<EffectiveSkill> skills,
+            List<RoleReadiness> roles,
+            List<AnalysisSuggestion> suggestions,
+            List<BestFitRole> bestFit) {}
 
     public record SkillEdits(
             List<String> confirmedSkillIds,
@@ -101,6 +105,8 @@ public final class ResumeDtos {
             List<EffectiveSkill> skills,
             List<RoleReadiness> roles,
             List<AnalysisSuggestion> suggestions,
+            /** Absent on edits saved before best-fit existed. */
+            List<BestFitRole> bestFit,
             String updatedAt) {}
 
     // ------------------------------------------------------------------ job description match

@@ -43,7 +43,7 @@ class CatalogueSeedIntegrationTest extends IntegrationTestBase {
     void everyRoleAndItsSkillsWithImportanceMatchTheRolesFile() throws Exception {
         JsonNode roles = read("roles.json").get("roles");
         assertThat(jdbc.queryForObject("select count(*) from job_role", Integer.class)).isEqualTo(roles.size());
-        assertThat(roles.size()).isEqualTo(14);
+        assertThat(roles.size()).isEqualTo(22);
 
         for (JsonNode role : roles) {
             Set<String> expected = new HashSet<>();
@@ -57,6 +57,17 @@ class CatalogueSeedIntegrationTest extends IntegrationTestBase {
                     String.class, role.get("id").asString());
             assertThat(actual).containsExactlyInAnyOrderElementsOf(expected);
         }
+    }
+
+    @Test
+    void everyRoleIsStoredWithItsGroup() throws Exception {
+        for (JsonNode role : read("roles.json").get("roles")) {
+            String stored = jdbc.queryForObject(
+                    "select role_group from job_role where slug = ?", String.class, role.get("id").asString());
+            assertThat(stored).isEqualTo(role.get("group").asString());
+        }
+        assertThat(jdbc.queryForObject(
+                "select count(*) from job_role where role_group = 'non_technical'", Integer.class)).isEqualTo(8);
     }
 
     @Test

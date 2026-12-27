@@ -25,16 +25,17 @@ class CatalogueControllerIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
-    void returnsTheFourteenRolesWithTheirSkillsAndImportance() throws Exception {
+    void returnsTheTwentyTwoRolesWithTheirSkillsAndImportance() throws Exception {
         register("cat@college.edu", "21CS801");
         String body = mvc.perform(get("/api/v1/roles").header("Authorization", "Bearer " + accessTokenFor("cat@college.edu")))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(14))
+                .andExpect(jsonPath("$.length()").value(22))
                 .andReturn().getResponse().getContentAsString();
 
         List<Map<String, Object>> roles = JsonPath.read(body, "$");
         Map<String, Object> backend = roles.stream().filter(r -> "backend-developer".equals(r.get("slug"))).findFirst().orElseThrow();
         assertThat(backend.get("name")).isEqualTo("Backend Developer");
+        assertThat(backend.get("group")).isEqualTo("technical");
         List<String> branches = (List<String>) backend.get("branches");
         assertThat(branches).contains("CSE");
 

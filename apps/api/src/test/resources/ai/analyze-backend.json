@@ -862,5 +862,41 @@
     ],
     "note": "Trained on public resume data (ResumeAtlas, mostly US job titles). Its categories do not map one-to-one to the roles in this tool, so read it as a rough signal, not a verdict.",
     "model": "TF-IDF + linear SVM"
-  }
+  },
+  "best_fit": [
+    {
+      "role_id": "backend-developer",
+      "name": "Backend Developer",
+      "group": "technical",
+      "score": 30.8,
+      "matched_core": [
+        {
+          "skill_id": "git",
+          "name": "Git",
+          "status": "matched"
+        }
+      ],
+      "core_total": 6,
+      "main_missing": {
+        "skill_id": "docker",
+        "name": "Docker",
+        "status": "missing"
+      },
+      "category_match": null
+    },
+    {
+      "role_id": "people-operations-hr-associate",
+      "name": "People Operations / HR Associate",
+      "group": "non_technical",
+      "score": 8.0,
+      "matched_core": [],
+      "core_total": 6,
+      "main_missing": {
+        "skill_id": "recruitment",
+        "name": "Recruitment",
+        "status": "missing"
+      },
+      "category_match": null
+    }
+  ]
 }

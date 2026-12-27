@@ -146,7 +146,7 @@ class ResumeService {
         }
 
         StoredEdits stored = new StoredEdits(confirmed, removed, added, revision.skills(), revision.roles(),
-                revision.suggestions(), now.toString());
+                revision.suggestions(), withCategories(revision.bestFit(), result.bestFit()), now.toString());
         analysis.applyEdits(write(stored), summarize(revision.roles(), revision.skills().size()), now);
         return detail(repository.save(analysis));
     }
@@ -255,13 +255,38 @@ class ResumeService {
 
     // ------------------------------------------------------------------ mapping
 
+    private static <T> List<T> orEmpty(List<T> list) {
+        return list == null ? List.of() : list;
+    }
+
+    /** An edit re-ranks the roles, but the classifier's category notes belong to the original analysis. */
+    private static List<AnalysisResult.BestFitRole> withCategories(
+            List<AnalysisResult.BestFitRole> revised, List<AnalysisResult.BestFitRole> original) {
+        if (revised == null) {
+            return List.of();
+        }
+        Map<String, String> categories = new LinkedHashMap<>();
+        if (original != null) {
+            original.stream().filter(r -> r.categoryMatch() != null)
+                    .forEach(r -> categories.put(r.roleId(), r.categoryMatch()));
+        }
+        return revised.stream()
+                .map(r -> categories.containsKey(r.roleId())
+                        ? new AnalysisResult.BestFitRole(r.roleId(), r.name(), r.group(), r.score(), r.matchedCore(),
+                                r.coreTotal(), r.mainMissing(), categories.get(r.roleId()))
+                        : r)
+                .toList();
+    }
+
     private AnalysisDetail detail(ResumeAnalysis analysis) {
         AnalysisResult result = read(analysis.getResult(), AnalysisResult.class);
         StoredEdits stored = analysis.getConfirmedSkills() == null
                 ? null : read(analysis.getConfirmedSkills(), StoredEdits.class);
         EffectiveAnalysis effective = stored == null
-                ? new EffectiveAnalysis(effectiveFromResult(result), result.roles(), result.suggestions())
-                : new EffectiveAnalysis(stored.skills(), stored.roles(), stored.suggestions());
+                ? new EffectiveAnalysis(effectiveFromResult(result), result.roles(), result.suggestions(),
+                        orEmpty(result.bestFit()))
+                : new EffectiveAnalysis(stored.skills(), stored.roles(), stored.suggestions(),
+                        orEmpty(stored.bestFit()));
         SkillEdits edits = stored == null ? null : new SkillEdits(stored.confirmedSkillIds(),
                 stored.removedSkillIds(), stored.addedSkillIds(), Instant.parse(stored.updatedAt()));
         return new AnalysisDetail(analysis.getId(), analysis.getCreatedAt(), analysis.getUpdatedAt(),
