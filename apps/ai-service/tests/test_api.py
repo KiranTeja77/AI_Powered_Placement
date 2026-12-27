@@ -60,9 +60,9 @@ def test_possible_matches_are_labelled_and_not_scored(client: TestClient) -> Non
     assert possible[0]["counts_toward_score"] is False
 
 
-def test_without_target_roles_all_fourteen_are_scored_best_first(client: TestClient) -> None:
+def test_without_target_roles_all_roles_are_scored_best_first(client: TestClient) -> None:
     roles = client.post("/analyze", json={"text": RESUME}).json()["roles"]
-    assert len(roles) == 14
+    assert len(roles) == 22
     assert [r["score"] for r in roles] == sorted((r["score"] for r in roles), reverse=True)
 
 

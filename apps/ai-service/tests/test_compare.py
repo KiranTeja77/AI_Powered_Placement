@@ -99,7 +99,7 @@ def test_requested_roles_keep_their_order_and_duplicates_collapse() -> None:
 def test_with_no_target_every_role_is_returned_best_first() -> None:
     strengths = {s.skill: 1.0 for s in ROLES["vlsi-design-engineer"].skills}
     results = compare_roles(strengths, frozenset(), catalogue, taxonomy, [])
-    assert len(results) == 14
+    assert len(results) == 22
     assert results[0].role_id == "vlsi-design-engineer"
     assert [r.score for r in results] == sorted((r.score for r in results), reverse=True)
 

@@ -23,6 +23,17 @@ EXPECTED_ROLES = {
     "graduate-engineer-trainee",
 }
 
+NON_TECHNICAL_ROLES = {
+    "people-operations-hr-associate",
+    "talent-acquisition-specialist",
+    "operations-executive",
+    "sales-business-development-executive",
+    "digital-marketing-executive",
+    "customer-success-associate",
+    "content-writer",
+    "finance-accounts-analyst",
+}
+
 
 def test_data_files_load_and_pass_validation() -> None:
     taxonomy, roles = load_data()
@@ -31,7 +42,7 @@ def test_data_files_load_and_pass_validation() -> None:
 
 def test_taxonomy_has_about_four_hundred_skills_across_all_branches() -> None:
     taxonomy, _ = load_data()
-    assert 380 <= len(taxonomy.skills) <= 500
+    assert 380 <= len(taxonomy.skills) <= 560
     categories = Counter(s.category for s in taxonomy.skills)
     for expected in (
         "Programming languages",
@@ -52,9 +63,11 @@ def test_every_skill_has_a_name_category_and_unique_id() -> None:
     assert len({s.id for s in taxonomy.skills}) == len(taxonomy.skills)
 
 
-def test_fourteen_roles_with_weighted_skills() -> None:
+def test_twenty_two_roles_with_weighted_skills() -> None:
     _, roles = load_data()
-    assert {r.id for r in roles.roles} == EXPECTED_ROLES
+    assert {r.id for r in roles.roles} == EXPECTED_ROLES | NON_TECHNICAL_ROLES
+    groups = {r.id: r.group for r in roles.roles}
+    assert {i for i, g in groups.items() if g == "non_technical"} == NON_TECHNICAL_ROLES
     assert roles.importance_weights == {"core": 3, "important": 2, "bonus": 1}
     for role in roles.roles:
         levels = Counter(rs.importance for rs in role.skills)
@@ -107,7 +120,7 @@ def test_taxonomy_v1_1_additions_are_found_in_text() -> None:
     from app.pipeline.analyze import read_resume
 
     taxonomy, _ = load_data()
-    assert taxonomy.version == "1.1.0"
+    assert taxonomy.version == "1.3.0"
     text = (
         "Maintained SAP PM and SAP ABAP reports. Wrote the python language scripts. "
         "Explained OOPs principles. Strong interpersonal abilities. Ran vulnerability scanning, "

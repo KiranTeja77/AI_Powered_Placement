@@ -45,6 +45,13 @@ def load_taxonomy(path: Path | None = None) -> Taxonomy:
     )
 
 
+def load_category_roles(path: Path | None = None) -> dict[str, list[str]]:
+    """Which roles each label of the trained classifier points to (see data/category_roles.json)."""
+    raw = json.loads((path or DATA_DIR / "category_roles.json").read_text(encoding="utf-8"))
+    categories: dict[str, list[str]] = raw["categories"]
+    return categories
+
+
 def load_roles(path: Path | None = None) -> RoleCatalogue:
     return RoleCatalogue.model_validate(
         json.loads((path or DATA_DIR / "roles.json").read_text(encoding="utf-8"))
