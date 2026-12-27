@@ -90,6 +90,7 @@ export const ROUTES: Record<SignedInRole, { prefix: string; routes: Route[] }> =
       { name: 'users', path: '/admin/users' },
       { name: 'departments', path: '/admin/departments' },
       { name: 'roles', path: '/admin/roles' },
+      { name: 'features', path: '/admin/features' },
       { name: 'audit', path: '/admin/audit' },
       { name: 'settings', path: '/admin/settings' },
     ],

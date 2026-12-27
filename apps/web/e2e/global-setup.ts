@@ -67,6 +67,17 @@ async function waitForApi(seconds: number) {
   throw new Error(`The test API did not become ready at ${API} within ${seconds} s`)
 }
 
+/**
+ * Every feature flag on. A fresh database has the features of later phases off, but the suite
+ * exercises every screen. features.spec.ts switches things off and restores them itself.
+ */
+function enableEveryFeature() {
+  compose(
+    ...['exec', '-T', 'postgres', 'psql', '-U', env('POSTGRES_USER'), '-d', TEST_DB],
+    ...['-At', '-v', 'ON_ERROR_STOP=1', '-c', 'UPDATE feature_flag SET enabled = true'],
+  )
+}
+
 const recreateFromTemplate = () =>
   sql(
     `DROP DATABASE IF EXISTS ${TEST_DB} WITH (FORCE)`,
@@ -109,4 +120,5 @@ export default async function globalSetup() {
     await buildTemplate(fingerprint)
   }
   await waitForApi(300)
+  enableEveryFeature()
 }

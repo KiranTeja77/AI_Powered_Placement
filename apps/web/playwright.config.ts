@@ -19,7 +19,17 @@ export default defineConfig({
     baseURL: 'http://localhost:5174',
     trace: 'retain-on-failure',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: /features\.spec\.ts/ },
+    {
+      // Switches features off and on for everyone, so it runs alone, after all the others.
+      // Run it by itself with: pnpm exec playwright test --project=features --no-deps
+      name: 'features',
+      use: { ...devices['Desktop Chrome'] },
+      testMatch: /features\.spec\.ts/,
+      dependencies: ['chromium'],
+    },
+  ],
   webServer: {
     // The tests use their own web port and API (docker compose --profile e2e), so they never
     // touch the development data on 5173 and 8080.
