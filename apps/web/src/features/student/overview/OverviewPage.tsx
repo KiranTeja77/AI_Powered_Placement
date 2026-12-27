@@ -13,6 +13,7 @@ import { StatCard } from '@/components/StatCard'
 import { StatusBadge } from '@/components/StatusBadge'
 import { useCurrentUser } from '@/features/auth/auth-context'
 import { FeatureGate } from '@/features/flags/FeatureGate'
+import { useFeatureState } from '@/features/flags/useFeatures'
 import { FEATURE } from '@/features/flags/keys'
 import { useLatestScores, useUpcomingDrives, useWeeklyTasks } from '@/lib/api/pending'
 import { formatDate, formatMinutes } from '@/lib/format'
@@ -115,6 +116,9 @@ function DrivesSection() {
 export default function OverviewPage() {
   const user = useCurrentUser()
   const { complete, total, loading } = useProfileChecklist()
+  const { has } = useFeatureState()
+  // With neither section on, the checklist takes the width instead of sitting in a half column.
+  const hasLeftColumn = has(FEATURE.roadmap) || has(FEATURE.results)
   return (
     <>
       <PageHeader wide title="Overview" description={`Signed in as ${user.fullName}.`} />
@@ -146,15 +150,17 @@ export default function OverviewPage() {
           />
         </FeatureGate>
       </div>
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div className="space-y-6">
-          <FeatureGate flag={FEATURE.roadmap}>
-            <TasksSection />
-          </FeatureGate>
-          <FeatureGate flag={FEATURE.results}>
-            <ScoresSection />
-          </FeatureGate>
-        </div>
+      <div className={hasLeftColumn ? 'grid gap-6 lg:grid-cols-2' : 'max-w-3xl'}>
+        {hasLeftColumn && (
+          <div className="space-y-6">
+            <FeatureGate flag={FEATURE.roadmap}>
+              <TasksSection />
+            </FeatureGate>
+            <FeatureGate flag={FEATURE.results}>
+              <ScoresSection />
+            </FeatureGate>
+          </div>
+        )}
         <div className="space-y-6">
           <FeatureGate flag={FEATURE.drives}>
             <DrivesSection />
