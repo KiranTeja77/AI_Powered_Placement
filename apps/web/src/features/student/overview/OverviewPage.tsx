@@ -12,6 +12,8 @@ import { PageHeader } from '@/components/PageHeader'
 import { StatCard } from '@/components/StatCard'
 import { StatusBadge } from '@/components/StatusBadge'
 import { useCurrentUser } from '@/features/auth/auth-context'
+import { FeatureGate } from '@/features/flags/FeatureGate'
+import { FEATURE } from '@/features/flags/keys'
 import { useLatestScores, useUpcomingDrives, useWeeklyTasks } from '@/lib/api/pending'
 import { formatDate, formatMinutes } from '@/lib/format'
 import { Section } from '@/components/Section'
@@ -125,28 +127,38 @@ export default function OverviewPage() {
           loading={loading}
           hint="Steps complete"
         />
-        <StatCard
-          label="Latest score"
-          icon={ClipboardCheck}
-          tone="teal"
-          value={null}
-          hint="After your first assessment"
-        />
-        <StatCard
-          label="Tasks done this week"
-          icon={CircleCheckBig}
-          tone="success"
-          value={null}
-          hint="Once a plan exists"
-        />
+        <FeatureGate flag={FEATURE.results}>
+          <StatCard
+            label="Latest score"
+            icon={ClipboardCheck}
+            tone="teal"
+            value={null}
+            hint="After your first assessment"
+          />
+        </FeatureGate>
+        <FeatureGate flag={FEATURE.roadmap}>
+          <StatCard
+            label="Tasks done this week"
+            icon={CircleCheckBig}
+            tone="success"
+            value={null}
+            hint="Once a plan exists"
+          />
+        </FeatureGate>
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-6">
-          <TasksSection />
-          <ScoresSection />
+          <FeatureGate flag={FEATURE.roadmap}>
+            <TasksSection />
+          </FeatureGate>
+          <FeatureGate flag={FEATURE.results}>
+            <ScoresSection />
+          </FeatureGate>
         </div>
         <div className="space-y-6">
-          <DrivesSection />
+          <FeatureGate flag={FEATURE.drives}>
+            <DrivesSection />
+          </FeatureGate>
           <ChecklistPanel />
         </div>
       </div>

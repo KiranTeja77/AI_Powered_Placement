@@ -13,6 +13,8 @@ import { PageHeader } from '@/components/PageHeader'
 import { Section } from '@/components/Section'
 import { StatCard } from '@/components/StatCard'
 import { useCurrentUser } from '@/features/auth/auth-context'
+import { FeatureGate, NothingSwitchedOn } from '@/features/flags/FeatureGate'
+import { FEATURE } from '@/features/flags/keys'
 import { formatDate } from '@/lib/format'
 import {
   useFollowUpsDue,
@@ -123,35 +125,46 @@ export default function FacultyOverviewPage() {
   return (
     <>
       <PageHeader wide title="Overview" description={`Signed in as ${user.fullName}.`} />
+      <NothingSwitchedOn flags={[FEATURE.mentoring, FEATURE.mockTests, FEATURE.proctoringReview]} />
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
-        <StatCard
-          label="Assigned students"
-          icon={Users}
-          tone="primary"
-          value={students.data.length === 0 ? null : students.data.length}
-          hint="Students you mentor"
-        />
-        <StatCard
-          label="Average latest score"
-          icon={ClipboardCheck}
-          tone="teal"
-          value={null}
-          hint="Across your students"
-        />
-        <StatCard
-          label="Awaiting review"
-          icon={ShieldAlert}
-          tone="accent"
-          value={null}
-          hint="Proctoring alerts"
-        />
+        <FeatureGate flag={FEATURE.mentoring}>
+          <StatCard
+            label="Assigned students"
+            icon={Users}
+            tone="primary"
+            value={students.data.length === 0 ? null : students.data.length}
+            hint="Students you mentor"
+          />
+        </FeatureGate>
+        <FeatureGate flag={FEATURE.mockTests}>
+          <StatCard
+            label="Average latest score"
+            icon={ClipboardCheck}
+            tone="teal"
+            value={null}
+            hint="Across your students"
+          />
+        </FeatureGate>
+        <FeatureGate flag={FEATURE.proctoringReview}>
+          <StatCard
+            label="Awaiting review"
+            icon={ShieldAlert}
+            tone="accent"
+            value={null}
+            hint="Proctoring alerts"
+          />
+        </FeatureGate>
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-6">
-          <AttentionSection />
-          <FollowUpsSection />
+          <FeatureGate flag={FEATURE.mentoring}>
+            <AttentionSection />
+            <FollowUpsSection />
+          </FeatureGate>
         </div>
-        <ResultsSection />
+        <FeatureGate flag={FEATURE.mockTests}>
+          <ResultsSection />
+        </FeatureGate>
       </div>
     </>
   )

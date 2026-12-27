@@ -4,6 +4,8 @@ import { EmptyState } from '@/components/EmptyState'
 import { ErrorState } from '@/components/ErrorState'
 import { PageHeader } from '@/components/PageHeader'
 import { Button } from '@/components/ui/button'
+import { FeatureGate } from '@/features/flags/FeatureGate'
+import { FEATURE } from '@/features/flags/keys'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
   Table,
@@ -65,14 +67,16 @@ export default function DepartmentsPage() {
                   <TableCell className="font-mono text-sm">{d.code}</TableCell>
                   <TableCell>{d.name}</TableCell>
                   <TableCell className="text-right">
-                    <DepartmentDialog
-                      initial={{ code: d.code, name: d.name }}
-                      trigger={
-                        <Button variant="secondary" size="sm">
-                          Edit<span className="sr-only"> {d.name}</span>
-                        </Button>
-                      }
-                    />
+                    <FeatureGate flag={FEATURE.adminDepartments}>
+                      <DepartmentDialog
+                        initial={{ code: d.code, name: d.name }}
+                        trigger={
+                          <Button variant="secondary" size="sm">
+                            Edit<span className="sr-only"> {d.name}</span>
+                          </Button>
+                        }
+                      />
+                    </FeatureGate>
                   </TableCell>
                 </TableRow>
               ))}
@@ -86,14 +90,16 @@ export default function DepartmentsPage() {
                 <span className="font-mono text-sm">{d.code}</span>
                 <span className="block text-base text-text">{d.name}</span>
               </span>
-              <DepartmentDialog
-                initial={{ code: d.code, name: d.name }}
-                trigger={
-                  <Button variant="secondary" size="sm">
-                    Edit<span className="sr-only"> {d.name}</span>
-                  </Button>
-                }
-              />
+              <FeatureGate flag={FEATURE.adminDepartments}>
+                <DepartmentDialog
+                  initial={{ code: d.code, name: d.name }}
+                  trigger={
+                    <Button variant="secondary" size="sm">
+                      Edit<span className="sr-only"> {d.name}</span>
+                    </Button>
+                  }
+                />
+              </FeatureGate>
             </li>
           ))}
         </ul>
@@ -108,13 +114,15 @@ export default function DepartmentsPage() {
         title="Departments"
         description="The departments students, faculty and drives are grouped by."
         action={
-          <DepartmentDialog
-            trigger={
-              <Button>
-                <Plus /> Add department
-              </Button>
-            }
-          />
+          <FeatureGate flag={FEATURE.adminDepartments}>
+            <DepartmentDialog
+              trigger={
+                <Button>
+                  <Plus /> Add department
+                </Button>
+              }
+            />
+          </FeatureGate>
         }
       />
       <div className="max-w-4xl rounded-md border border-border bg-surface">{body}</div>

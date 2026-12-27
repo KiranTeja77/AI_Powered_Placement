@@ -1,4 +1,13 @@
 import '@testing-library/jest-dom/vitest'
+import { vi } from 'vitest'
+
+// Screens are tested with every feature switched on. The tests of the flag logic itself call
+// `vi.unmock('@/features/flags/useFeatures')` and supply their own answers.
+vi.mock('@/features/flags/useFeatures', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/features/flags/useFeatures')>()
+  const everything = { ready: true, isError: false, has: () => true }
+  return { ...actual, useFeatureState: () => everything, useFeature: () => true }
+})
 
 // jsdom has no matchMedia; the theme provider reads the system colour scheme through it.
 if (!window.matchMedia) {

@@ -15,6 +15,8 @@ import { Progress } from '@/components/ui/progress'
 import { Section } from '@/components/Section'
 import { StatCard } from '@/components/StatCard'
 import { useCurrentUser } from '@/features/auth/auth-context'
+import { FeatureGate } from '@/features/flags/FeatureGate'
+import { FEATURE } from '@/features/flags/keys'
 import {
   useDepartmentReadiness,
   useTestParticipation,
@@ -125,16 +127,26 @@ export default function TpOverviewPage() {
       <PageHeader wide title="Overview" description={`Signed in as ${user.fullName}.`} />
       <div className="mb-6 grid gap-3 sm:grid-cols-4">
         <StatCard label="Registered students" icon={GraduationCap} tone="primary" value={null} />
-        <StatCard label="Average readiness" icon={Gauge} tone="primary" value={null} />
-        <StatCard label="Open drives" icon={Briefcase} tone="violet" value={null} />
-        <StatCard label="Placed so far" icon={Award} tone="success" value={null} />
+        <FeatureGate flag={FEATURE.analytics}>
+          <StatCard label="Average readiness" icon={Gauge} tone="primary" value={null} />
+        </FeatureGate>
+        <FeatureGate flag={FEATURE.drives}>
+          <StatCard label="Open drives" icon={Briefcase} tone="violet" value={null} />
+        </FeatureGate>
+        <FeatureGate flag={FEATURE.placements}>
+          <StatCard label="Placed so far" icon={Award} tone="success" value={null} />
+        </FeatureGate>
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-6">
-          <ReadinessSection />
-          <ParticipationSection />
+          <FeatureGate flag={FEATURE.analytics}>
+            <ReadinessSection />
+            <ParticipationSection />
+          </FeatureGate>
         </div>
-        <UpcomingSection />
+        <FeatureGate flag={FEATURE.drives}>
+          <UpcomingSection />
+        </FeatureGate>
       </div>
     </>
   )

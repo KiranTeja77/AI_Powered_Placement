@@ -1,4 +1,6 @@
 import { useCurrentUser } from '@/features/auth/auth-context'
+import { FEATURE } from '@/features/flags/keys'
+import { useFeatureState } from '@/features/flags/useFeatures'
 import { useAnalyses, useCareerInterests } from '@/features/resume/queries'
 
 export interface ChecklistItem {
@@ -27,7 +29,9 @@ export interface Checklist {
 export function useProfileChecklist(): Checklist {
   const user = useCurrentUser()
   const interests = useCareerInterests()
-  const analyses = useAnalyses(0)
+  const features = useFeatureState()
+  const hasResume = features.has(FEATURE.resumeAnalyzer)
+  const analyses = useAnalyses(0, { enabled: features.ready && hasResume })
 
   const items: ChecklistItem[] = [
     {
@@ -42,20 +46,29 @@ export function useProfileChecklist(): Checklist {
       detail: 'Used to match you with drives and training',
       done: Boolean(user.department && user.student?.graduationYear),
     },
-    {
-      id: 'interests',
-      label: 'Career interests',
-      detail: 'At least one role you want to prepare for',
-      done: interests.isSuccess ? interests.data.roleSlugs.length > 0 : null,
-      to: '/s/career',
-    },
-    {
-      id: 'resume',
-      label: 'Resume analysis',
-      detail: 'At least one analyzed resume',
-      done: analyses.isSuccess ? analyses.data.totalItems > 0 : null,
-      to: '/s/resume',
-    },
+    // A step whose feature is switched off is not asked of the student.
+    ...(features.has(FEATURE.careerInterests)
+      ? [
+          {
+            id: 'interests',
+            label: 'Career interests',
+            detail: 'At least one role you want to prepare for',
+            done: interests.isSuccess ? interests.data.roleSlugs.length > 0 : null,
+            to: '/s/career',
+          },
+        ]
+      : []),
+    ...(hasResume
+      ? [
+          {
+            id: 'resume',
+            label: 'Resume analysis',
+            detail: 'At least one analyzed resume',
+            done: analyses.isSuccess ? analyses.data.totalItems > 0 : null,
+            to: '/s/resume',
+          },
+        ]
+      : []),
     {
       id: 'academic',
       label: 'Academic record',
@@ -67,6 +80,6 @@ export function useProfileChecklist(): Checklist {
     items,
     complete: items.filter((i) => i.done === true).length,
     total: items.length,
-    loading: items.some((i) => i.done === null),
+    loading: !features.ready || items.some((i) => i.done === null),
   }
 }
