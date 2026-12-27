@@ -222,9 +222,9 @@ test('a role marked as an interest is pre-selected when analyzing a resume', asy
 
   // ...and the analyzer starts from it.
   await page.goto('/s/resume')
+  await openPasteTab(page)
   await expect(page.getByText(/Pre-selected from your career interests/)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Target roles' })).toContainText('1 selected')
-  await openPasteTab(page)
   await page.getByLabel('Resume text').fill(sampleResume())
   await page.getByRole('button', { name: 'Analyze resume' }).click()
   await expect(page).toHaveURL(/\/s\/resume\/[0-9a-f-]{36}$/)
@@ -239,6 +239,7 @@ test('a role marked as an interest is pre-selected when analyzing a resume', asy
     page.getByRole('button', { name: /Mark as interest in DevOps Engineer/ }),
   ).toBeVisible()
   await page.goto('/s/resume')
+  await openPasteTab(page)
   await expect(page.getByText(/Leave empty to compare your resume/)).toBeVisible()
 })
 
