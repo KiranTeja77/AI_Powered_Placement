@@ -135,7 +135,9 @@ describe('BestFitSection', () => {
       within(people).getByText(/also reads this resume as Human Resources/),
     ).toBeInTheDocument()
     expect(
-      within(people).getByRole('img', { name: /People Operations \/ HR Associate readiness: 68/ }),
+      within(people).getByRole('img', {
+        name: /People Operations \/ HR Associate, best-fit readiness: 68/,
+      }),
     ).toBeInTheDocument()
   })
 

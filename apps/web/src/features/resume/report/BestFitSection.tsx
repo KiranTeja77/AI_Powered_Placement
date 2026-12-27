@@ -24,7 +24,7 @@ function BestFitCard({
   return (
     <li className="flex flex-col gap-3 rounded-md border border-border p-4">
       <div className="flex items-start gap-3">
-        <ReadinessGauge value={role.score} size="md" label={`${role.name} readiness`} />
+        <ReadinessGauge value={role.score} size="md" label={`${role.name}, best-fit readiness`} />
         <div className="min-w-0">
           <h3 className="text-md font-semibold text-text">{role.name}</h3>
           <Badge variant="outline" className="mt-1">
