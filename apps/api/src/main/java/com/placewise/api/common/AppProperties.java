@@ -14,7 +14,8 @@ public record AppProperties(
         @DefaultValue Admin admin,
         @DefaultValue Ai ai,
         /** Creates the demo accounts at startup. For local demos only; refused under a production profile. */
-        @DefaultValue("false") boolean seedDemoAccounts) {
+        @DefaultValue("false") boolean seedDemoAccounts,
+        @DefaultValue Upload upload) {
 
     public record Jwt(String secret, @DefaultValue("15m") Duration accessTtl) {}
 
@@ -43,4 +44,13 @@ public record AppProperties(
     public record Ai(
             @DefaultValue("http://localhost:8000") String baseUrl,
             @DefaultValue("10s") Duration timeout) {}
+
+    /** Resume file uploads: where the files are kept and how long reading one may take. */
+    public record Upload(
+            /** Reading a scanned file with OCR is slower than analysing text. */
+            @DefaultValue("60s") Duration extractTimeout,
+            /** Files a student may keep at once. */
+            @DefaultValue("20") int maxFilesPerStudent,
+            /** Directory on a private volume. Created if missing. */
+            @DefaultValue("./data/resume-files") String storagePath) {}
 }

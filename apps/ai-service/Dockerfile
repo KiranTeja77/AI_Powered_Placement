@@ -1,4 +1,10 @@
 FROM python:3.12-slim
+# Tesseract reads scanned resumes and photos (POST /extract). One thread per call: OCR runs inside a
+# request that other requests share the CPU with.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng \
+    && rm -rf /var/lib/apt/lists/*
+ENV OMP_THREAD_LIMIT=1
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
 WORKDIR /app
 COPY pyproject.toml uv.lock .python-version ./

@@ -561,3 +561,33 @@ class RecommendRolesResponse(BaseModel):
     drop_reasons: dict[str, int] = {}
     provider: str | None = None
     model: str | None = None
+
+
+# ------------------------------------------------------------------------------ file extraction
+class ExtractedPage(BaseModel):
+    page: int
+    # text: the PDF's own text layer; ocr: a scanned page read with OCR; docx; image: a photo.
+    method: Literal["text", "ocr", "docx", "image"]
+    characters: int
+    # Mean OCR confidence of the page, 0 to 100. None when the page was not read with OCR.
+    confidence: float | None = None
+    note: str | None = None
+
+
+class LowConfidenceLine(BaseModel):
+    page: int
+    # A line exactly as it appears in the returned text, so a caller can find it again.
+    text: str
+    confidence: float
+
+
+class ExtractResponse(BaseModel):
+    text: str
+    # What the file turned out to be, from its first bytes (not from its name).
+    file_type: Literal["pdf", "docx", "png", "jpeg", "webp"]
+    # One method for the whole file, or "mixed" when pages were read in different ways.
+    method: Literal["text", "ocr", "docx", "image", "mixed"]
+    page_count: int
+    ocr_confidence: float | None = None
+    pages: list[ExtractedPage]
+    low_confidence_lines: list[LowConfidenceLine] = []

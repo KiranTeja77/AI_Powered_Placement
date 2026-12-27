@@ -67,6 +67,8 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v7
       - run: uv python install 3.12
+      # The OCR tests read scanned files with the Tesseract program.
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .

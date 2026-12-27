@@ -24,6 +24,7 @@ export function OutdatedNotice({ detail }: { detail: AnalysisDetail }) {
       const created = await analyze.mutateAsync({
         text: detail.text,
         targetRoles: detail.targetRoles.map((role) => role.slug),
+        fileId: detail.sourceFile?.id,
       })
       toast('Analysis re-run. The earlier one is still in your history.')
       navigate(`/s/resume/${created.id}`)

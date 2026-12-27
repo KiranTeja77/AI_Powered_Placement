@@ -98,8 +98,10 @@ export type ResumeResult = Omit<
 
 export type AnalysisDetail = Omit<
   Strict<Schemas['AnalysisDetail']>,
-  'result' | 'edits' | 'text' | 'outdated'
+  'result' | 'edits' | 'text' | 'outdated' | 'sourceFile'
 > & {
+  /** The uploaded file the text came from; null for pasted text or after the file was deleted. */
+  sourceFile?: SourceFile | null
   /** True when the analyzer is newer than the one that made this analysis. Absent on older API builds. */
   outdated?: boolean
   /** The resume text as submitted. */
@@ -183,7 +185,58 @@ export interface RoleAdviceView {
 export interface AnalyzeInput {
   text: string
   targetRoles: string[]
+  /** The uploaded file the (reviewed) text came from. */
+  fileId?: string
 }
+
+/** An uploaded resume file, as shown to its owner. */
+export interface SourceFile {
+  id: string
+  name: string
+  contentType: string
+  sizeBytes: number
+  /** text, ocr, docx, image or mixed. */
+  method: string
+  pageCount: number
+  /** Mean OCR confidence, 0 to 100; null when nothing was read with OCR. */
+  ocrConfidence: number | null
+  createdAt: string
+}
+
+export interface ExtractedPage {
+  page: number
+  method: string
+  characters: number
+  confidence: number | null
+  note: string | null
+}
+
+/** A line the OCR was unsure about, exactly as it appears in the extracted text. */
+export interface LowConfidenceLine {
+  page: number
+  text: string
+  confidence: number
+}
+
+/** What was read from an uploaded file. */
+export interface Extraction {
+  text: string
+  fileType: string
+  method: string
+  pageCount: number
+  ocrConfidence: number | null
+  pages: ExtractedPage[]
+  lowConfidenceLines: LowConfidenceLine[]
+}
+
+export interface UploadedFile {
+  file: SourceFile
+  extraction: Extraction
+}
+
+/** What the browser may send (the API checks the real type from the first bytes). */
+export const UPLOAD_ACCEPT = '.pdf,.docx,.png,.jpg,.jpeg,.webp'
+export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 
 export interface SkillEditsInput {
   confirmedSkillIds: string[]

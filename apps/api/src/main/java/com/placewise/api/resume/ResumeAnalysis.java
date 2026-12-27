@@ -54,6 +54,9 @@ class ResumeAnalysis {
     @Column(name = "skill_count")
     private int skillCount;
 
+    @Column(name = "resume_file_id", updatable = false)
+    private UUID resumeFileId;
+
     @Column(name = "created_at", updatable = false)
     private Instant createdAt;
 
@@ -72,6 +75,15 @@ class ResumeAnalysis {
         applySummary(summary);
         this.createdAt = now;
         this.updatedAt = now;
+    }
+
+    /** Records the uploaded file this analysis was made from. Called once, before the first save. */
+    void linkFile(UUID fileId) {
+        this.resumeFileId = fileId;
+    }
+
+    UUID getResumeFileId() {
+        return resumeFileId;
     }
 
     /** The values the history list shows, recomputed whenever the effective skills change. */

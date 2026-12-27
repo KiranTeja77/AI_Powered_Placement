@@ -11,6 +11,11 @@ spring:
       ddl-auto: validate
   flyway:
     enabled: true
+  servlet:
+    multipart:
+      # One resume, at most 5 MB; the analyzer enforces the same limit from the file's own bytes.
+      max-file-size: 5MB
+      max-request-size: 6MB
   mail:
     host: ${SMTP_HOST:localhost}
     port: ${SMTP_PORT:1025}
@@ -25,6 +30,11 @@ app:
     base-url: ${AI_SERVICE_URL:http://localhost:8000}
     # 10s while no ML or LLM layer is on; 20s when one is (set AI_SERVICE_TIMEOUT=20s).
     timeout: ${AI_SERVICE_TIMEOUT:10s}
+  upload:
+    # OCR of a scanned four-page file can take most of a minute on a small machine.
+    extract-timeout: ${UPLOAD_EXTRACT_TIMEOUT:60s}
+    max-files-per-student: ${UPLOAD_MAX_FILES:20}
+    storage-path: ${UPLOAD_STORAGE_PATH:./data/resume-files}
   admin:
     email: ${ADMIN_EMAIL:}
     password: ${ADMIN_PASSWORD:}

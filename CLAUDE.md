@@ -16,14 +16,17 @@ approved candidates.
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Frontend         | **Every screen for every role**, responsive (375 / 768 / 1280+), light + dark                                                                                      |
 | Authentication   | **Complete and real**: student registration, login, logout, refresh tokens, forgot/reset password, change password, role-based route guards and API authorization  |
-| Resume analyzer  | **Real backend** (text input only): sections, skills with evidence, skill gap per target role, quality checks, suggestions, history, job-description match, optional AI bullet rewrite. The page also explains how the analysis works |
+| Resume analyzer  | **Real backend** (pasted text, or a PDF, Word file or image behind the `resume.upload` flag): sections, skills with evidence, skill gap per target role, quality checks, suggestions, history, job-description match, optional AI bullet rewrite. The page also explains how the analysis works |
 | Role catalogue   | Real (seeded in DB, served by API)                                                                                                                                 |
 | Admin users list | Real (lists users from DB)                                                                                                                                         |
 | Everything else  | **UI only. No mock or fake data.** Screens render zero records with a designed empty state, each with a faint layout preview                                          |
 | Demo mode        | Off by default. `VITE_DEMO_MODE=true` (docker-compose `demo` profile only) makes the pending hooks return clearly labelled sample data from `src/demo/`            |
 | Proctoring       | **UI only**: consent screen, device-check layout, full-screen prompt, monitoring banner, review-queue layout. No event logging, recording or upload                |
 
-Resume input stays **text only**: no file upload, no OCR. The AI rewrite is the one place a language
+Resume input is **pasted text** by default. File upload (PDF, DOCX, PNG, JPG, WEBP; 5 MB, 4 pages; type
+checked from the first bytes; scanned pages and photos read with Tesseract OCR) is Milestone 2 Phase 1, behind
+the `resume.upload` flag, **off by default**. The student always reviews and can edit the extracted text
+before it is analyzed, and the analyzer never sees a file that was not first read and shown to them. The AI rewrite is the one place a language
 model is used (Anthropic SDK in `ai-service`, key from `ANTHROPIC_API_KEY`); it is hidden when no key
 is set and its output is checked in code so it can never add a fact the resume does not contain.
 
@@ -85,7 +88,10 @@ settings, 10 demo data and release. Rules for it:
 - Each phase ends with a stop: a summary and screenshots of the main new screens, then the next phase
   starts only on the user's word.
 
-Not built yet (each arrives with its phase and flag): PDF/image resume upload and OCR, question bank
+Built so far: Phase 0 (feature manager) and Phase 1 (resume upload with OCR, flag `resume.upload`, off by
+default).
+
+Not built yet (each arrives with its phase and flag): question bank
 logic, scoring, coding execution, proctoring logic, roadmap, mock interviews, mentoring, eligibility
 engine, exports, recruiter access control, notification delivery, audit log page, settings.
 

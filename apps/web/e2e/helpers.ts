@@ -133,3 +133,18 @@ export async function signInAsAdmin(page: Page) {
   const { email, password } = adminCredentials()
   await signIn(page, email, HOMES.ADMIN, password)
 }
+
+/**
+ * Uploading a file is the main way to add a resume, so pasting text sits on the second tab. Specs
+ * that paste open that tab first; it is not there when resume.upload is off, which is fine too.
+ */
+export async function openPasteTab(page: Page) {
+  // The tabs appear once the feature flags have loaded; with the upload flag off there are none
+  // and the paste form is already shown.
+  const tab = page.getByRole('tab', { name: 'Paste text' })
+  const textbox = page.getByLabel('Resume text')
+  await tab.or(textbox).first().waitFor()
+  if ((await tab.count()) > 0 && (await tab.getAttribute('aria-selected')) !== 'true') {
+    await tab.click()
+  }
+}

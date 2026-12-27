@@ -6,6 +6,14 @@ import { resumeApi } from '@/lib/api/resume-api'
 import { ResumeForm } from '../ResumeForm'
 import { makeDetail, renderWithProviders, ROLES } from './support'
 
+// This file tests pasting text, which is the whole form while file upload is switched off.
+// Uploading is tested in upload.test.tsx.
+vi.mock('@/features/flags/useFeatures', () => ({
+  useFeatureState: () => ({ ready: true, isError: false, has: () => true }),
+  useFeature: (key: string) => key !== 'resume.upload',
+  FEATURES_QUERY_KEY: 'features',
+}))
+
 vi.mock('@/lib/api/resume-api', () => ({
   resumeApi: { roles: vi.fn(), analyze: vi.fn(), careerInterests: vi.fn() },
 }))

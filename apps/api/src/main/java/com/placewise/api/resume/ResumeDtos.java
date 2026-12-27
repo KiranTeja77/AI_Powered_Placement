@@ -20,7 +20,9 @@ public final class ResumeDtos {
     public record AnalyzeRequest(
             @NotNull(message = "Paste your resume text")
             @Size(max = 20_000, message = "Use 20,000 characters or fewer") String text,
-            @Size(max = 14, message = "Choose up to 14 roles") List<String> targetRoles) {
+            @Size(max = 14, message = "Choose up to 14 roles") List<String> targetRoles,
+            /** An uploaded file this text came from (after the student reviewed it), or null for pasted text. */
+            UUID fileId) {
 
         /** Never prints the resume: framework debug logging calls toString on request bodies. */
         @Override
@@ -69,7 +71,9 @@ public final class ResumeDtos {
             /** The resume text as submitted, for the owner only. Never logged. */
             String text,
             /** True when the analyzer is now a newer version than the one that made this analysis. */
-            boolean outdated) {
+            boolean outdated,
+            /** The uploaded file the text came from, or null when it was pasted or the file was deleted. */
+            SourceFile sourceFile) {
 
         /** Evidence snippets and contact details come from the resume, so they are not printed. */
         @Override
@@ -120,4 +124,18 @@ public final class ResumeDtos {
 
     /** A saved match, with the job description it was made from. */
     public record JdMatchDetail(UUID id, UUID analysisId, Instant createdAt, String text, JdMatchResult result) {}
+
+    /** An uploaded resume file, as shown to its owner. */
+    public record SourceFile(
+            UUID id,
+            String name,
+            String contentType,
+            long sizeBytes,
+            String method,
+            int pageCount,
+            Double ocrConfidence,
+            Instant createdAt) {}
+
+    /** The stored file and the text read from it, to be reviewed before the analysis. */
+    public record UploadedFile(SourceFile file, ExtractionResult extraction) {}
 }

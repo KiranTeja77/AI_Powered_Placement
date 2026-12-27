@@ -35,7 +35,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
         "app.admin.email=",
         "app.admin.password=",
         // The analyzer is replaced by AiStub; one second keeps the timeout tests quick.
-        "app.ai.timeout=1s"
+        "app.ai.timeout=1s",
+        // Uploaded files go to a throwaway directory.
+        "app.upload.storage-path=target/test-files"
 })
 public abstract class IntegrationTestBase {
 

@@ -155,6 +155,9 @@ describe('OnboardingPage', () => {
     await waitFor(() => expect(resume.saveCareerInterests).toHaveBeenCalledWith(['data-analyst']))
 
     expect(await screen.findByText('Step 4 of 4: Resume')).toBeInTheDocument()
+    // Uploading is the main way in; pasting is the second tab.
+    expect(screen.getByRole('tab', { name: 'Upload resume' })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('tab', { name: 'Paste text' }))
     expect(screen.getByLabelText('Resume text')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Finish without analyzing' })).toBeInTheDocument()
   })

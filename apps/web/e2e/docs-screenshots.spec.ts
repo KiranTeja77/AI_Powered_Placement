@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import {
   chooseRole,
+  openPasteTab,
   registerAs,
   registerViaApi,
   sampleResume,
@@ -29,6 +30,7 @@ test('resume results', async ({ page, request }) => {
   const student = await registerViaApi(request)
   await signIn(page, student.email)
   await page.goto('/s/resume')
+  await openPasteTab(page)
   await page.getByLabel('Resume text').fill(sampleResume())
   await chooseRole(page, 'Backend Developer')
   await page.getByRole('button', { name: 'Analyze resume' }).click()

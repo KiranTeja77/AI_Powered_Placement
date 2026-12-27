@@ -7,7 +7,13 @@ dependencies = [
     "fastapi>=0.162.3",
     "google-genai>=3.9.0",
     "numpy>=2.0",
+    "opencv-python-headless>=5.1.0.95",
+    "pdfplumber>=0.11.11",
+    "pillow>=13.0.0",
     "pydantic>=2.14.3",
+    "pypdfium2>=5.16.1",
+    "pytesseract>=0.3.13",
+    "python-docx>=1.2.0",
     "rapidfuzz>=3.14.6",
     "scikit-learn>=1.10.0",
     "sentence-transformers>=5.0",
@@ -59,3 +65,8 @@ packages = ["app"]
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+# These two ship no type information.
+[[tool.mypy.overrides]]
+module = ["pytesseract", "pypdfium2"]
+ignore_missing_imports = true

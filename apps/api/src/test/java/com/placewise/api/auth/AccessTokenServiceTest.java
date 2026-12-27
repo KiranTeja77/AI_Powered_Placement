@@ -35,7 +35,8 @@ class AccessTokenServiceTest {
         AppProperties props = new AppProperties("http://localhost", new AppProperties.Jwt(SECRET, Duration.ofMinutes(15)),
                 new AppProperties.Auth(Duration.ofDays(7), Duration.ofMinutes(30), 4, 5, Duration.ofMinutes(15), Duration.ofSeconds(10), Duration.ofHours(24)),
                 new AppProperties.Cookie(true), new AppProperties.Mail("a@b.c"), new AppProperties.Admin(null, null),
-                new AppProperties.Ai("http://localhost:8000", Duration.ofSeconds(10)), false);
+                new AppProperties.Ai("http://localhost:8000", Duration.ofSeconds(10)), false,
+                new AppProperties.Upload(Duration.ofSeconds(60), 20, "build/test-files"));
         return new AccessTokenService(new NimbusJwtEncoder(new ImmutableSecret<>(key(SECRET))), clock, props);
     }
 

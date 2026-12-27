@@ -1,5 +1,12 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { PASSWORD, registerAs, registerViaApi, sampleResume, signInAsAdmin } from './helpers.ts'
+import {
+  openPasteTab,
+  PASSWORD,
+  registerAs,
+  registerViaApi,
+  sampleResume,
+  signInAsAdmin,
+} from './helpers.ts'
 
 /**
  * Keyboard-only checks: these flows use Tab, Shift+Tab, Enter, Space and the arrow keys. No
@@ -61,8 +68,10 @@ test('resume analyzer with the keyboard only', async ({ page, request }) => {
 
   await page.goto('/s/resume')
   await expect(page.getByRole('heading', { name: 'Resume analyzer' })).toBeVisible()
+  await openPasteTab(page)
   await page.getByLabel('Resume text').focus()
   await focusRingVisible(page)
+  await openPasteTab(page)
   await page.getByLabel('Resume text').fill(sampleResume())
   await tabTo(page, page.getByRole('button', { name: 'Analyze resume' }))
   await page.keyboard.press('Enter')

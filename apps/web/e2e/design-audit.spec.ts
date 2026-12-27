@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test'
 import { test } from './session.ts'
-import { chooseRole, registerViaApi, sampleResume, signIn } from './helpers.ts'
+import { chooseRole, openPasteTab, registerViaApi, sampleResume, signIn } from './helpers.ts'
 import { PUBLIC_ROUTES, ROUTES, SHARED_ROUTES, type SignedInRole } from './routes.ts'
 
 /**
@@ -253,6 +253,7 @@ test.describe('resume screens', () => {
             }),
           }),
         )
+        await openPasteTab(page)
         await page.getByLabel('Resume text').fill(sampleResume())
         await page.getByRole('button', { name: 'Analyze resume' }).click()
         await expect(page.getByRole('alert')).toContainText('temporarily unavailable')

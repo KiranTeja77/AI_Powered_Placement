@@ -17,6 +17,7 @@ import com.placewise.api.resume.ResumeDtos.JdMatchDetail;
 import com.placewise.api.resume.ResumeDtos.JdMatchSummary;
 import com.placewise.api.common.PageResponse;
 import com.placewise.api.resume.ResumeDtos.SkillEdits;
+import com.placewise.api.resume.ResumeDtos.SourceFile;
 import com.placewise.api.resume.ResumeDtos.StoredEdits;
 import com.placewise.api.resume.ResumeDtos.TargetRole;
 import com.placewise.api.resume.ResumeDtos.UpdateSkillsRequest;
@@ -57,15 +58,17 @@ class ResumeService {
     private final ResumeAnalysisRepository repository;
     private final JdMatchRepository matches;
     private final AiServiceClient ai;
+    private final ResumeFileService files;
     private final CatalogueService catalogue;
     private final JsonMapper json;
     private final Clock clock;
 
-    ResumeService(ResumeAnalysisRepository repository, JdMatchRepository matches, AiServiceClient ai, CatalogueService catalogue,
-            JsonMapper json, Clock clock) {
+    ResumeService(ResumeAnalysisRepository repository, JdMatchRepository matches, AiServiceClient ai, ResumeFileService files,
+            CatalogueService catalogue, JsonMapper json, Clock clock) {
         this.repository = repository;
         this.matches = matches;
         this.ai = ai;
+        this.files = files;
         this.catalogue = catalogue;
         this.json = json;
         this.clock = clock;
@@ -84,12 +87,18 @@ class ResumeService {
                     Map.of("targetRoles", "Unknown role: " + String.join(", ", unknown)));
         }
 
+        // A file id must be the student's own. Someone else's file is "not found", never "forbidden".
+        ResumeFile source = request.fileId() == null ? null : files.requireOwned(studentId, request.fileId());
+
         AnalysisResult result = whileAvailable(() -> ai.analyze(text, roles));
 
         Instant now = clock.instant();
-        ResumeAnalysis saved = repository.save(new ResumeAnalysis(studentId, text, write(roles), write(result),
-                result.engineVersion(), summarize(result.roles(), effectiveFromResult(result).size()), now));
-        return detail(saved);
+        ResumeAnalysis analysis = new ResumeAnalysis(studentId, text, write(roles), write(result),
+                result.engineVersion(), summarize(result.roles(), effectiveFromResult(result).size()), now);
+        if (source != null) {
+            analysis.linkFile(source.getId());
+        }
+        return detail(repository.save(analysis));
     }
 
     PageResponse<AnalysisSummary> list(UUID studentId, int page, int size) {
@@ -256,7 +265,14 @@ class ResumeService {
         SkillEdits edits = stored == null ? null : new SkillEdits(stored.confirmedSkillIds(),
                 stored.removedSkillIds(), stored.addedSkillIds(), Instant.parse(stored.updatedAt()));
         return new AnalysisDetail(analysis.getId(), analysis.getCreatedAt(), analysis.getUpdatedAt(),
-                targetRoles(readRoles(analysis)), result, edits, effective, analysis.getRawText(), isOutdated(analysis));
+                targetRoles(readRoles(analysis)), result, edits, effective, analysis.getRawText(), isOutdated(analysis),
+                sourceFile(analysis));
+    }
+
+    /** The uploaded file the analysis came from, if it still exists. */
+    private SourceFile sourceFile(ResumeAnalysis analysis) {
+        UUID fileId = analysis.getResumeFileId();
+        return fileId == null ? null : files.find(analysis.getStudentId(), fileId);
     }
 
     /** Older than the analyzer running now. Unknown (analyzer unreachable) counts as current. */
