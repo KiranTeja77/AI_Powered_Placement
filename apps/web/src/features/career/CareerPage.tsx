@@ -12,6 +12,7 @@ import { Label } from '@/components/ui/label'
 import { Skeleton } from '@/components/ui/skeleton'
 import { IMPORTANCE } from '@/features/resume/labels'
 import { useCareerInterests, useRoles, useSaveCareerInterests } from '@/features/resume/queries'
+import { groupRoles } from '@/features/resume/roleGroups'
 import { describeError } from '@/lib/api/errors'
 import type { Importance, RoleDefinition } from '@/lib/api/resume-types'
 import { cn } from '@/lib/utils'
@@ -138,14 +139,24 @@ export default function CareerPage() {
   } else if (shown.length === 0) {
     body = <p className="px-4 py-8 text-base text-text-muted">No roles match your search.</p>
   } else {
-    body = shown.map((role) => (
-      <RoleEntry
-        key={role.slug}
-        role={role}
-        interested={saved.includes(role.slug)}
-        toggleDisabled={!interests.isSuccess || save.isPending}
-        onToggle={() => void toggle(role)}
-      />
+    body = groupRoles(shown).map(({ group, label, roles: inGroup }) => (
+      <section key={group} aria-labelledby={`role-group-${group}`}>
+        <h2
+          id={`role-group-${group}`}
+          className="border-b border-border bg-surface-muted px-4 py-2 text-sm font-semibold text-text"
+        >
+          {label} <span className="font-normal text-text-muted">({inGroup.length})</span>
+        </h2>
+        {inGroup.map((role) => (
+          <RoleEntry
+            key={role.slug}
+            role={role}
+            interested={saved.includes(role.slug)}
+            toggleDisabled={!interests.isSuccess || save.isPending}
+            onToggle={() => void toggle(role)}
+          />
+        ))}
+      </section>
     ))
   }
 
@@ -178,7 +189,7 @@ export default function CareerPage() {
       )}
       <p className="mb-3 text-sm text-text-muted" aria-live="polite">
         {interests.isSuccess
-          ? `${saved.length} of ${(roles.data ?? []).length || 14} roles marked as interests.`
+          ? `${saved.length} of ${(roles.data ?? []).length} roles marked as interests.`
           : ''}
       </p>
       <div className="max-w-4xl rounded-md border border-border bg-surface">{body}</div>

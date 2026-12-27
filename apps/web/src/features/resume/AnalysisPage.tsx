@@ -11,6 +11,8 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { ApiError, describeError } from '@/lib/api/errors'
 import type { AnalysisDetail } from '@/lib/api/resume-types'
 import { useCurrentUser } from '@/features/auth/auth-context'
+import { FEATURE } from '@/features/flags/keys'
+import { useFeature } from '@/features/flags/useFeatures'
 import { DeleteAnalysisDialog } from './DeleteAnalysisDialog'
 import { EditBar } from './EditBar'
 import { EditLockContext } from './editLock'
@@ -18,6 +20,7 @@ import { FoundFacts } from './FoundFacts'
 import { OutdatedNotice } from './OutdatedNotice'
 import { SourceFileNote } from './SourceFileNote'
 import { formatDateTime, formatPercent } from './format'
+import { BestFitSection } from './report/BestFitSection'
 import { PrintReport } from './report/PrintReport'
 import { ReportTabs } from './report/ReportTabs'
 import { RoleAdviceCard } from './report/RoleAdviceCard'
@@ -54,6 +57,7 @@ function AnalysisView({ detail }: { detail: AnalysisDetail }) {
   const navigate = useNavigate()
   const me = useCurrentUser()
   const progress = useProgress(detail)
+  const bestFitOn = useFeature(FEATURE.resumeBestFit)
   const [error, setError] = useState<string | null>(null)
   const [focus, setFocus] = useState<Focus | null>(null)
   const [panelOpen, setPanelOpen] = useState(false)
@@ -117,13 +121,19 @@ function AnalysisView({ detail }: { detail: AnalysisDetail }) {
         {detail.edits !== null && (
           <p className="text-base text-text-muted">Recalculated with your changes.</p>
         )}
+        {bestFitOn && (
+          <>
+            <BestFitSection detail={detail} />
+            <RoleAdviceCard detail={detail} />
+          </>
+        )}
         <ScoreHeader
           roles={detail.effective.roles}
           quality={result.quality}
           progress={progress}
           fits={fits}
         />
-        <RoleAdviceCard detail={detail} />
+        {!bestFitOn && <RoleAdviceCard detail={detail} />}
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <ResumePanel
             text={detail.text}

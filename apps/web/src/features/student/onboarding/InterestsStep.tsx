@@ -6,6 +6,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useCareerInterests, useRoles, useSaveCareerInterests } from '@/features/resume/queries'
+import { groupRoles } from '@/features/resume/roleGroups'
 import { describeError } from '@/lib/api/errors'
 import type { RoleDefinition } from '@/lib/api/resume-types'
 
@@ -41,20 +42,25 @@ function Choices({
         <legend className="mb-2 text-base text-text">
           Choose the roles you want to prepare for. You can change this later.
         </legend>
-        <div className="grid gap-2 sm:grid-cols-2">
-          {roles.map((role) => (
-            <div key={role.slug} className="flex items-center gap-2">
-              <Checkbox
-                id={`interest-${role.slug}`}
-                checked={chosen.includes(role.slug)}
-                onCheckedChange={(v) => toggle(role.slug, v === true)}
-              />
-              <Label htmlFor={`interest-${role.slug}`} className="font-normal">
-                {role.name}
-              </Label>
+        {groupRoles(roles).map(({ group, label, roles: inGroup }) => (
+          <div key={group} role="group" aria-label={label} className="space-y-2">
+            <p className="text-sm font-medium text-text-muted">{label}</p>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {inGroup.map((role) => (
+                <div key={role.slug} className="flex items-center gap-2">
+                  <Checkbox
+                    id={`interest-${role.slug}`}
+                    checked={chosen.includes(role.slug)}
+                    onCheckedChange={(v) => toggle(role.slug, v === true)}
+                  />
+                  <Label htmlFor={`interest-${role.slug}`} className="font-normal">
+                    {role.name}
+                  </Label>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </fieldset>
       <div className="flex gap-2">
         <Button variant="secondary" onClick={onBack}>

@@ -212,7 +212,7 @@ test('a role marked as an interest is pre-selected when analyzing a resume', asy
   await expect(
     page.getByRole('button', { name: /Remove interest in DevOps Engineer/ }),
   ).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByText('1 of 14 roles marked as interests.')).toBeVisible()
+  await expect(page.getByText('1 of 22 roles marked as interests.')).toBeVisible()
 
   // It is saved on the server, so it is still marked after a reload...
   await page.reload()

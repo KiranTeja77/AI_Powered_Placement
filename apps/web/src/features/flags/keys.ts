@@ -7,6 +7,7 @@ export const FEATURE = {
   resumeJdMatch: 'resume.jd_match',
   resumeAiInsights: 'resume.ai_insights',
   resumeAiAdvice: 'resume.ai_advice',
+  resumeBestFit: 'resume.best_fit',
   resumeUpload: 'resume.upload',
   careerInterests: 'career.interests',
   adminCharts: 'admin.charts',

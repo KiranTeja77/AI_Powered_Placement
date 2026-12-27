@@ -511,6 +511,23 @@ export interface components {
             skills?: components["schemas"]["EffectiveSkill"][];
             roles?: components["schemas"]["RoleReadiness"][];
             suggestions?: components["schemas"]["AnalysisSuggestion"][];
+            bestFit?: components["schemas"]["BestFitRole"][];
+        };
+        BestFitRole: {
+            roleId?: string;
+            name?: string;
+            group?: string;
+            score?: number;
+            matchedCore?: components["schemas"]["BestFitSkill"][];
+            /** Format: int32 */
+            coreTotal?: number;
+            mainMissing?: components["schemas"]["BestFitSkill"];
+            categoryMatch?: string;
+        };
+        BestFitSkill: {
+            skillId?: string;
+            name?: string;
+            status?: string;
         };
         EffectiveSkill: {
             id?: string;
@@ -651,6 +668,7 @@ export interface components {
             slug?: string;
             name?: string;
             summary?: string;
+            group?: string;
             branches?: string[];
             skills?: components["schemas"]["RoleSkillResponse"][];
         };
