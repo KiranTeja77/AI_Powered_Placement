@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ApiError } from '@/lib/api/errors'
@@ -202,6 +202,29 @@ describe('AnalysisPage editing', () => {
     await openTab('Suggestions')
     expect(screen.getByText('Show Docker in a project.')).toBeInTheDocument()
     expect(screen.queryByText(/Suggestions follow the analyzer/)).not.toBeInTheDocument()
+  })
+
+  it('keeps a pending edit when the same analysis is read again with its time at another precision', async () => {
+    // Right after analyzing, the page shows the answer to the analyze request and then reads the
+    // analysis again. The API wrote the time with nanoseconds and the database kept microseconds, so
+    // the two reads differ in text only. That must not reset what the student already changed.
+    api.analysis.mockResolvedValueOnce(makeDetail({ updatedAt: '2026-11-11T05:30:00.143621190Z' }))
+    api.analysis.mockResolvedValue(makeDetail({ updatedAt: '2026-11-11T05:30:00.143621Z' }))
+    renderPage()
+    await loaded()
+    const skills = await screen.findByRole('region', { name: 'Skills in your resume' })
+    await userEvent.click(within(skills).getByRole('button', { name: 'Remove Docker' }))
+    expect(screen.getByText('You have unsaved changes to the skill list.')).toBeInTheDocument()
+
+    const reads = () => api.analysis.mock.calls.filter(([id]) => id === ID).length
+    window.dispatchEvent(new Event('visibilitychange'))
+    await waitFor(() => expect(reads()).toBe(2))
+    // Let the page take in the second answer before looking at it.
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+
+    expect(screen.getByText('You have unsaved changes to the skill list.')).toBeInTheDocument()
   })
 
   it('confirms a possible match', async () => {
