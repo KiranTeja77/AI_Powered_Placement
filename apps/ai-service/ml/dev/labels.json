@@ -235,18 +235,24 @@
     "d13_nt_hr": {
       "branch": "Non-technical",
       "applied": [
-        "Microsoft Excel"
+        "Microsoft Excel",
+        "Onboarding",
+        "Candidate sourcing",
+        "Interview coordination"
       ],
       "listed": [
         "Interpersonal Skills",
         "Communication Skills",
         "Microsoft PowerPoint",
         "Teamwork",
-        "Time Management"
+        "Time Management",
+        "Recruitment"
       ],
       "indirect": [
         "Communication Skills",
-        "Microsoft PowerPoint"
+        "Microsoft PowerPoint",
+        "Candidate sourcing",
+        "Interview coordination"
       ]
     },
     "d14_nt_sales": {
@@ -254,14 +260,17 @@
       "applied": [
         "Negotiation",
         "Salesforce",
-        "Customer Service"
+        "Customer Service",
+        "Sales",
+        "Lead generation"
       ],
       "listed": [
         "Communication Skills",
         "Microsoft Excel"
       ],
       "indirect": [
-        "Microsoft Excel"
+        "Microsoft Excel",
+        "Lead generation"
       ]
     },
     "d15_nt_content": {
@@ -273,12 +282,71 @@
       "listed": [
         "Google Analytics",
         "Public Speaking",
-        "Leadership"
+        "Leadership",
+        "Canva"
       ],
       "indirect": [
         "Digital Marketing",
         "Leadership"
       ]
+    },
+    "d16_nt_talent_acquisition": {
+      "branch": "Non-technical",
+      "applied": [
+        "Candidate sourcing",
+        "Recruitment",
+        "Interview coordination",
+        "Onboarding",
+        "Microsoft Excel",
+        "HR analytics"
+      ],
+      "listed": [
+        "Negotiation",
+        "Time Management",
+        "Communication Skills"
+      ],
+      "indirect": [
+        "HR analytics",
+        "Communication Skills"
+      ]
+    },
+    "d17_nt_accounts_ops": {
+      "branch": "Non-technical",
+      "applied": [
+        "Accounting",
+        "GST",
+        "Reconciliation",
+        "Invoicing",
+        "MIS reporting",
+        "Microsoft Excel",
+        "Accounts receivable",
+        "Supply Chain Management"
+      ],
+      "listed": [
+        "Data entry",
+        "Attention to Detail"
+      ],
+      "indirect": [
+        "Invoicing",
+        "Accounts receivable",
+        "Supply Chain Management"
+      ]
+    },
+    "d18_nt_digital_marketing": {
+      "branch": "Non-technical",
+      "applied": [
+        "Google Ads",
+        "Digital Marketing",
+        "Email marketing",
+        "Content Writing",
+        "Customer Service"
+      ],
+      "listed": [
+        "Google Analytics",
+        "Canva",
+        "Microsoft Excel"
+      ],
+      "indirect": []
     }
   }
 }
