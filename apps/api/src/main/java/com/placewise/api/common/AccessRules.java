@@ -84,6 +84,8 @@ public final class AccessRules {
 
             signedIn("account", "Any signed-in account", "See your own account and change your password",
                     "/api/v1/me", "/api/v1/me", "/api/v1/me/password"),
+            signedIn("features", "Any signed-in account", "See which features are switched on for your role",
+                    "/api/v1/features", "/api/v1/features"),
             signedIn("catalogue", "Any signed-in account", "Read the role and skill catalogue",
                     "/api/v1/roles", "/api/v1/roles", "/api/v1/skills"));
 

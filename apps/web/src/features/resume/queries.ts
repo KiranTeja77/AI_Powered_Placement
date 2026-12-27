@@ -1,4 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { FEATURE } from '@/features/flags/keys'
+import { useFeature } from '@/features/flags/useFeatures'
 import { resumeApi } from '@/lib/api/resume-api'
 import type { AnalysisDetail, AnalyzeInput, SkillEditsInput } from '@/lib/api/resume-types'
 
@@ -19,11 +21,12 @@ export function useSkillCatalogue(enabled: boolean) {
   })
 }
 
-export function useAnalyses(page: number) {
+export function useAnalyses(page: number, { enabled = true }: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: ['analyses', page],
     queryFn: () => resumeApi.analyses(page, HISTORY_PAGE_SIZE),
     placeholderData: keepPreviousData,
+    enabled,
   })
 }
 
@@ -67,7 +70,13 @@ export function useDeleteAnalysis() {
 
 /** The roles the student has marked as interests. */
 export function useCareerInterests() {
-  return useQuery({ queryKey: ['career-interests'], queryFn: resumeApi.careerInterests })
+  // While the feature is off the endpoint answers 404, so it is not asked.
+  const on = useFeature(FEATURE.careerInterests)
+  return useQuery({
+    queryKey: ['career-interests'],
+    queryFn: resumeApi.careerInterests,
+    enabled: on,
+  })
 }
 
 /** Saves the whole list of interests; the screen updates from the saved answer. */
@@ -116,10 +125,12 @@ export function useDeleteJdMatch(analysisId: string) {
 
 /** The saved AI career advice of an analysis. It never asks the model: only the button does. */
 export function useRoleAdvice(analysisId: string) {
+  const on = useFeature(FEATURE.resumeAiAdvice)
   return useQuery({
     queryKey: ['role-advice', analysisId],
     queryFn: () => resumeApi.roleAdvice(analysisId),
     retry: false,
+    enabled: on,
   })
 }
 

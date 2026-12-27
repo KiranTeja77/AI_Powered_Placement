@@ -3,6 +3,8 @@ import { Button } from '@/components/ui/button'
 import { AccountMenu } from './AccountMenu'
 import { GlobalSearch } from './GlobalSearch'
 import type { NavItem } from './nav'
+import { FeatureGate } from '@/features/flags/FeatureGate'
+import { FEATURE } from '@/features/flags/keys'
 import { NotificationsMenu } from './NotificationsMenu'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -27,7 +29,9 @@ export function Topbar({ items, onOpenMenu }: TopbarProps) {
       <div className="flex-1">
         <GlobalSearch items={items} />
       </div>
-      <NotificationsMenu />
+      <FeatureGate flag={FEATURE.notifications}>
+        <NotificationsMenu />
+      </FeatureGate>
       <ThemeToggle />
       <AccountMenu />
     </header>

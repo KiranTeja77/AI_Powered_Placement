@@ -1,11 +1,12 @@
 import { Logo } from '@/components/brand/Logo'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { useCurrentUser } from '@/features/auth/auth-context'
 import { ROLE_HOME } from '@/features/auth/roles'
-import { NAV } from './nav'
+import { useFeatureState } from '@/features/flags/useFeatures'
+import { NAV, visibleNav } from './nav'
 import { Sidebar } from './Sidebar'
 import { SidebarNav } from './SidebarNav'
 import { Topbar } from './Topbar'
@@ -26,7 +27,12 @@ export function AppShell() {
   const location = useLocation()
   const [collapsed, setCollapsed] = useState(readCollapsed)
   const [sheetOpen, setSheetOpen] = useState(false)
-  const items = NAV[user.role]
+  const features = useFeatureState()
+  // Screens whose feature is off never appear, here or in the search and the mobile menu.
+  const items = useMemo(
+    () => visibleNav(NAV[user.role], (f) => f === undefined || (features.ready && features.has(f))),
+    [user.role, features],
+  )
 
   const toggle = () => {
     setCollapsed((value) => {

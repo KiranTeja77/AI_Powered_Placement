@@ -3,6 +3,8 @@ import { ErrorState } from '@/components/ErrorState'
 import { PageHeader } from '@/components/PageHeader'
 import { StatCard } from '@/components/StatCard'
 import { useCurrentUser } from '@/features/auth/auth-context'
+import { FeatureGate } from '@/features/flags/FeatureGate'
+import { FEATURE } from '@/features/flags/keys'
 import { useAdminOverview } from '../queries'
 import { DepartmentBars } from './DepartmentBars'
 import { RecentlyAdded, RecentSignIns } from './RecentLists'
@@ -59,20 +61,24 @@ export default function AdminOverviewPage() {
             />
           </div>
         )}
-        <SignupsChart />
-        <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
-          <RoleDonut
-            overview={o}
-            loading={overview.isLoading}
-            error={overview.isError}
-            onRetry={() => void overview.refetch()}
-          />
-          <DepartmentBars />
-        </div>
-        <SignInChart />
+        <FeatureGate flag={FEATURE.adminCharts}>
+          <SignupsChart />
+          <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
+            <RoleDonut
+              overview={o}
+              loading={overview.isLoading}
+              error={overview.isError}
+              onRetry={() => void overview.refetch()}
+            />
+            <DepartmentBars />
+          </div>
+          <SignInChart />
+        </FeatureGate>
         <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
           <RecentlyAdded />
-          <RecentSignIns />
+          <FeatureGate flag={FEATURE.adminCharts}>
+            <RecentSignIns />
+          </FeatureGate>
         </div>
       </div>
     </>

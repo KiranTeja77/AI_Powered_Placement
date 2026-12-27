@@ -2,6 +2,7 @@ package com.placewise.api.support;
 
 import com.jayway.jsonpath.JsonPath;
 import com.placewise.api.TestcontainersConfiguration;
+import java.util.List;
 import java.util.UUID;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.BeforeEach;
@@ -48,6 +49,24 @@ public abstract class IntegrationTestBase {
     @DynamicPropertySource
     static void analyzerStub(DynamicPropertyRegistry registry) {
         registry.add("app.ai.base-url", AiStub.SHARED::url);
+    }
+
+    /** Every feature flag as the migration seeded it, read once before any test changes one. */
+    private static List<Object[]> flagDefaults;
+
+    @BeforeEach
+    protected void resetFeatures() {
+        if (flagDefaults == null) {
+            flagDefaults = jdbc.query("select key, enabled, array_to_string(allowed_roles, ',') from feature_flag",
+                    (rs, i) -> new Object[] {rs.getString(1), rs.getBoolean(2), rs.getString(3)});
+        }
+        for (Object[] flag : flagDefaults) {
+            jdbc.update("update feature_flag set enabled = ?, "
+                    + "allowed_roles = coalesce(string_to_array(nullif(?, ''), ','), '{}'::text[]) where key = ?",
+                    flag[1], flag[2], flag[0]);
+        }
+        jdbc.execute("delete from feature_preset");
+        jdbc.execute("delete from audit_event");
     }
 
     @BeforeEach

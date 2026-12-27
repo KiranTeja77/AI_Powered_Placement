@@ -1,5 +1,7 @@
 import { Route, Routes } from 'react-router'
 import { RolePlaceholder } from '@/app/RolePlaceholder'
+import { FeatureRoute } from '@/features/flags/FeatureGate'
+import { FEATURE } from '@/features/flags/keys'
 import AssessmentBuilderPage from '@/features/faculty/assessments/AssessmentBuilderPage'
 import MentoringPage from '@/features/faculty/mentoring/MentoringPage'
 import FacultyOverviewPage from '@/features/faculty/overview/FacultyOverviewPage'
@@ -14,14 +16,70 @@ export default function FacultyRoutes() {
   return (
     <Routes>
       <Route index element={<FacultyOverviewPage />} />
-      <Route path="students" element={<StudentsPage />} />
-      <Route path="students/:id" element={<Student360Page />} />
-      <Route path="mentoring" element={<MentoringPage />} />
-      <Route path="assessments/new" element={<AssessmentBuilderPage />} />
-      <Route path="proctoring" element={<ProctoringPage />} />
-      <Route path="questions" element={<QuestionsPage />} />
-      <Route path="questions/new" element={<QuestionFormPage />} />
-      <Route path="questions/:id" element={<QuestionFormPage />} />
+      <Route
+        path="students"
+        element={
+          <FeatureRoute flag={FEATURE.mentoring}>
+            <StudentsPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="students/:id"
+        element={
+          <FeatureRoute flag={FEATURE.mentoring}>
+            <Student360Page />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="mentoring"
+        element={
+          <FeatureRoute flag={FEATURE.mentoring}>
+            <MentoringPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="assessments/new"
+        element={
+          <FeatureRoute flag={FEATURE.mockTests}>
+            <AssessmentBuilderPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="proctoring"
+        element={
+          <FeatureRoute flag={FEATURE.proctoringReview}>
+            <ProctoringPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="questions"
+        element={
+          <FeatureRoute flag={FEATURE.questionBank}>
+            <QuestionsPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="questions/new"
+        element={
+          <FeatureRoute flag={FEATURE.questionBank}>
+            <QuestionFormPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="questions/:id"
+        element={
+          <FeatureRoute flag={FEATURE.questionBank}>
+            <QuestionFormPage />
+          </FeatureRoute>
+        }
+      />
       <Route path="*" element={<RolePlaceholder />} />
     </Routes>
   )

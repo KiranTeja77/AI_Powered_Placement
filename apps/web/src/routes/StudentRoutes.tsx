@@ -1,5 +1,7 @@
 import { Route, Routes } from 'react-router'
 import { RolePlaceholder } from '@/app/RolePlaceholder'
+import { FeatureRoute } from '@/features/flags/FeatureGate'
+import { FEATURE } from '@/features/flags/keys'
 import CareerPage from '@/features/career/CareerPage'
 import AnalysisPage from '@/features/resume/AnalysisPage'
 import ResumePage from '@/features/resume/ResumePage'
@@ -25,25 +27,153 @@ export default function StudentRoutes() {
   return (
     <Routes>
       <Route index element={<OverviewPage />} />
-      <Route path="onboarding" element={<OnboardingPage />} />
+      <Route
+        path="onboarding"
+        element={
+          <FeatureRoute flag={FEATURE.resumeAnalyzer}>
+            <FeatureRoute flag={FEATURE.careerInterests}>
+              <OnboardingPage />
+            </FeatureRoute>
+          </FeatureRoute>
+        }
+      />
       <Route path="profile" element={<ProfilePage />} />
-      <Route path="roadmap" element={<RoadmapPage />} />
-      <Route path="training/technical" element={<TrackPage kind="technical" />} />
-      <Route path="training/non-technical" element={<TrackPage kind="non-technical" />} />
-      <Route path="training/:topic/:lesson" element={<LessonPage />} />
-      <Route path="practice/coding/:id" element={<CodingPage />} />
-      <Route path="assessments" element={<AssessmentsPage />} />
-      <Route path="assessments/:id/start" element={<StartPage />} />
-      <Route path="assessments/:id/take" element={<TakePage />} />
-      <Route path="results/:attemptId" element={<ResultPage />} />
-      <Route path="progress" element={<ProgressPage />} />
-      <Route path="interviews" element={<InterviewsPage />} />
-      <Route path="drives" element={<DrivesPage />} />
-      <Route path="drives/:id" element={<DrivePage />} />
-      <Route path="feedback" element={<FeedbackPage />} />
-      <Route path="resume" element={<ResumePage />} />
-      <Route path="resume/:id" element={<AnalysisPage />} />
-      <Route path="career" element={<CareerPage />} />
+      <Route
+        path="roadmap"
+        element={
+          <FeatureRoute flag={FEATURE.roadmap}>
+            <RoadmapPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="training/technical"
+        element={
+          <FeatureRoute flag={FEATURE.catalogue}>
+            <TrackPage kind="technical" />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="training/non-technical"
+        element={
+          <FeatureRoute flag={FEATURE.catalogue}>
+            <TrackPage kind="non-technical" />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="training/:topic/:lesson"
+        element={
+          <FeatureRoute flag={FEATURE.catalogue}>
+            <LessonPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="practice/coding/:id"
+        element={
+          <FeatureRoute flag={FEATURE.codingPractice}>
+            <CodingPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="assessments"
+        element={
+          <FeatureRoute flag={FEATURE.mockTests}>
+            <AssessmentsPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="assessments/:id/start"
+        element={
+          <FeatureRoute flag={FEATURE.mockTests}>
+            <StartPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="assessments/:id/take"
+        element={
+          <FeatureRoute flag={FEATURE.mockTests}>
+            <TakePage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="results/:attemptId"
+        element={
+          <FeatureRoute flag={FEATURE.results}>
+            <ResultPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="progress"
+        element={
+          <FeatureRoute flag={FEATURE.results}>
+            <ProgressPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="interviews"
+        element={
+          <FeatureRoute flag={FEATURE.interviews}>
+            <InterviewsPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="drives"
+        element={
+          <FeatureRoute flag={FEATURE.drives}>
+            <DrivesPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="drives/:id"
+        element={
+          <FeatureRoute flag={FEATURE.drives}>
+            <DrivePage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="feedback"
+        element={
+          <FeatureRoute flag={FEATURE.mentoring}>
+            <FeedbackPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="resume"
+        element={
+          <FeatureRoute flag={FEATURE.resumeAnalyzer}>
+            <ResumePage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="resume/:id"
+        element={
+          <FeatureRoute flag={FEATURE.resumeAnalyzer}>
+            <AnalysisPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="career"
+        element={
+          <FeatureRoute flag={FEATURE.careerInterests}>
+            <CareerPage />
+          </FeatureRoute>
+        }
+      />
       <Route path="*" element={<RolePlaceholder />} />
     </Routes>
   )

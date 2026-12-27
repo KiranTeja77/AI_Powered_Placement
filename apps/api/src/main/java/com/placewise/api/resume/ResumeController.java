@@ -7,6 +7,7 @@ import com.placewise.api.resume.ResumeDtos.JdMatchDetail;
 import com.placewise.api.resume.ResumeDtos.JdMatchRequest;
 import com.placewise.api.resume.ResumeDtos.JdMatchSummary;
 import com.placewise.api.common.PageResponse;
+import com.placewise.api.feature.RequiresFeature;
 import com.placewise.api.resume.ResumeDtos.UpdateSkillsRequest;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -28,6 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
 /** Students analyse their own resume text and review their own past analyses. */
 @RestController
 @RequestMapping("/api/v1/resumes")
+@RequiresFeature("resume.analyzer")
 class ResumeController {
 
     private final ResumeService resumes;
@@ -71,6 +73,7 @@ class ResumeController {
     }
 
     /** Compares a pasted job description with this analysis; the result is saved in its history. */
+    @RequiresFeature("resume.jd_match")
     @PostMapping("/analyses/{id}/jd-matches")
     @ResponseStatus(HttpStatus.CREATED)
     JdMatchDetail matchJobDescription(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id,
@@ -78,16 +81,19 @@ class ResumeController {
         return resumes.matchJobDescription(studentId(jwt), id, request.text());
     }
 
+    @RequiresFeature("resume.jd_match")
     @GetMapping("/analyses/{id}/jd-matches")
     List<JdMatchSummary> jdMatches(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
         return resumes.jdMatches(studentId(jwt), id);
     }
 
+    @RequiresFeature("resume.jd_match")
     @GetMapping("/analyses/{id}/jd-matches/{matchId}")
     JdMatchDetail jdMatch(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @PathVariable UUID matchId) {
         return resumes.jdMatch(studentId(jwt), id, matchId);
     }
 
+    @RequiresFeature("resume.jd_match")
     @DeleteMapping("/analyses/{id}/jd-matches/{matchId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void deleteJdMatch(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @PathVariable UUID matchId) {
@@ -95,6 +101,7 @@ class ResumeController {
     }
 
     /** The saved AI career advice for an analysis, and whether advice is available. Never calls the model. */
+    @RequiresFeature("resume.ai_advice")
     @GetMapping("/analyses/{id}/role-advice")
     RoleAdviceView roleAdvice(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
         return roleAdvice.get(studentId(jwt), id);
@@ -104,6 +111,7 @@ class ResumeController {
      * Returns the saved advice, or generates it when there is none. With refresh it always asks for
      * new advice. Generating counts toward the student's daily limit.
      */
+    @RequiresFeature("resume.ai_advice")
     @PostMapping("/analyses/{id}/role-advice")
     RoleAdviceView generateRoleAdvice(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id,
             @RequestParam(defaultValue = "false") boolean refresh) {

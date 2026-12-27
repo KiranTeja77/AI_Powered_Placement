@@ -1,5 +1,6 @@
 package com.placewise.api.student;
 
+import com.placewise.api.feature.RequiresFeature;
 import com.placewise.api.student.CareerInterestDtos.CareerInterestsRequest;
 import com.placewise.api.student.CareerInterestDtos.CareerInterestsResponse;
 import jakarta.validation.Valid;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 /** A student's own career interests. Students only. */
 @RestController
 @RequestMapping("/api/v1/me/career-interests")
+@RequiresFeature("career.interests")
 class CareerInterestController {
 
     private final CareerInterestService interests;

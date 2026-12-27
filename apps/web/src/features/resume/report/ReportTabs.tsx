@@ -1,4 +1,6 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { FEATURE } from '@/features/flags/keys'
+import { useFeature } from '@/features/flags/useFeatures'
 import type { AnalysisDetail } from '@/lib/api/resume-types'
 import { SkillsPanel } from '../SkillsPanel'
 import { SuggestionsPanel } from '../SuggestionsPanel'
@@ -25,6 +27,8 @@ export function ReportTabs({
 }) {
   const { result, effective } = detail
   const edited = detail.edits !== null
+  const jobMatch = useFeature(FEATURE.resumeJdMatch)
+  const insights = useFeature(FEATURE.resumeAiInsights)
   return (
     <Tabs defaultValue="skills" className="min-w-0">
       <TabsList aria-label="Report sections" className="overflow-x-auto">
@@ -32,8 +36,8 @@ export function ReportTabs({
         <TabsTrigger value="gaps">Gaps</TabsTrigger>
         <TabsTrigger value="quality">Quality</TabsTrigger>
         <TabsTrigger value="suggestions">Suggestions</TabsTrigger>
-        <TabsTrigger value="job">Job match</TabsTrigger>
-        <TabsTrigger value="ai">AI insights</TabsTrigger>
+        {jobMatch && <TabsTrigger value="job">Job match</TabsTrigger>}
+        {insights && <TabsTrigger value="ai">AI insights</TabsTrigger>}
       </TabsList>
       <TabsContent value="skills" className="space-y-6">
         <CategoryBars skills={result.skills} removed={removed} />
@@ -48,12 +52,20 @@ export function ReportTabs({
       <TabsContent value="suggestions">
         <SuggestionsPanel suggestions={effective.suggestions} edited={edited} />
       </TabsContent>
-      <TabsContent value="job">
-        <JdMatchTab analysisId={detail.id} />
-      </TabsContent>
-      <TabsContent value="ai">
-        <AiInsightsTab prediction={result.predictedCategory} roles={effective.roles} fits={fits} />
-      </TabsContent>
+      {jobMatch && (
+        <TabsContent value="job">
+          <JdMatchTab analysisId={detail.id} />
+        </TabsContent>
+      )}
+      {insights && (
+        <TabsContent value="ai">
+          <AiInsightsTab
+            prediction={result.predictedCategory}
+            roles={effective.roles}
+            fits={fits}
+          />
+        </TabsContent>
+      )}
     </Tabs>
   )
 }

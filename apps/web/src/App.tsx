@@ -11,6 +11,8 @@ import ResetPasswordPage from '@/features/auth/ResetPasswordPage'
 import { ROLE_HOME } from '@/features/auth/roles'
 import SetPasswordPage from '@/features/auth/SetPasswordPage'
 import { ForbiddenPage, NotFoundPage, ServerErrorPage } from '@/features/errors/ErrorPages'
+import { FeatureRoute } from '@/features/flags/FeatureGate'
+import { FEATURE } from '@/features/flags/keys'
 import NotificationsPage from '@/features/notifications/NotificationsPage'
 import { ROLES, type Role } from '@/lib/api/types'
 
@@ -62,7 +64,14 @@ export default function App() {
       <Route element={<RequireRole />}>
         <Route element={<AppShell />}>
           <Route path="/settings/account" element={<AccountSettingsPage />} />
-          <Route path="/notifications" element={<NotificationsPage />} />
+          <Route
+            path="/notifications"
+            element={
+              <FeatureRoute flag={FEATURE.notifications}>
+                <NotificationsPage />
+              </FeatureRoute>
+            }
+          />
         </Route>
       </Route>
 
