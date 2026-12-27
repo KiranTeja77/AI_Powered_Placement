@@ -3,6 +3,23 @@
 This file describes what exists in the repository today. Plans appear only in section 10.
 A few words are technical. They are explained the first time they appear.
 
+> **Added since most of this was written.** Four things are newer than the sections below, which have
+> not all been rewritten yet. Where a section says otherwise, trust this note.
+>
+> - **Feature flags.** Every new feature sits behind a switch that an admin turns on at
+>   `/admin/features`. A switched-off feature does not exist for the API (it answers 404) or the web
+>   app. Presets save a whole set of switches, for example "Review 0 — as last review".
+>   See `docs/feature-flags.md`.
+> - **Resume upload with OCR** (flag `resume.upload`, off until an admin switches it on). A student can
+>   upload a PDF, Word file, PNG, JPG or WEBP, check and fix the text that was read, and then analyze it.
+>   Scanned pages and photos are read with Tesseract. The file is kept on a private volume, and a daily
+>   job removes files that no analysis was made from after 7 days.
+> - **Gemini career advisor.** A card on the analysis page suggests roles to consider, with reasons that
+>   cite the analysis. It is the only language model in the product, it never sees the resume text, and
+>   it changes no score. See `docs/ml-report.md` section 8.
+> - **Old analyses.** An analysis made by an older version of the analyzer shows a notice with a
+>   "Re-run analysis" button, and its skill edits are locked until it is re-run.
+
 - **API**: the server program the web app talks to. Here it is the Spring Boot app in `apps/api`.
 - **Analyzer**: the Python program that reads a resume. It is the FastAPI app in `apps/ai-service`.
 - **Container**: a packaged program that runs in isolation. Docker runs them.
@@ -165,9 +182,9 @@ Also useful: the README still says 453 skills in places. The real number is 457.
 4. The resume analyzer reads pasted resume text, finds skills, scores readiness for chosen job roles, checks quality, suggests fixes, compares with a job description, and shows extra "AI insights".
 5. **Screens only (no backend yet):** assessments, training, coding practice, drives, shortlists, faculty mentoring, question bank, proctoring, notifications, audit log, settings forms.
 6. Those screens show a designed empty state, not fake numbers. Their forms are complete, but pressing Save shows "Saving isn't available yet".
-7. Resume input is text only. No file upload and no OCR (reading text from images).
+7. Resume input is pasted text, or an uploaded file when an admin has switched on the upload feature (see the note at the top).
 8. The analyzer is mainly rules (a skills dictionary and pattern matching). Three smaller machine-learning parts add extra information, and none of them changes a score.
-9. The only generative AI (Claude) plan is not built. No language model runs anywhere today.
+9. The only language model is Gemini, in the career advisor card. It writes suggestions from the analysis and never scores anything.
 10. Demo mode with sample data does not exist in the code. Every non-real screen starts empty on purpose.
 
 ---
@@ -678,8 +695,7 @@ Tips: If the report shows the "older version of the analyzer" notice, press **Re
 
 ### Planned next (not built)
 
-- **LLM features with Claude** (on hold until an `ANTHROPIC_API_KEY` is added): skill extraction with a check that every quoted sentence appears in the resume, a bullet rewrite that may not add new facts, and a short personalised summary. Each would be behind a flag and rate limited (20 calls per student per day).
-- PDF and image resume upload with OCR.
+- Check the Gemini career advisor against real resumes and record how often its top role is sensible.
 - Test on real student resumes, with consent.
 - Add the reviewed skill candidates and fix more rule gaps, re-measuring on the held-out set each time.
 - Other modules: question bank, assessments and scoring, proctoring logic, eligibility engine and shortlists, drives, exports, recruiter access control, notification delivery, personalised roadmap, and real faculty, T&P and recruiter screens.
