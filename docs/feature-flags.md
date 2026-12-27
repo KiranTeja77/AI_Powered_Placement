@@ -17,6 +17,7 @@ interests, admin charts) are **on**. Every feature planned for the later phases 
 | Resume and career | `resume.ai_insights` | AI insights | On | Student | Resume analyzer |
 | Resume and career | `resume.ai_advice` | Gemini career advice | On | Student | Resume analyzer |
 | Resume and career | `career.interests` | Career interests | On | Student | — |
+| Resume and career | `resume.best_fit` | Best-fit roles | Off | Student | Resume analyzer |
 | Resume and career | `resume.upload` | Resume upload (PDF/OCR) | Off | Student | Resume analyzer |
 | Administration | `admin.charts` | Admin overview charts | On | Admin | — |
 | Administration | `admin.audit` | Audit log | Off | Admin | — |
@@ -113,6 +114,14 @@ merged, since the switch is the same one. Turn it off at `/admin/features` to hi
   4 pages). The student must read and fix the extracted text before it is analyzed. With the flag off
   the upload endpoints answer 404 and `/s/resume` shows only the paste form. Files live on the
   `resume-files` Docker volume, never in the database.
+
+- **`resume.best_fit`** (Phase 1.5): adds a "Best-fit roles" section at the top of `/s/resume/:id`: the
+  top three roles of the whole catalogue (technical or not) with their readiness, the core skills matched,
+  the main gap and an "Add to my interests" button, and the Gemini advice card directly under it. The
+  flag gates only that section. The 38 non-technical skills, the 8 non-technical roles and the
+  Technical / Non-technical grouping of the role picker and `/s/career` are data and apply with the flag
+  off. It was registered after the "Review 0" preset was saved, so that preset does not mention it and it
+  starts off; switch it on at `/admin/features`.
 
 ## Adding a flag
 

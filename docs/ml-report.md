@@ -8,14 +8,14 @@ Status: **final.** Phases 1 to 4, 6 and 7 are done. The language-model layer is 
 
 | Layer | What it does | Type of AI | Status | Headline number |
 | --- | --- | --- | --- | --- |
-| 1. Rule engine | Finds skills with regular expressions, dictionary phrase matching and fuzzy string matching; grades evidence (applied or listed); scores readiness per role with its breakdown | Rules, no learning | **In use, always** | Held-out F1 **0.919** (precision 0.980, recall 0.865) with the shipped rules v1.2; 0.917 for v1.0 and v1.1 |
+| 1. Rule engine | Finds skills with regular expressions, dictionary phrase matching and fuzzy string matching; grades evidence (applied or listed); scores readiness per role with its breakdown | Rules, no learning | **In use, always** | Held-out F1 **0.912** strict (precision 0.965, recall 0.865) with the shipped rules v1.3; **0.919** on the 457 skills v1.2 knew; 0.917 for v1.0 and v1.1 |
 | 2a. Semantic similarity | Meaning-level role fit, resume-to-job-description similarity and the closest resume sentence per job requirement | Pre-trained deep learning (sentence embeddings, MiniLM, not trained here) | **On by default** (`ML_SEMANTIC_SIMILARITY_ENABLED`); shown beside the rule scores, never inside them | 384-dimension embeddings; about 96 ms per `/analyze` on the host |
 | 2b. Semantic skill suggestions | Proposes skills the rules missed | Pre-trained deep learning | Built, **off**. Negative result, three models | Rules + semantic F1 **0.906** against 0.917 for the rules |
 | 3. Category classifier | Predicts the field a resume reads like (top three, with the words behind it) | Trained classic ML (TF-IDF + calibrated linear SVM), trained here on ResumeAtlas | **On in docker-compose**, off in code defaults (`ML_CLASSIFIER_ENABLED`); read-only signal, changes no score | Test accuracy **0.832**, macro F1 **0.834**, top-3 accuracy 0.944 |
 | 4. Skill NER | Marks skill mentions the rules missed; lists phrases outside the taxonomy for review | Trained ML (spaCy NER, weak supervision from the rule dictionary) | Built, **off** (`ML_NER_ENABLED`). Negative result | Rules + NER F1 **0.919** against 0.917: one extra skill in 347 |
 | 5. Career advisor | Suggests roles to consider, with reasons that cite the analysis (section 8) | Generative AI (Gemini), as a writer only | Built, on when a Gemini key is set | none |
 
-**Headline numbers.** On a held-out set of 40 synthetic resumes (347 hand-labelled skills) that no rule or model was tuned on, the rule engine (v1.2, as shipped) scores precision 0.980, recall 0.865 and F1 0.919, against 1.0 on its own regression fixtures. (Rules v1.0 and v1.1 scored 0.977, 0.865 and 0.917; the ML layers below were all measured against that 0.917 baseline and were not re-run.) Recall on skills a resume only paraphrases or misspells is **0.532**: this gap is the reason the ML layers were tried, and none of them closed it. The best any layer achieved was 0.557, at the cost of 12 false suggestions. The trained classifier reaches 0.832 accuracy on 1,760 public resumes it never saw, on 43 US-style job-title labels that do not map to PlaceWise's 14 roles.
+**Headline numbers.** On a held-out set of 40 synthetic resumes (347 hand-labelled skills) that no rule or model was tuned on, the rule engine (v1.3, as shipped) scores precision 0.965, recall 0.865 and F1 0.912, against 1.0 on its own regression fixtures. The drop from v1.2 (0.980, 0.865, 0.919) is five detections of the 38 skills added in taxonomy 1.3, which the frozen labels do not contain; on the 457 skills v1.2 knew, v1.3 scores exactly what v1.2 did (see Rules v1.3). (Rules v1.0 and v1.1 scored 0.977, 0.865 and 0.917; the ML layers below were all measured against that 0.917 baseline and were not re-run.) Recall on skills a resume only paraphrases or misspells is **0.532**: this gap is the reason the ML layers were tried, and none of them closed it. The best any layer achieved was 0.557, at the cost of 12 false suggestions. The trained classifier reaches 0.832 accuracy on 1,760 public resumes it never saw, on 43 US-style job-title labels that do not map to PlaceWise's 14 roles.
 
 **What the honest result is.** The rules are hard to beat on a closed vocabulary of 457 skills because the vocabulary is the answer key. Embeddings and a trained tagger helped with meaning-level comparisons (role fit, job match) but not with deciding that a resume claims a skill. That is why they stay beside the rules instead of replacing them.
 
@@ -158,6 +158,65 @@ so it is a correction of a known bug, not a tuned improvement, and the 0.002 gai
 better skill finding. It does mean the rules now tie the best ML row below (rules + NER, F1 0.919) with no
 suggestion for a student to confirm. **The ML rows in this report were measured against rules v1.1 and were
 not re-run**, so their "+" and "-" comparisons are against 0.917.
+
+### Rules v1.3: non-technical skills and roles (engine 1.4.0, taxonomy 1.3.0)
+
+The skill list and the role list were all engineering. Taxonomy 1.3.0 adds the vocabulary of people
+operations, talent acquisition, sales, marketing, operations and finance, and the catalogue gains eight
+non-technical roles. The matching rules did not change: this is data, plus a ranked "best-fit" list.
+
+| Change | Count | What |
+| --- | --- | --- |
+| New skills | 38 | HR and people 18 (Recruitment, Talent Acquisition, Candidate Sourcing, Interview Coordination, Onboarding, HRIS, Workday, BambooHR, Zoho People, Payroll, Employee Engagement, Performance Management, Compensation and Benefits, Labour Law Compliance, HR Policies, Employee Relations, Learning and Development, HR Analytics); sales, marketing and operations 11 (Sales, Business Development, Lead Generation, Account Management, Customer Success, Google Ads, Email Marketing, Canva, Operations Management, Vendor Management, Procurement); finance and accounts 8 (GST, Reconciliation, Accounts Payable, Accounts Receivable, Financial Reporting, Invoicing, MIS Reporting, Data Entry); Confidentiality 1. Each has aliases (262 in all) and a one-line description |
+| Aliases on existing skills | 69, on 7 skills | SEO, social media and content marketing phrases on Digital Marketing and Content Writing; supply chain and inventory phrases; bookkeeping phrases on Accounting; relationship-building on Interpersonal Skills; process-improvement phrases on Process Mapping; project coordination on Project Management. Skills that would have duplicated an existing one were not added: the data validation refuses any phrase that belongs to two skills |
+| New roles | 8 | People Operations / HR Associate, Talent Acquisition Specialist, Operations Executive, Sales / Business Development Executive, Digital Marketing Executive, Customer Success Associate, Content Writer, Finance / Accounts Analyst. Each has 6 core, 7 important and 6 to 8 bonus skills, and suits every branch |
+| Role groups | 22 roles | Every role carries `group`: `technical` (14) or `non_technical` (8) |
+| Totals | 495 skills (was 457), 1,298 aliases, 22 roles (was 14) | |
+
+**Best fit.** `/analyze`, `/compare` and `/revise` also return `best_fit`: every role of the catalogue is
+scored with the same readiness formula, and the top three (score above zero) are returned with the core
+skills matched, how many core skills the role has and the main missing one. It adds a ranking and no new
+number. The classifier's label is mapped to roles in `data/category_roles.json` and noted beside a best-fit
+role as supporting evidence; it changes no score.
+
+**Tuning, on the development set only.** Three non-technical resumes (d16 to d18) were written and
+hand-labelled in `ml/dev` before any engine ran on them, and the labels of d13 to d15 were extended for the
+new skills. With the new skills in and no alias tuning, development F1 was 0.859 (18 resumes, 148 skills).
+Looking at the misses there, four skills were missing plain spellings of themselves (for example "sourced
+candidates", "scheduled interviews", "raised invoices", "onboarding checklist"), so nine such aliases were added
+and no rule changed. Development F1 became **0.872** (precision 0.952, recall 0.804; non-technical branch 0.835
+to 0.872; paraphrase recall 0.357 to 0.405). That is a tuned number on the set it was tuned on, so it is not
+evidence of accuracy. The paraphrases the rules cannot read ("followed up on payments that were still
+pending" for Accounts receivable) were left as misses on purpose: that is what the semantic layer was tried
+for, and it did not help (section 2b).
+
+**Held-out result (`ml/eval`, scored once, after the tuning above).**
+
+| Rules | Skills | Precision | Recall | F1 | FP | FN | Paraphrase recall |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v1.2 (engine 1.3.0, taxonomy 1.1.0) | 457 | 0.980 | 0.865 | 0.919 | 6 | 47 | 0.532 |
+| **v1.3, strict (engine 1.4.0, taxonomy 1.3.0)** | 495 | **0.965** | 0.865 | **0.912** | 11 | 47 | 0.532 |
+| v1.3, on the 457 original skills only | 495 | 0.980 | 0.865 | 0.919 | 6 | 47 | 0.532 |
+
+Per branch (strict): CSE/IT 0.909, ECE 0.947, EEE 0.909, Mechanical 0.935, Civil 0.929, non-technical 0.839
+(precision 0.886, recall 0.796).
+
+**Why the strict number is lower, and why it is the one to quote.** The held-out labels were written for
+the 457 skills of taxonomy 1.1 and are frozen, so a new skill the engine now finds in those resumes counts as
+a false positive whether or not it is really there. Exactly five detections are of that kind, in four
+resumes, and none of the six old false positives or 47 misses changed. Reading the five (an audit, not
+tuning): Canva ("created posters in Canva" and a skills list), GST ("assisted with GST returns") and
+Reconciliation ("prepared bank reconciliation statements") are correct, so those four are label gaps and not
+errors; Procurement ("coordinated with the procurement team") is a weak match, a team and not a skill, and
+is a real false positive. So the honest reading is: **on skills the rules already knew, nothing changed;
+on the new skills the strict number is a lower bound, because the labels cannot reward correct finds.**
+The new skills were therefore not measured for recall on held-out data at all; the three development
+resumes are the only check, and they were tuned on.
+
+**Latency.** In-process time per resume was 27.5 ms (p50) and 36.5 ms (p95) in this run, against 5.4 ms
+for v1.2. This machine was building Docker images at the time, so treat the figure as an upper bound; the
+extra work is scoring 22 roles instead of 14 and matching about 40 more skills.
+
 
 
 ### The development set (`apps/ai-service/ml/dev/`)
@@ -1092,7 +1151,8 @@ edit flow, and those layers are off.
 | --- | --- | --- | --- | --- | --- | --- |
 | **Rules v1.0** (taxonomy 453) | 0.977 | 0.865 | **0.917** | 0.963 | 0.532 | 6.8 ms |
 | Rules v1.1 (taxonomy 457) | 0.977 | 0.865 | 0.917 | 0.963 | 0.532 | about 7 to 12 ms |
-| **Rules v1.2** (profile-link fix, shipped) | 0.980 | 0.865 | **0.919** | 0.963 | 0.532 | 5.4 ms in process |
+| Rules v1.2 (profile-link fix) | 0.980 | 0.865 | 0.919 | 0.963 | 0.532 | 5.4 ms in process |
+| **Rules v1.3** (non-technical skills, shipped, strict) | 0.965 | 0.865 | **0.912** | 0.963 | 0.532 | 27.5 ms in process (machine busy) |
 | Rules + semantic suggestions (MiniLM) | 0.941 | 0.873 | 0.906 | 0.966 | 0.557 | 95.5 ms |
 | NER only | 0.977 | 0.723 | 0.831 | 0.828 | 0.367 | not measured alone |
 | Rules + NER | 0.977 | 0.867 | **0.919** | 0.966 | 0.532 | 31.5 ms |

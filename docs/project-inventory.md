@@ -9,7 +9,7 @@ Snapshot of the repository as of the hybrid AI program (Phases 1 to 4, 6 and 7 o
 **What the product does today**
 
 1. Students register and sign in. Staff accounts (faculty, T&P head, recruiter, admin) are created by an administrator, who emails them a link to choose their own password.
-2. A student pastes resume text (200 to 20,000 characters). The analyzer finds sections, contact details, CGPA, projects and skills (each with the exact words and character offsets it came from), grades each skill as listed or applied, and scores the resume against 14 job roles.
+2. A student pastes resume text (200 to 20,000 characters). The analyzer finds sections, contact details, CGPA, projects and skills (each with the exact words and character offsets it came from), grades each skill as listed or applied, and scores the resume against the roles of the catalogue (22: 14 technical and 8 non-technical), and also ranks every role into a top-three best-fit list.
 3. The student gets a readiness score per role with a breakdown, a quality score with per-check findings, rule-based suggestions with reasons, can confirm, remove or add skills, and can match the resume against a pasted job description. Past analyses and job matches are saved.
 4. An administrator can list, create, activate and deactivate users, resend invites, see charts of sign-ups, departments and sign-ins, and see a read-only permission matrix built from the rules the API enforces.
 5. Every other screen (assessments, training, drives, proctoring, mentoring, analytics, recruiter candidates and so on) is built as UI with validated forms and designed empty states, and shows no data.
@@ -151,7 +151,7 @@ The analyzer is a **hybrid**: a deterministic rule engine that produces every sc
 | Is any pre-trained ML/statistical model loaded? | **Yes.** `sentence-transformers/all-MiniLM-L6-v2` (Apache-2.0, 384 dimensions, pinned revision, baked into the image) is loaded at startup for meaning-level similarity. spaCy `en_core_web_sm` is used **only during training-data preparation** (to find and remove person names) and is not in the runtime image path. The rules still use `spacy.blank("en")` | `app/pipeline/semantic.py`, `models/hf/all-MiniLM-L6-v2`, `ml/classifier/` preprocessing |
 | Are neural networks or deep learning used? | **Yes, in a limited way.** The MiniLM sentence encoder is a pre-trained transformer, run on CPU through PyTorch. The trained NER model is a small spaCy tok2vec neural network. The classifier is linear, not a neural network. No neural network was trained from scratch on student data | `pyproject.toml` (torch, sentence-transformers), `app/pipeline/semantic.py`, `models/ner/` |
 | Is any LLM / generative AI used? | **Yes, one feature: the Gemini career advisor** (`POST /recommend-roles`, `apps/ai-service/app/llm/`). It suggests up to five roles with reasons that cite the analysis, using the Google Gen AI SDK (`google-genai`) and the model in `GEMINI_MODEL` (default `gemini-3.8-flash`). It sends only the structured, de-identified analysis, never the resume text, and every cited skill, quotation and role id is checked in code. Behind `LLM_ENABLED`; with no `GEMINI_API_KEY` the card is hidden and everything else works. It scores nothing | `apps/ai-service/app/llm/`, `docs/ml-report.md` section 8 |
-| Which techniques are used? | **Rules (base layer):** text normalisation; heading-synonym section segmentation; regular expressions for contact, links, degrees, CGPA, projects; spaCy `PhraseMatcher` (`attr="LOWER"`) over a taxonomy of **457 skills and 967 aliases** (version 1.1.0); RapidFuzz `fuzz.ratio` with `process.extractOne`, cutoff **90**, candidates of at least 8 characters, up to 3 tokens, same first letter and word count, marked `possible` and not scored; evidence grading (applied 1.0, listed 0.5); weighted scoring (core 3, important 2, bonus 1). **ML layers:** sentence embeddings with cosine similarity (role fit, job description similarity, closest sentence per requirement); TF-IDF + linear SVM with Platt-style probability calibration (category and top words); spaCy NER | `apps/ai-service/app/pipeline/*.py`, `ml/` |
+| Which techniques are used? | **Rules (base layer):** text normalisation; heading-synonym section segmentation; regular expressions for contact, links, degrees, CGPA, projects; spaCy `PhraseMatcher` (`attr="LOWER"`) over a taxonomy of **495 skills and 1,298 aliases** (version 1.3.0); RapidFuzz `fuzz.ratio` with `process.extractOne`, cutoff **90**, candidates of at least 8 characters, up to 3 tokens, same first letter and word count, marked `possible` and not scored; evidence grading (applied 1.0, listed 0.5); weighted scoring (core 3, important 2, bonus 1). **ML layers:** sentence embeddings with cosine similarity (role fit, job description similarity, closest sentence per requirement); TF-IDF + linear SVM with Platt-style probability calibration (category and top words); spaCy NER | `apps/ai-service/app/pipeline/*.py`, `ml/` |
 
 **Feature flags (ai-service) and defaults**
 
@@ -173,7 +173,7 @@ With all flags off the analyzer behaves as the rule engine alone. `AI_SERVICE_TI
 | Is any pre-trained ML/statistical model loaded? | **No.** spaCy is used as `spacy.blank("en")`, a tokenizer with no statistical model. `en_core_web_sm` or similar is not installed or referenced | `apps/ai-service/app/pipeline/skills.py` (comment: "tokenizer only; no statistical model is loaded"), `pyproject.toml` lists only `spacy`, no model package |
 | Are neural networks or deep learning used? | **No** | no torch, tensorflow, transformers or similar in `pyproject.toml` or `uv.lock` direct dependencies |
 | Is any LLM / generative AI used? | **Yes, one feature: the Gemini career advisor** (`POST /recommend-roles`, `apps/ai-service/app/llm/`). It suggests up to five roles with reasons that cite the analysis, using the Google Gen AI SDK (`google-genai`) and the model in `GEMINI_MODEL` (default `gemini-3.8-flash`). It sends only the structured, de-identified analysis, never the resume text, and every cited skill, quotation and role id is checked in code. Behind `LLM_ENABLED`; with no `GEMINI_API_KEY` the card is hidden and everything else works. It scores nothing | `apps/ai-service/app/llm/`, `docs/ml-report.md` section 8 |
-| Which techniques are used? | Rule-based text normalisation; heading-synonym section segmentation; regular expressions for contact, links, degrees, CGPA, project titles; spaCy `PhraseMatcher` (case-insensitive, `attr="LOWER"`) over a hand-written taxonomy of 457 skills and 967 aliases (version 1.1.0); RapidFuzz `fuzz.ratio` with `process.extractOne`, **score cutoff 90**, only for candidates of **at least 8 characters**, up to 3 tokens, same first letter and same word count, result marked `possible` and not scored; evidence grading by section (applied 1.0, listed 0.5); weighted scoring (core 3, important 2, bonus 1); rule-based quality checks and suggestions | `apps/ai-service/app/pipeline/*.py` |
+| Which techniques are used? | Rule-based text normalisation; heading-synonym section segmentation; regular expressions for contact, links, degrees, CGPA, project titles; spaCy `PhraseMatcher` (case-insensitive, `attr="LOWER"`) over a hand-written taxonomy of 495 skills and 1,298 aliases (version 1.3.0); RapidFuzz `fuzz.ratio` with `process.extractOne`, **score cutoff 90**, only for candidates of **at least 8 characters**, up to 3 tokens, same first letter and same word count, result marked `possible` and not scored; evidence grading by section (applied 1.0, listed 0.5); weighted scoring (core 3, important 2, bonus 1); rule-based quality checks and suggestions | `apps/ai-service/app/pipeline/*.py` |
 
 **One sentence for a review panel:** "The analyzer is a deterministic rule-based NLP engine, using regular expressions, dictionary phrase matching and fuzzy string matching against a hand-curated skill taxonomy with weighted scoring, and it uses no trained model, no pre-trained language model and no generative AI."
 
@@ -185,8 +185,8 @@ With all flags off the analyzer behaves as the rule engine alone. `AI_SERVICE_TI
 
 | File | Format | Size | Records | Created by | Maintained by |
 | --- | --- | --- | --- | --- | --- |
-| `skills_taxonomy.json` | JSON, version `1.1.0` | about 91,000 bytes | 457 skills in 17 categories, 967 aliases | written by hand in this repo (commits `1ea30a7` "add skills taxonomy and role definitions" and `a57bcd3` alias tuning), no external dataset | the project team (single committer on record: KiranTeja07) |
-| `roles.json` | JSON, version `1.0.0` | 40,872 bytes | 14 roles | hand-written, same commits | same |
+| `skills_taxonomy.json` | JSON, version `1.3.0` | about 150,000 bytes | 495 skills in 20 categories, 1,298 aliases | written by hand in this repo (commits `1ea30a7` "add skills taxonomy and role definitions" and `a57bcd3` alias tuning), no external dataset | the project team (single committer on record: KiranTeja07) |
+| `roles.json` | JSON, version `1.1.0` | about 59,000 bytes | 22 roles (14 technical, 8 non-technical) | hand-written, same commits | same |
 
 **`skills_taxonomy.json` fields:** `id`, `name`, `category`, `aliases` (list), optional `exact_case` (spellings that must match capitalisation, 37 spellings on 32 skills) and `context_required` (spellings that count only in a skills section or in list/tool context, 15 spellings on 15 skills).
 
@@ -197,7 +197,7 @@ With all flags off the analyzer behaves as the rule engine alone. `AI_SERVICE_TI
 - `proteus` (Embedded and electronics): alias "proteus simulation"
 - `presentation-design` (Professional skills)
 
-**`roles.json` fields:** `id`, `name`, `branches`, `summary`, `skills` (list of `{skill, importance}`).
+**`roles.json` fields:** `id`, `name`, `group` (`technical` or `non_technical`), `branches`, `summary`, `skills` (list of `{skill, importance}`). A second file, `category_roles.json`, maps the classifier's labels to role ids and feeds only the note shown beside a best-fit role.
 
 | Role id | Core / important / bonus | Total | Branches |
 | --- | --- | --- | --- |
@@ -215,6 +215,14 @@ With all flags off the analyzer behaves as the rule engine alone. `AI_SERVICE_TI
 | mechanical-design-cad | 6 / 14 / 16 | 36 | MECH |
 | site-structural-engineer | 6 / 13 / 15 | 34 | CIVIL |
 | graduate-engineer-trainee | 6 / 11 / 18 | 35 | all six |
+| people-operations-hr-associate (non-technical) | 6 / 7 / 8 | 21 | all six |
+| talent-acquisition-specialist (non-technical) | 6 / 7 / 8 | 21 | all six |
+| operations-executive (non-technical) | 6 / 7 / 8 | 21 | all six |
+| sales-business-development-executive (non-technical) | 6 / 7 / 7 | 20 | all six |
+| digital-marketing-executive (non-technical) | 6 / 7 / 6 | 19 | all six |
+| customer-success-associate (non-technical) | 6 / 7 / 7 | 20 | all six |
+| content-writer (non-technical) | 6 / 7 / 6 | 19 | all six |
+| finance-accounts-analyst (non-technical) | 6 / 7 / 8 | 21 | all six |
 
 **One full sample role (`frontend-developer`):** summary "Builds the user-facing part of web applications." Branches CSE, IT.
 - core: html, css, javascript, react, git, responsive-design
@@ -283,7 +291,7 @@ Code: `apps/ai-service/app/pipeline/`. `ENGINE_VERSION = "1.3.0"`. Entry point `
 - **Exact pass:** spaCy `PhraseMatcher` over each skill's name and aliases, case-insensitive. `exact_case` spellings need exact capitalisation. `context_required` spellings count only in a skills section or after list or tool phrases. Lines that are category labels ("Operating Systems: Linux, Windows") are skipped. Overlaps keep the longest match.
 - **Fuzzy pass:** RapidFuzz `fuzz.ratio`, **threshold 90**, candidates of **at least 8 characters**, up to 3 tokens, never across lines, compared with aliases and names of at least 8 characters that start with the same letter and have the same word count. Plural versus singular only differences are rejected (except the singular of a plural canonical name not ending in "ics"). Hits are marked `possible`, carry the similarity, and **do not count toward scores** until the student confirms them.
 - **Output:** each skill with every mention (start, end, snippet) and its category.
-- **Limitation:** a skill not in the 457-skill taxonomy can never be reported; synonyms not in the aliases are missed; short names such as "C" depend on `exact_case` and `context_required` rules.
+- **Limitation:** a skill not in the 495-skill taxonomy can never be reported; synonyms not in the aliases are missed; short names such as "C" depend on `exact_case` and `context_required` rules.
 
 ### 5.5 Evidence grading (`evidence.py`)
 - **Rule:** a skill is **applied** (strength **1.0**) if any mention is inside a projects or experience section, otherwise **listed** (strength **0.5**). A skill found only by fuzzy matching is `possible` (`counts_toward_score = false`).
@@ -291,7 +299,7 @@ Code: `apps/ai-service/app/pipeline/`. `ENGINE_VERSION = "1.3.0"`. Entry point `
 - **Limitation:** a mention in the right section is assumed to be real usage; the analyzer does not read sentence meaning.
 
 ### 5.6 Role comparison (`compare.py`)
-- **Rules:** importance weights **core 3, important 2, bonus 1**. Per skill: `matched` (strength 1), `partial` (more than 0, below 1), `possible`, or `missing`. Roles are compared in the order requested, or all 14 sorted best first when none is requested. An unknown role id gives `UnknownRoleError`, returned as 422.
+- **Rules:** importance weights **core 3, important 2, bonus 1**. Per skill: `matched` (strength 1), `partial` (more than 0, below 1), `possible`, or `missing`. Roles are compared in the order requested, or all 22 sorted best first when none is requested. Separately, `best_fit` ranks every role and returns the top three with readiness above zero (the same readiness formula, the core skills matched, how many core skills the role has and the main missing one). An unknown role id gives `UnknownRoleError`, returned as 422.
 - **Output:** per role: score, per-skill status, and a breakdown per importance group.
 
 ### 5.7 Scoring (`compare.py`)
@@ -322,7 +330,7 @@ Re-reads the stored text, then applies the student's edits: **confirm** works on
 **Not built, and not planned.** There is no bullet-rewrite endpoint. The only LLM feature is the Gemini career advisor.
 
 ### 5.14 ML layers (`semantic.py`, `classifier.py`, `ner.py`, flags above)
-- **Semantic similarity** (on): embeds sentences with MiniLM once at startup (all 457 skill descriptions) and per request; outputs `semantic_fit` per role (resume against role summary), `semantic_similarity` for a job description, and `semantic_best` (closest resume sentence, with offsets and similarity) per requirement. Needs the resume text in `/jd-match` (`resume_text`, sent by the API). Never changes a score.
+- **Semantic similarity** (on): embeds sentences with MiniLM once at startup (all 495 skill descriptions) and per request; outputs `semantic_fit` per role (resume against role summary), `semantic_similarity` for a job description, and `semantic_best` (closest resume sentence, with offsets and similarity) per requirement. Needs the resume text in `/jd-match` (`resume_text`, sent by the API). Never changes a score.
 - **Category classifier** (on in compose): cleans the text (links, emails, phone numbers, 5+ digit tokens, address patterns), predicts one of 43 US-style labels, returns the top three with calibrated probabilities and the top words from the linear weights, with a note that labels do not map to PlaceWise roles. About 7 ms per resume.
 - **Semantic skill suggestions and NER** (off): return suggestions with evidence sentence and confidence that would count only after confirmation; measured as not better than the rules.
 - **Limitations:** see `docs/ml-report.md` section 7.
@@ -414,7 +422,7 @@ PostgreSQL 18, UUID primary keys `DEFAULT uuidv7()`, `ddl-auto: validate`, all c
 | `password_reset_token` (V1) | reset and invite links | `token_hash` (unique), `expires_at`, `used_at` | FK `app_user` cascade; index on user |
 | `login_attempt` (V1) | failed sign-ins for rate limiting | `identifier`, `ip_address`, `attempted_at` | index on (identifier, ip_address, attempted_at) |
 | `skill` (V3) | taxonomy mirror | `slug` (unique), `name`, `category` | |
-| `job_role` (V3) | role catalogue | `slug` (unique), `name`, `summary`, `branches` JSONB | |
+| `job_role` (V3, `role_group` in V11) | role catalogue | `slug` (unique), `name`, `summary`, `branches` JSONB, `role_group` (`technical` or `non_technical`, checked) | |
 | `role_skill` (V3) | role to skill with importance | `importance` (core, important, bonus) | FKs cascade; unique (role, skill); index on skill |
 | `career_interest` (V3) | student's chosen roles | `student_id`, `role_id` | unique pair; cascade; index on role |
 | `resume_analysis` (V3) | saved analyses | `raw_text` (200 to 20,000 chars), `target_roles` JSONB, `result` JSONB, `confirmed_skills` JSONB, `engine_version`, `top_role`, `top_score` (0 to 100), `skill_count` | FK `student` cascade; index (student, created_at desc); GIN index on `result` |
@@ -491,10 +499,10 @@ Unknown paths under each role render a role placeholder page.
 
 | App | Count | What it covers |
 | --- | --- | --- |
-| Web unit (Vitest) | **287 tests in 29 files**, all passing at the last full run | components, auth session and guards, schemas, API client, pending hooks, resume report and job match, admin screens |
-| API (JUnit, Testcontainers PostgreSQL) | **173** `@Test` methods plus 3 `@ParameterizedTest` methods in 23 test files (a count of declarations; a parameterized test runs once per case, and the full `./mvnw verify` was not run in this update, only CI's run of it) | one integration test class per controller (auth login, registration, refresh/logout, password reset, admin users, admin stats, permissions, resumes 20 tests, JD match 7, catalogue, career interests, me, security, seeders) and unit tests for tokens, password policy and the analyzer client |
-| ai-service (pytest) | **334 tests**, all passing at the last run | each pipeline stage, API, data validation, JD match, accuracy |
-| End-to-end (Playwright) | **60** `test(` declarations in 12 spec files (a text count; some specs generate more by looping over routes and roles: a full local run executed 134 tests) | auth, student, faculty, T&P, admin, resume (including job match), keyboard navigation, accessibility (axe), design audit at 375, 768 and 1280 px in light and dark, screenshots |
+| Web unit (Vitest) | **295 tests in 28 files**; all passed at the last full run except one timing flake that passed when run alone | components, auth session and guards, schemas, API client, pending hooks, resume report and job match, admin screens |
+| API (JUnit, Testcontainers PostgreSQL) | **221** `@Test` methods plus 3 `@ParameterizedTest` methods in 27 test files (a count of declarations; a parameterized test runs once per case, and the full `./mvnw verify` was not run in this update, only CI's run of it) | one integration test class per controller (auth login, registration, refresh/logout, password reset, admin users, admin stats, permissions, resumes 20 tests, JD match 7, catalogue, career interests, me, security, seeders) and unit tests for tokens, password policy and the analyzer client |
+| ai-service (pytest) | **414 tests** passing and 6 skipped (the OCR ones, which need Tesseract) at the last run | each pipeline stage, API, data validation, JD match, accuracy |
+| End-to-end (Playwright) | **61** `test(` declarations in 12 spec files (a text count; some specs generate more by looping over routes and roles: a full local run executed 134 tests) | auth, student, faculty, T&P, admin, resume (including job match), keyboard navigation, accessibility (axe), design audit at 375, 768 and 1280 px in light and dark, screenshots |
 
 **Analyzer accuracy (`apps/ai-service/tests/test_accuracy.py`):** 15 hand-labelled synthetic resumes (CSE/IT 4, ECE 2, EEE 2, Mechanical 2, Civil 2, Non-technical 2, Edge cases 1), 298 labelled skills, **precision 1.0 and recall 1.0** overall and per branch, 6 labelled `possible` skills. Test thresholds: at least 0.9 overall and per branch, 0.85 per resume, 95 percent evidence-grade agreement. **Why the number is optimistic:** the resumes and the labels were written by the same people who wrote the engine, and aliases were tuned while labelling. It is a regression check, not a measure of accuracy on real resumes. No evaluation on real student resumes was found.
 
@@ -573,9 +581,9 @@ Input: synthetic fixture `apps/ai-service/tests/fixtures/resumes/01_cse_fullstac
 
 **Current limitations (found in the repo)**
 - Text input only: no PDF or image upload and no OCR.
-- Skills outside the 457-skill taxonomy and role needs outside the 14 roles cannot be reported. Only the project team edits both files.
+- Skills outside the 495-skill taxonomy and role needs outside the 22 roles cannot be reported. Only the project team edits both files.
 - The rules only match words: they do not understand meaning. The ML layers add meaning-level comparison, but the two that look for skills (semantic suggestions and NER) did not beat the rules and are off. A skill mentioned in a project section counts as applied even if the sentence says otherwise.
-- The classifier and NER model are trained on public, mostly US resumes; the category labels do not map to our 14 roles. No ML layer has been evaluated on real student resumes.
+- The classifier and NER model are trained on public, mostly US resumes; the category labels do not map one-to-one to our 22 roles. No ML layer has been evaluated on real student resumes.
 - The accuracy figure (1.0 precision and recall) is on synthetic, self-labelled resumes and should not be quoted as real-world accuracy. No test on real resumes was found.
 - Contact and CGPA extraction rely on regular expressions and miss unusual formats.
 - Only the admin and resume areas are real. Faculty, T&P, recruiter, assessments, training, drives, proctoring, notifications, audit log and settings have no backend and show empty states; their forms say saving is not available.

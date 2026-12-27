@@ -88,8 +88,10 @@ settings, 10 demo data and release. Rules for it:
 - Each phase ends with a stop: a summary and screenshots of the main new screens, then the next phase
   starts only on the user's word.
 
-Built so far: Phase 0 (feature manager) and Phase 1 (resume upload with OCR, flag `resume.upload`, off by
-default).
+Built so far: Phase 0 (feature manager), Phase 1 (resume upload with OCR, flag `resume.upload`, off by
+default) and Phase 1.5 (non-technical roles: taxonomy 1.3 with 495 skills, 22 roles of which 8 are
+non-technical, a ranked `best_fit` list in the analyzer, the grouped role picker, and the "Best-fit
+roles" section on the report behind the flag `resume.best_fit`, off by default).
 
 Not built yet (each arrives with its phase and flag): question bank
 logic, scoring, coding execution, proctoring logic, roadmap, mock interviews, mentoring, eligibility
