@@ -3,6 +3,7 @@ import { expect, test, type APIRequestContext } from '@playwright/test'
 import {
   adminToken,
   newStudent,
+  openPasteTab,
   PASSWORD,
   registerAs,
   registerViaApi,
@@ -142,6 +143,7 @@ test('resume input', async ({ page, request }) => {
   const student = await registerViaApi(request, { ...newStudent(), name: 'Asha Verma' })
   await signIn(page, student.email, /\/s$/, PASSWORD)
   await page.goto('/s/resume')
+  await openPasteTab(page)
   await page.getByRole('button', { name: 'Paste sample resume' }).click()
   await expect(page.getByText('Ready to analyze')).toBeVisible()
   await page.screenshot({ path: `${dir}/${LABEL}-resume-input.png`, fullPage: true })
