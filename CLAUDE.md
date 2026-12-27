@@ -26,9 +26,9 @@ approved candidates.
 Resume input is **pasted text** by default. File upload (PDF, DOCX, PNG, JPG, WEBP; 5 MB, 4 pages; type
 checked from the first bytes; scanned pages and photos read with Tesseract OCR) is Milestone 2 Phase 1, behind
 the `resume.upload` flag, **off by default**. The student always reviews and can edit the extracted text
-before it is analyzed, and the analyzer never sees a file that was not first read and shown to them. The AI rewrite is the one place a language
-model is used (Anthropic SDK in `ai-service`, key from `ANTHROPIC_API_KEY`); it is hidden when no key
-is set and its output is checked in code so it can never add a fact the resume does not contain.
+before it is analyzed, and the analyzer never sees a file that was not first read and shown to them. The only language model in the product is
+Gemini, used by the career advisor described below. It never sees the resume text, and every score
+comes from the rule engine.
 
 **Hybrid AI program (in progress, phase by phase; see `docs/ml-report.md`).** The rule engine stays the
 precise, explainable base layer. Four optional layers are being added on top: semantic skill matching
@@ -48,7 +48,7 @@ ResumeAtlas, MIT, test accuracy 0.832, macro F1 0.834, text cleaned of personal 
 map to our roles, so it is a read-only signal that never changes a score. The skill NER layer (`ML_NER_ENABLED`, default off: spaCy NER trained on weak labels from the rule
 dictionary) is built and measured: rules + NER F1 0.919 against 0.917 for the rules (v1.1; rules v1.2 now score 0.919 after the profile-link fix), one extra skill, so it is
 reported as a negative result; it also lists new-skill candidates for the team to review and never scores
-anything. The product integration is done: the report has an "AI insights" tab (predicted field with its top words, meaning-level fit beside the rule readiness, how the layers work) and the job match shows semantic similarity and the closest resume sentence per requirement. The final comparison and the negative results are in `docs/ml-report.md`. The LLM layer is not built and is future work; LLM skill extraction (verbatim-evidence check) comes first in that phase. The API waits
+anything. The product integration is done: the report has an "AI insights" tab (predicted field with its top words, meaning-level fit beside the rule readiness, how the layers work) and the job match shows semantic similarity and the closest resume sentence per requirement. The final comparison and the negative results are in `docs/ml-report.md`. The only LLM feature is the Gemini career advisor below; there is no other LLM layer. The API waits
 10 s for the analyzer, or `AI_SERVICE_TIMEOUT` (20 s whenever an ML or LLM flag is on).
 
 **AI career advisor (Gemini).** `POST /recommend-roles` in `ai-service` asks a Gemini Flash model
@@ -62,7 +62,7 @@ counted, and a missing key, quota or outage returns nothing so the page works wi
 the advice per analysis, allows 20 requests per student per day (`app.llm.daily-limit`), and the card on
 `/s/resume/:id` is hidden when the model is off. On Gemini's free tier Google may use requests to improve
 its products, which is why only the de-identified structured analysis is sent. Scores still come only
-from the rule engine. The Anthropic-based rewrite and skill extraction remain future work.
+from the rule engine.
 
 **Milestone 2: full functionality, module by module (in progress).** The project now moves from "UI only"
 to real backends, one phase at a time, in this order: 0 feature manager, 1 resume upload with OCR,
@@ -81,7 +81,7 @@ settings, 10 demo data and release. Rules for it:
 - Owner and role checks on every endpoint. Never log resume text, answers, code submissions or
   proctoring details beyond what a feature needs.
 - Libraries approved for Milestone 2, to be added only in the phase that needs them: ai-service
-  `pdfplumber`, `python-docx`, `pypdfium2`, `pytesseract`, `Pillow`, `opencv-python-headless`; API Apache
+  `pdfplumber`, `python-docx`, `pypdfium2`, `pytesseract`, `Pillow` (OpenCV was dropped: image clean-up uses Pillow and numpy); API Apache
   POI (Excel export), OpenPDF or similar (PDF export), Spring WebSocket only if needed; Docker images
   tesseract (inside the ai-service image) and Piston (`engineer-man/piston`, code execution). Ask before
   adding anything else.
@@ -133,7 +133,7 @@ docker-compose.yml   postgres:18, mailpit, api, ai-service
   lucide-react, Monaco editor (coding screen only), sonner (toasts). Fonts: Inter, JetBrains Mono.
 - **API**: Java 21, Spring Boot 4.1, Spring Web, Spring Security, Spring Data JPA, Flyway,
   Bean Validation, springdoc-openapi, JJWT (or Spring's resource-server JWT), Testcontainers.
-- **AI service**: Python 3.12, FastAPI, Pydantic v2, spaCy (PhraseMatcher), RapidFuzz, Anthropic SDK (LLM features only), Google Gen AI SDK `google-genai` (the career advisor, approved), pytest. uv for deps. Approved for the hybrid AI program, to be added only in the phase that needs them: sentence-transformers and torch (CPU wheels) and numpy (added in Phase 2), scikit-learn and joblib (Phase 3, runtime), pandas and matplotlib (Phase 3, training only, in the `ml` dependency group so they stay out of the image), datasets and spaCy training extras (not yet added). Ask before adding anything else.
+- **AI service**: Python 3.12, FastAPI, Pydantic v2, spaCy (PhraseMatcher), RapidFuzz, Google Gen AI SDK `google-genai` (the career advisor, the only LLM), pytest. uv for deps. Approved for the hybrid AI program, to be added only in the phase that needs them: sentence-transformers and torch (CPU wheels) and numpy (added in Phase 2), scikit-learn and joblib (Phase 3, runtime), pandas and matplotlib (Phase 3, training only, in the `ml` dependency group so they stay out of the image), datasets and spaCy training extras (not yet added). Ask before adding anything else.
 - **DB**: PostgreSQL 18. UUID primary keys `DEFAULT uuidv7()`. All schema changes via Flyway.
 - **Dev**: Docker Compose, Mailpit for emails, GitHub Actions.
 

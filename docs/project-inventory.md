@@ -36,7 +36,7 @@ Snapshot of the repository as of the hybrid AI program (Phases 1 to 4, 6 and 7 o
 | Recruiter overview, drive, candidates | UI only | pending hooks |
 | Notifications | UI only | `useNotifications` pending |
 | Faculty assignment (`faculty_assignment` table) | Table exists, no code uses it for features (not found beyond schema and test cleanup) | V1 migration |
-| AI bullet rewrite with an LLM | Not found | no `anthropic` dependency, no `ANTHROPIC_*` reference |
+| AI bullet rewrite with an LLM | Not built, and not planned | the only LLM feature is the Gemini career advisor (`apps/ai-service/app/llm/`) |
 | Demo mode with sample data (`VITE_DEMO_MODE`) | Not found | no `src/demo`, no flag in code |
 
 ---
@@ -150,7 +150,7 @@ The analyzer is a **hybrid**: a deterministic rule engine that produces every sc
 | Is any machine learning model trained in this project? | **Yes, two.** (1) a resume **category classifier**: TF-IDF + calibrated linear SVM trained on the public ResumeAtlas dataset (43 classes; test accuracy 0.832, macro F1 0.834). (2) a **skill NER model**: a spaCy tok2vec NER trained on weak labels produced by the rule dictionary over the same cleaned public text (negative result, off). Neither is trained on student data | `apps/ai-service/ml/classifier/`, `ml/ner/`, artifacts and model cards in `apps/ai-service/models/classifier/` and `models/ner/` |
 | Is any pre-trained ML/statistical model loaded? | **Yes.** `sentence-transformers/all-MiniLM-L6-v2` (Apache-2.0, 384 dimensions, pinned revision, baked into the image) is loaded at startup for meaning-level similarity. spaCy `en_core_web_sm` is used **only during training-data preparation** (to find and remove person names) and is not in the runtime image path. The rules still use `spacy.blank("en")` | `app/pipeline/semantic.py`, `models/hf/all-MiniLM-L6-v2`, `ml/classifier/` preprocessing |
 | Are neural networks or deep learning used? | **Yes, in a limited way.** The MiniLM sentence encoder is a pre-trained transformer, run on CPU through PyTorch. The trained NER model is a small spaCy tok2vec neural network. The classifier is linear, not a neural network. No neural network was trained from scratch on student data | `pyproject.toml` (torch, sentence-transformers), `app/pipeline/semantic.py`, `models/ner/` |
-| Is any LLM / generative AI used? | **No.** The Claude bullet rewrite and LLM feedback (Phase 5) were not built: no `anthropic` package, no `ANTHROPIC_API_KEY` or `ANTHROPIC_MODEL` in code or config. The key-missing behaviour therefore does not apply | grep over `apps`, `docs`, `README.md` finds no reference outside `CLAUDE.md` and the docs |
+| Is any LLM / generative AI used? | **Yes, one feature: the Gemini career advisor** (`POST /recommend-roles`, `apps/ai-service/app/llm/`). It suggests up to five roles with reasons that cite the analysis, using the Google Gen AI SDK (`google-genai`) and the model in `GEMINI_MODEL` (default `gemini-3.8-flash`). It sends only the structured, de-identified analysis, never the resume text, and every cited skill, quotation and role id is checked in code. Behind `LLM_ENABLED`; with no `GEMINI_API_KEY` the card is hidden and everything else works. It scores nothing | `apps/ai-service/app/llm/`, `docs/ml-report.md` section 8 |
 | Which techniques are used? | **Rules (base layer):** text normalisation; heading-synonym section segmentation; regular expressions for contact, links, degrees, CGPA, projects; spaCy `PhraseMatcher` (`attr="LOWER"`) over a taxonomy of **457 skills and 967 aliases** (version 1.1.0); RapidFuzz `fuzz.ratio` with `process.extractOne`, cutoff **90**, candidates of at least 8 characters, up to 3 tokens, same first letter and word count, marked `possible` and not scored; evidence grading (applied 1.0, listed 0.5); weighted scoring (core 3, important 2, bonus 1). **ML layers:** sentence embeddings with cosine similarity (role fit, job description similarity, closest sentence per requirement); TF-IDF + linear SVM with Platt-style probability calibration (category and top words); spaCy NER | `apps/ai-service/app/pipeline/*.py`, `ml/` |
 
 **Feature flags (ai-service) and defaults**
@@ -172,7 +172,7 @@ With all flags off the analyzer behaves as the rule engine alone. `AI_SERVICE_TI
 | Is any machine learning model trained in this project? | **No** | no training code, dataset or model artifact anywhere; `apps/ai-service/app/pipeline/*` is all rules and word lists |
 | Is any pre-trained ML/statistical model loaded? | **No.** spaCy is used as `spacy.blank("en")`, a tokenizer with no statistical model. `en_core_web_sm` or similar is not installed or referenced | `apps/ai-service/app/pipeline/skills.py` (comment: "tokenizer only; no statistical model is loaded"), `pyproject.toml` lists only `spacy`, no model package |
 | Are neural networks or deep learning used? | **No** | no torch, tensorflow, transformers or similar in `pyproject.toml` or `uv.lock` direct dependencies |
-| Is any LLM / generative AI used? | **No.** The Claude bullet rewrite described in `CLAUDE.md` was not built: no `anthropic` package, no `ANTHROPIC_API_KEY` or `ANTHROPIC_MODEL` anywhere in code or config. There is therefore no key-missing behaviour to describe | grep over `apps`, `docs`, `README.md` found no reference outside `CLAUDE.md` |
+| Is any LLM / generative AI used? | **Yes, one feature: the Gemini career advisor** (`POST /recommend-roles`, `apps/ai-service/app/llm/`). It suggests up to five roles with reasons that cite the analysis, using the Google Gen AI SDK (`google-genai`) and the model in `GEMINI_MODEL` (default `gemini-3.8-flash`). It sends only the structured, de-identified analysis, never the resume text, and every cited skill, quotation and role id is checked in code. Behind `LLM_ENABLED`; with no `GEMINI_API_KEY` the card is hidden and everything else works. It scores nothing | `apps/ai-service/app/llm/`, `docs/ml-report.md` section 8 |
 | Which techniques are used? | Rule-based text normalisation; heading-synonym section segmentation; regular expressions for contact, links, degrees, CGPA, project titles; spaCy `PhraseMatcher` (case-insensitive, `attr="LOWER"`) over a hand-written taxonomy of 457 skills and 967 aliases (version 1.1.0); RapidFuzz `fuzz.ratio` with `process.extractOne`, **score cutoff 90**, only for candidates of **at least 8 characters**, up to 3 tokens, same first letter and same word count, result marked `possible` and not scored; evidence grading by section (applied 1.0, listed 0.5); weighted scoring (core 3, important 2, bonus 1); rule-based quality checks and suggestions | `apps/ai-service/app/pipeline/*.py` |
 
 **One sentence for a review panel:** "The analyzer is a deterministic rule-based NLP engine, using regular expressions, dictionary phrase matching and fuzzy string matching against a hand-curated skill taxonomy with weighted scoring, and it uses no trained model, no pre-trained language model and no generative AI."
@@ -319,7 +319,7 @@ Re-reads the stored text, then applies the student's edits: **confirm** works on
 - **Limitation:** only skills in the taxonomy count as requirements.
 
 ### 5.13 AI rewrite
-**Not found.** No endpoint, code or dependency (Phase 5 was skipped).
+**Not built, and not planned.** There is no bullet-rewrite endpoint. The only LLM feature is the Gemini career advisor.
 
 ### 5.14 ML layers (`semantic.py`, `classifier.py`, `ner.py`, flags above)
 - **Semantic similarity** (on): embeds sentences with MiniLM once at startup (all 457 skill descriptions) and per request; outputs `semantic_fit` per role (resume against role summary), `semantic_similarity` for a job description, and `semantic_best` (closest resume sentence, with offsets and similarity) per requirement. Needs the resume text in `/jd-match` (`resume_text`, sent by the API). Never changes a score.
@@ -583,14 +583,12 @@ Input: synthetic fixture `apps/ai-service/tests/fixtures/resumes/01_cse_fullstac
 - `faculty_assignment` is created but unused. Department create and edit have no endpoint.
 - The ai-service has no authentication of its own; it relies on the internal Docker network.
 - No retention or purge job was found for tokens, login attempts, sign-in events or old analyses.
-- The Claude bullet rewrite, the real-data student overview and the `VITE_DEMO_MODE` sample-data mode described in `CLAUDE.md` are not built. `CLAUDE.md` also lists `docs/architecture.md`, `docs/api.md`, `docs/design-system.md` and `docs/decisions/`, which are not in the repo.
+- The real-data student overview and the `VITE_DEMO_MODE` sample-data mode described in `CLAUDE.md` are not built. `CLAUDE.md` also lists `docs/architecture.md`, `docs/api.md`, `docs/design-system.md` and `docs/decisions/`, which are not in the repo.
 - Some tool versions are given only as tags (`postgres:18`, `mailpit:latest`, `uv:latest`) and Spring-managed library versions were not individually read.
 
 **Planned next (from `CLAUDE.md` and `docs/milestone-1-status.md`; none of it exists yet)**
-- AI bullet rewrite with Claude, with checks that it adds no new fact.
 - Real-data student overview and a demo mode with labelled sample data.
 - PDF and image resume upload with OCR.
 - Question bank, assessments and scoring, secure proctoring logic, the eligibility engine and shortlists, drives, exports, recruiter access control, notification delivery, and the personalised roadmap.
-- LLM layer (Phase 5 of `docs/ml-report.md`): skill extraction with verbatim evidence checks, bullet rewrite and analysis summary.
 - Evaluating all layers on real student resumes with consent; growing the taxonomy from reviewed NER candidates.
 - Learning from placement outcomes: no plan found beyond "continuous updates" listed as future.
