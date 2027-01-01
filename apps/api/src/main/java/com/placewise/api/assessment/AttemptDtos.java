@@ -24,8 +24,9 @@ final class AttemptDtos {
             Instant endsAt, int durationMinutes, int questionCount, BigDecimal totalMarks, int maxAttempts,
             int attemptsUsed, UUID attemptId, AssessmentDtos.ProctoringDto proctoring, List<String> sections) {}
 
+    /** A coding question carries the practice problem the student solves; both are null otherwise. */
     record TakeQuestion(UUID id, String prompt, String type, List<String> options, BigDecimal marks,
-            String section) {}
+            String section, UUID problemId, String problemTitle) {}
 
     record SavedAnswer(UUID questionId, List<String> values, boolean flagged) {}
 

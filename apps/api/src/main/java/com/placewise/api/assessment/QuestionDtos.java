@@ -39,7 +39,9 @@ final class QuestionDtos {
 
     /** One line of the question bank list. */
     record QuestionRow(UUID id, String text, String topic, String department, String difficulty, String type,
-            BigDecimal marks, String status, String source, boolean editable, int usedIn) {}
+            BigDecimal marks, String status, String source, boolean editable, int usedIn,
+            /** The practice problem a coding question points at, if any. */
+            UUID problemId) {}
 
     record QuestionDetail(UUID id, String type, String text, String topic, UUID departmentId, String department,
             String difficulty, BigDecimal marks, String explanation, List<OptionDto> options,

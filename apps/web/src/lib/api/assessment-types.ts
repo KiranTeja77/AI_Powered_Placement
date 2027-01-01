@@ -19,6 +19,7 @@ export interface QuestionRow {
   source: 'seed' | 'faculty'
   editable: boolean
   usedIn: number
+  problemId?: string | null
 }
 
 export interface QuestionOption {
@@ -217,6 +218,9 @@ export interface TakeQuestion {
   options: string[]
   marks: number
   section: string
+  /** The practice problem a coding question points at, if any. */
+  problemId?: string | null
+  problemTitle?: string | null
 }
 
 export interface SavedAnswer {

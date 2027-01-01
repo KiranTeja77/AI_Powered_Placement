@@ -200,14 +200,17 @@ class AttemptService {
         Map<String, String> sectionNames = json.readValue((String) row.get("sections_json"), SECTIONS).stream()
                 .collect(Collectors.toMap(SectionDto::id, SectionDto::name, (a, b) -> a, LinkedHashMap::new));
         List<TakeQuestion> questions = jdbc.query("""
-                SELECT q.id, q.text, q.type, q.options::text AS options, aq.marks, aq.section_id
+                SELECT q.id, q.text, q.type, q.options::text AS options, aq.marks, aq.section_id,
+                       q.problem_id, cp.title AS problem_title
                 FROM assessment_question aq JOIN question q ON q.id = aq.question_id
+                LEFT JOIN coding_problem cp ON cp.id = q.problem_id
                 WHERE aq.assessment_id = ? ORDER BY aq.position""", (rs, i) -> {
             String options = rs.getString("options");
             List<String> texts = options == null ? List.of()
                     : json.readValue(options, OPTIONS).stream().map(OptionDto::text).toList();
             return new TakeQuestion(rs.getObject("id", UUID.class), rs.getString("text"), rs.getString("type"),
-                    texts, rs.getBigDecimal("marks"), sectionNames.getOrDefault(rs.getString("section_id"), ""));
+                    texts, rs.getBigDecimal("marks"), sectionNames.getOrDefault(rs.getString("section_id"), ""),
+                    rs.getObject("problem_id", UUID.class), rs.getString("problem_title"));
         }, assessmentId);
         List<SavedAnswer> answers = jdbc.query("SELECT question_id, response::text AS response, flagged "
                 + "FROM answer WHERE attempt_id = ?", (rs, i) -> new SavedAnswer(rs.getObject("question_id", UUID.class),

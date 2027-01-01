@@ -69,8 +69,11 @@ class CodingInTestIntegrationTest extends AssessmentTestBase {
                     runtime_ms, results, created_at)
                 VALUES (?, ?::uuid, 'python', 'x', 'accepted', 11, 11, 5, '[]'::jsonb, now() - interval '2 days')
                 """, studentId, problemId());
+        // the test player is told which practice problem the question means
         String attempt = field(postBody("/api/v1/student/assessments/" + id + "/attempts", token, Map.of())
-                .andExpect(status().isCreated()), "$.attemptId");
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.questions[0].problemId").value(problemId()))
+                .andExpect(jsonPath("$.questions[0].problemTitle").isNotEmpty()), "$.attemptId");
         for (int passed : new int[] {2, 6}) {
             jdbc.update("""
                     INSERT INTO coding_submission (student_id, problem_id, language, code, verdict, passed, total,

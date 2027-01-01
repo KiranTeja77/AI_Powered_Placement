@@ -94,7 +94,10 @@ test('student analyzes a resume, reads the result and corrects a skill', async (
 
   // Scroll up first so the sticky top bar does not cover the breadcrumb in the capture.
   await page.evaluate(() => window.scrollTo(0, 0))
-  await page.screenshot({ path: 'e2e/screenshots/resume-results-1280-light.png', fullPage: true })
+  await page.screenshot({
+    path: 'e2e/audit-screenshots/resume-results-1280-light.png',
+    fullPage: true,
+  })
 
   // Remove a skill, save, and watch the gap update.
   await page.getByRole('tab', { name: 'Skills' }).click()
@@ -338,7 +341,7 @@ test('an HR resume with no chosen role is ranked into best-fit roles, and roles 
   await expect(best.getByRole('listitem').first()).toContainText('People Operations / HR Associate')
   await expect(best.getByRole('listitem').first()).toContainText('Non-technical')
   await page.screenshot({
-    path: 'e2e/screenshots/review/phase15-people-ops-report-1280.png',
+    path: 'e2e/audit-screenshots/phase15-people-ops-report-1280.png',
     fullPage: true,
   })
 

@@ -1,6 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { codingApi, codingAuthoringApi } from './coding-api'
-import type { CodeLanguage, ProblemInput, ProblemQuery } from './coding-types'
+import type { CodeLanguage, ProblemInput, ProblemQuery, SubmissionQuery } from './coding-types'
 
 export function useProblems(filters: ProblemQuery) {
   return useQuery({
@@ -88,6 +88,33 @@ export function useDeleteProblem() {
   const client = useQueryClient()
   return useMutation({
     mutationFn: (id: string) => codingAuthoringApi.remove(id),
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: ['coding'] })
+    },
+  })
+}
+
+export function useAdminSubmissions(filters: SubmissionQuery) {
+  return useQuery({
+    queryKey: ['coding', 'admin-submissions', filters],
+    queryFn: () => codingAuthoringApi.submissions(filters),
+    placeholderData: keepPreviousData,
+  })
+}
+
+export function useAdminSubmission(id: string | null) {
+  return useQuery({
+    queryKey: ['coding', 'admin-submission', id],
+    queryFn: () => codingAuthoringApi.submission(id ?? ''),
+    enabled: id !== null,
+    retry: false,
+  })
+}
+
+export function useDeleteSubmission() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => codingAuthoringApi.removeSubmission(id),
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: ['coding'] })
     },

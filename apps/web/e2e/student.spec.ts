@@ -95,7 +95,7 @@ test.describe('review screenshots', () => {
     await page.goto('/s/assessments/sample/start')
     await expect(page.getByRole('heading', { name: 'Before you start', level: 1 })).toBeVisible()
     await page.screenshot({
-      path: 'e2e/screenshots/assessment-start-1280-light.png',
+      path: 'e2e/audit-screenshots/assessment-start-1280-light.png',
       fullPage: true,
     })
   })

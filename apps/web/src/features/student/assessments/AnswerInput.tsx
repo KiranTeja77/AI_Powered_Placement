@@ -53,6 +53,27 @@ export function AnswerInput({ question, values, onChange }: AnswerInputProps) {
       </div>
     )
   }
+  if (question.type === 'coding') {
+    return question.problemId ? (
+      <div className="grid gap-2 text-sm text-text">
+        <p>
+          Solve <span className="font-medium">{question.problemTitle}</span> in the code editor.
+          Your marks follow the share of its tests you pass, using your best submission made during
+          this attempt.
+        </p>
+        <a
+          href={`/s/practice/coding/${question.problemId}`}
+          target="_blank"
+          rel="noreferrer"
+          className="w-fit text-primary underline-offset-2 hover:underline"
+        >
+          Open the problem in a new tab
+        </a>
+      </div>
+    ) : (
+      <p className="text-sm text-text-muted">A teacher marks this question after you submit.</p>
+    )
+  }
   if (question.type === 'short_answer') {
     return (
       <div className="grid gap-1.5">

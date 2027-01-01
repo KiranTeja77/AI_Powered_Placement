@@ -6,10 +6,10 @@ on screen.
 
 | File | Shows |
 | --- | --- |
-| `phase1-upload-tab-1280.png` | `/s/resume`, the "Upload resume" tab (Phase 1, flag `resume.upload`) |
-| `phase1-review-step-1280.png` | The required review step: extracted text with low-confidence lines shaded and listed |
-| `phase1-report-source-1280.png` | An analysis made from an uploaded file, with "Made from" and the download button |
-| `phase15-people-ops-report-1280.png` | A People Operations resume report with "Best-fit roles" (Phase 1.5, flag `resume.best_fit`) and the Gemini advice card under it |
+| `phase1/upload-tab-1280.png` | `/s/resume`, the "Upload resume" tab (Phase 1, flag `resume.upload`) |
+| `phase1/review-step-1280.png` | The required review step: extracted text with low-confidence lines shaded and listed |
+| `phase1/report-source-1280.png` | An analysis made from an uploaded file, with "Made from" and the download button |
+| `phase15/people-ops-report-1280.png` | A People Operations resume report with "Best-fit roles" (Phase 1.5, flag `resume.best_fit`) and the Gemini advice card under it |
 | `ml/ml-ai-insights-1280.png`, `ml/ml-ai-insights-375.png` | The "AI insights" tab (predicted field, meaning-level fit) at 1280 and 375 px |
 | `ml/ml-jd-match-1280.png`, `ml/ml-jd-match-375.png` | The job match with semantic similarity and the closest resume sentence |
 | other files | Screens from earlier milestones (admin users, assessment builder, test player and so on) |

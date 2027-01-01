@@ -1,6 +1,9 @@
 import { apiRequest } from './client'
 import type {
   AdminProblemDetail,
+  AdminSubmissionDetail,
+  AdminSubmissionPage,
+  SubmissionQuery,
   AdminProblemRow,
   CodeLanguage,
   CodingStats,
@@ -51,4 +54,10 @@ export const codingAuthoringApi = {
   update: (id: string, body: ProblemInput) =>
     apiRequest<AdminProblemDetail>(`/coding/manage/problems/${id}`, { method: 'PUT', body }),
   remove: (id: string) => apiRequest<void>(`/coding/manage/problems/${id}`, { method: 'DELETE' }),
+
+  submissions: (q: SubmissionQuery) =>
+    apiRequest<AdminSubmissionPage>(`/admin/coding/submissions${query({ ...q, size: '100' })}`),
+  submission: (id: string) => apiRequest<AdminSubmissionDetail>(`/admin/coding/submissions/${id}`),
+  removeSubmission: (id: string) =>
+    apiRequest<void>(`/admin/coding/submissions/${id}`, { method: 'DELETE' }),
 }

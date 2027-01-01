@@ -20,12 +20,15 @@ import tools.jackson.databind.json.JsonMapper;
 abstract class CodingTestBase extends IntegrationTestBase {
 
     @Autowired JsonMapper mapper;
+    @Autowired RunnerReadiness readiness;
 
     protected String faculty;
     protected String admin;
 
     @BeforeEach
     void switchOnCoding() throws Exception {
+        // every test starts as a freshly booted API that has not yet checked the runner
+        readiness.reset();
         jdbc.update("UPDATE feature_flag SET enabled = true WHERE key IN ('coding.practice', 'coding.authoring')");
         jdbc.update("DELETE FROM coding_problem WHERE seed_key IS NULL");
         insertUser("teacher@college.edu", "FACULTY", "ACTIVE");

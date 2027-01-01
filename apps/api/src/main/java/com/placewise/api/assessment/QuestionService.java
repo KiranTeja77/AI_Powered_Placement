@@ -298,7 +298,7 @@ class QuestionService {
         return new QuestionRow(rs.getObject("id", UUID.class), rs.getString("text"), rs.getString("topic"),
                 rs.getString("department"), rs.getString("difficulty"), rs.getString("type"),
                 rs.getBigDecimal("marks"), rs.getString("status"), rs.getString("source"), editable(rs, me),
-                rs.getInt("used_in"));
+                rs.getInt("used_in"), rs.getObject("problem_id", UUID.class));
     }
 
     private boolean editable(ResultSet rs, UUID me) throws SQLException {

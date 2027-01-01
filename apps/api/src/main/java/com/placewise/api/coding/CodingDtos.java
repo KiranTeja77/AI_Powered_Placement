@@ -84,6 +84,13 @@ public final class CodingDtos {
             List<String> topics, String similarUrl, String status, String source, boolean editable,
             List<AdminTest> tests) {}
 
-    public record AdminSubmissionRow(UUID id, String studentName, String studentEmail, String problemTitle,
-            String language, String verdict, Instant createdAt) {}
+    public record AdminSubmissionRow(UUID id, String studentName, String studentEmail, UUID problemId,
+            String problemTitle, String language, String verdict, int passed, int total, Instant createdAt) {}
+
+    public record AdminSubmissionPage(List<AdminSubmissionRow> items, int total, int page, int size) {}
+
+    /** One submission with the code, for an admin. The student sees their own through {@code SubmissionDetail}. */
+    public record AdminSubmissionDetail(UUID id, String studentName, String studentEmail, String rollNo, UUID problemId,
+            String problemTitle, String language, String code, String verdict, int passed, int total, Integer runtimeMs,
+            Instant createdAt) {}
 }

@@ -195,3 +195,36 @@ describe('TestPlayer', () => {
     expect(screen.getByRole('button', { name: 'Return to full screen' })).toBeInTheDocument()
   })
 })
+
+describe('coding questions', () => {
+  it('names the practice problem and links to it', () => {
+    const coding: TakeQuestion = {
+      ...base,
+      id: 'k',
+      type: 'coding',
+      prompt: 'Sum the even numbers.',
+      options: [],
+      problemId: 'p-1',
+      problemTitle: 'Sum of the even numbers',
+    }
+    setup({ questions: [coding] })
+    expect(screen.getByText('Sum of the even numbers')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Open the problem in a new tab' })).toHaveAttribute(
+      'href',
+      '/s/practice/coding/p-1',
+    )
+  })
+
+  it('says a teacher marks a coding question that has no practice problem', () => {
+    const coding: TakeQuestion = {
+      ...base,
+      id: 'k',
+      type: 'coding',
+      prompt: 'Write a loop.',
+      options: [],
+    }
+    setup({ questions: [coding] })
+    expect(screen.getByText('A teacher marks this question after you submit.')).toBeInTheDocument()
+    expect(screen.queryByRole('radio')).not.toBeInTheDocument()
+  })
+})

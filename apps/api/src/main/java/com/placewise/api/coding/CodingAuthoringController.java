@@ -2,13 +2,16 @@ package com.placewise.api.coding;
 
 import com.placewise.api.coding.CodingDtos.AdminProblemDetail;
 import com.placewise.api.coding.CodingDtos.AdminProblemRow;
-import com.placewise.api.coding.CodingDtos.AdminSubmissionRow;
+import com.placewise.api.coding.CodingDtos.AdminSubmissionDetail;
+import com.placewise.api.coding.CodingDtos.AdminSubmissionPage;
 import com.placewise.api.coding.CodingDtos.ProblemRequest;
 import com.placewise.api.feature.RequiresFeature;
 import com.placewise.api.user.Role;
 import jakarta.validation.Valid;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -21,6 +24,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -69,8 +73,19 @@ class CodingAuthoringController {
     }
 
     @GetMapping("/api/v1/admin/coding/submissions")
-    List<AdminSubmissionRow> submissions() {
-        return authoring.submissions(200);
+    AdminSubmissionPage submissions(@RequestParam(required = false) String student,
+            @RequestParam(required = false) UUID problemId, @RequestParam(required = false) String verdict,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+            @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "25") int size) {
+        return authoring.submissions(new CodingAuthoringService.SubmissionFilter(student, problemId, verdict, from, to),
+                page, size);
+    }
+
+    /** The code of one submission. Only an admin (here) or the student who wrote it can read it. */
+    @GetMapping("/api/v1/admin/coding/submissions/{id}")
+    AdminSubmissionDetail submission(@PathVariable UUID id) {
+        return authoring.submission(id);
     }
 
     @DeleteMapping("/api/v1/admin/coding/submissions/{id}")

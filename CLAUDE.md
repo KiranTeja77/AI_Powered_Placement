@@ -360,7 +360,7 @@ Do **not** run locally unless the user asks:
 - Anything twice in a row.
 
 The full suite runs in CI (the `e2e` job) on push to `main` and on manual dispatch. If CI fails,
-fix it then. Screenshots in the design audit are written only with `AUDIT_SCREENSHOTS=1`.
+fix it then. Screenshots in the design audit are written only with `AUDIT_SCREENSHOTS=1`, to `apps/web/e2e/audit-screenshots/` (gitignored). Screenshots for the team are committed by hand into `docs/screenshots/<phase>/`.
 
 ## Definition of done (every task)
 
