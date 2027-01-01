@@ -186,9 +186,9 @@ With all flags off the analyzer behaves as the rule engine alone. `AI_SERVICE_TI
 | File | Format | Size | Records | Created by | Maintained by |
 | --- | --- | --- | --- | --- | --- |
 | `skills_taxonomy.json` | JSON, version `1.3.0` | about 150,000 bytes | 495 skills in 20 categories, 1,298 aliases | written by hand in this repo (commits `1ea30a7` "add skills taxonomy and role definitions" and `a57bcd3` alias tuning), no external dataset | the project team (single committer on record: KiranTeja07) |
-| `roles.json` | JSON, version `1.1.0` | about 59,000 bytes | 22 roles (14 technical, 8 non-technical) | hand-written, same commits | same |
+| `roles.json` | JSON, version `1.1.0` | about 59,000 bytes | 22 roles (14 technical, 8 non-technical), 578 role-skill links | hand-written, same commits | same |
 
-**`skills_taxonomy.json` fields:** `id`, `name`, `category`, `aliases` (list), optional `exact_case` (spellings that must match capitalisation, 37 spellings on 32 skills) and `context_required` (spellings that count only in a skills section or in list/tool context, 15 spellings on 15 skills).
+**`skills_taxonomy.json` fields:** `id`, `name`, `category`, `aliases` (list), optional `exact_case` (spellings that must match capitalisation, 40 spellings on 35 skills) and `context_required` (spellings that count only in a skills section or in list/tool context, 18 spellings on 18 skills).
 
 **Categories (skills per category):** Business and analysis 28; Civil and structural engineering 38; Cloud and DevOps 25; Communication systems 16; Computer science fundamentals 12; Data and analytics 25; Databases 14; Electrical engineering 33; Embedded and electronics 37; Machine learning and AI 23; Mechanical design and manufacturing 45; Professional skills 32; Programming languages 25; Software engineering 22; Testing and QA 20; VLSI and chip design 23; Web development 35.
 

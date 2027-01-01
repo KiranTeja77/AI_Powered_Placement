@@ -1364,6 +1364,72 @@ What this shows:
 - The "eager to learn Workday and Confluence" example from a real resume can no longer be cited:
   summary sentences are not shown to the model.
 
+### Re-run on all 18 dev resumes, after the fit-level and role-catalogue work
+
+The tables above were made before the 8 non-technical roles existed (Phase 1.5) and before the fit
+ceiling computed a role's readiness itself. This run repeats the evaluation on the 18 `ml/dev`
+resumes (15 earlier ones plus 3 non-technical ones, d16 to d18), with the current code and the
+catalogue of 22 roles. The prompt was **not** changed for it, and `ml/eval` was not used. Model:
+`gemini-3.1-flash-lite`. Raw results: `apps/ai-service/ml/advisor/results/dev_run_18.json`.
+
+| Measure | Result |
+| --- | --- |
+| Resumes / answered | 18 / 18 (all status "ok") |
+| Calls to Gemini (free tier) | **18**, one per resume, 8 s pause between calls, no retries |
+| Recommendations produced | 34 |
+| Kept / dropped | 27 / **7** (drop rate **20.6%**) |
+| Drop reasons | 5 no applied evidence, 1 wrong number of reasons, 1 quotation not in the evidence |
+| Fit level lowered by the rule | **6** of the 27 kept (strong to stretch: d04, d09; possible to stretch: d05 twice, d12, d16 second role) |
+| Fit levels shown | 25 stretch, 2 possible, 0 strong |
+| Latency per request | mean 1.66 s, p50 1.65 s, p95 2.57 s (range 1.14 to 2.57 s) |
+| Resumes with nothing returned | 3 (d02 vision, d07 substation, d15 content), every recommendation dropped |
+
+Latency here is much lower than the 5.2 s p50 of the earlier run with the same model. The difference
+is most likely Google's capacity at the time (see "Which model"), not the code.
+
+A bug found by this run: a student with no chosen roles sends all 22 scored roles with the request, and
+the analyzer accepted at most 20, so the first attempt was refused with a validation error. The limit
+is now 60 and a test sends all 22. Separately, a catalogue role that the request did not score used to
+have no readiness and could reach "strong" with three applied skills. The analyzer now computes the
+readiness of every catalogue role itself (scores the caller sent win) before applying the ceiling.
+
+### Hand review, 18 dev resumes
+
+One reviewer's judgement of the **top** recommendation (the one the student sees first), against what
+the resume really contains and against the rule engine's own top role. Ten resumes across all branches:
+
+| Resume | Top recommendation (fit) | Rule engine's top role (readiness) | Sensible? | Why |
+| --- | --- | --- | --- | --- |
+| d01 web full stack | Frontend Developer (stretch) | Frontend Developer (20.7) | Yes | Figma screens turned into pages, HTML, CSS and JavaScript are real work |
+| d03 IT and databases | Backend Developer (stretch) | Backend Developer (8.7) | Partly | SQL and Oracle reports are real, but a database resume fits Data Analyst at least as well, which the model listed second (8.2) |
+| d06 ECE verification | VLSI Design Engineer (stretch) | VLSI Design Engineer (25.5) | Yes | RTL in Verilog and a UVM-style testbench are quoted directly |
+| d10 mechanical HVAC | Mechanical Design/CAD Engineer (stretch) | Site/Structural Engineer (11.9) | Partly | Right branch, but the resume is HVAC and drawings; one reason calls HVAC design "applied" while quoting the skills line |
+| d12 civil seismic | Site/Structural Engineer (stretch, lowered from possible) | Site/Structural Engineer (7.6) | Yes | ETABS frames, IS 1893 analysis, a SAP2000 truss |
+| d13 HR | Talent Acquisition Specialist (stretch) | Talent Acquisition Specialist (26.2) | Yes | Interview scheduling and onboarding kit are real. The third reason only restates a skills line. The earlier run gave this resume "Graduate Engineer Trainee" |
+| d14 sales | Sales / Business Development Executive (stretch) | Sales / Business Development Executive (28.2) | Yes | Salesforce follow-ups are real. The third role (Talent Acquisition) is weak, built from a skills line. The earlier run gave "Business Analyst" |
+| d16 talent acquisition | Talent Acquisition Specialist (possible) | Talent Acquisition Specialist (37.5) | Yes | Sourcing, 18 joining formalities, a TA internship. "Possible" matches the readiness of 37.5 |
+| d17 accounts and operations | Finance / Accounts Analyst (possible) | Finance / Accounts Analyst (38.8) | Yes | Tally entries, GST returns, a monthly MIS sheet |
+| d18 digital marketing | Digital Marketing Executive (stretch) | Digital Marketing Executive (25.0) | Yes | Google Ads budget, on-page SEO for 15 pages, an 8,000-subscriber newsletter. The second role (Content Writer) rests on a skills line |
+
+Top recommendation: **yes 8, partly 2, no 0** out of 10. In all 10 the model's top role equals or sits
+next to the rule engine's top role; for the 6 resumes where they differ, see d03 and d10 above. Plus 3
+resumes (d02, d07, d15) for which nothing was returned.
+
+What this shows:
+
+- **The non-technical roles fixed the weakest result of the earlier table.** HR and sales resumes now
+  get the roles they should (Talent Acquisition, Sales), where before an HR intern was told to become
+  an engineer trainee.
+- **The fit level is now consistent with the rule engine.** A role at 37.5 readiness is "possible", and
+  every role under 35 is "stretch". The students' screens no longer show "strong" next to 22%.
+  The cost: with these short resumes nothing reaches "strong", so the label says little.
+- **Second and third roles are weaker than the first.** Several of them lean on a single line of the
+  Skills section that the model words as "applied" experience (d10, d14, d18). The checks confirm that
+  the quotation is real, not that the claim is fair, so the review looked at the top role only.
+- **Three resumes got nothing.** For d02, d07 and d15 every recommendation was dropped for having no
+  applied skill. The cause is the same as before: the rules grade a skill "applied" only when it is
+  named inside a project or job sentence.
+
 ### Which model
 
 `gemini-3.8-flash`, `gemini-3.7-flash` and `gemini-3.6-flash` were overloaded when this was run
@@ -1374,7 +1440,7 @@ This is a one-afternoon observation of Google's capacity and may not hold later.
 
 ### Limits of this evaluation
 
-- 15 synthetic resumes, one reviewer, one model, free-tier quota, runs that differ by noise.
+- 15 to 18 synthetic resumes, one reviewer, one model, free-tier quota, runs that differ by noise. The 18-resume run was made once, with no prompt change.
 - The checks prove that a reason is grounded in the analysis, not that it is wise. Quality was judged
   by hand on 10 resumes only.
 - The prompt was changed once, on `ml/dev`. `ml/eval` was never used.
