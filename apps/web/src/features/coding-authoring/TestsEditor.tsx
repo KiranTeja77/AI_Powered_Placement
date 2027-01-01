@@ -37,7 +37,7 @@ export function TestsEditor({ control, register, errors, disabled }: Props) {
                 className="size-4 accent-primary"
                 {...register(`tests.${i}.sample`)}
               />
-              Sample test {i + 1} (shown to students)
+              Test {i + 1}: show to students as a sample
             </label>
             <Button
               type="button"

@@ -4,6 +4,20 @@ import { StatusBadge } from '@/components/StatusBadge'
 import type { ProblemDetail } from '@/lib/api/coding-types'
 import { DIFFICULTY_TONE, cap, topicLabel } from './labels'
 
+/**
+ * Statements are wrapped at about 100 columns in their source. Join those lines so the browser wraps
+ * them, but keep a line break after a bold label such as **Input** and before a list item.
+ */
+function unwrap(block: string): string {
+  const lines = block.split('\n')
+  return lines.reduce((out, line, i) => {
+    if (i === 0) return line
+    const previous = lines[i - 1]!
+    const keep = /^\*\*[^*]+\*\*$/.test(previous.trim()) || /^\s*([-*]|\d+\.)\s/.test(line)
+    return out + (keep ? '\n' : ' ') + line
+  }, '')
+}
+
 /** Bold and code spans are the only markdown the statements use. */
 function inline(text: string) {
   return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) => {
@@ -33,7 +47,7 @@ export function ProblemStatement({ problem }: { problem: ProblemDetail }) {
         <div className="space-y-2 text-base text-text">
           {problem.statement.split(/\n{2,}/).map((block, i) => (
             <p key={i} className="whitespace-pre-line">
-              {inline(block)}
+              {inline(unwrap(block))}
             </p>
           ))}
         </div>

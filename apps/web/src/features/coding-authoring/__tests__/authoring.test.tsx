@@ -109,7 +109,7 @@ describe('problem form', () => {
     await userEvent.type(screen.getByLabelText('Topics'), 'arrays')
     await userEvent.type(screen.getByLabelText('Test 1 expected output'), '3')
     await userEvent.type(screen.getByLabelText('Test 2 expected output'), '9')
-    await userEvent.click(screen.getByLabelText('Sample test 2 (shown to students)'))
+    await userEvent.click(screen.getByLabelText('Test 2: show to students as a sample'))
     await userEvent.click(screen.getByRole('button', { name: 'Save problem' }))
     expect(await screen.findByText('Add at least one hidden test')).toBeInTheDocument()
     expect(fetchMock).not.toHaveBeenCalled()
