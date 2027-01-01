@@ -99,11 +99,4 @@ test.describe('review screenshots', () => {
       fullPage: true,
     })
   })
-
-  test('the test player sample in the component catalogue at 1280px, light', async ({ page }) => {
-    await page.goto('/dev/components')
-    const section = page.locator('#dev-test-player').locator('xpath=..')
-    await expect(page.getByRole('timer')).toBeVisible()
-    await section.screenshot({ path: 'e2e/screenshots/dev-test-player-1280-light.png' })
-  })
 })

@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/PageHeader'
 import { ErrorState } from '@/components/ErrorState'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { QuestionDetail } from '@/lib/api/assessment-types'
+import { isMissing } from '@/lib/api/errors'
 import { useQuestion } from '@/lib/api/assessment-queries'
 import { QuestionForm } from './QuestionForm'
 import { toValues } from './mapping'
@@ -29,7 +30,7 @@ export default function QuestionFormPage() {
       </div>
     )
   }
-  if (editing && existing.isError && (existing.error as { status?: number }).status !== 404) {
+  if (editing && existing.isError && !isMissing(existing.error)) {
     return (
       <>
         <PageHeader breadcrumbs={crumbs} title={title} />

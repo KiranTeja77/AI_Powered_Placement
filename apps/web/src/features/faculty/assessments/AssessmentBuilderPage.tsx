@@ -16,7 +16,7 @@ import {
   useSaveAssessment,
   useFacultyAssessment,
 } from '@/lib/api/assessment-queries'
-import { ApiError, describeError } from '@/lib/api/errors'
+import { ApiError, describeError, isMissing } from '@/lib/api/errors'
 import { DetailsSection } from './DetailsSection'
 import { toInput, toValues } from './mapping'
 import { PreviewDialog } from './PreviewDialog'
@@ -63,14 +63,17 @@ export default function AssessmentBuilderPage() {
       </div>
     )
   }
-  if (id && existing.isError && (existing.error as { status?: number }).status !== 404) {
+  if (id && existing.isError && !isMissing(existing.error)) {
     return (
-      <div className="max-w-3xl rounded-md border border-border bg-surface">
-        <ErrorState
-          title="This assessment could not be loaded"
-          onRetry={() => void existing.refetch()}
-        />
-      </div>
+      <>
+        <PageHeader breadcrumbs={crumbs} title="Edit assessment" />
+        <div className="max-w-3xl rounded-md border border-border bg-surface">
+          <ErrorState
+            title="This assessment could not be loaded"
+            onRetry={() => void existing.refetch()}
+          />
+        </div>
+      </>
     )
   }
   if (id && !existing.data) {

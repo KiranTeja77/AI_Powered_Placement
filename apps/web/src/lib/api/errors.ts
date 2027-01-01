@@ -21,6 +21,17 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * The record asked for is not there for this person: it does not exist, the id is malformed, or it
+ * belongs to someone else. The screens treat all three the same way.
+ */
+export function isMissing(error: unknown): boolean {
+  return (
+    error instanceof ApiError &&
+    (error.status === 400 || error.status === 403 || error.status === 404)
+  )
+}
+
 interface ProblemBody {
   detail?: unknown
   code?: unknown

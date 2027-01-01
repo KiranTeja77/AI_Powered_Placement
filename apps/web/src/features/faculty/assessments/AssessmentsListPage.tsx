@@ -20,6 +20,10 @@ import { formatDateTime } from '@/lib/format'
 import { DeleteAssessmentDialog } from './DeleteAssessmentDialog'
 import { TRACKS } from './schemas'
 
+/** Students have attempted it: show the results. Otherwise there is nothing to read yet, so edit. */
+const openTarget = (a: FacultyAssessmentRow) =>
+  a.attempts > 0 ? `/f/assessments/${a.id}/results` : `/f/assessments/${a.id}`
+
 const trackLabel = (t: string) => TRACKS.find((x) => x.value === t)?.label ?? t
 
 /** Every assessment you created: publish, unpublish, edit, read the results, or delete it. */
@@ -46,7 +50,7 @@ export default function AssessmentsListPage() {
         accessorKey: 'title',
         header: 'Assessment',
         cell: ({ row }) => (
-          <Link to={`/f/assessments/${row.original.id}`} className="text-primary hover:underline">
+          <Link to={openTarget(row.original)} className="text-primary hover:underline">
             {row.original.title}
           </Link>
         ),
@@ -130,7 +134,7 @@ export default function AssessmentsListPage() {
         loading={list.isLoading}
         error={list.isError}
         onRetry={() => void list.refetch()}
-        onRowClick={(a) => navigate(`/f/assessments/${a.id}/results`)}
+        onRowClick={(a) => navigate(openTarget(a))}
         searchLabel="Search assessments"
         empty={
           <EmptyState

@@ -5,7 +5,14 @@ import { ErrorState } from '@/components/ErrorState'
 import { PageHeader } from '@/components/PageHeader'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAttemptResult } from '@/lib/api/assessment-queries'
+import { isMissing } from '@/lib/api/errors'
 import { ResultView } from './ResultView'
+
+const CRUMBS = [
+  { label: 'Home', to: '/s' },
+  { label: 'Assessments', to: '/s/assessments' },
+  { label: 'Result' },
+]
 
 export default function ResultPage() {
   const { attemptId = '' } = useParams()
@@ -19,24 +26,23 @@ export default function ResultPage() {
       </div>
     )
   }
-  if (result.isError) {
+  if (result.isError && !isMissing(result.error)) {
     return (
-      <div className="max-w-3xl rounded-md border border-border bg-surface">
-        <ErrorState title="This result could not be loaded" onRetry={result.refetch} />
-      </div>
+      <>
+        <PageHeader breadcrumbs={CRUMBS} title="Result" />
+        <div className="max-w-3xl rounded-md border border-border bg-surface">
+          <ErrorState
+            title="This result could not be loaded"
+            onRetry={() => void result.refetch()}
+          />
+        </div>
+      </>
     )
   }
   if (!result.data) {
     return (
       <>
-        <PageHeader
-          breadcrumbs={[
-            { label: 'Home', to: '/s' },
-            { label: 'Assessments', to: '/s/assessments' },
-            { label: 'Result' },
-          ]}
-          title="Result"
-        />
+        <PageHeader breadcrumbs={CRUMBS} title="Result" />
         <div className="max-w-3xl rounded-md border border-border bg-surface">
           <EmptyState
             icon={FileX}

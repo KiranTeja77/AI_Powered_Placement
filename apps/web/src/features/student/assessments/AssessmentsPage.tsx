@@ -89,6 +89,12 @@ function columnsFor(
     },
     { accessorKey: 'questionCount', header: 'Questions', meta: { numeric: true } },
     {
+      id: 'attempts',
+      header: 'Attempts',
+      meta: { numeric: true },
+      cell: ({ row }) => `${row.original.attemptsUsed} of ${row.original.maxAttempts}`,
+    },
+    {
       id: 'open',
       header: () => <span className="sr-only">Open</span>,
       enableSorting: false,
@@ -108,11 +114,21 @@ function columnsFor(
           status === 'completed' && a.attemptId
             ? `/s/results/${a.attemptId}`
             : `/s/assessments/${a.id}/${status === 'in_progress' ? 'take' : 'start'}`
+        // A test with attempts left sits under Available, so its earlier result is linked here.
+        const earlier = status === 'available' && a.attemptsUsed > 0 && a.attemptId && resultsOn
         return (
-          <Link to={to} className="text-primary hover:underline">
-            {action}
-            <span className="sr-only"> {a.title}</span>
-          </Link>
+          <span className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
+            {earlier && (
+              <Link to={`/s/results/${a.attemptId}`} className="text-primary hover:underline">
+                Last result
+                <span className="sr-only"> of {a.title}</span>
+              </Link>
+            )}
+            <Link to={to} className="text-primary hover:underline">
+              {a.attemptsUsed > 0 && status === 'available' ? 'Start another attempt' : action}
+              <span className="sr-only"> {a.title}</span>
+            </Link>
+          </span>
         )
       },
     },
@@ -138,9 +154,9 @@ export default function AssessmentsPage() {
         onValueChange={(tab) => setParams(tab === 'available' ? {} : { tab }, { replace: true })}
         className="max-w-5xl"
       >
-        <TabsList aria-label="Assessment status">
+        <TabsList aria-label="Assessment status" className="overflow-x-auto">
           {TABS.map((t) => (
-            <TabsTrigger key={t.status} value={t.status}>
+            <TabsTrigger key={t.status} value={t.status} className="whitespace-nowrap">
               {t.label}
             </TabsTrigger>
           ))}

@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Assessment, AttemptResult, TopicProgress } from '@/lib/api/assessment-types'
@@ -55,6 +55,20 @@ describe('AssessmentsPage', () => {
     for (const link of screen.getAllByRole('link', { name: /Start/ })) {
       expect(link).toHaveAttribute('href', '/s/assessments/as1/start')
     }
+  })
+
+  it('links the earlier result and a new attempt when attempts are left', async () => {
+    api.assessments.mockResolvedValue([
+      { ...ASSESSMENT, maxAttempts: 2, attemptsUsed: 1, attemptId: 'at9' },
+    ])
+    renderScreen(<AssessmentsPage />)
+    const result = await screen.findAllByRole('link', { name: /Last result/ })
+    expect(result[0]).toHaveAttribute('href', '/s/results/at9')
+    expect(screen.getAllByRole('link', { name: /Start another attempt/ })[0]).toHaveAttribute(
+      'href',
+      '/s/assessments/as1/start',
+    )
+    expect(screen.getAllByText('1 of 2').length).toBeGreaterThan(0)
   })
 
   it('offers Resume for an assessment in progress', async () => {
@@ -154,9 +168,15 @@ describe('ResultPage', () => {
     const { ApiError } = await import('@/lib/api/errors')
     api.result.mockRejectedValue(new ApiError({ status: 404, message: 'Not found' }))
     renderScreen(<ResultPage />, { route: '/s/results/x', path: '/s/results/:attemptId' })
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /retry|try again/i })).toBeInTheDocument(),
-    )
+    expect(await screen.findByText('No result to show')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Result', level: 1 })).toBeInTheDocument()
+  })
+
+  it('keeps the heading and offers a retry when the result cannot be loaded', async () => {
+    api.result.mockRejectedValue(new Error('down'))
+    renderScreen(<ResultPage />, { route: '/s/results/x', path: '/s/results/:attemptId' })
+    expect(await screen.findByRole('button', { name: /retry|try again/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Result', level: 1 })).toBeInTheDocument()
   })
 })
 

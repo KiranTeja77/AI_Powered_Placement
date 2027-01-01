@@ -29,8 +29,10 @@ Snapshot of the repository as of the hybrid AI program (Phases 1 to 4, 6 and 7 o
 | Admin permission matrix | Real (read-only) | `GET /api/v1/admin/permissions` |
 | Admin departments page | Real read; edit form not wired to a save endpoint (departments have only `GET /api/v1/departments`) | `DepartmentsPage.tsx` uses `authApi.departments` |
 | Demo accounts for local use | Real | `DemoAccountSeeder` |
-| Student overview, onboarding, profile checklist, roadmap, training, practice, assessments, results, progress, interviews, drives, feedback | UI only | hooks in `apps/web/src/lib/api/pending.ts` return empty results without a network call |
-| Faculty overview, students, student 360, mentoring, assessment builder, proctoring review, question bank | UI only | same |
+| Question bank (faculty create, edit, retire, delete; 150 read-only seed questions), assessment builder, publish and unpublish, attempts list and marking of short answers | Real, behind flags `assessments.question_bank` and `assessments.mock_tests` (off by default) | `QuestionController`, `FacultyAssessmentController`, `R__SeedQuestionBank`, tables `question`, `assessment`, `assessment_question` |
+| Student tests (list, start, take with server timer, autosave, resume, auto-submit), results, per-topic progress and latest scores | Real, behind `assessments.mock_tests` and `assessments.results` (off by default) | `StudentAssessmentController`, `AttemptService`, `AttemptSweeper`, tables `attempt`, `answer` |
+| Student overview (except latest scores), onboarding, profile checklist, roadmap, training, practice, interviews, drives, feedback | UI only | hooks in `apps/web/src/lib/api/pending.ts` return empty results without a network call |
+| Faculty overview, students, student 360, mentoring, proctoring review | UI only | same |
 | T&P overview, analytics, drives, create drive, eligibility, shortlist, academic import, placements | UI only | same |
 | Admin audit log, admin settings | UI only | `useAuditLog` is pending; settings form calls `notifyUnavailable` |
 | Recruiter overview, drive, candidates | UI only | pending hooks |
@@ -386,6 +388,10 @@ Re-reads the stored text, then applies the student's edits: **confirm** works on
 | `GET /resumes/analyses/{id}/jd-matches` | STUDENT (owner) | list matches |
 | `GET /resumes/analyses/{id}/jd-matches/{matchId}` | STUDENT (owner) | one match |
 | `DELETE /resumes/analyses/{id}/jd-matches/{matchId}` | STUDENT (owner) | delete one match |
+| `GET /faculty/questions`, `GET /faculty/questions/{id}`, `POST`, `PUT /{id}`, `POST /{id}/retire`, `DELETE /{id}` | FACULTY, flag `assessments.question_bank` | filter and page the bank (size cap 100), create, edit, retire or delete a question; seed questions are read only (403 `seed_question`), questions of another teacher 403 `not_owner`, a question in a started assessment is frozen (409) |
+| `GET/POST /faculty/assessments`, `GET/PUT/DELETE /faculty/assessments/{id}`, `POST /{id}/publish`, `/{id}/unpublish`, `GET /{id}/attempts`, `GET /{id}/pending-marking`, `PUT /faculty/attempts/{attemptId}/answers/{questionId}/marks` | FACULTY (owner), flag `assessments.mock_tests` | build, publish, read attempts and mark short answers; only approved, non-coding questions can be published |
+| `GET /student/assessments`, `GET /student/assessments/{id}`, `POST /student/assessments/{id}/attempts`, `GET /student/attempts/{id}`, `PUT /student/attempts/{id}/answers/{questionId}` (204, or 409 `attempt_closed`), `POST /student/attempts/{id}/submit` | STUDENT, flag `assessments.mock_tests` | list what is open to the student, start or resume an attempt, autosave an answer, submit |
+| `GET /student/attempts/{id}/result`, `GET /student/progress/topics`, `GET /student/scores` | STUDENT (owner), flag `assessments.results` | score, accuracy, topic breakdown and answer review; per-topic trend; latest scores |
 | `GET /admin/overview` | ADMIN | user totals |
 | `GET /admin/permissions` | ADMIN | the permission matrix |
 | `GET /admin/users`, `POST /admin/users` | ADMIN | list with filters and role counts; create staff and email an invite |
@@ -427,6 +433,11 @@ PostgreSQL 18, UUID primary keys `DEFAULT uuidv7()`, `ddl-auto: validate`, all c
 | `career_interest` (V3) | student's chosen roles | `student_id`, `role_id` | unique pair; cascade; index on role |
 | `resume_analysis` (V3) | saved analyses | `raw_text` (200 to 20,000 chars), `target_roles` JSONB, `result` JSONB, `confirmed_skills` JSONB, `engine_version`, `top_role`, `top_score` (0 to 100), `skill_count` | FK `student` cascade; index (student, created_at desc); GIN index on `result` |
 | `sign_in_event` (V6) | successful sign-ins for the admin chart | `user_id`, `signed_in_at` | FK cascade; index on time |
+| `question` (V13, rows from `R__SeedQuestionBank`) | the question bank | `seed_key` (unique, for seed rows), `type` (mcq_single, mcq_multi, numeric, short_answer, coding), `topic`, `department_id` (null means all), `difficulty`, `marks`, `explanation`, `options`, `numeric_answer`, `tolerance`, `accepted_answers`, `test_cases`, `status` (draft, in_review, approved, retired), `source` (seed or faculty), `created_by` (no foreign key, so seed rows survive account deletion) | |
+| `assessment` (V13) | a timed test | `title`, `track` (technical, aptitude, non_technical), `department_id` (null means all), `duration_minutes` (5 to 300), `starts_at`, `ends_at`, `total_marks`, `sections`, `proctoring` (stored, not enforced yet), `max_attempts` (1 to 10), `published`, `created_by` | FK `app_user` cascade |
+| `assessment_question` (V13) | questions in a test | `section_id`, `position`, `marks` | PK (assessment, question) |
+| `attempt` (V13) | one student's go at a test | `attempt_no`, `started_at`, `deadline_at` (started plus duration), `submitted_at`, `status` (in_progress, submitted, auto_submitted), `score`, `max_score`, `pending_count` | FKs cascade; unique (assessment, student, attempt_no) |
+| `answer` (V13) | saved answers | `response` (list of texts), `flagged`, `correct` (null while a teacher has to mark), `awarded`, `graded_by` | PK (attempt, question) |
 | `jd_match` (V7) | saved job matches | `analysis_id`, `jd_text` (200 to 8,000), `match_percent` (0 to 100), `result` JSONB | FK `resume_analysis` cascade; index (analysis, created_at desc) |
 
 Flyway history lives in `flyway_schema_history`. Repeatable migration: `R__SeedCatalogue` (Java).
@@ -469,8 +480,12 @@ Auth (public): `/login`, `/register`, `/forgot-password`, `/reset-password`, `/s
 | | `/s/resume` | analyzer input and history | Real | `/resumes/*`, `/roles` |
 | | `/s/resume/:id` | report with Skills, Gaps, Quality, Suggestions, Job match and AI insights (predicted field, meaning-level fit, how the layers work) | Real | `/resumes/analyses/{id}`, skills PATCH, `/jd-matches` |
 | | `/s/career` | roles and interests | Real | `/roles`, `/me/career-interests` |
-| | `/s/roadmap`, `/s/training/technical`, `/s/training/non-technical`, `/s/training/:topic/:lesson`, `/s/practice/coding/:id`, `/s/assessments`, `/s/assessments/:id/start`, `/s/assessments/:id/take`, `/s/results/:attemptId`, `/s/progress`, `/s/interviews`, `/s/drives`, `/s/drives/:id`, `/s/feedback` | learning, tests, drives | UI only | none (pending hooks) |
-| Faculty `/f` | `/f`, `/f/students`, `/f/students/:id`, `/f/mentoring`, `/f/assessments/new`, `/f/proctoring`, `/f/questions`, `/f/questions/new`, `/f/questions/:id` | mentoring, question bank, proctoring review | UI only | none |
+| | `/s/assessments`, `/s/assessments/:id/start`, `/s/assessments/:id/take` | test list (Available, Upcoming, In progress, Completed, Missed), rules page (consent, device check and full screen only when proctoring is on), the timed test | Real (flag `assessments.mock_tests`) | `/student/assessments*`, `/student/attempts/*` |
+| | `/s/results/:attemptId`, `/s/progress` | score, accuracy, topic breakdown, answer review; per-topic trend chart and table | Real (flag `assessments.results`) | `/student/attempts/{id}/result`, `/student/progress/topics` |
+| | `/s/roadmap`, `/s/training/technical`, `/s/training/non-technical`, `/s/training/:topic/:lesson`, `/s/practice/coding/:id`, `/s/interviews`, `/s/drives`, `/s/drives/:id`, `/s/feedback` | learning, drives | UI only | none (pending hooks) |
+| Faculty `/f` | `/f/questions`, `/f/questions/new`, `/f/questions/:id` | question bank list with filters, question form for every type | Real (flag `assessments.question_bank`) | `/faculty/questions*`, `/departments` |
+| | `/f/assessments`, `/f/assessments/new`, `/f/assessments/:id`, `/f/assessments/:id/results` | assessment list with publish, unpublish and delete, builder, attempts and marking of short answers | Real (flag `assessments.mock_tests`) | `/faculty/assessments*`, `/faculty/attempts/*` |
+| | `/f`, `/f/students`, `/f/students/:id`, `/f/mentoring`, `/f/proctoring` | mentoring, proctoring review | UI only | none |
 | T&P `/tp` | `/tp`, `/tp/analytics`, `/tp/drives`, `/tp/drives/new`, `/tp/drives/:id/eligibility`, `/tp/drives/:id/shortlist`, `/tp/academic-import`, `/tp/placements` | drives and analytics | UI only | none |
 | Admin `/admin` | `/admin` | overview and charts | Real | `/admin/overview`, `/admin/stats/*` |
 | | `/admin/users` | users | Real | `/admin/users*`, `/departments` |
@@ -499,10 +514,10 @@ Unknown paths under each role render a role placeholder page.
 
 | App | Count | What it covers |
 | --- | --- | --- |
-| Web unit (Vitest) | **295 tests in 28 files**; all passed at the last full run except one timing flake that passed when run alone | components, auth session and guards, schemas, API client, pending hooks, resume report and job match, admin screens |
-| API (JUnit, Testcontainers PostgreSQL) | **221** `@Test` methods plus 3 `@ParameterizedTest` methods in 27 test files (a count of declarations; a parameterized test runs once per case, and the full `./mvnw verify` was not run in this update, only CI's run of it) | one integration test class per controller (auth login, registration, refresh/logout, password reset, admin users, admin stats, permissions, resumes 20 tests, JD match 7, catalogue, career interests, me, security, seeders) and unit tests for tokens, password policy and the analyzer client |
+| Web unit (Vitest) | **398 tests in 36 files**; all passed at the last full run | components, auth session and guards, schemas, API client, pending hooks, resume report and job match, admin screens, student and faculty assessment pages |
+| API (JUnit, Testcontainers PostgreSQL) | **243** `@Test` methods plus 3 `@ParameterizedTest` methods in 30 test files (a count of declarations; a parameterized test runs once per case, and the full `./mvnw verify` was not run in this update, only CI's run of it) | one integration test class per controller (auth login, registration, refresh/logout, password reset, admin users, admin stats, permissions, resumes 20 tests, JD match 7, question bank 6, assessments 9, scoring 7, catalogue, career interests, me, security, seeders) and unit tests for tokens, password policy and the analyzer client |
 | ai-service (pytest) | **417 tests** passing and 6 skipped (the OCR ones, which need Tesseract) at the last run | each pipeline stage, API, data validation, JD match, accuracy |
-| End-to-end (Playwright) | **61** `test(` declarations in 12 spec files (a text count; some specs generate more by looping over routes and roles: a full local run executed 134 tests) | auth, student, faculty, T&P, admin, resume (including job match), keyboard navigation, accessibility (axe), design audit at 375, 768 and 1280 px in light and dark, screenshots |
+| End-to-end (Playwright) | **64** `test(` declarations in 15 spec files (a text count; some specs generate more by looping over routes and roles: a full local run executed 134 tests) | auth, student, faculty, T&P, admin, resume (including job match), keyboard navigation, accessibility (axe), design audit at 375, 768 and 1280 px in light and dark, screenshots |
 
 **Analyzer accuracy (`apps/ai-service/tests/test_accuracy.py`):** 15 hand-labelled synthetic resumes (CSE/IT 4, ECE 2, EEE 2, Mechanical 2, Civil 2, Non-technical 2, Edge cases 1), 298 labelled skills, **precision 1.0 and recall 1.0** overall and per branch, 6 labelled `possible` skills. Test thresholds: at least 0.9 overall and per branch, 0.85 per resume, 95 percent evidence-grade agreement. **Why the number is optimistic:** the resumes and the labels were written by the same people who wrote the engine, and aliases were tuned while labelling. It is a regression check, not a measure of accuracy on real resumes. No evaluation on real student resumes was found.
 
@@ -586,7 +601,8 @@ Input: synthetic fixture `apps/ai-service/tests/fixtures/resumes/01_cse_fullstac
 - The classifier and NER model are trained on public, mostly US resumes; the category labels do not map one-to-one to our 22 roles. No ML layer has been evaluated on real student resumes.
 - The accuracy figure (1.0 precision and recall) is on synthetic, self-labelled resumes and should not be quoted as real-world accuracy. No test on real resumes was found.
 - Contact and CGPA extraction rely on regular expressions and miss unusual formats.
-- Only the admin and resume areas are real. Faculty, T&P, recruiter, assessments, training, drives, proctoring, notifications, audit log and settings have no backend and show empty states; their forms say saving is not available.
+- Real areas are admin, the resume analyzer and, behind flags that are off by default, the question bank and mock tests (Phase 2). T&P, recruiter, training, drives, coding, proctoring, notifications, audit log and settings have no backend and show empty states; their forms say saving is not available.
+- Mock tests: short answers are marked by hand only (there is no automatic matching of the accepted answers), there is no negative marking, coding questions cannot be used in a test yet, and the proctoring settings of an assessment are stored but not enforced. A question or assessment cannot be changed once a student has started it.
 - Proctoring is UI only: no consent storage, events, recording or review data.
 - `faculty_assignment` is created but unused. Department create and edit have no endpoint.
 - The ai-service has no authentication of its own; it relies on the internal Docker network.
@@ -597,6 +613,6 @@ Input: synthetic fixture `apps/ai-service/tests/fixtures/resumes/01_cse_fullstac
 **Planned next (from `CLAUDE.md` and `docs/milestone-1-status.md`; none of it exists yet)**
 - Real-data student overview and a demo mode with labelled sample data.
 - PDF and image resume upload with OCR.
-- Question bank, assessments and scoring, secure proctoring logic, the eligibility engine and shortlists, drives, exports, recruiter access control, notification delivery, and the personalised roadmap.
+- Secure proctoring logic, the eligibility engine and shortlists, drives, exports, recruiter access control, notification delivery, and the personalised roadmap.
 - Evaluating all layers on real student resumes with consent; growing the taxonomy from reviewed NER candidates.
 - Learning from placement outcomes: no plan found beyond "continuous updates" listed as future.

@@ -89,13 +89,20 @@ settings, 10 demo data and release. Rules for it:
   starts only on the user's word.
 
 Built so far: Phase 0 (feature manager), Phase 1 (resume upload with OCR, flag `resume.upload`, off by
-default) and Phase 1.5 (non-technical roles: taxonomy 1.3 with 495 skills, 22 roles of which 8 are
+default), Phase 1.5 (non-technical roles: taxonomy 1.3 with 495 skills, 22 roles of which 8 are
 non-technical, a ranked `best_fit` list in the analyzer, the grouped role picker, and the "Best-fit
-roles" section on the report behind the flag `resume.best_fit`, off by default).
+roles" section on the report behind the flag `resume.best_fit`, off by default) and Phase 2 (question
+bank, timed mock tests, scoring, results and progress, behind `assessments.question_bank`,
+`assessments.mock_tests` and `assessments.results`, all off by default). Phase 2 in short: faculty write
+questions and build, publish and mark assessments; a seeded bank of 150 original questions is read
+only; students take a test with a server-side timer, autosave, resume after a refresh and auto-submit
+at time-up; MCQ and numeric answers are scored by the server, short answers wait for a teacher; a
+question or assessment is frozen once a student has started. Coding questions can sit in the bank but
+cannot be used in a test until Phase 3, and proctoring is not enforced until Phase 4.
 
-Not built yet (each arrives with its phase and flag): question bank
-logic, scoring, coding execution, proctoring logic, roadmap, mock interviews, mentoring, eligibility
-engine, exports, recruiter access control, notification delivery, audit log page, settings.
+Not built yet (each arrives with its phase and flag): coding execution, proctoring logic, roadmap, mock
+interviews, mentoring, eligibility engine, exports, recruiter access control, notification delivery,
+audit log page, settings.
 
 ### The "no mock data" rule
 
