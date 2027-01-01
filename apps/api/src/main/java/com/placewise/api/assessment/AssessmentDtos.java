@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -22,9 +23,37 @@ final class AssessmentDtos {
     record PickedQuestion(@NotNull UUID questionId, @NotBlank @Size(max = 64) String sectionId,
             @NotNull BigDecimal marks) {}
 
-    /** The settings the proctoring phase will read. Stored now, enforced later. */
-    record ProctoringDto(boolean fullScreenRequired, boolean tabSwitchLogging, boolean cameraRequired,
-            boolean microphoneRequired, @Min(1) @Max(10) int warningThreshold) {}
+    /**
+     * How a test is proctored. {@code level} is "off", "basic" (full screen, tab switches, blocked copy and
+     * paste) or "strict" (basic plus a camera check in the browser). The three flags before it are what older
+     * tests stored; they are kept in step with the level. Alerts are signals for review, not proof.
+     */
+    record ProctoringDto(Boolean fullScreenRequired, Boolean tabSwitchLogging, Boolean cameraRequired,
+            Boolean microphoneRequired, @Min(1) @Max(20) Integer warningThreshold,
+            @Pattern(regexp = "off|basic|strict") String level, Boolean autoSubmit, Boolean allowBasicFallback) {
+
+        /** Anything left out counts as off (or 5 warnings), so an older client and a newer one both work. */
+        public ProctoringDto {
+            boolean camera = Boolean.TRUE.equals(cameraRequired);
+            boolean screen = Boolean.TRUE.equals(fullScreenRequired) || Boolean.TRUE.equals(tabSwitchLogging);
+            if (level == null) {
+                level = camera ? "strict" : screen ? "basic" : "off";
+            }
+            fullScreenRequired = !level.equals("off");
+            tabSwitchLogging = !level.equals("off");
+            cameraRequired = level.equals("strict");
+            microphoneRequired = Boolean.TRUE.equals(microphoneRequired);
+            warningThreshold = warningThreshold == null ? 5 : warningThreshold;
+            autoSubmit = Boolean.TRUE.equals(autoSubmit);
+            allowBasicFallback = Boolean.TRUE.equals(allowBasicFallback);
+        }
+
+        public ProctoringDto(boolean fullScreenRequired, boolean tabSwitchLogging, boolean cameraRequired,
+                boolean microphoneRequired, int warningThreshold) {
+            this(fullScreenRequired, tabSwitchLogging, cameraRequired, microphoneRequired, warningThreshold, null,
+                    false, false);
+        }
+    }
 
     record AssessmentRequest(
             @NotBlank @Size(min = 3, max = 120) String title,

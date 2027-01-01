@@ -7,6 +7,7 @@ import com.placewise.api.assessment.AttemptDtos.AttemptResult;
 import com.placewise.api.assessment.AttemptDtos.AttemptView;
 import com.placewise.api.assessment.AttemptDtos.ProgressPoint;
 import com.placewise.api.assessment.AttemptDtos.RecommendedPractice;
+import com.placewise.api.assessment.AttemptDtos.ProctoringState;
 import com.placewise.api.assessment.AttemptDtos.SavedAnswer;
 import com.placewise.api.assessment.AttemptDtos.ScoreSummary;
 import com.placewise.api.assessment.AttemptDtos.StudentAssessment;
@@ -15,6 +16,7 @@ import com.placewise.api.assessment.AttemptDtos.SubmitResult;
 import com.placewise.api.assessment.AttemptDtos.TakeQuestion;
 import com.placewise.api.assessment.AttemptDtos.TopicProgress;
 import com.placewise.api.assessment.AttemptDtos.TopicScore;
+import com.placewise.api.assessment.ProctoringDtos.StartRequest;
 import com.placewise.api.assessment.AssessmentDtos.SectionDto;
 import com.placewise.api.assessment.QuestionDtos.OptionDto;
 import com.placewise.api.assessment.Scoring.Grade;
@@ -24,6 +26,7 @@ import com.placewise.api.common.ApiException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.ResultSet;
+import java.security.SecureRandom;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.Clock;
@@ -36,6 +39,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -147,7 +151,7 @@ class AttemptService {
     // ---- starting and resuming ---------------------------------------------------------------------
 
     @Transactional
-    AttemptView start(UUID student, UUID assessmentId) {
+    AttemptView start(UUID student, UUID assessmentId, StartRequest request) {
         expireFor(student);
         StudentAssessmentDetail assessment = detail(student, assessmentId);
         if (assessment.status().equals("in_progress")) {
@@ -168,12 +172,53 @@ class AttemptService {
         }
         BigDecimal max = jdbc.queryForObject("SELECT coalesce(sum(marks), 0) FROM assessment_question "
                 + "WHERE assessment_id = ?", BigDecimal.class, assessmentId);
+        ProctoringDto settings = assessment.proctoring();
+        String level = effectiveLevel(settings.level());
+        int extraMinutes = 0;
+        boolean exempt = false;
+        boolean noCamera = false;
+        List<Map<String, Object>> exemption = jdbc.queryForList("SELECT extra_minutes, no_camera FROM "
+                + "proctoring_exemption WHERE assessment_id = ? AND student_id = ?", assessmentId, student);
+        if (!exemption.isEmpty()) {
+            extraMinutes = (Integer) exemption.get(0).get("extra_minutes");
+            noCamera = (Boolean) exemption.get(0).get("no_camera");
+            exempt = true;
+            if (noCamera && level.equals("strict")) {
+                level = "basic";
+            }
+        }
+        boolean consent = request != null && Boolean.TRUE.equals(request.consent());
+        if (!level.equals("off") && !consent) {
+            throw new ApiException(HttpStatus.CONFLICT, "consent_required",
+                    "You need to agree to the monitoring before you can start this test.", Map.of(), null);
+        }
+        boolean fallback = false;
+        if (level.equals("strict") && request != null && "denied".equals(request.camera())) {
+            if (!settings.allowBasicFallback()) {
+                throw new ApiException(HttpStatus.CONFLICT, "camera_required",
+                        "This test needs your camera, and it is not available. Allow the camera for this site, "
+                                + "or ask your teacher about another way to take the test.", Map.of(), null);
+            }
+            level = "basic";
+            fallback = true;
+        }
         try {
             UUID attemptId = jdbc.queryForObject("""
-                    INSERT INTO attempt (assessment_id, student_id, attempt_no, started_at, deadline_at, max_score)
-                    VALUES (?, ?, ?, ?, ?, ?) RETURNING id
+                    INSERT INTO attempt (assessment_id, student_id, attempt_no, started_at, deadline_at, max_score,
+                        shuffle_seed, proctoring_level, consented_at, extra_minutes, exempt)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id
                     """, UUID.class, assessmentId, student, assessment.attemptsUsed() + 1, Timestamp.from(now),
-                    Timestamp.from(now.plusSeconds(assessment.durationMinutes() * 60L)), max);
+                    Timestamp.from(now.plusSeconds((assessment.durationMinutes() + extraMinutes) * 60L)), max,
+                    new SecureRandom().nextLong(), level, level.equals("off") ? null : Timestamp.from(now),
+                    extraMinutes, exempt);
+            if (!level.equals("off")) {
+                jdbc.update("INSERT INTO attempt_event (attempt_id, type, occurred_at) VALUES (?, 'consent_given', ?)",
+                        attemptId, Timestamp.from(now));
+            }
+            if (fallback) {
+                jdbc.update("INSERT INTO attempt_event (attempt_id, type, occurred_at) VALUES (?, 'camera_denied', ?)",
+                        attemptId, Timestamp.from(now));
+            }
             return view(student, attemptId);
         } catch (DuplicateKeyException twoTabs) {
             // Two requests started at once; the other one won. Use its attempt.
@@ -183,13 +228,32 @@ class AttemptService {
         }
     }
 
+    /** A test is only proctored while the feature is on; a strict one needs the camera feature too. */
+    private String effectiveLevel(String level) {
+        if (level.equals("off") || !flagOn("proctoring.monitoring")) {
+            return "off";
+        }
+        return level.equals("strict") && !flagOn("proctoring.camera_check") ? "basic" : level;
+    }
+
+    private boolean flagOn(String key) {
+        return Boolean.TRUE.equals(jdbc.query("SELECT enabled FROM feature_flag WHERE key = ?",
+                rs -> rs.next() ? rs.getBoolean(1) : false, key));
+    }
+
+    static ApiException sessionReplaced() {
+        return new ApiException(HttpStatus.CONFLICT, "session_replaced",
+                "This test is open in another tab or device, so this one is paused.", Map.of(), null);
+    }
+
     /** The test player's state. Also the way back into an attempt after a refresh. */
     @Transactional
     AttemptView view(UUID student, UUID attemptId) {
         finalizeIfExpired(attemptId);
         List<Map<String, Object>> rows = jdbc.queryForList("""
                 SELECT t.assessment_id, t.attempt_no, t.status, t.started_at, t.deadline_at,
-                       a.title, a.sections::text AS sections_json
+                       t.shuffle_seed, t.proctoring_level, t.warnings, t.exempt,
+                       a.title, a.sections::text AS sections_json, a.proctoring::text AS proctoring_json
                 FROM attempt t JOIN assessment a ON a.id = t.assessment_id
                 WHERE t.id = ? AND t.student_id = ?""", attemptId, student);
         if (rows.isEmpty()) {
@@ -212,21 +276,45 @@ class AttemptService {
                     texts, rs.getBigDecimal("marks"), sectionNames.getOrDefault(rs.getString("section_id"), ""),
                     rs.getObject("problem_id", UUID.class), rs.getString("problem_title"));
         }, assessmentId);
+        long seed = (Long) row.get("shuffle_seed");
+        questions = shuffled(questions, seed);
+        ProctoringDto settings = json.readValue((String) row.get("proctoring_json"), ProctoringDto.class);
+        String level = (String) row.get("proctoring_level");
+        ProctoringState proctoring = new ProctoringState(level, (Integer) row.get("warnings"),
+                settings.warningThreshold(), settings.autoSubmit(), (Boolean) row.get("exempt"),
+                settings.level().equals("strict") && level.equals("basic"));
         List<SavedAnswer> answers = jdbc.query("SELECT question_id, response::text AS response, flagged "
                 + "FROM answer WHERE attempt_id = ?", (rs, i) -> new SavedAnswer(rs.getObject("question_id", UUID.class),
                 json.readValue(rs.getString("response"), STRINGS), rs.getBoolean("flagged")), attemptId);
         return new AttemptView(attemptId, assessmentId, (String) row.get("title"), (Integer) row.get("attempt_no"),
                 (String) row.get("status"), ((Timestamp) row.get("started_at")).toInstant(),
-                ((Timestamp) row.get("deadline_at")).toInstant(), clock.instant(), questions, answers);
+                ((Timestamp) row.get("deadline_at")).toInstant(), clock.instant(), questions, answers, proctoring);
+    }
+
+    /**
+     * Each student sees the questions of a section, and the options of a multiple-choice question, in an
+     * order fixed by the attempt's own seed. The same seed gives the same order again, so a teacher can see
+     * what the student saw. Sections keep their order.
+     */
+    static List<TakeQuestion> shuffled(List<TakeQuestion> questions, long seed) {
+        Map<String, List<TakeQuestion>> bySection = new LinkedHashMap<>();
+        questions.forEach(q -> bySection.computeIfAbsent(q.section(), k -> new ArrayList<>()).add(q));
+        List<TakeQuestion> out = new ArrayList<>();
+        bySection.forEach((section, group) -> Shuffle.of(group, seed, section).forEach(q -> {
+            boolean choice = q.type().equals("mcq_single") || q.type().equals("mcq_multi");
+            out.add(choice ? new TakeQuestion(q.id(), q.prompt(), q.type(), Shuffle.of(q.options(), seed,
+                    q.id().toString()), q.marks(), q.section(), q.problemId(), q.problemTitle()) : q);
+        }));
+        return out;
     }
 
     // ---- answering -----------------------------------------------------------------------------------
 
     /** Saves one answer. Returns false when time was already up, in which case the attempt is closed. */
     @Transactional
-    boolean save(UUID student, UUID attemptId, UUID questionId, AnswerRequest request) {
+    boolean save(UUID student, UUID attemptId, UUID questionId, AnswerRequest request, UUID session) {
         List<Map<String, Object>> rows = jdbc.queryForList("""
-                SELECT t.status, t.deadline_at, t.assessment_id FROM attempt t
+                SELECT t.status, t.deadline_at, t.assessment_id, t.session_id FROM attempt t
                 WHERE t.id = ? AND t.student_id = ? FOR UPDATE""", attemptId, student);
         if (rows.isEmpty()) {
             throw ApiException.notFound("Attempt not found.");
@@ -239,6 +327,10 @@ class AttemptService {
         if (clock.instant().isAfter(deadline.plus(GRACE))) {
             finalizeIfExpired(attemptId);
             return false;
+        }
+        UUID holder = (UUID) row.get("session_id");
+        if (session != null && holder != null && !holder.equals(session)) {
+            throw sessionReplaced();
         }
         Integer inTest = jdbc.queryForObject("SELECT count(*) FROM assessment_question WHERE assessment_id = ? "
                 + "AND question_id = ?", Integer.class, row.get("assessment_id"), questionId);
@@ -277,7 +369,7 @@ class AttemptService {
         stale.forEach(this::finalizeAttempt);
     }
 
-    private void finalizeIfExpired(UUID attemptId) {
+    void finalizeIfExpired(UUID attemptId) {
         Integer stale = jdbc.queryForObject("SELECT count(*) FROM attempt WHERE id = ? AND status = 'in_progress' "
                 + "AND deadline_at < ?", Integer.class, attemptId, Timestamp.from(clock.instant().minus(GRACE)));
         if (stale != null && stale > 0) {
@@ -285,7 +377,7 @@ class AttemptService {
         }
     }
 
-    /** Called by the sweeper every minute; returns how many attempts it closed. */
+    /** Called by the sweeper every 15 seconds; returns how many attempts it closed. */
     @Transactional
     int sweepExpired() {
         List<UUID> stale = jdbc.queryForList("SELECT id FROM attempt WHERE status = 'in_progress' AND deadline_at < ?",
@@ -329,8 +421,9 @@ class AttemptService {
                     grade.awarded());
         }, attemptId, assessmentId);
 
-        jdbc.update("UPDATE attempt SET status = ?, submitted_at = ? WHERE id = ?",
-                late ? "auto_submitted" : "submitted", Timestamp.from(late ? deadline : now), attemptId);
+        jdbc.update("UPDATE attempt SET status = ?, submitted_at = ?, auto_reason = ? WHERE id = ?",
+                late ? "auto_submitted" : "submitted", Timestamp.from(late ? deadline : now), late ? "time" : null,
+                attemptId);
         recompute(attemptId);
     }
 
