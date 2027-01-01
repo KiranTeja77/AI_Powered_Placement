@@ -2,6 +2,8 @@ import { Route, Routes } from 'react-router'
 import { RolePlaceholder } from '@/app/RolePlaceholder'
 import { FeatureRoute } from '@/features/flags/FeatureGate'
 import { FEATURE } from '@/features/flags/keys'
+import ProblemFormPage from '@/features/coding-authoring/ProblemFormPage'
+import ProblemsPage from '@/features/coding-authoring/ProblemsPage'
 import AssessmentBuilderPage from '@/features/faculty/assessments/AssessmentBuilderPage'
 import AssessmentResultsPage from '@/features/faculty/assessments/AssessmentResultsPage'
 import AssessmentsListPage from '@/features/faculty/assessments/AssessmentsListPage'
@@ -18,6 +20,30 @@ export default function FacultyRoutes() {
   return (
     <Routes>
       <Route index element={<FacultyOverviewPage />} />
+      <Route
+        path="problems"
+        element={
+          <FeatureRoute flag={FEATURE.codingAuthoring}>
+            <ProblemsPage base="/f/problems" home="/f" />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="problems/new"
+        element={
+          <FeatureRoute flag={FEATURE.codingAuthoring}>
+            <ProblemFormPage base="/f/problems" home="/f" />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="problems/:id"
+        element={
+          <FeatureRoute flag={FEATURE.codingAuthoring}>
+            <ProblemFormPage base="/f/problems" home="/f" />
+          </FeatureRoute>
+        }
+      />
       <Route
         path="students"
         element={

@@ -2,6 +2,8 @@ import { Route, Routes } from 'react-router'
 import { RolePlaceholder } from '@/app/RolePlaceholder'
 import { FeatureRoute } from '@/features/flags/FeatureGate'
 import { FEATURE } from '@/features/flags/keys'
+import ProblemFormPage from '@/features/coding-authoring/ProblemFormPage'
+import ProblemsPage from '@/features/coding-authoring/ProblemsPage'
 import AuditPage from '@/features/admin/audit/AuditPage'
 import FeaturesPage from '@/features/admin/features/FeaturesPage'
 import DepartmentsPage from '@/features/admin/departments/DepartmentsPage'
@@ -16,6 +18,30 @@ export default function AdminRoutes() {
     <Routes>
       <Route index element={<AdminOverviewPage />} />
       <Route path="users" element={<UsersPage />} />
+      <Route
+        path="problems"
+        element={
+          <FeatureRoute flag={FEATURE.codingAuthoring}>
+            <ProblemsPage base="/admin/problems" home="/admin" />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="problems/new"
+        element={
+          <FeatureRoute flag={FEATURE.codingAuthoring}>
+            <ProblemFormPage base="/admin/problems" home="/admin" />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="problems/:id"
+        element={
+          <FeatureRoute flag={FEATURE.codingAuthoring}>
+            <ProblemFormPage base="/admin/problems" home="/admin" />
+          </FeatureRoute>
+        }
+      />
       <Route path="departments" element={<DepartmentsPage />} />
       <Route path="roles" element={<RolesPage />} />
       <Route path="features" element={<FeaturesPage />} />

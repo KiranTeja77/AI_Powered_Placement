@@ -103,6 +103,12 @@ export const NAV: Record<Role, NavItem[]> = {
       feature: FEATURE.mockTests,
     },
     {
+      label: 'Coding problems',
+      to: '/f/problems',
+      icon: Code,
+      feature: FEATURE.codingAuthoring,
+    },
+    {
       label: 'Proctoring review',
       to: '/f/proctoring',
       icon: ShieldCheck,
@@ -143,6 +149,12 @@ export const NAV: Record<Role, NavItem[]> = {
       icon: ScrollText,
       group: 'System',
       feature: FEATURE.adminAudit,
+    },
+    {
+      label: 'Coding problems',
+      to: '/admin/problems',
+      icon: Code,
+      feature: FEATURE.codingAuthoring,
     },
     { label: 'Features', to: '/admin/features', icon: ToggleRight },
     { label: 'Settings', to: '/admin/settings', icon: Settings, feature: FEATURE.adminSettings },
