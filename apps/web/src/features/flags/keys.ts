@@ -18,6 +18,7 @@ export const FEATURE = {
   mockTests: 'assessments.mock_tests',
   results: 'assessments.results',
   codingPractice: 'coding.practice',
+  codingAuthoring: 'coding.authoring',
   codingInTests: 'coding.in_assessments',
   proctoring: 'proctoring.monitoring',
   proctoringReview: 'proctoring.review',

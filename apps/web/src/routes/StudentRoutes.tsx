@@ -15,6 +15,7 @@ import InterviewsPage from '@/features/student/misc/InterviewsPage'
 import OnboardingPage from '@/features/student/onboarding/OnboardingPage'
 import OverviewPage from '@/features/student/overview/OverviewPage'
 import CodingPage from '@/features/student/practice/CodingPage'
+import ProblemListPage from '@/features/student/practice/ProblemListPage'
 import ProfilePage from '@/features/student/profile/ProfilePage'
 import ProgressPage from '@/features/student/progress/ProgressPage'
 import ResultPage from '@/features/student/results/ResultPage'
@@ -67,6 +68,14 @@ export default function StudentRoutes() {
         element={
           <FeatureRoute flag={FEATURE.catalogue}>
             <LessonPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="practice"
+        element={
+          <FeatureRoute flag={FEATURE.codingPractice}>
+            <ProblemListPage />
           </FeatureRoute>
         }
       />

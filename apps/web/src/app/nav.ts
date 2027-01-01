@@ -5,6 +5,7 @@ import {
   ChartNoAxesColumn,
   ClipboardCheck,
   ClipboardList,
+  Code,
   FileText,
   FileUp,
   GraduationCap,
@@ -72,6 +73,7 @@ export const NAV: Record<Role, NavItem[]> = {
       group: 'Practice',
       feature: FEATURE.mockTests,
     },
+    { label: 'Coding practice', to: '/s/practice', icon: Code, feature: FEATURE.codingPractice },
     { label: 'Progress', to: '/s/progress', icon: ChartNoAxesColumn, feature: FEATURE.results },
     { label: 'Interviews', to: '/s/interviews', icon: Video, feature: FEATURE.interviews },
     {
