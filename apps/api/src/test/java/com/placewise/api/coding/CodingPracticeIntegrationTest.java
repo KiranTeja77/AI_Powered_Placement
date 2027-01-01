@@ -37,14 +37,14 @@ class CodingPracticeIntegrationTest extends CodingTestBase {
 
     @Test
     void theListFiltersAndNeverShowsHiddenTests() throws Exception {
-        String id = createProblem("Add two numbers");
+        String id = createProblem("Quokka addition");
         String token = student("a@college.edu", "21CS001");
-        getAs(BASE + "/problems?search=add", token).andExpect(status().isOk())
+        getAs(BASE + "/problems?search=quokka", token).andExpect(status().isOk())
                 .andExpect(jsonPath("$.items.length()").value(1)).andExpect(jsonPath("$.items[0].id").value(id))
                 .andExpect(jsonPath("$.items[0].solved").value(false)).andExpect(jsonPath("$.streakDays").value(0));
-        getAs(BASE + "/problems?difficulty=hard&search=add", token).andExpect(jsonPath("$.items.length()").value(0));
-        getAs(BASE + "/problems?topic=arrays&search=add", token).andExpect(jsonPath("$.items.length()").value(1));
-        getAs(BASE + "/problems?solved=solved&search=add", token).andExpect(jsonPath("$.items.length()").value(0));
+        getAs(BASE + "/problems?difficulty=hard&search=quokka", token).andExpect(jsonPath("$.items.length()").value(0));
+        getAs(BASE + "/problems?topic=arrays&search=quokka", token).andExpect(jsonPath("$.items.length()").value(1));
+        getAs(BASE + "/problems?solved=solved&search=quokka", token).andExpect(jsonPath("$.items.length()").value(0));
 
         ResultActions detail = getAs(BASE + "/problems/" + id, token).andExpect(status().isOk())
                 .andExpect(jsonPath("$.sampleTests.length()").value(2))
