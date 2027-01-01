@@ -10,6 +10,7 @@ import DepartmentsPage from '@/features/admin/departments/DepartmentsPage'
 import AdminOverviewPage from '@/features/admin/overview/AdminOverviewPage'
 import RolesPage from '@/features/admin/roles/RolesPage'
 import SettingsPage from '@/features/admin/settings/SettingsPage'
+import SubmissionsPage from '@/features/admin/submissions/SubmissionsPage'
 import UsersPage from '@/features/admin/users/UsersPage'
 
 /** Every admin screen. Loaded as one chunk, only for admins. Paths are relative to /admin. */
@@ -18,6 +19,14 @@ export default function AdminRoutes() {
     <Routes>
       <Route index element={<AdminOverviewPage />} />
       <Route path="users" element={<UsersPage />} />
+      <Route
+        path="submissions"
+        element={
+          <FeatureRoute flag={FEATURE.codingAuthoring}>
+            <SubmissionsPage />
+          </FeatureRoute>
+        }
+      />
       <Route
         path="problems"
         element={

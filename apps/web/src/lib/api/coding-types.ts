@@ -169,3 +169,37 @@ export interface AdminProblemDetail {
   editable: boolean
   tests: AdminTest[]
 }
+
+export interface AdminSubmissionRow {
+  id: string
+  studentName: string
+  studentEmail: string
+  problemId: string
+  problemTitle: string
+  language: CodeLanguage
+  verdict: VerdictCode
+  passed: number
+  total: number
+  createdAt: string
+}
+
+export interface AdminSubmissionPage {
+  items: AdminSubmissionRow[]
+  total: number
+  page: number
+  size: number
+}
+
+export interface AdminSubmissionDetail extends AdminSubmissionRow {
+  rollNo: string | null
+  code: string
+  runtimeMs: number | null
+}
+
+export interface SubmissionQuery {
+  student?: string
+  problemId?: string
+  verdict?: string
+  from?: string
+  to?: string
+}
