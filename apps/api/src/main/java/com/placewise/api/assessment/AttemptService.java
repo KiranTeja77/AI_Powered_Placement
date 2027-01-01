@@ -293,25 +293,30 @@ class AttemptService {
 
     /** Scores every question of the attempt and closes it. Safe to call twice. */
     void finalizeAttempt(UUID attemptId) {
-        List<Map<String, Object>> locked = jdbc.queryForList("SELECT assessment_id, status, deadline_at "
-                + "FROM attempt WHERE id = ? FOR UPDATE", attemptId);
+        List<Map<String, Object>> locked = jdbc.queryForList("SELECT assessment_id, student_id, started_at, status, "
+                + "deadline_at FROM attempt WHERE id = ? FOR UPDATE", attemptId);
         if (locked.isEmpty() || !"in_progress".equals(locked.get(0).get("status"))) {
             return;
         }
         UUID assessmentId = (UUID) locked.get(0).get("assessment_id");
+        UUID studentId = (UUID) locked.get(0).get("student_id");
+        Instant startedAt = ((Timestamp) locked.get(0).get("started_at")).toInstant();
         Instant deadline = ((Timestamp) locked.get(0).get("deadline_at")).toInstant();
         Instant now = clock.instant();
         boolean late = now.isAfter(deadline);
 
         jdbc.query("""
                 SELECT aq.question_id, aq.marks, q.type, q.options::text AS options, q.numeric_answer, q.tolerance,
-                       ans.response::text AS response
+                       q.problem_id, ans.response::text AS response
                 FROM assessment_question aq JOIN question q ON q.id = aq.question_id
                 LEFT JOIN answer ans ON ans.attempt_id = ? AND ans.question_id = aq.question_id
                 WHERE aq.assessment_id = ?""", rs -> {
             List<String> response = rs.getString("response") == null ? List.of()
                     : json.readValue(rs.getString("response"), STRINGS);
-            Grade grade = Scoring.grade(key(rs), response);
+            UUID problemId = rs.getObject("problem_id", UUID.class);
+            Grade grade = "coding".equals(rs.getString("type")) && problemId != null
+                    ? codingGrade(studentId, problemId, startedAt, now, rs.getBigDecimal("marks"))
+                    : Scoring.grade(key(rs), response);
             jdbc.update("""
                     INSERT INTO answer (attempt_id, question_id, response, saved_at, correct, awarded)
                     VALUES (?, ?, '[]'::jsonb, ?, ?, ?)
@@ -324,6 +329,28 @@ class AttemptService {
         jdbc.update("UPDATE attempt SET status = ?, submitted_at = ? WHERE id = ?",
                 late ? "auto_submitted" : "submitted", Timestamp.from(late ? deadline : now), attemptId);
         recompute(attemptId);
+    }
+
+    /**
+     * A coding question is marked by what the student submitted on its practice problem while the attempt was
+     * open: the best submission gives marks in proportion to the hidden and sample tests it passed. Nothing
+     * submitted is zero, not "waiting for a teacher".
+     */
+    private Grade codingGrade(UUID student, UUID problem, Instant from, Instant to, BigDecimal marks) {
+        List<int[]> best = jdbc.query("""
+                SELECT passed, total FROM coding_submission
+                WHERE student_id = ? AND problem_id = ? AND created_at >= ? AND created_at <= ? AND total > 0
+                ORDER BY passed::numeric / total DESC, created_at DESC LIMIT 1""",
+                (rs, i) -> new int[] {rs.getInt("passed"), rs.getInt("total")}, student, problem,
+                Timestamp.from(from), Timestamp.from(to));
+        if (best.isEmpty()) {
+            return new Grade(false, BigDecimal.ZERO);
+        }
+        int passed = best.get(0)[0];
+        int total = best.get(0)[1];
+        BigDecimal awarded = marks.multiply(BigDecimal.valueOf(passed))
+                .divide(BigDecimal.valueOf(total), 2, java.math.RoundingMode.HALF_UP);
+        return new Grade(passed == total, awarded);
     }
 
     /** Adds up the marks and counts the short answers still waiting for a teacher. */

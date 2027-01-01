@@ -228,7 +228,16 @@ class AssessmentService {
             errors.put("totalMarks", "Total marks must equal what the picked questions add up to");
         }
         if (a.questions().stream().anyMatch(q -> q.type().equals("coding"))) {
-            errors.put("questions", "Coding questions cannot be used in a test yet");
+            Boolean codingOn = jdbc.query("SELECT enabled FROM feature_flag WHERE key = 'coding.in_assessments'",
+                    rs -> rs.next() ? rs.getBoolean(1) : false);
+            Integer unlinked = jdbc.queryForObject("""
+                    SELECT count(*) FROM assessment_question aq JOIN question q ON q.id = aq.question_id
+                    WHERE aq.assessment_id = ? AND q.type = 'coding' AND q.problem_id IS NULL""", Integer.class, a.id());
+            if (!Boolean.TRUE.equals(codingOn)) {
+                errors.put("questions", "Coding in mock tests is switched off");
+            } else if (unlinked != null && unlinked > 0) {
+                errors.put("questions", "Every coding question needs a practice problem to solve");
+            }
         }
         Integer notApproved = jdbc.queryForObject("""
                 SELECT count(*) FROM assessment_question aq JOIN question q ON q.id = aq.question_id
