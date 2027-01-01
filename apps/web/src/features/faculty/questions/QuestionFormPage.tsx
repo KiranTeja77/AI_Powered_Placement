@@ -2,13 +2,17 @@ import { FileX } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
-import { useQuestion } from '@/lib/api/pending'
+import { ErrorState } from '@/components/ErrorState'
+import { Skeleton } from '@/components/ui/skeleton'
+import type { QuestionDetail } from '@/lib/api/assessment-types'
+import { useQuestion } from '@/lib/api/assessment-queries'
 import { QuestionForm } from './QuestionForm'
+import { toValues } from './mapping'
 
 /** Create a question, or edit one when the route has an id. */
 export default function QuestionFormPage() {
   const { id } = useParams()
-  const existing = useQuestion(id ?? '')
+  const existing = useQuestion(id)
   const editing = Boolean(id)
   const title = editing ? 'Edit question' : 'New question'
   const crumbs = [
@@ -17,6 +21,27 @@ export default function QuestionFormPage() {
     { label: title },
   ]
 
+  if (editing && existing.isLoading) {
+    return (
+      <div role="status" aria-label="Loading question" className="max-w-3xl space-y-3">
+        <Skeleton className="h-10 w-full" />
+        <Skeleton className="h-64 w-full" />
+      </div>
+    )
+  }
+  if (editing && existing.isError && (existing.error as { status?: number }).status !== 404) {
+    return (
+      <>
+        <PageHeader breadcrumbs={crumbs} title={title} />
+        <div className="max-w-3xl rounded-md border border-border bg-surface">
+          <ErrorState
+            title="This question could not be loaded"
+            onRetry={() => void existing.refetch()}
+          />
+        </div>
+      </>
+    )
+  }
   if (editing && !existing.data) {
     return (
       <>
@@ -45,18 +70,20 @@ export default function QuestionFormPage() {
         description="Every field is checked before saving. The answer and explanation are shown to students after they submit."
       />
       <QuestionForm
-        initial={
-          existing.data
-            ? {
-                type: existing.data.type,
-                text: existing.data.text,
-                topic: existing.data.topic,
-                difficulty: existing.data.difficulty,
-                marks: String(existing.data.marks),
-              }
-            : undefined
-        }
+        key={existing.data?.id ?? 'new'}
+        id={id}
+        initial={existing.data ? toValues(existing.data) : undefined}
+        readOnlyReason={readOnlyReason(existing.data)}
       />
     </>
   )
+}
+
+function readOnlyReason(q: QuestionDetail | undefined): string | undefined {
+  if (!q || q.editable) return undefined
+  if (q.source === 'seed')
+    return 'This is a starter question. It is read only, but you can use it in assessments.'
+  if (q.usedIn > 0)
+    return 'This question is in an assessment that students have started, so it can no longer be changed. Retire it instead.'
+  return 'Only the person who wrote this question can change it.'
 }

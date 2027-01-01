@@ -3,6 +3,8 @@ import { RolePlaceholder } from '@/app/RolePlaceholder'
 import { FeatureRoute } from '@/features/flags/FeatureGate'
 import { FEATURE } from '@/features/flags/keys'
 import AssessmentBuilderPage from '@/features/faculty/assessments/AssessmentBuilderPage'
+import AssessmentResultsPage from '@/features/faculty/assessments/AssessmentResultsPage'
+import AssessmentsListPage from '@/features/faculty/assessments/AssessmentsListPage'
 import MentoringPage from '@/features/faculty/mentoring/MentoringPage'
 import FacultyOverviewPage from '@/features/faculty/overview/FacultyOverviewPage'
 import ProctoringPage from '@/features/faculty/proctoring/ProctoringPage'
@@ -37,6 +39,30 @@ export default function FacultyRoutes() {
         element={
           <FeatureRoute flag={FEATURE.mentoring}>
             <MentoringPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="assessments"
+        element={
+          <FeatureRoute flag={FEATURE.mockTests}>
+            <AssessmentsListPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="assessments/:id/results"
+        element={
+          <FeatureRoute flag={FEATURE.mockTests}>
+            <AssessmentResultsPage />
+          </FeatureRoute>
+        }
+      />
+      <Route
+        path="assessments/:id"
+        element={
+          <FeatureRoute flag={FEATURE.mockTests}>
+            <AssessmentBuilderPage />
           </FeatureRoute>
         }
       />

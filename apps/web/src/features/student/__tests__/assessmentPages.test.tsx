@@ -83,11 +83,21 @@ describe('TakePage', () => {
       deadlineAt: '2027-01-01T10:30:00Z',
       serverNow: '2027-01-01T10:00:00Z',
       questions: [
-        { id: 'q1', type: 'numeric', prompt: 'What is 6 times 7?', options: [], marks: 1, section: 'A' },
+        {
+          id: 'q1',
+          type: 'numeric',
+          prompt: 'What is 6 times 7?',
+          options: [],
+          marks: 1,
+          section: 'A',
+        },
       ],
       answers: [],
     })
-    renderScreen(<TakePage />, { route: '/s/assessments/as1/take', path: '/s/assessments/:id/take' })
+    renderScreen(<TakePage />, {
+      route: '/s/assessments/as1/take',
+      path: '/s/assessments/:id/take',
+    })
     expect(await screen.findByText('What is 6 times 7?')).toBeInTheDocument()
     expect(api.start).toHaveBeenCalledTimes(1)
     expect(api.start).toHaveBeenCalledWith('as1')
@@ -97,7 +107,10 @@ describe('TakePage', () => {
   it('explains why an attempt cannot be started', async () => {
     const { ApiError } = await import('@/lib/api/errors')
     api.start.mockRejectedValue(new ApiError({ status: 409, message: 'No attempts left.' }))
-    renderScreen(<TakePage />, { route: '/s/assessments/as1/take', path: '/s/assessments/:id/take' })
+    renderScreen(<TakePage />, {
+      route: '/s/assessments/as1/take',
+      path: '/s/assessments/:id/take',
+    })
     expect(await screen.findByText('This assessment cannot be started')).toBeInTheDocument()
     expect(screen.getByText('No attempts left.')).toBeInTheDocument()
   })

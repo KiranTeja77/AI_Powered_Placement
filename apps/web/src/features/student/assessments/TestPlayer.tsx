@@ -164,11 +164,7 @@ export function TestPlayer({
                 {isFlagged ? 'Marked for review' : 'Mark for review'}
               </Button>
               {values.length > 0 && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => save.setAnswer(question.id, [])}
-                >
+                <Button variant="ghost" size="sm" onClick={() => save.setAnswer(question.id, [])}>
                   Clear answer
                 </Button>
               )}

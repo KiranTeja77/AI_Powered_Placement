@@ -28,8 +28,7 @@ function query(params: Record<string, string | number | undefined>): string {
 }
 
 export const facultyApi = {
-  questions: (q: QuestionQuery) =>
-    apiRequest<QuestionPage>(`/faculty/questions${query({ ...q })}`),
+  questions: (q: QuestionQuery) => apiRequest<QuestionPage>(`/faculty/questions${query({ ...q })}`),
   question: (id: string) => apiRequest<QuestionDetail>(`/faculty/questions/${id}`),
   createQuestion: (body: QuestionInput) =>
     apiRequest<QuestionDetail>('/faculty/questions', { method: 'POST', body }),
@@ -55,7 +54,8 @@ export const facultyApi = {
   deleteAssessment: (id: string) =>
     apiRequest<void>(`/faculty/assessments/${id}`, { method: 'DELETE' }),
   attempts: (id: string) => apiRequest<AttemptRow[]>(`/faculty/assessments/${id}/attempts`),
-  pending: (id: string) => apiRequest<PendingAnswer[]>(`/faculty/assessments/${id}/pending-marking`),
+  pending: (id: string) =>
+    apiRequest<PendingAnswer[]>(`/faculty/assessments/${id}/pending-marking`),
   mark: (attemptId: string, questionId: string, awarded: number) =>
     apiRequest<void>(`/faculty/attempts/${attemptId}/answers/${questionId}/marks`, {
       method: 'PUT',

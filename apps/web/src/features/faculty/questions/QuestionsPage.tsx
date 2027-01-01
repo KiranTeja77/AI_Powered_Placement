@@ -8,8 +8,8 @@ import { PageHeader } from '@/components/PageHeader'
 import { SelectField } from '@/components/SelectField'
 import { StatusBadge, type StatusTone } from '@/components/StatusBadge'
 import { Button } from '@/components/ui/button'
-import { useQuestionBank } from '@/lib/api/pending'
-import type { QuestionRow, ReviewStatus } from '@/lib/api/faculty-types'
+import { useQuestionBank } from '@/lib/api/assessment-queries'
+import type { QuestionRow, ReviewStatus } from '@/lib/api/assessment-types'
 import { DIFFICULTIES, QUESTION_TYPES } from './schemas'
 
 const ALL = 'all'
@@ -63,23 +63,22 @@ const withAll = (word: string, list: readonly { value: string; label: string }[]
 
 export default function QuestionsPage() {
   const navigate = useNavigate()
-  const bank = useQuestionBank()
   const [topic, setTopic] = useState(ALL)
   const [difficulty, setDifficulty] = useState(ALL)
   const [type, setType] = useState(ALL)
   const [status, setStatus] = useState(ALL)
+  const bank = useQuestionBank({
+    difficulty: difficulty === ALL ? undefined : difficulty,
+    type: type === ALL ? undefined : type,
+    status: status === ALL ? undefined : status,
+  })
+  const rows = useMemo(() => bank.data?.items ?? [], [bank.data])
 
   const topics = useMemo(
-    () => [...new Set(bank.data.map((q) => q.topic))].sort().map((t) => ({ value: t, label: t })),
-    [bank.data],
+    () => [...new Set(rows.map((q) => q.topic))].sort().map((t) => ({ value: t, label: t })),
+    [rows],
   )
-  const filtered = bank.data.filter(
-    (q) =>
-      (topic === ALL || q.topic === topic) &&
-      (difficulty === ALL || q.difficulty === difficulty) &&
-      (type === ALL || q.type === type) &&
-      (status === ALL || q.status === status),
-  )
+  const filtered = rows.filter((q) => topic === ALL || q.topic === topic)
 
   return (
     <>
@@ -102,7 +101,7 @@ export default function QuestionsPage() {
           data={filtered}
           loading={bank.isLoading}
           error={bank.isError}
-          onRetry={bank.refetch}
+          onRetry={() => void bank.refetch()}
           onRowClick={(q) => navigate(`/f/questions/${q.id}`)}
           filtersActive={topic !== ALL || difficulty !== ALL || type !== ALL || status !== ALL}
           onClearFilters={() => {

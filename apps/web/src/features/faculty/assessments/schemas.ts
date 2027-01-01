@@ -2,9 +2,12 @@ import { z } from 'zod'
 
 export const TRACKS = [
   { value: 'technical', label: 'Technical' },
+  { value: 'aptitude', label: 'Aptitude' },
   { value: 'non_technical', label: 'Non-technical' },
-  { value: 'mixed', label: 'Technical and non-technical' },
 ] as const
+
+/** The department value that means every department (the API stores it as no department). */
+export const ALL_DEPARTMENTS = 'all'
 
 const numberIn = (min: number, max: number, what: string) =>
   z
@@ -23,8 +26,8 @@ export const assessmentSchema = z
       .trim()
       .min(3, 'Enter a title of at least 3 characters')
       .max(120, 'Use 120 characters or fewer'),
-    track: z.enum(['technical', 'non_technical', 'mixed'], { error: 'Choose a track' }),
-    departmentId: z.string().min(1, 'Select a department'),
+    track: z.enum(['technical', 'aptitude', 'non_technical'], { error: 'Choose a track' }),
+    departmentId: z.string().min(1, 'Choose a department, or all departments'),
     durationMinutes: numberIn(5, 300, 'a duration in minutes'),
     totalMarks: numberIn(1, 1000, 'the total marks'),
     startsAt: z.string().min(1, 'Choose when the window opens'),
@@ -41,6 +44,7 @@ export const assessmentSchema = z
     cameraRequired: z.boolean(),
     microphoneRequired: z.boolean(),
     warningThreshold: numberIn(1, 10, 'a warning threshold'),
+    maxAttempts: numberIn(1, 10, 'the number of attempts'),
   })
   .superRefine((a, ctx) => {
     if (a.startsAt && a.endsAt && a.endsAt <= a.startsAt) {

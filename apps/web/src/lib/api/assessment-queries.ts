@@ -4,10 +4,23 @@ import type { AssessmentInput, QuestionInput, QuestionQuery } from './assessment
 
 // ---- faculty ------------------------------------------------------------------------------------
 
-export function useQuestionBank(q: QuestionQuery) {
+/** The API pages at 100; the bank is read whole so the table can search and page it in the browser. */
+const PAGE_SIZE = 100
+const MAX_PAGES = 20
+
+export type QuestionFilters = Omit<QuestionQuery, 'page' | 'size'>
+
+export function useQuestionBank(filters: QuestionFilters = {}) {
   return useQuery({
-    queryKey: ['questions', q],
-    queryFn: () => facultyApi.questions(q),
+    queryKey: ['questions', filters],
+    queryFn: async () => {
+      const first = await facultyApi.questions({ ...filters, page: 0, size: PAGE_SIZE })
+      const items = [...first.items]
+      for (let page = 1; page < Math.min(first.totalPages, MAX_PAGES); page++) {
+        items.push(...(await facultyApi.questions({ ...filters, page, size: PAGE_SIZE })).items)
+      }
+      return { items, total: first.totalItems }
+    },
     placeholderData: keepPreviousData,
   })
 }

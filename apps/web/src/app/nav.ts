@@ -95,8 +95,8 @@ export const NAV: Record<Role, NavItem[]> = {
       feature: FEATURE.questionBank,
     },
     {
-      label: 'New assessment',
-      to: '/f/assessments/new',
+      label: 'Assessments',
+      to: '/f/assessments',
       icon: ClipboardList,
       feature: FEATURE.mockTests,
     },

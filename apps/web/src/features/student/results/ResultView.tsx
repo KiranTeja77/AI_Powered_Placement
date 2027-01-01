@@ -22,7 +22,9 @@ function verdictLabel(a: AnswerReview) {
 
 /** The result of one attempt: totals, accuracy by topic, the answer review and what to practise. */
 export function ResultView({ result }: { result: AttemptResult }) {
-  const accuracy = result.answers.every((a) => a.yourAnswer === null) ? null : result.accuracyPercent
+  const accuracy = result.answers.every((a) => a.yourAnswer === null)
+    ? null
+    : result.accuracyPercent
 
   return (
     <>

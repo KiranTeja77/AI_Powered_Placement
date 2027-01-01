@@ -4,8 +4,18 @@ export const QUESTION_TYPES = [
   { value: 'mcq_single', label: 'Multiple choice, one answer' },
   { value: 'mcq_multi', label: 'Multiple choice, several answers' },
   { value: 'numeric', label: 'Numeric answer' },
-  { value: 'short', label: 'Short answer' },
+  { value: 'short_answer', label: 'Short answer, marked by a teacher' },
   { value: 'coding', label: 'Coding problem' },
+] as const
+
+/** The department value that means every department (the API stores it as no department). */
+export const ALL_DEPARTMENTS = 'all'
+
+export const STATUS_OPTIONS = [
+  { value: 'draft', label: 'Draft' },
+  { value: 'in_review', label: 'In review' },
+  { value: 'approved', label: 'Approved, can be used in assessments' },
+  { value: 'retired', label: 'Retired' },
 ] as const
 
 export const DIFFICULTIES = [
@@ -19,7 +29,7 @@ const isNumber = (v: string) => v.trim() !== '' && Number.isFinite(Number(v))
 
 export const questionSchema = z
   .object({
-    type: z.enum(['mcq_single', 'mcq_multi', 'numeric', 'short', 'coding'], {
+    type: z.enum(['mcq_single', 'mcq_multi', 'numeric', 'short_answer', 'coding'], {
       error: 'Choose a question type',
     }),
     text: z
@@ -28,13 +38,14 @@ export const questionSchema = z
       .min(10, 'Write the question in at least 10 characters')
       .max(4000, 'Use 4,000 characters or fewer'),
     topic: z.string().trim().min(1, 'Enter a topic').max(80, 'Use 80 characters or fewer'),
-    departmentId: z.string().min(1, 'Select a department'),
+    departmentId: z.string().min(1, 'Choose a department, or all departments'),
     difficulty: z.enum(['easy', 'medium', 'hard'], { error: 'Choose a difficulty' }),
     marks: z
       .string()
       .refine(isNumber, 'Enter the marks, for example 2')
       .refine((v) => !isNumber(v) || Number(v) > 0, 'Marks must be more than 0')
       .refine((v) => !isNumber(v) || Number(v) <= 100, 'Marks cannot be more than 100'),
+    status: z.enum(['draft', 'in_review', 'approved', 'retired'], { error: 'Choose a status' }),
     explanation: z
       .string()
       .trim()
@@ -70,7 +81,7 @@ export const questionSchema = z
         add(['tolerance'], 'Tolerance must be 0 or more')
       }
     }
-    if (q.type === 'short') {
+    if (q.type === 'short_answer') {
       const answers = q.acceptedAnswers.split('\n').filter((a) => a.trim() !== '')
       if (answers.length === 0) add(['acceptedAnswers'], 'Enter at least one accepted answer')
     }

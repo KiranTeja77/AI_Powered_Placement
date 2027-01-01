@@ -53,9 +53,9 @@ export default function StartPage() {
   const remaining = !monitored
     ? []
     : [
-    !consented && 'agree to monitoring',
-    !devicesDone && 'check your camera and microphone',
-    !fullscreen.active && 'enter full screen',
+        !consented && 'agree to monitoring',
+        !devicesDone && 'check your camera and microphone',
+        !fullscreen.active && 'enter full screen',
       ].filter((x): x is string => Boolean(x))
   const ready = remaining.length === 0
 
@@ -98,60 +98,60 @@ export default function StartPage() {
 
         {monitored && (
           <>
-        <Section
-          title="2. Monitoring"
-          icon={ShieldCheck}
-          tone="teal"
-          action={<Done done={consented} />}
-        >
-          <MonitoringDisclosure consented={consented} onConsentChange={setConsented} />
-        </Section>
+            <Section
+              title="2. Monitoring"
+              icon={ShieldCheck}
+              tone="teal"
+              action={<Done done={consented} />}
+            >
+              <MonitoringDisclosure consented={consented} onConsentChange={setConsented} />
+            </Section>
 
-        <Section
-          title="3. Camera and microphone"
-          icon={Video}
-          tone="primary"
-          action={<Done done={devicesDone} />}
-        >
-          <DeviceCheck check={media} />
-        </Section>
+            <Section
+              title="3. Camera and microphone"
+              icon={Video}
+              tone="primary"
+              action={<Done done={devicesDone} />}
+            >
+              <DeviceCheck check={media} />
+            </Section>
 
-        <Section
-          title="4. Full screen"
-          icon={Maximize}
-          tone="primary"
-          action={<Done done={fullscreen.active} />}
-        >
-          <div className="space-y-3 p-4">
-            <p className="text-base text-text">
-              The assessment runs in full screen. Leaving it shows a warning and may raise an alert
-              for review.
-            </p>
-            {fullscreen.active ? (
-              <Button variant="secondary" size="sm" onClick={() => void fullscreen.exit()}>
-                Leave full screen
-              </Button>
-            ) : (
-              <Button
-                variant="secondary"
-                disabled={!fullscreen.supported}
-                onClick={() => void fullscreen.enter()}
-              >
-                <Maximize /> Enter full screen
-              </Button>
-            )}
-            {!fullscreen.supported && (
-              <p role="alert" className="text-base text-danger">
-                This browser does not support full screen. Use a current desktop browser.
-              </p>
-            )}
-            {fullscreen.error && (
-              <p role="alert" className="text-base text-danger">
-                {fullscreen.error}
-              </p>
-            )}
-          </div>
-        </Section>
+            <Section
+              title="4. Full screen"
+              icon={Maximize}
+              tone="primary"
+              action={<Done done={fullscreen.active} />}
+            >
+              <div className="space-y-3 p-4">
+                <p className="text-base text-text">
+                  The assessment runs in full screen. Leaving it shows a warning and may raise an
+                  alert for review.
+                </p>
+                {fullscreen.active ? (
+                  <Button variant="secondary" size="sm" onClick={() => void fullscreen.exit()}>
+                    Leave full screen
+                  </Button>
+                ) : (
+                  <Button
+                    variant="secondary"
+                    disabled={!fullscreen.supported}
+                    onClick={() => void fullscreen.enter()}
+                  >
+                    <Maximize /> Enter full screen
+                  </Button>
+                )}
+                {!fullscreen.supported && (
+                  <p role="alert" className="text-base text-danger">
+                    This browser does not support full screen. Use a current desktop browser.
+                  </p>
+                )}
+                {fullscreen.error && (
+                  <p role="alert" className="text-base text-danger">
+                    {fullscreen.error}
+                  </p>
+                )}
+              </div>
+            </Section>
           </>
         )}
 

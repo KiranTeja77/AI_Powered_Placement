@@ -98,7 +98,11 @@ function columnsFor(
           return <span className="text-text-muted">Submitted</span>
         }
         if (status === 'upcoming' || status === 'closed') {
-          return <span className="text-text-muted">{status === 'upcoming' ? 'Not open yet' : 'Closed'}</span>
+          return (
+            <span className="text-text-muted">
+              {status === 'upcoming' ? 'Not open yet' : 'Closed'}
+            </span>
+          )
         }
         const to =
           status === 'completed' && a.attemptId
