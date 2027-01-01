@@ -170,7 +170,12 @@ export async function createQuestion(page: Page, text: string) {
   await expect(page).toHaveURL(/\/f\/questions$/)
 }
 
-export async function publishAssessment(page: Page, title: string, questionText: string) {
+export async function publishAssessment(
+  page: Page,
+  title: string,
+  questionText: string,
+  totalMarks = '1',
+) {
   await page.goto('/f/assessments/new')
   await page.getByLabel('Title').fill(title)
   await page.getByLabel('Department').click()
@@ -181,7 +186,7 @@ export async function publishAssessment(page: Page, title: string, questionText:
   await page.getByRole('textbox', { name: 'Search questions' }).fill(questionText)
   await page.getByRole('checkbox', { name: new RegExp(questionText) }).click()
   await page.getByRole('button', { name: 'Add selected' }).click()
-  await expect(page.getByLabel('Total marks')).toHaveValue('1')
+  await expect(page.getByLabel('Total marks')).toHaveValue(totalMarks)
   await page.getByRole('button', { name: 'Publish' }).click()
   await expect(page).toHaveURL(/\/f\/assessments$/)
 }
