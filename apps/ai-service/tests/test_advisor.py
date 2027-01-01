@@ -517,3 +517,15 @@ def test_an_internship_section_counts_as_evidence_of_work() -> None:
     )
     sections = {s.name for s in read_resume(text * 3, taxonomy).sections}
     assert "experience" in sections
+
+
+def test_a_request_may_carry_every_role_of_the_catalogue() -> None:
+    """With no target roles an analysis scores all 22 roles, and the API sends them all."""
+    _, catalogue = load_data()
+    req = request().model_copy(
+        update={
+            "best_fit": [AdviceRole(role_id=r.id, name=r.name, score=10.0) for r in catalogue.roles]
+        }
+    )
+    assert len(req.best_fit) == len(catalogue.roles) > 20
+    RecommendRolesRequest.model_validate(req.model_dump())

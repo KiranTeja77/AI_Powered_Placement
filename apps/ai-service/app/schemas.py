@@ -541,7 +541,7 @@ class AdviceRole(BaseModel):
 class RecommendRolesRequest(BaseModel):
     skills: list[AdviceSkill] = Field(max_length=200)
     sections: list[str] = Field(default_factory=list, max_length=20)
-    best_fit: list[AdviceRole] = Field(default_factory=list, max_length=20)
+    best_fit: list[AdviceRole] = Field(default_factory=list, max_length=60)
     categories: list[CategoryScore] = Field(default_factory=list, max_length=5)
 
 
