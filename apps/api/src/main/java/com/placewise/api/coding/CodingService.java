@@ -50,10 +50,13 @@ class CodingService {
     private final JdbcTemplate jdbc;
     private final JsonMapper json;
     private final CodeRunner runner;
+    private final RunnerReadiness readiness;
     private final RunRateLimiter limiter;
     private final Clock clock;
 
-    CodingService(JdbcTemplate jdbc, JsonMapper json, CodeRunner runner, RunRateLimiter limiter, Clock clock) {
+    CodingService(JdbcTemplate jdbc, JsonMapper json, CodeRunner runner, RunnerReadiness readiness,
+            RunRateLimiter limiter, Clock clock) {
+        this.readiness = readiness;
         this.jdbc = jdbc;
         this.json = json;
         this.runner = runner;
@@ -224,11 +227,12 @@ class CodingService {
     }
 
     private List<Result> execute(Language language, String code, List<Case> cases, int limit) {
+        readiness.requireReady();
         try {
             return runner.runAll(language, code, cases, limit);
         } catch (RunnerUnavailableException e) {
-            throw ApiException.unavailable("execution_unavailable",
-                    "Code execution is unavailable right now. Nothing was saved. Try again in a minute.", 30);
+            readiness.reportFailure();
+            throw readiness.unavailable();
         }
     }
 

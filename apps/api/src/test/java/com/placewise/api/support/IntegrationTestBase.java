@@ -52,6 +52,8 @@ public abstract class IntegrationTestBase {
     static void analyzerStub(DynamicPropertyRegistry registry) {
         registry.add("app.ai.base-url", AiStub.SHARED::url);
         registry.add("app.coding.piston-url", PistonStub.SHARED::url);
+        // effectively no background probing in tests: the first Run or Submit probes the stub itself
+        registry.add("app.coding.readiness-interval", () -> "PT1H");
     }
 
     /** Every feature flag as the migration seeded it, read once before any test changes one. */

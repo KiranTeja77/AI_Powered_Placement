@@ -90,7 +90,8 @@ class CodingPracticeIntegrationTest extends CodingTestBase {
         assertThat(raw).doesNotContain("10 20").doesNotContain("300").doesNotContain("input")
                 .doesNotContain("expected");
         assertThat(PistonStub.SHARED.executions()).isEqualTo(5);
-        assertThat(PistonStub.SHARED.languages()).containsOnly("java");
+        // every program the student's submission ran was Java (the rest are the runner's readiness probes)
+        assertThat(PistonStub.SHARED.languages().stream().filter("java"::equals).count()).isGreaterThanOrEqualTo(5);
 
         getAs(BASE + "/problems/" + id, token).andExpect(jsonPath("$.solved").value(true));
         getAs(BASE + "/problems", token).andExpect(jsonPath("$.solved").value(1))
@@ -179,6 +180,8 @@ class CodingPracticeIntegrationTest extends CodingTestBase {
     void whenTheRunnerIsDownTheAnswerIsUnavailableWithARetryHintAndNothingIsSaved() throws Exception {
         String id = createProblem("Add two numbers");
         String token = student("a@college.edu", "21CS001");
+        // the runner was working, then stopped
+        postBody(BASE + "/problems/" + id + "/run", token, code("python", "# PROGRAM:SUM")).andExpect(status().isOk());
         PistonStub.SHARED.mode(PistonStub.Mode.DOWN);
         postBody(BASE + "/problems/" + id + "/submit", token, code("python", "# PROGRAM:SUM"))
                 .andExpect(status().isServiceUnavailable()).andExpect(header().exists("Retry-After"))

@@ -36,6 +36,7 @@ public final class PistonStub {
     private volatile Mode mode = Mode.OK;
     private final AtomicInteger executions = new AtomicInteger();
     private final List<String> languages = new CopyOnWriteArrayList<>();
+    private volatile String brokenLanguage;
 
     public PistonStub() {
         try {
@@ -55,15 +56,21 @@ public final class PistonStub {
 
     public void reset() {
         mode = Mode.OK;
+        brokenLanguage = null;
         executions.set(0);
         languages.clear();
+    }
+
+    /** Makes every program in this language (as the runner names it) fail to start, as an unloaded runtime does. */
+    public void breakLanguage(String runtime) {
+        this.brokenLanguage = runtime;
     }
 
     public void mode(Mode mode) {
         this.mode = mode;
     }
 
-    /** How many programs were run since the last reset. */
+    /** How many programs were run since the last reset, not counting the readiness probes. */
     public int executions() {
         return executions.get();
     }
@@ -79,9 +86,12 @@ public final class PistonStub {
             return;
         }
         JsonNode request = MAPPER.readTree(new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
-        executions.incrementAndGet();
         languages.add(request.path("language").asString());
         String source = request.path("files").get(0).path("content").asString();
+        // the runner's own readiness probes are not student programs, so they are not counted
+        if (!source.contains("\"ready\"")) {
+            executions.incrementAndGet();
+        }
         String stdin = request.path("stdin").asString("");
 
         ObjectNode response = MAPPER.createObjectNode();
@@ -89,7 +99,9 @@ public final class PistonStub {
         run.putNull("signal");
         run.put("stderr", "");
         run.put("wall_time", 12);
-        if (source.contains("PROGRAM:NOCOMPILE")) {
+        if (request.path("language").asString().equals(brokenLanguage)) {
+            run.put("code", 1).put("stdout", "").put("stderr", "runtime not loaded").put("status", "RE");
+        } else if (source.contains("PROGRAM:NOCOMPILE")) {
             response.putObject("compile").put("code", 1).put("stderr", "error: nope");
             run.put("code", 1).put("stdout", "").put("status", "RE");
         } else if (source.contains("PROGRAM:LOOP")) {
@@ -120,7 +132,8 @@ public final class PistonStub {
         if (source.contains("PROGRAM:WRONG")) {
             return "0\n";
         }
-        return "";
+        // the runner's readiness probe: a tiny program that prints "ready"
+        return source.contains("\"ready\"") ? "ready\n" : "";
     }
 
     private static void respond(HttpExchange exchange, String body) throws IOException {
