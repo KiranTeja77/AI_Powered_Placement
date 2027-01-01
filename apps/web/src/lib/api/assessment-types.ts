@@ -19,6 +19,7 @@ export interface QuestionRow {
   source: 'seed' | 'faculty'
   editable: boolean
   usedIn: number
+  problemId?: string | null
 }
 
 export interface QuestionOption {

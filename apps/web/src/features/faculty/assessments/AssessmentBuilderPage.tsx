@@ -1,3 +1,5 @@
+import { useFeature } from '@/features/flags/useFeatures'
+import { FEATURE } from '@/features/flags/keys'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { CircleHelp, FileX, LayoutList, ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
@@ -119,6 +121,7 @@ interface BuilderProps {
 function Builder({ id, initial, crumbs, locked, published }: BuilderProps) {
   const navigate = useNavigate()
   const bank = useQuestionBank({ status: 'approved' })
+  const codingInTests = useFeature(FEATURE.codingInTests)
   const save = useSaveAssessment(id)
   const publish = usePublishAssessment()
   const [previewing, setPreviewing] = useState(false)
@@ -225,11 +228,17 @@ function Builder({ id, initial, crumbs, locked, published }: BuilderProps) {
             title="Questions"
             icon={CircleHelp}
             tone="teal"
-            description="Pick approved questions from the bank. Coding questions cannot be used in a test yet."
+            description={
+              codingInTests
+                ? 'Pick approved questions from the bank. A coding question needs a practice problem.'
+                : 'Pick approved questions from the bank. Coding questions need "Coding in mock tests" to be on.'
+            }
           >
             <div className="p-4">
               <QuestionPicker
-                bank={(bank.data?.items ?? []).filter((q) => q.type !== 'coding')}
+                bank={(bank.data?.items ?? []).filter(
+                  (q) => q.type !== 'coding' || (codingInTests && !!q.problemId),
+                )}
                 loading={bank.isLoading}
                 picked={picked}
                 sections={sections.map((s, i) => ({
