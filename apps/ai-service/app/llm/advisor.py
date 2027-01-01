@@ -22,6 +22,7 @@ from app.config import (
     ADVICE_STRONG_MIN_READINESS,
 )
 from app.llm.provider import LlmError, LlmProvider
+from app.pipeline.compare import compare_roles
 from app.schemas import (
     OUTSIDE_CATALOGUE,
     AdviceReason,
@@ -102,6 +103,24 @@ def _contains(snippets: list[str], quote: str) -> bool:
     """True when `quote` is a word-for-word piece of one snippet (case and spacing as written)."""
     wanted = _norm(quote)
     return len(wanted) >= ADVICE_MIN_QUOTE_CHARS and any(wanted in _norm(s) for s in snippets)
+
+
+def readiness_by_role(
+    request: RecommendRolesRequest, taxonomy: Taxonomy, catalogue: RoleCatalogue
+) -> dict[str, float]:
+    """The rule engine's readiness for every catalogue role, not only those in the analysis.
+
+    The API sends the roles this analysis scored, which can be just the few the student chose. A
+    catalogue role the model recommends beyond those still has a readiness, computed here from the
+    same skills with the same formula, so its fit level is bounded by a number and never left open.
+    Scores the caller did send take precedence (they come from the same formula).
+    """
+    strengths = {s.id: s.strength for s in request.skills}
+    scores = {
+        r.role_id: r.score for r in compare_roles(strengths, frozenset(), catalogue, taxonomy, [])
+    }
+    scores.update({r.role_id: r.score for r in request.best_fit})
+    return scores
 
 
 _FIT_ORDER: dict[FitLevel, int] = {"stretch": 0, "possible": 1, "strong": 2}
@@ -215,7 +234,7 @@ def recommend_roles(
         return RecommendRolesResponse(status=status, provider=provider.name, model=provider.model)
 
     shown = {s.id: s for s in shown_request.skills}
-    readiness = {r.role_id: r.score for r in shown_request.best_fit}
+    readiness = readiness_by_role(request, taxonomy, catalogue)
     catalogue_ids = {r.id for r in catalogue.roles}
     by_name = {s.name.lower(): s.id for s in taxonomy.skills}
     kept: list[RoleRecommendation] = []

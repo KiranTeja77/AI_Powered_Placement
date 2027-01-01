@@ -8,7 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.data import load_data
-from app.llm.advisor import prepare, recommend_roles, scrub
+from app.llm.advisor import prepare, readiness_by_role, recommend_roles, scrub
 from app.llm.provider import GeminiProvider, LlmError
 from app.llm.state import set_active_provider
 from app.main import app
@@ -390,9 +390,23 @@ def test_outside_catalogue_listed_skills_do_not_count_as_applied() -> None:
     assert ids and out.recommendations[0].fit == "possible"
 
 
-def test_a_catalogue_role_with_no_readiness_is_capped_like_an_outside_one() -> None:
-    out = run(fit_rec("devops-engineer", "strong", ["nodejs", "python"]))
-    assert out.recommendations[0].fit == "possible"
+def test_a_catalogue_role_the_caller_did_not_score_gets_its_readiness_computed() -> None:
+    # devops-engineer is not in the request's role list, and the student shows almost none of its
+    # skills. Its readiness is computed from the skills, so "strong" cannot stand, even with skills
+    # cited as applied: the catalogue-role rule (readiness), not the outside-catalogue rule.
+    req = request(backend=80.0)
+    taxonomy, catalogue = load_data()
+    scores = readiness_by_role(req, taxonomy, catalogue)
+    assert "devops-engineer" in scores and scores["devops-engineer"] < 35.0
+    out = run(fit_rec("devops-engineer", "strong", ["nodejs", "python", "docker"]), req=req)
+    assert out.recommendations[0].fit == "stretch"
+    assert out.recommendations[0].downgraded_from == "strong"
+
+
+def test_scores_the_caller_sent_win_over_the_computed_ones() -> None:
+    req = request(backend=77.7)
+    taxonomy, catalogue = load_data()
+    assert readiness_by_role(req, taxonomy, catalogue)["backend-developer"] == 77.7
 
 
 # ------------------------------------------------------------------ evidence quality
@@ -489,3 +503,17 @@ def test_drops_are_counted_by_rule() -> None:
     )
     assert out.dropped == 3 and out.downgraded == 0
     assert out.drop_reasons == {"unknown_role": 1, "duplicate_role": 1, "unknown_skill": 1}
+
+
+def test_an_internship_section_counts_as_evidence_of_work() -> None:
+    """An "Internships" heading is read as the experience section, which the advisor may cite."""
+    from app.data import load_data as _load
+    from app.pipeline.analyze import read_resume
+
+    taxonomy, _ = _load()
+    text = (
+        "Internships\nSummer intern at Acme\n"
+        "- Built REST APIs with Python and Docker in a team of four.\n"
+    )
+    sections = {s.name for s in read_resume(text * 3, taxonomy).sections}
+    assert "experience" in sections
