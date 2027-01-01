@@ -25,7 +25,7 @@ DIFFICULTIES = {"easy": 16, "medium": 18, "hard": 6}
 TOPICS = {"arrays", "strings", "hashing", "two-pointers", "stack", "binary-search", "trees", "graphs", "dp", "greedy"}
 SAMPLES = (2, 3)
 HIDDEN = (8, 15)
-MAX_INPUT = 250_000
+MAX_INPUT = 60_000  # the code runner refuses a request body of about 100 KB, and JSON escaping grows it
 
 
 def load(path: Path):
