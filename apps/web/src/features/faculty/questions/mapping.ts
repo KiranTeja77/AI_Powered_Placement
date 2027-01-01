@@ -24,7 +24,8 @@ export function toInput(v: QuestionValues): QuestionInput {
       v.type === 'short_answer'
         ? v.acceptedAnswers.split('\n').filter((a) => a.trim() !== '')
         : null,
-    testCases: v.type === 'coding' ? v.testCases : null,
+    testCases: v.type === 'coding' && !v.problemId ? v.testCases : null,
+    problemId: v.type === 'coding' && v.problemId ? v.problemId : null,
   }
 }
 
@@ -44,5 +45,6 @@ export function toValues(q: QuestionDetail): Partial<QuestionValues> {
     tolerance: q.tolerance === null ? '' : String(q.tolerance),
     acceptedAnswers: (q.acceptedAnswers ?? []).join('\n'),
     testCases: q.testCases ?? undefined,
+    problemId: q.problemId ?? '',
   }
 }

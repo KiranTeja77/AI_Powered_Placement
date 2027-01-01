@@ -55,8 +55,13 @@ export function useSubmitCode(id: string) {
 
 // ---- faculty and admin ----------------------------------------------------------------------------
 
-export function useManagedProblems() {
-  return useQuery({ queryKey: ['coding', 'manage'], queryFn: codingAuthoringApi.list })
+export function useManagedProblems(enabled = true) {
+  return useQuery({
+    queryKey: ['coding', 'manage'],
+    queryFn: codingAuthoringApi.list,
+    enabled,
+    retry: false,
+  })
 }
 
 export function useManagedProblem(id: string | undefined) {
