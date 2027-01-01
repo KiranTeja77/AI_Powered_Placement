@@ -7,6 +7,9 @@ import { useTopicProgress } from '@/lib/api/assessment-queries'
 import type { TopicProgress } from '@/lib/api/assessment-types'
 import { formatDate } from '@/lib/format'
 import { Section } from '@/components/Section'
+import { FEATURE } from '@/features/flags/keys'
+import { useFeature } from '@/features/flags/useFeatures'
+import { CodingProgress } from './CodingProgress'
 import { TopicTrendChart } from './TopicTrendChart'
 
 function Trend({ points }: { points: number | null }) {
@@ -45,6 +48,7 @@ const COLUMNS: ColumnDef<TopicProgress, unknown>[] = [
 
 export default function ProgressPage() {
   const progress = useTopicProgress()
+  const coding = useFeature(FEATURE.codingPractice)
   // Recent activity is the topics with the latest activity, newest first.
   const topics = progress.data ?? []
   const recent = [...topics]
@@ -86,6 +90,7 @@ export default function ProgressPage() {
             }
           />
         </section>
+        {coding && <CodingProgress />}
         <Section title="Recent activity" icon={Activity} tone="teal">
           {recent.length === 0 ? (
             <EmptyState

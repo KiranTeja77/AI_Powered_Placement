@@ -55,6 +55,24 @@ services:
     # Gemini API for career advice while nothing else on the internal network gains internet access.
     networks: [internal, egress]
 
+  # The code runner for coding practice. Start it with: docker compose --profile coding up -d
+  # It needs a privileged container for its sandbox, so use it on a developer machine or CI only
+  # (see docs/coding-practice.md). It sits on the internal network only: the API can reach it, it
+  # cannot reach the internet, and nothing from .env is passed to it.
+  piston:
+    profiles: [coding]
+    restart: unless-stopped
+    build: ./infra/piston
+    image: placewise-piston
+    privileged: true
+    environment:
+      # No network inside a running program, and at most 64 KB of output from one.
+      PISTON_DISABLE_NETWORKING: "true"
+      PISTON_OUTPUT_MAX_SIZE: "65536"
+    expose:
+      - "2000"
+    networks: [internal]
+
   api:
     &api
     restart: unless-stopped
@@ -82,6 +100,7 @@ services:
       APP_SEED_DEMO_ACCOUNTS: ${APP_SEED_DEMO_ACCOUNTS:-true}
       # Uploaded resume files live on a private volume, not in the database.
       UPLOAD_STORAGE_PATH: /data/resume-files
+      PISTON_URL: http://piston:2000
     volumes:
       - resume-files:/data/resume-files
     ports:
@@ -109,6 +128,7 @@ services:
       # The tests open the app on 5174 (the development app stays on 5173).
       WEB_ORIGIN: http://localhost:5174
       UPLOAD_STORAGE_PATH: /data/resume-files
+      PISTON_URL: http://piston:2000
     volumes:
       - resume-files-e2e:/data/resume-files
     ports:

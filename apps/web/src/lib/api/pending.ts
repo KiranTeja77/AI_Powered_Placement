@@ -34,7 +34,6 @@ import type {
   Student360,
 } from './faculty-types'
 import type {
-  CodingProblem,
   Drive,
   DriveRow,
   FeedbackNote,
@@ -95,12 +94,6 @@ export const useLesson = (topicId: string, lessonId: string) => {
   void topicId
   void lessonId
   return usePendingItem<Lesson>()
-}
-
-/** TODO(api): GET /api/v1/practice/coding/{id} -> CodingProblem */
-export const useCodingProblem = (id: string) => {
-  void id
-  return usePendingItem<CodingProblem>()
 }
 
 /** TODO(api): GET /api/v1/student/interviews -> Interview[] */

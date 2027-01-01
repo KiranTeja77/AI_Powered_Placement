@@ -31,11 +31,9 @@ async function seriousFindings(page: Page, path: string): Promise<string[]> {
     )
 }
 
-async function visit(page: Page, path: string, name: string) {
+async function visit(page: Page, path: string) {
   await page.goto(path)
   await expect(page.getByRole('heading', { level: 1 }), path).toBeVisible()
-  if (name === 'coding')
-    await expect(page.locator('.monaco-editor')).toBeVisible({ timeout: 60_000 })
   await page.waitForLoadState('networkidle')
 }
 
@@ -51,7 +49,7 @@ for (const viewport of VIEWPORTS) {
         test.setTimeout(180_000)
         const findings: string[] = []
         for (const route of PUBLIC_ROUTES) {
-          await visit(page, route.path, route.name)
+          await visit(page, route.path)
           findings.push(...(await seriousFindings(page, route.path)))
         }
         expect(findings, findings.join('\n')).toEqual([])
@@ -63,7 +61,7 @@ for (const viewport of VIEWPORTS) {
           const page = await asRole(role, { width: viewport.width, height: viewport.height, theme })
           const findings: string[] = []
           for (const route of [...ROUTES[role].routes, ...SHARED_ROUTES]) {
-            await visit(page, route.path, route.name)
+            await visit(page, route.path)
             findings.push(...(await seriousFindings(page, route.path)))
           }
           expect(findings, findings.join('\n')).toEqual([])

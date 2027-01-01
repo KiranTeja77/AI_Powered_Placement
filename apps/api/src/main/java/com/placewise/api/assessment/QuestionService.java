@@ -43,7 +43,8 @@ class QuestionService {
             q.id, q.type, q.text, q.topic, q.department_id, coalesce(d.name, 'All departments') AS department,
             q.difficulty, q.marks, q.explanation, q.options::text AS options, q.numeric_answer, q.tolerance,
             q.accepted_answers::text AS accepted_answers, q.test_cases::text AS test_cases, q.status, q.source,
-            q.created_by, q.updated_at,
+            q.created_by, q.updated_at, q.problem_id,
+            (SELECT title FROM coding_problem cp WHERE cp.id = q.problem_id) AS problem_title,
             (SELECT count(*) FROM assessment_question aq WHERE aq.question_id = q.id) AS used_in,
             EXISTS (SELECT 1 FROM assessment_question aq JOIN attempt a ON a.assessment_id = aq.assessment_id
                     WHERE aq.question_id = q.id) AS frozen
@@ -122,13 +123,13 @@ class QuestionService {
         UUID id = jdbc.queryForObject("""
                 INSERT INTO question (type, text, topic, department_id, difficulty, marks, explanation, options,
                     numeric_answer, tolerance, accepted_answers, test_cases, status, source, created_by,
-                    created_at, updated_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?::jsonb, ?, ?, ?::jsonb, ?::jsonb, ?, 'faculty', ?, ?, ?) RETURNING id
+                    created_at, updated_at, problem_id)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?::jsonb, ?, ?, ?::jsonb, ?::jsonb, ?, 'faculty', ?, ?, ?, ?) RETURNING id
                 """, UUID.class, request.type(), request.text().trim(), request.topic().trim(),
                 request.departmentId(), request.difficulty(), request.marks(), request.explanation().trim(),
                 checked.options(), checked.numericAnswer(), checked.tolerance(), checked.accepted(), checked.cases(),
                 checked.status(), me, java.sql.Timestamp.from(clock.instant()),
-                java.sql.Timestamp.from(clock.instant()));
+                java.sql.Timestamp.from(clock.instant()), checked.problemId());
         return get(me, id);
     }
 
@@ -140,12 +141,13 @@ class QuestionService {
         jdbc.update("""
                 UPDATE question SET type = ?, text = ?, topic = ?, department_id = ?, difficulty = ?, marks = ?,
                     explanation = ?, options = ?::jsonb, numeric_answer = ?, tolerance = ?,
-                    accepted_answers = ?::jsonb, test_cases = ?::jsonb, status = ?, updated_at = ?
+                    accepted_answers = ?::jsonb, test_cases = ?::jsonb, status = ?, updated_at = ?,
+                    problem_id = ?
                 WHERE id = ?
                 """, request.type(), request.text().trim(), request.topic().trim(), request.departmentId(),
                 request.difficulty(), request.marks(), request.explanation().trim(), checked.options(),
                 checked.numericAnswer(), checked.tolerance(), checked.accepted(), checked.cases(), checked.status(),
-                java.sql.Timestamp.from(clock.instant()), id);
+                java.sql.Timestamp.from(clock.instant()), checked.problemId(), id);
         return get(me, id);
     }
 
@@ -192,7 +194,7 @@ class QuestionService {
 
     /** Validated, type-specific parts of a request, ready to store. */
     private record Checked(String options, BigDecimal numericAnswer, BigDecimal tolerance, String accepted,
-            String cases, String status) {}
+            String cases, String status, UUID problemId) {}
 
     private Checked check(QuestionRequest r) {
         Map<String, String> errors = new LinkedHashMap<>();
@@ -218,6 +220,7 @@ class QuestionService {
         BigDecimal tolerance = null;
         String accepted = null;
         String cases = null;
+        UUID problemId = null;
         switch (r.type()) {
             case "mcq_single", "mcq_multi" -> {
                 List<OptionDto> given = r.options() == null ? List.of() : r.options();
@@ -258,7 +261,9 @@ class QuestionService {
             }
             case "coding" -> {
                 List<TestCaseDto> tests = r.testCases() == null ? List.of() : r.testCases();
-                if (tests.isEmpty() || tests.stream().anyMatch(t -> t.expected().isBlank())) {
+                if (r.problemId() != null) {
+                    problemId = checkProblem(r.problemId(), errors);
+                } else if (tests.isEmpty() || tests.stream().anyMatch(t -> t.expected().isBlank())) {
                     errors.put("testCases", "Add at least one test case with an expected output");
                 } else {
                     cases = json.writeValueAsString(tests);
@@ -269,7 +274,24 @@ class QuestionService {
         if (!errors.isEmpty()) {
             throw ApiException.invalid("Some fields need attention.", errors);
         }
-        return new Checked(options, numericAnswer, tolerance, accepted, cases, status);
+        return new Checked(options, numericAnswer, tolerance, accepted, cases, status, problemId);
+    }
+
+    /** A coding question may only point at a published practice problem, and only while the feature is on. */
+    private UUID checkProblem(UUID problemId, Map<String, String> errors) {
+        Boolean on = jdbc.query("SELECT enabled FROM feature_flag WHERE key = 'coding.in_assessments'",
+                rs -> rs.next() ? rs.getBoolean(1) : false);
+        if (!Boolean.TRUE.equals(on)) {
+            errors.put("problemId", "Coding in mock tests is switched off");
+            return null;
+        }
+        Integer found = jdbc.queryForObject(
+                "SELECT count(*) FROM coding_problem WHERE id = ? AND status = 'published'", Integer.class, problemId);
+        if (found == null || found == 0) {
+            errors.put("problemId", "Pick a published practice problem");
+            return null;
+        }
+        return problemId;
     }
 
     private QuestionRow row(ResultSet rs, UUID me) throws SQLException {
@@ -294,6 +316,7 @@ class QuestionService {
                 options == null ? null : json.readValue(options, OPTIONS), rs.getBigDecimal("numeric_answer"),
                 rs.getBigDecimal("tolerance"), accepted == null ? null : json.readValue(accepted, STRINGS),
                 cases == null ? null : json.readValue(cases, CASES), rs.getString("status"), rs.getString("source"),
-                editable(rs, me), rs.getInt("used_in"), rs.getTimestamp("updated_at").toInstant());
+                editable(rs, me), rs.getInt("used_in"), rs.getTimestamp("updated_at").toInstant(),
+                rs.getObject("problem_id", UUID.class), rs.getString("problem_title"));
     }
 }

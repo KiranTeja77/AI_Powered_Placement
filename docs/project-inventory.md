@@ -616,3 +616,28 @@ Input: synthetic fixture `apps/ai-service/tests/fixtures/resumes/01_cse_fullstac
 - Secure proctoring logic, the eligibility engine and shortlists, drives, exports, recruiter access control, notification delivery, and the personalised roadmap.
 - Evaluating all layers on real student resumes with consent; growing the taxonomy from reviewed NER candidates.
 - Learning from placement outcomes: no plan found beyond "continuous updates" listed as future.
+
+## Addendum: Phase 3, coding practice
+
+Behind the flags `coding.practice`, `coding.authoring` and `coding.in_assessments` (all off by default).
+Details and limits are in `docs/coding-practice.md`.
+
+- **Code runner:** a self-hosted Piston container (`infra/piston`, image `placewise-piston`, about 4 GB,
+  compose profile `coding`, privileged, internal network only). Python 3.12.0, GCC and G++ 10.2.0,
+  Node 20.11.1, Java 21.0.5.
+- **Tables (V14):** `coding_problem`, `coding_test`, `coding_submission`, and `question.problem_id`.
+  The 40 starter problems are loaded by the repeatable migration `R__SeedCodingProblems` from
+  `seed/coding_problems.json` (16 easy, 18 medium, 6 hard).
+- **Student endpoints** (`STUDENT`, flag `coding.practice`), under `/api/v1/student/coding`:
+  `GET problems`, `GET problems/{id}`, `POST problems/{id}/run`, `POST problems/{id}/submit`,
+  `GET problems/{id}/submissions`, `GET submissions/{id}`, `GET stats`.
+- **Authoring endpoints** (`FACULTY`, `ADMIN`, flag `coding.authoring`): `GET/POST /api/v1/coding/manage/problems`,
+  `GET/PUT/DELETE /api/v1/coding/manage/problems/{id}`, `GET /api/v1/admin/coding/submissions`,
+  `DELETE /api/v1/admin/coding/submissions/{id}`.
+- **Web routes:** `/s/practice`, `/s/practice/coding/:id`, `/f/problems`, `/f/problems/new`,
+  `/f/problems/:id`, `/admin/problems` (and the same two under it). The student Progress page gains a
+  coding card.
+- **Mock tests:** a coding question may carry a `problemId`; it is marked from the best submission made
+  during the attempt.
+- **Tests:** API unit and integration tests for the verdicts, limits, rate limit, endpoints, seed and
+  coding in tests; `PistonIntegrationTest` and `e2e/coding.spec.ts` run in the `coding` CI job.

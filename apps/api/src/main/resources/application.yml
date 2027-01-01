@@ -38,6 +38,12 @@ app:
     # A daily job removes uploaded files that no analysis was made from after this long.
     unused-retention: ${UPLOAD_UNUSED_RETENTION:7d}
     cleanup-cron: ${UPLOAD_CLEANUP_CRON:0 30 3 * * *}
+  coding:
+    # The code runner. Each program runs in its own sandbox with no network (see infra/piston).
+    piston-url: ${PISTON_URL:http://localhost:2000}
+    request-timeout: ${CODING_REQUEST_TIMEOUT:30s}
+    per-minute: ${CODING_PER_MINUTE:10}
+    parallel-tests: ${CODING_PARALLEL_TESTS:4}
   admin:
     email: ${ADMIN_EMAIL:}
     password: ${ADMIN_PASSWORD:}

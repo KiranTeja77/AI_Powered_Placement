@@ -102,6 +102,7 @@ const validMcq: QuestionValues = {
   tolerance: '',
   acceptedAnswers: '',
   testCases: [],
+  problemId: '',
 }
 
 const issues = (v: unknown) => {

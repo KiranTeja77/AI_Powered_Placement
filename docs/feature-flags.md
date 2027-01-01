@@ -27,6 +27,7 @@ interests, admin charts) are **on**. Every feature planned for the later phases 
 | Assessments | `assessments.mock_tests` | Mock tests | Off | Faculty, Student | Question bank |
 | Assessments | `assessments.results` | Results and progress | Off | Student | Mock tests |
 | Coding | `coding.practice` | Coding practice | Off | Student | — |
+| Coding | `coding.authoring` | Problem authoring | Off | Faculty, Admin | Coding practice |
 | Coding | `coding.in_assessments` | Coding questions in tests | Off | Faculty, Student | Coding practice, Mock tests |
 | Proctoring | `proctoring.monitoring` | Proctoring | Off | Faculty, Student | Mock tests |
 | Proctoring | `proctoring.review` | Proctoring review queue | Off | Faculty | Proctoring |

@@ -320,10 +320,6 @@ function auditRole(role: SignedInRole) {
           for (const route of all) {
             await page.goto(route.path)
             await expect(page.getByRole('heading', { level: 1 }), route.path).toBeVisible()
-            // Monaco is served unbundled by the dev server, so its first load is slow.
-            if (route.name === 'coding') {
-              await expect(page.locator('.monaco-editor')).toBeVisible({ timeout: 60_000 })
-            }
             await page.waitForLoadState('networkidle')
             if (SCREENSHOTS)
               await page.screenshot({

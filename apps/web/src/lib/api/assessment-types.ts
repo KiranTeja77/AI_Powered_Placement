@@ -46,6 +46,8 @@ export interface QuestionDetail {
   tolerance: number | null
   acceptedAnswers: string[] | null
   testCases: TestCase[] | null
+  /** A coding question can point at a practice problem; the student's submissions are its answer. */
+  problemId?: string | null
   status: ReviewStatus
   source: 'seed' | 'faculty'
   editable: boolean
@@ -66,6 +68,8 @@ export interface QuestionInput {
   tolerance: number | null
   acceptedAnswers: string[] | null
   testCases: TestCase[] | null
+  /** A coding question can point at a practice problem; the student's submissions are its answer. */
+  problemId?: string | null
   status: ReviewStatus
 }
 

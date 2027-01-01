@@ -61,15 +61,6 @@ export interface SampleTest {
   expectedOutput: string
 }
 
-export interface CodingProblem {
-  id: string
-  title: string
-  difficulty: 'easy' | 'medium' | 'hard'
-  statement: string
-  constraints: string[]
-  sampleTests: SampleTest[]
-}
-
 export interface Interview {
   id: string
   title: string

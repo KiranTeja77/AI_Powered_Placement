@@ -33,7 +33,9 @@ final class QuestionDtos {
             @Size(max = 20) List<@Size(max = 500) String> acceptedAnswers,
             @Size(max = 30) List<@jakarta.validation.Valid TestCaseDto> testCases,
             /** draft, in_review, approved or retired; approved when left out. */
-            String status) {}
+            String status,
+            /** A coding question can point at a practice problem; the student's submissions are its answer. */
+            UUID problemId) {}
 
     /** One line of the question bank list. */
     record QuestionRow(UUID id, String text, String topic, String department, String difficulty, String type,
@@ -43,5 +45,5 @@ final class QuestionDtos {
             String difficulty, BigDecimal marks, String explanation, List<OptionDto> options,
             BigDecimal numericAnswer, BigDecimal tolerance, List<String> acceptedAnswers,
             List<TestCaseDto> testCases, String status, String source, boolean editable, int usedIn,
-            Instant updatedAt) {}
+            Instant updatedAt, UUID problemId, String problemTitle) {}
 }

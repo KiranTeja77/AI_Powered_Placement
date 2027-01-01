@@ -56,6 +56,8 @@ export const questionSchema = z
     tolerance: z.string(),
     acceptedAnswers: z.string(),
     testCases: z.array(z.object({ input: z.string(), expected: z.string() })),
+    /** A practice problem to solve instead of writing test cases; empty means none. */
+    problemId: z.string(),
   })
   .superRefine((q, ctx) => {
     const add = (path: (string | number)[], message: string) =>
@@ -85,7 +87,7 @@ export const questionSchema = z
       const answers = q.acceptedAnswers.split('\n').filter((a) => a.trim() !== '')
       if (answers.length === 0) add(['acceptedAnswers'], 'Enter at least one accepted answer')
     }
-    if (q.type === 'coding') {
+    if (q.type === 'coding' && q.problemId === '') {
       if (q.testCases.length === 0) add(['testCases'], 'Add at least one test case')
       q.testCases.forEach((t, i) => {
         if (t.expected.trim() === '') add(['testCases', i, 'expected'], 'Enter the expected output')

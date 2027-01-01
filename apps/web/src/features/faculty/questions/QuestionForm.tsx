@@ -19,7 +19,7 @@ import {
   questionSchema,
   type QuestionValues,
 } from './schemas'
-import { TestCasesEditor } from './TestCasesEditor'
+import { CodingSource } from './CodingSource'
 
 const blankOptions = () => [
   { text: '', correct: false },
@@ -61,6 +61,7 @@ export function QuestionForm({ id, initial, readOnlyReason }: QuestionFormProps)
       tolerance: '',
       acceptedAnswers: '',
       testCases: [{ input: '', expected: '' }],
+      problemId: '',
       ...initial,
     },
   })
@@ -151,7 +152,7 @@ export function QuestionForm({ id, initial, readOnlyReason }: QuestionFormProps)
           />
         )}
         {type === 'coding' && (
-          <TestCasesEditor control={control} register={register} errors={errors} />
+          <CodingSource control={control} register={register} errors={errors} setValue={setValue} />
         )}
 
         <TextareaField

@@ -36,7 +36,8 @@ class AiServiceClientTest {
                 new AppProperties.Auth(Duration.ofDays(7), Duration.ofMinutes(30), 4, 5, Duration.ofMinutes(15), Duration.ofSeconds(10), Duration.ofHours(24)),
                 new AppProperties.Cookie(true), new AppProperties.Mail("a@b.c"), new AppProperties.Admin(null, null),
                 new AppProperties.Ai(baseUrl, timeout), false,
-                new AppProperties.Upload(Duration.ofSeconds(60), 20, "build/test-files"));
+                new AppProperties.Upload(Duration.ofSeconds(60), 20, "build/test-files"),
+                new AppProperties.Coding("http://localhost:2000", Duration.ofSeconds(30), 10, 4));
         return new AiServiceClient(props, JsonMapper.builder().build());
     }
 

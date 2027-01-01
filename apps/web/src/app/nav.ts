@@ -5,6 +5,7 @@ import {
   ChartNoAxesColumn,
   ClipboardCheck,
   ClipboardList,
+  Code,
   FileText,
   FileUp,
   GraduationCap,
@@ -72,6 +73,7 @@ export const NAV: Record<Role, NavItem[]> = {
       group: 'Practice',
       feature: FEATURE.mockTests,
     },
+    { label: 'Coding practice', to: '/s/practice', icon: Code, feature: FEATURE.codingPractice },
     { label: 'Progress', to: '/s/progress', icon: ChartNoAxesColumn, feature: FEATURE.results },
     { label: 'Interviews', to: '/s/interviews', icon: Video, feature: FEATURE.interviews },
     {
@@ -99,6 +101,12 @@ export const NAV: Record<Role, NavItem[]> = {
       to: '/f/assessments',
       icon: ClipboardList,
       feature: FEATURE.mockTests,
+    },
+    {
+      label: 'Coding problems',
+      to: '/f/problems',
+      icon: Code,
+      feature: FEATURE.codingAuthoring,
     },
     {
       label: 'Proctoring review',
@@ -141,6 +149,12 @@ export const NAV: Record<Role, NavItem[]> = {
       icon: ScrollText,
       group: 'System',
       feature: FEATURE.adminAudit,
+    },
+    {
+      label: 'Coding problems',
+      to: '/admin/problems',
+      icon: Code,
+      feature: FEATURE.codingAuthoring,
     },
     { label: 'Features', to: '/admin/features', icon: ToggleRight },
     { label: 'Settings', to: '/admin/settings', icon: Settings, feature: FEATURE.adminSettings },

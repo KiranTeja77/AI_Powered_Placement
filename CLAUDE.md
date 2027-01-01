@@ -97,10 +97,15 @@ bank, timed mock tests, scoring, results and progress, behind `assessments.quest
 questions and build, publish and mark assessments; a seeded bank of 150 original questions is read
 only; students take a test with a server-side timer, autosave, resume after a refresh and auto-submit
 at time-up; MCQ and numeric answers are scored by the server, short answers wait for a teacher; a
-question or assessment is frozen once a student has started. Coding questions can sit in the bank but
-cannot be used in a test until Phase 3, and proctoring is not enforced until Phase 4.
+question or assessment is frozen once a student has started. Proctoring is not enforced until Phase 4.
+Phase 3 (coding practice, flags `coding.practice`, `coding.authoring` and `coding.in_assessments`, all off
+by default): students solve 40 original problems in Python, Java, C++ or JavaScript in the browser, run
+code on the sample tests and submit against hidden tests; code runs in a self-hosted Piston container
+(privileged, no network, 2 s and 256 MB per test, local and CI only, see `docs/coding-practice.md`);
+faculty and admins write problems and tests; a coding question in a mock test can point at a practice
+problem and is marked from the student's best submission made during the attempt.
 
-Not built yet (each arrives with its phase and flag): coding execution, proctoring logic, roadmap, mock
+Not built yet (each arrives with its phase and flag): proctoring logic, roadmap, mock
 interviews, mentoring, eligibility engine, exports, recruiter access control, notification delivery,
 audit log page, settings.
 
