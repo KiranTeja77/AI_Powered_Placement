@@ -1,42 +1,5 @@
-import { expect, test, type Page } from '@playwright/test'
-import { registerAs, registerViaApi, signIn } from './helpers.ts'
-
-/** A `datetime-local` value, `hours` from now, in the browser's own time zone. */
-function localTime(hours: number): string {
-  const d = new Date(Date.now() + hours * 3_600_000)
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
-}
-
-async function createQuestion(page: Page, text: string) {
-  await page.goto('/f/questions/new')
-  await page.getByLabel('Question type').click()
-  await page.getByRole('option', { name: 'Numeric answer' }).click()
-  await page.getByLabel('Question', { exact: true }).fill(text)
-  await page.getByLabel('Correct answer').fill('42')
-  await page.getByLabel('Explanation').fill('Six multiplied by seven is forty-two.')
-  await page.getByLabel('Topic').fill('E2E arithmetic')
-  await page.getByLabel('Department').click()
-  await page.getByRole('option', { name: 'All departments' }).click()
-  await page.getByRole('button', { name: 'Save question' }).click()
-  await expect(page).toHaveURL(/\/f\/questions$/)
-}
-
-async function publishAssessment(page: Page, title: string, questionText: string) {
-  await page.goto('/f/assessments/new')
-  await page.getByLabel('Title').fill(title)
-  await page.getByLabel('Department').click()
-  await page.getByRole('option', { name: 'All departments' }).click()
-  await page.getByLabel('Window opens').fill(localTime(-1))
-  await page.getByLabel('Window closes').fill(localTime(24))
-  await page.getByLabel('Section 1 name').fill('Arithmetic')
-  await page.getByRole('textbox', { name: 'Search questions' }).fill(questionText)
-  await page.getByRole('checkbox', { name: new RegExp(questionText) }).click()
-  await page.getByRole('button', { name: 'Add selected' }).click()
-  await expect(page.getByLabel('Total marks')).toHaveValue('1')
-  await page.getByRole('button', { name: 'Publish' }).click()
-  await expect(page).toHaveURL(/\/f\/assessments$/)
-}
+import { expect, test } from '@playwright/test'
+import { createQuestion, publishAssessment, registerAs, registerViaApi, signIn } from './helpers.ts'
 
 test('faculty publishes a test, a student takes it, refreshes, submits and sees the result', async ({
   browser,
