@@ -53,6 +53,12 @@ afterEach(() => {
   fetchMock.mockReset()
 })
 
+function first<T>(items: T[]): T {
+  const [head] = items
+  if (head === undefined) throw new Error('expected at least one match')
+  return head
+}
+
 const open = () =>
   renderScreen(<SubmissionsPage />, { route: '/admin/submissions', path: '/admin/submissions' })
 
@@ -83,7 +89,7 @@ describe('admin submissions', () => {
   it('opens the code of a submission', async () => {
     serve()
     open()
-    await userEvent.click((await screen.findAllByText('Asha Rao'))[0])
+    await userEvent.click(first(await screen.findAllByText('Asha Rao')))
     expect(await screen.findByLabelText('Submitted code')).toHaveTextContent('print(1)')
   })
 
@@ -91,7 +97,7 @@ describe('admin submissions', () => {
     serve()
     open()
     await screen.findAllByText('Asha Rao')
-    await userEvent.click(screen.getAllByRole('button', { name: /Actions for Asha Rao/ })[0])
+    await userEvent.click(first(screen.getAllByRole('button', { name: /Actions for Asha Rao/ })))
     await userEvent.click(await screen.findByRole('menuitem', { name: /Delete/ }))
     expect(await screen.findByText('Delete this submission?')).toBeInTheDocument()
     expect(calls.some((c) => c.method === 'DELETE')).toBe(false)

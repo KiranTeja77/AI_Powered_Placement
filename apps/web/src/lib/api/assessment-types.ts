@@ -217,6 +217,9 @@ export interface TakeQuestion {
   options: string[]
   marks: number
   section: string
+  /** The practice problem a coding question points at, if any. */
+  problemId?: string | null
+  problemTitle?: string | null
 }
 
 export interface SavedAnswer {
