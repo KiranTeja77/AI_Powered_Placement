@@ -210,7 +210,9 @@ test.describe('review screenshots', () => {
     await page.goto('/dev/components')
     const section = page.locator('#dev-candidates').locator('xpath=..')
     await expect(section.getByText('Sample Student A').first()).toBeVisible()
-    await section.screenshot({ path: 'e2e/audit-screenshots/dev-recruiter-candidates-1280-light.png' })
+    await section.screenshot({
+      path: 'e2e/audit-screenshots/dev-recruiter-candidates-1280-light.png',
+    })
   })
 })
 

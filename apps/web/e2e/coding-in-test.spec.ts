@@ -66,9 +66,9 @@ test('a coding question in a test is marked in proportion to the tests the stude
   await student.keyboard.press('Control+A')
   await student.keyboard.insertText(PARTLY_RIGHT)
   await student.getByRole('button', { name: 'Submit', exact: true }).click()
-  const summary = student.getByText(/\d+ of \d+ tests passed/).first()
+  const summary = student.getByText(/\d+ of \d+\s+tests passed/).first()
   await expect(summary).toBeVisible({ timeout: 90_000 })
-  const [, passedText, totalText] = /(\d+) of (\d+) tests passed/.exec(
+  const [, passedText, totalText] = /(\d+) of (\d+)\s+tests passed/.exec(
     (await summary.textContent()) ?? '',
   )!
   const passed = Number(passedText)
