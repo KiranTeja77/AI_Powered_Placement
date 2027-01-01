@@ -20,7 +20,10 @@ docker compose --profile coding up -d --build
 ```
 
 The first build takes about ten minutes and the image is about 4 GB. After a start, Piston needs about
-a minute and a half to load its languages; Run and Submit answer "execution unavailable" until then.
+a minute and a half to load its languages. The API runs a tiny program in each of the four languages
+every few seconds and reports the runner ready only when all four pass. `GET /api/v1/health` shows
+`"runner": "warming_up"`, `"ready"` or `"unavailable"`. While it warms up, Run and Submit answer
+503 "Runner is starting, try again in a moment." and nothing is saved.
 The API reaches it at `http://piston:2000` on the internal network. Nothing publishes the port.
 
 ### Privileged mode
@@ -75,13 +78,17 @@ endpoints, never by the student ones.
 ## Privacy
 
 Submitted code is stored only in `coding_submission`, for the student who wrote it, and is never logged,
-nor are test inputs or outputs. Admins can list and delete submissions.
+nor are test inputs or outputs. Admins list, filter and delete submissions at `/admin/submissions`
+(filter by student, problem, verdict and date; deleting asks first). The code of a submission is
+readable only by an admin and by the student who wrote it.
 
 ## Coding questions in mock tests
 
 With `coding.in_assessments` on, a coding question in the bank can point at a practice problem. When
 the attempt ends, the question is marked from the student's best submission on that problem made
 between the start of the attempt and now: marks are the share of tests passed. No submission is zero.
+The test player names the practice problem and links to it; the student solves it in the code editor
+(in a new tab) while the attempt is open.
 
 ## Tests
 
