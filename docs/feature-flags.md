@@ -74,6 +74,20 @@ everything it needs is on too.
 | Web nav and search | Each nav item names its flag; items whose flag is off disappear from the sidebar, the mobile menu and the page search. A section heading with nothing visible disappears too. |
 | Cards and buttons | `<FeatureGate flag=...>`; `useFeature(key)` where a hook is needed. |
 
+The three assessment flags (Phase 2) switch on real screens and endpoints:
+
+- `assessments.question_bank`: `/f/questions` and the question form, `/api/v1/faculty/questions`.
+- `assessments.mock_tests`: `/f/assessments` (list, builder, results and marking) and
+  `/s/assessments` (list, start, take), `/api/v1/faculty/assessments`, `/api/v1/faculty/attempts` and
+  `/api/v1/student/assessments`.
+- `assessments.results`: `/s/results/:attemptId`, `/s/progress`, the latest scores on `/s`,
+  `/api/v1/student/attempts/{id}/result`, `/progress/topics` and `/scores`. With it off, a finished
+  test returns the student to the list and shows "Submitted" without a score.
+
+Proctoring is not enforced by these flags. The test page asks for consent, a device check and full
+screen only when `proctoring.monitoring` is on, and the proctoring settings of an assessment are
+stored but not acted on until Phase 4.
+
 Notes on three flags:
 
 - `resume.ai_insights` hides the "AI insights" tab. The data is part of the analysis response, so this

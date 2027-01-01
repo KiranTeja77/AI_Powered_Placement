@@ -4,15 +4,27 @@ import { PageHeader } from '@/components/PageHeader'
 import { StatCard } from '@/components/StatCard'
 import { StatusBadge } from '@/components/StatusBadge'
 import { Progress } from '@/components/ui/progress'
-import type { AttemptResult } from '@/lib/api/student-types'
+import type { AnswerReview, AttemptResult } from '@/lib/api/assessment-types'
 import { formatClock, percent } from '@/lib/format'
 import { Section } from '@/components/Section'
 
+function verdictTone(a: AnswerReview) {
+  if (a.yourAnswer === null) return 'warning'
+  if (a.correct === null) return 'neutral'
+  return a.correct ? 'success' : 'danger'
+}
+
+function verdictLabel(a: AnswerReview) {
+  if (a.yourAnswer === null) return 'Not answered'
+  if (a.correct === null) return 'Waiting for marks'
+  return a.correct ? 'Correct' : 'Incorrect'
+}
+
 /** The result of one attempt: totals, accuracy by topic, the answer review and what to practise. */
 export function ResultView({ result }: { result: AttemptResult }) {
-  const correct = result.answers.filter((a) => a.correct).length
-  const attempted = result.answers.filter((a) => a.yourAnswer !== null).length
-  const accuracy = attempted === 0 ? null : percent(correct, attempted)
+  const accuracy = result.answers.every((a) => a.yourAnswer === null)
+    ? null
+    : result.accuracyPercent
 
   return (
     <>
@@ -26,6 +38,20 @@ export function ResultView({ result }: { result: AttemptResult }) {
         description="Your result and a review of every answer."
       />
       <div className="max-w-4xl space-y-6">
+        {result.pendingCount > 0 && (
+          <p
+            role="status"
+            className="rounded-md border border-border bg-warning-subtle px-4 py-3 text-base text-warning-text"
+          >
+            {result.pendingCount} short {result.pendingCount === 1 ? 'answer is' : 'answers are'}{' '}
+            waiting for a teacher to mark. Your score will change when they do.
+          </p>
+        )}
+        {result.autoSubmitted && (
+          <p className="text-sm text-text-muted">
+            The time ran out, so this attempt was submitted for you with the answers saved so far.
+          </p>
+        )}
         <div className="grid gap-3 sm:grid-cols-3">
           <StatCard
             label="Score"
@@ -38,7 +64,7 @@ export function ResultView({ result }: { result: AttemptResult }) {
             icon={Target}
             tone="primary"
             value={accuracy === null ? null : `${accuracy}%`}
-            hint="Of the questions you answered"
+            hint="Of the questions marked so far"
           />
           <StatCard
             label="Time taken"
@@ -73,22 +99,24 @@ export function ResultView({ result }: { result: AttemptResult }) {
                   <p className="text-base font-medium text-text">
                     {i + 1}. {a.prompt}
                   </p>
-                  <StatusBadge
-                    tone={a.yourAnswer === null ? 'warning' : a.correct ? 'success' : 'danger'}
-                    label={
-                      a.yourAnswer === null ? 'Not answered' : a.correct ? 'Correct' : 'Incorrect'
-                    }
-                  />
+                  <StatusBadge tone={verdictTone(a)} label={verdictLabel(a)} />
                 </div>
                 <p className="text-sm text-text-muted">
                   Your answer: <span className="text-text">{a.yourAnswer ?? 'None'}</span>
                 </p>
-                {!a.correct && (
+                {a.correct !== true && (
                   <p className="text-sm text-text-muted">
                     Correct answer: <span className="text-text">{a.correctAnswer}</span>
                   </p>
                 )}
-                <p className="text-sm text-text-muted">{a.explanation}</p>
+                <p className="text-sm text-text-muted">
+                  {a.awarded !== null && (
+                    <span className="mr-2 text-text tabular-nums">
+                      {a.awarded} of {a.marks} marks.
+                    </span>
+                  )}
+                  {a.explanation}
+                </p>
               </li>
             ))}
           </ol>

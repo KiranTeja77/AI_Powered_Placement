@@ -5,7 +5,7 @@ import { SelectField, type Option } from '@/components/SelectField'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
-import type { QuestionRow } from '@/lib/api/faculty-types'
+import type { QuestionRow } from '@/lib/api/assessment-types'
 import { DIFFICULTIES, QUESTION_TYPES } from '../questions/schemas'
 
 const ALL = 'all'

@@ -70,69 +70,6 @@ export interface CodingProblem {
   sampleTests: SampleTest[]
 }
 
-export type AssessmentStatus = 'upcoming' | 'in_progress' | 'completed'
-
-export interface Assessment {
-  id: string
-  title: string
-  kind: string
-  status: AssessmentStatus
-  /** ISO timestamp of the start, or of the attempt for completed ones. */
-  startsAt: string
-  durationMinutes: number
-  questionCount: number
-  /** Set once an attempt exists. */
-  attemptId: string | null
-}
-
-export interface AssessmentQuestion {
-  id: string
-  prompt: string
-  options: string[]
-}
-
-export interface TopicScore {
-  topic: string
-  correct: number
-  total: number
-}
-
-export interface AnswerReview {
-  questionId: string
-  prompt: string
-  yourAnswer: string | null
-  correctAnswer: string
-  correct: boolean
-  explanation: string
-}
-
-export interface RecommendedPractice {
-  topic: string
-  reason: string
-  to: string
-}
-
-export interface AttemptResult {
-  attemptId: string
-  assessmentTitle: string
-  score: number
-  maxScore: number
-  timeSpentSeconds: number
-  topics: TopicScore[]
-  answers: AnswerReview[]
-  recommended: RecommendedPractice[]
-}
-
-export interface TopicProgress {
-  topic: string
-  /** Latest score as a percentage, 0 to 100. */
-  latestPercent: number
-  /** Change since the attempt before, in percentage points. Null with a single attempt. */
-  changePoints: number | null
-  attempts: number
-  lastActivityAt: string
-}
-
 export interface Interview {
   id: string
   title: string
@@ -176,15 +113,21 @@ export interface FeedbackNote {
   message: string
 }
 
-export interface ScoreSummary {
-  assessmentTitle: string
-  percent: number
-  at: string
-}
-
 export interface UpcomingDrive {
   id: string
   company: string
   role: string
   deadline: string
 }
+
+export type {
+  AnswerReview,
+  Assessment,
+  AssessmentStatus,
+  AttemptResult,
+  RecommendedPractice,
+  ScoreSummary,
+  TakeQuestion as AssessmentQuestion,
+  TopicProgress,
+  TopicScore,
+} from './assessment-types'

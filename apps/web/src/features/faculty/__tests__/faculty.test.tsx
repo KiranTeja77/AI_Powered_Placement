@@ -12,7 +12,6 @@ import ProctoringPage from '../proctoring/ProctoringPage'
 import { ReviewPanel } from '../proctoring/ReviewPanel'
 import { reviewSchema } from '../proctoring/reviewSchema'
 import QuestionFormPage from '../questions/QuestionFormPage'
-import QuestionsPage from '../questions/QuestionsPage'
 import { questionSchema, type QuestionValues } from '../questions/schemas'
 import Student360Page from '../students/Student360Page'
 import StudentsPage from '../students/StudentsPage'
@@ -20,6 +19,9 @@ import StudentsPage from '../students/StudentsPage'
 const toast = vi.hoisted(() => Object.assign(vi.fn(), { error: vi.fn() }))
 vi.mock('sonner', () => ({ toast }))
 vi.mock('@/lib/api/auth-api', () => ({ authApi: { departments: vi.fn() } }))
+
+const api = vi.hoisted(() => ({ question: vi.fn(), createQuestion: vi.fn() }))
+vi.mock('@/lib/api/assessment-api', () => ({ facultyApi: api, studentApi: {} }))
 
 const fetchMock = vi.fn()
 beforeEach(() => {
@@ -38,7 +40,6 @@ describe.each([
   ['overview', <FacultyOverviewPage />, 'No students need attention'],
   ['students', <StudentsPage />, 'No students assigned yet'],
   ['mentoring', <MentoringPage />, 'No mentoring notes yet'],
-  ['question bank', <QuestionsPage />, 'No questions yet'],
   ['proctoring', <ProctoringPage />, 'Nothing to review'],
 ])('%s', (_name, page, title) => {
   it(`shows "${title}" without calling the network`, () => {
@@ -70,12 +71,14 @@ describe('faculty pages', () => {
     expect(screen.getByText('Select an attempt')).toBeInTheDocument()
   })
 
-  it('editing an unknown question is not found, creating one shows the form', () => {
+  it('editing an unknown question is not found, creating one shows the form', async () => {
+    const { ApiError } = await import('@/lib/api/errors')
+    api.question.mockRejectedValue(new ApiError({ status: 404, message: 'Not found' }))
     const { unmount } = renderScreen(<QuestionFormPage />, {
       route: '/f/questions/x',
       path: '/f/questions/:id',
     })
-    expect(screen.getByText('Question not found')).toBeInTheDocument()
+    expect(await screen.findByText('Question not found')).toBeInTheDocument()
     unmount()
     renderScreen(<QuestionFormPage />, { route: '/f/questions/new', path: '/f/questions/new' })
     expect(screen.getByRole('button', { name: 'Save question' })).toBeInTheDocument()
@@ -89,6 +92,7 @@ const validMcq: QuestionValues = {
   departmentId: 'd1',
   difficulty: 'easy',
   marks: '2',
+  status: 'approved',
   explanation: 'A hash table maps keys to buckets.',
   options: [
     { text: 'List', correct: false },
@@ -138,7 +142,7 @@ describe('questionSchema', () => {
     expect(
       issues({ ...validMcq, type: 'numeric', numericAnswer: '3.5', tolerance: '0.1' }),
     ).toEqual([])
-    expect(issues({ ...validMcq, type: 'short', acceptedAnswers: ' \n ' })).toContain(
+    expect(issues({ ...validMcq, type: 'short_answer', acceptedAnswers: ' \n ' })).toContain(
       'acceptedAnswers: Enter at least one accepted answer',
     )
     expect(issues({ ...validMcq, type: 'coding', testCases: [] })).toContain(
@@ -173,6 +177,7 @@ describe('other schemas', () => {
     cameraRequired: false,
     microphoneRequired: false,
     warningThreshold: '3',
+    maxAttempts: '1',
   }
 
   it('assessment: window must close after it opens, sections need distinct names', () => {

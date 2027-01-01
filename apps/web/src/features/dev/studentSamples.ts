@@ -2,48 +2,19 @@
  * Labelled sample content for laying out four student screens in the component catalogue.
  * It is imported only by the development catalogue and never by an app route.
  */
-import type { AssessmentQuestion, AttemptResult, Drive, WeeklyTask } from '@/lib/api/student-types'
+import type { AttemptResult } from '@/lib/api/assessment-types'
+import type { Drive, WeeklyTask } from '@/lib/api/student-types'
 
-export const SAMPLE_QUESTIONS: AssessmentQuestion[] = [
-  {
-    id: 'q1',
-    prompt: 'A train 150 m long passes a pole in 10 seconds. What is its speed in km/h?',
-    options: ['45 km/h', '54 km/h', '60 km/h', '72 km/h'],
-  },
-  {
-    id: 'q2',
-    prompt: 'Which data structure gives O(1) average time to look up a value by key?',
-    options: ['Linked list', 'Hash table', 'Binary search tree', 'Stack'],
-  },
-  {
-    id: 'q3',
-    prompt: 'What is the output of 7 % 3 in most programming languages?',
-    options: ['0', '1', '2', '3'],
-  },
-  {
-    id: 'q4',
-    prompt: 'Choose the sentence that is grammatically correct.',
-    options: [
-      'Each of the students have submitted the form.',
-      'Each of the students has submitted the form.',
-      'Each of the students are submitting the form.',
-      'Each of the students were submitted the form.',
-    ],
-  },
-  {
-    id: 'q5',
-    prompt: 'If 3x + 5 = 20, what is the value of x?',
-    options: ['3', '4', '5', '6'],
-  },
-  {
-    id: 'q6',
-    prompt: 'Which SQL clause filters rows after grouping?',
-    options: ['WHERE', 'HAVING', 'ORDER BY', 'LIMIT'],
-  },
-]
+const Q1 = 'A train 150 m long passes a pole in 10 seconds. What is its speed in km/h?'
+const Q2 = 'Which data structure gives O(1) average time to look up a value by key?'
+const Q4 = 'Choose the sentence that is grammatically correct.'
 
 export const SAMPLE_RESULT: AttemptResult = {
   attemptId: 'sample-attempt',
+  assessmentId: 'sample-assessment',
+  pendingCount: 0,
+  accuracyPercent: 67,
+  autoSubmitted: false,
   assessmentTitle: 'Sample aptitude and core CS test',
   score: 4,
   maxScore: 6,
@@ -57,26 +28,35 @@ export const SAMPLE_RESULT: AttemptResult = {
   answers: [
     {
       questionId: 'q1',
-      prompt: SAMPLE_QUESTIONS[0]!.prompt,
+      prompt: Q1,
+      type: 'mcq_single',
+      marks: 1,
       yourAnswer: '54 km/h',
       correctAnswer: '54 km/h',
       correct: true,
+      awarded: 1,
       explanation: '150 m in 10 s is 15 m/s, and 15 m/s multiplied by 3.6 is 54 km/h.',
     },
     {
       questionId: 'q2',
-      prompt: SAMPLE_QUESTIONS[1]!.prompt,
+      prompt: Q2,
+      type: 'mcq_single',
+      marks: 1,
       yourAnswer: 'Binary search tree',
       correctAnswer: 'Hash table',
       correct: false,
+      awarded: 0,
       explanation: 'A balanced search tree takes O(log n). A hash table averages O(1).',
     },
     {
       questionId: 'q4',
-      prompt: SAMPLE_QUESTIONS[3]!.prompt,
+      prompt: Q4,
+      type: 'mcq_single',
+      marks: 1,
       yourAnswer: null,
       correctAnswer: 'Each of the students has submitted the form.',
       correct: false,
+      awarded: 0,
       explanation: '"Each" is singular, so the verb is "has".',
     },
   ],

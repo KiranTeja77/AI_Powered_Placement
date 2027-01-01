@@ -1,0 +1,3300 @@
+{
+ "version": 1,
+ "questions": [
+  {
+   "key": "seed-001",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "What is 20% of 250?",
+   "explanation": "20% means 20 out of 100, so 250 x 20 / 100 = 50.",
+   "numericAnswer": 50
+  },
+  {
+   "key": "seed-002",
+   "type": "mcq_single",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "After a 20% discount a shirt is sold for Rs 800. What was its marked price?",
+   "explanation": "The selling price is 80% of the marked price, so the marked price is 800 / 0.8 = Rs 1,000.",
+   "options": [
+    {
+     "text": "Rs 960",
+     "correct": false
+    },
+    {
+     "text": "Rs 1,000",
+     "correct": true
+    },
+    {
+     "text": "Rs 1,040",
+     "correct": false
+    },
+    {
+     "text": "Rs 1,200",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-003",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "A train runs at 60 km/h for 2.5 hours. How many kilometres does it cover?",
+   "explanation": "Distance = speed x time = 60 x 2.5 = 150 km.",
+   "numericAnswer": 150
+  },
+  {
+   "key": "seed-004",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Rs 160 is shared in the ratio 3 : 5. How many rupees is the larger share?",
+   "explanation": "The ratio has 3 + 5 = 8 parts, so one part is 20 and the larger share is 5 x 20 = 100.",
+   "numericAnswer": 100
+  },
+  {
+   "key": "seed-005",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Find the simple interest on Rs 5,000 at 8% a year for 3 years, in rupees.",
+   "explanation": "Simple interest = P x R x T / 100 = 5,000 x 8 x 3 / 100 = 1,200.",
+   "numericAnswer": 1200
+  },
+  {
+   "key": "seed-006",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "What is the amount on Rs 1,000 at 10% a year compounded yearly for 2 years, in rupees?",
+   "explanation": "Amount = 1,000 x 1.1 x 1.1 = 1,210.",
+   "numericAnswer": 1210
+  },
+  {
+   "key": "seed-007",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Find the average of 12, 15, 18, 20 and 25.",
+   "explanation": "The sum is 90 and there are 5 numbers, so the average is 90 / 5 = 18.",
+   "numericAnswer": 18
+  },
+  {
+   "key": "seed-008",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "A can finish a job in 10 days and B in 15 days. Working together, in how many days do they finish it?",
+   "explanation": "Together they do 1/10 + 1/15 = 1/6 of the job a day, so it takes 6 days.",
+   "numericAnswer": 6
+  },
+  {
+   "key": "seed-009",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "An item bought for Rs 400 is sold for Rs 460. What is the profit percentage?",
+   "explanation": "Profit is 60 on a cost of 400, so 60 / 400 x 100 = 15%.",
+   "numericAnswer": 15
+  },
+  {
+   "key": "seed-010",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Find the LCM of 12 and 18.",
+   "explanation": "12 = 2 x 2 x 3 and 18 = 2 x 3 x 3, so the LCM is 2 x 2 x 3 x 3 = 36.",
+   "numericAnswer": 36
+  },
+  {
+   "key": "seed-011",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Find the HCF of 36 and 60.",
+   "explanation": "The common prime factors are 2, 2 and 3, so the HCF is 12.",
+   "numericAnswer": 12
+  },
+  {
+   "key": "seed-012",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "In how many different ways can the letters of the word LEVEL be arranged?",
+   "explanation": "There are 5 letters with L repeated twice and E repeated twice, so 5! / (2! x 2!) = 30.",
+   "numericAnswer": 30
+  },
+  {
+   "key": "seed-013",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "In how many ways can a team of 3 be chosen from 7 people?",
+   "explanation": "The order does not matter, so it is 7C3 = 7 x 6 x 5 / (3 x 2 x 1) = 35.",
+   "numericAnswer": 35
+  },
+  {
+   "key": "seed-014",
+   "type": "mcq_single",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Two fair dice are thrown. What is the probability that the sum is 7?",
+   "explanation": "Six of the 36 equally likely outcomes give a sum of 7, so the probability is 6/36 = 1/6.",
+   "options": [
+    {
+     "text": "1/12",
+     "correct": false
+    },
+    {
+     "text": "1/9",
+     "correct": false
+    },
+    {
+     "text": "1/6",
+     "correct": true
+    },
+    {
+     "text": "1/4",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-015",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "A father is three times as old as his son. Together they are 48 years old. How old is the son?",
+   "explanation": "If the son is x, the father is 3x, so 4x = 48 and x = 12.",
+   "numericAnswer": 12
+  },
+  {
+   "key": "seed-016",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "Two trains 100 m and 80 m long run towards each other at 54 km/h and 36 km/h. In how many seconds do they pass each other completely?",
+   "explanation": "The relative speed is 90 km/h = 25 m/s and the distance to clear is 180 m, so the time is 180 / 25 = 7.2 s.",
+   "numericAnswer": 7.2,
+   "tolerance": 0.05
+  },
+  {
+   "key": "seed-017",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "What is the sum of the first 10 natural numbers?",
+   "explanation": "Using n(n + 1) / 2 with n = 10 gives 10 x 11 / 2 = 55.",
+   "numericAnswer": 55
+  },
+  {
+   "key": "seed-018",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "What is 15% of 15% of 2,000?",
+   "explanation": "15% of 2,000 is 300, and 15% of 300 is 45.",
+   "numericAnswer": 45
+  },
+  {
+   "key": "seed-019",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "A boat goes 12 km/h in still water and the stream flows at 3 km/h. How many hours does it take to go 30 km downstream?",
+   "explanation": "Downstream speed is 12 + 3 = 15 km/h, so 30 / 15 = 2 hours.",
+   "numericAnswer": 2
+  },
+  {
+   "key": "seed-020",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "The perimeter of a rectangle is 36 cm and its length is twice its breadth. What is its area in square centimetres?",
+   "explanation": "Length + breadth = 18 and length = 2 x breadth, so breadth = 6, length = 12 and the area is 72.",
+   "numericAnswer": 72
+  },
+  {
+   "key": "seed-021",
+   "type": "mcq_single",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "What comes next: 2, 6, 12, 20, 30, ?",
+   "explanation": "The differences are 4, 6, 8, 10, so the next difference is 12 and the term is 42.",
+   "options": [
+    {
+     "text": "40",
+     "correct": false
+    },
+    {
+     "text": "42",
+     "correct": true
+    },
+    {
+     "text": "44",
+     "correct": false
+    },
+    {
+     "text": "46",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-022",
+   "type": "mcq_single",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "What comes next: 3, 9, 27, 81, ?",
+   "explanation": "Each term is three times the one before, so 81 x 3 = 243.",
+   "options": [
+    {
+     "text": "162",
+     "correct": false
+    },
+    {
+     "text": "216",
+     "correct": false
+    },
+    {
+     "text": "243",
+     "correct": true
+    },
+    {
+     "text": "324",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-023",
+   "type": "numeric",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "A man walks 5 km north, then 3 km east, then 5 km south. How many kilometres is he from where he started?",
+   "explanation": "The north and south legs cancel, so he ends 3 km east of the start.",
+   "numericAnswer": 3
+  },
+  {
+   "key": "seed-024",
+   "type": "mcq_single",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "In a code every letter is replaced by the next letter of the alphabet, so CAT becomes DBU. How is DOG written?",
+   "explanation": "D, O and G move one step forward to E, P and H.",
+   "options": [
+    {
+     "text": "CNF",
+     "correct": false
+    },
+    {
+     "text": "EPH",
+     "correct": true
+    },
+    {
+     "text": "EPI",
+     "correct": false
+    },
+    {
+     "text": "DPH",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-025",
+   "type": "mcq_single",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "All cats are animals. Some animals are pets. Which conclusion must be true?",
+   "explanation": "Every cat is an animal, so at least some animals are cats. Nothing is stated about cats being pets.",
+   "options": [
+    {
+     "text": "All cats are pets",
+     "correct": false
+    },
+    {
+     "text": "Some cats are pets",
+     "correct": false
+    },
+    {
+     "text": "Some animals are cats",
+     "correct": true
+    },
+    {
+     "text": "No pet is a cat",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-026",
+   "type": "mcq_single",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which word is the odd one out: Mango, Apple, Potato, Banana?",
+   "explanation": "Mango, apple and banana are fruits. A potato is a vegetable.",
+   "options": [
+    {
+     "text": "Mango",
+     "correct": false
+    },
+    {
+     "text": "Apple",
+     "correct": false
+    },
+    {
+     "text": "Potato",
+     "correct": true
+    },
+    {
+     "text": "Banana",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-027",
+   "type": "numeric",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "What is the angle between the hands of a clock at 3:00, in degrees?",
+   "explanation": "At 3:00 the minute hand is on 12 and the hour hand is on 3, which is a quarter of a full turn, or 90 degrees.",
+   "numericAnswer": 90
+  },
+  {
+   "key": "seed-028",
+   "type": "mcq_single",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Today is Monday. What day will it be after 100 days?",
+   "explanation": "100 = 14 weeks + 2 days, and two days after Monday is Wednesday.",
+   "options": [
+    {
+     "text": "Tuesday",
+     "correct": false
+    },
+    {
+     "text": "Wednesday",
+     "correct": true
+    },
+    {
+     "text": "Thursday",
+     "correct": false
+    },
+    {
+     "text": "Friday",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-029",
+   "type": "mcq_single",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Book is to Library as Painting is to ?",
+   "explanation": "A library holds books and a gallery holds paintings.",
+   "options": [
+    {
+     "text": "Artist",
+     "correct": false
+    },
+    {
+     "text": "Canvas",
+     "correct": false
+    },
+    {
+     "text": "Gallery",
+     "correct": true
+    },
+    {
+     "text": "Colour",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-030",
+   "type": "numeric",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Asha is 7th from the top and 12th from the bottom in a class. How many students are there?",
+   "explanation": "Add both ranks and subtract 1 because Asha is counted twice: 7 + 12 - 1 = 18.",
+   "numericAnswer": 18
+  },
+  {
+   "key": "seed-031",
+   "type": "mcq_single",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "If 5 machines make 5 items in 5 minutes, how long do 100 machines take to make 100 items?",
+   "explanation": "Each machine makes one item in 5 minutes, so 100 machines make 100 items in the same 5 minutes.",
+   "options": [
+    {
+     "text": "5 minutes",
+     "correct": true
+    },
+    {
+     "text": "20 minutes",
+     "correct": false
+    },
+    {
+     "text": "100 minutes",
+     "correct": false
+    },
+    {
+     "text": "500 minutes",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-032",
+   "type": "mcq_single",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "What comes next: 1, 1, 2, 3, 5, 8, ?",
+   "explanation": "Each term is the sum of the two before it, so 5 + 8 = 13.",
+   "options": [
+    {
+     "text": "11",
+     "correct": false
+    },
+    {
+     "text": "12",
+     "correct": false
+    },
+    {
+     "text": "13",
+     "correct": true
+    },
+    {
+     "text": "15",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-033",
+   "type": "mcq_single",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "What comes next: A1, C3, E5, G7, ?",
+   "explanation": "The letters skip one each time and the numbers go up by 2, so the next is I9.",
+   "options": [
+    {
+     "text": "H8",
+     "correct": false
+    },
+    {
+     "text": "I9",
+     "correct": true
+    },
+    {
+     "text": "J9",
+     "correct": false
+    },
+    {
+     "text": "I8",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-034",
+   "type": "mcq_multi",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 2,
+   "text": "Which of these are prime numbers? Choose all that apply.",
+   "explanation": "2 and 11 have no divisors other than 1 and themselves. 9 = 3 x 3 and 15 = 3 x 5.",
+   "options": [
+    {
+     "text": "2",
+     "correct": true
+    },
+    {
+     "text": "9",
+     "correct": false
+    },
+    {
+     "text": "11",
+     "correct": true
+    },
+    {
+     "text": "15",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-035",
+   "type": "mcq_single",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Ravi points to a man and says, \"He is the son of my mother's only brother.\" How is the man related to Ravi?",
+   "explanation": "The son of a mother's brother is a maternal cousin.",
+   "options": [
+    {
+     "text": "Uncle",
+     "correct": false
+    },
+    {
+     "text": "Brother",
+     "correct": false
+    },
+    {
+     "text": "Cousin",
+     "correct": true
+    },
+    {
+     "text": "Nephew",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-036",
+   "type": "mcq_single",
+   "topic": "Verbal ability",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Choose the word closest in meaning to \"scarce\".",
+   "explanation": "Scarce means hard to find or in short supply, which is rare.",
+   "options": [
+    {
+     "text": "Plentiful",
+     "correct": false
+    },
+    {
+     "text": "Rare",
+     "correct": true
+    },
+    {
+     "text": "Costly",
+     "correct": false
+    },
+    {
+     "text": "Hidden",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-037",
+   "type": "mcq_single",
+   "topic": "Verbal ability",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Choose the word opposite in meaning to \"generous\".",
+   "explanation": "A generous person gives freely, and a selfish person does not.",
+   "options": [
+    {
+     "text": "Kind",
+     "correct": false
+    },
+    {
+     "text": "Selfish",
+     "correct": true
+    },
+    {
+     "text": "Wealthy",
+     "correct": false
+    },
+    {
+     "text": "Careful",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-038",
+   "type": "mcq_single",
+   "topic": "Verbal ability",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Fill in the blank: She has been working here ___ 2019.",
+   "explanation": "Since is used with a point in time. For is used with a length of time.",
+   "options": [
+    {
+     "text": "for",
+     "correct": false
+    },
+    {
+     "text": "since",
+     "correct": true
+    },
+    {
+     "text": "from",
+     "correct": false
+    },
+    {
+     "text": "during",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-039",
+   "type": "mcq_single",
+   "topic": "Verbal ability",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Find the error: \"Each of the students have submitted their report.\"",
+   "explanation": "Each takes a singular verb, so it should be \"has submitted\".",
+   "options": [
+    {
+     "text": "Each of the students",
+     "correct": false
+    },
+    {
+     "text": "have submitted",
+     "correct": true
+    },
+    {
+     "text": "their report",
+     "correct": false
+    },
+    {
+     "text": "There is no error",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-040",
+   "type": "mcq_single",
+   "topic": "Verbal ability",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "What does the idiom \"to burn the midnight oil\" mean?",
+   "explanation": "It means to stay up late working or studying.",
+   "options": [
+    {
+     "text": "To waste fuel",
+     "correct": false
+    },
+    {
+     "text": "To work late into the night",
+     "correct": true
+    },
+    {
+     "text": "To start a fire",
+     "correct": false
+    },
+    {
+     "text": "To sleep early",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-041",
+   "type": "mcq_single",
+   "topic": "Verbal ability",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Choose one word for \"a person who writes poems\".",
+   "explanation": "A poet writes poems.",
+   "options": [
+    {
+     "text": "Novelist",
+     "correct": false
+    },
+    {
+     "text": "Poet",
+     "correct": true
+    },
+    {
+     "text": "Editor",
+     "correct": false
+    },
+    {
+     "text": "Critic",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-042",
+   "type": "mcq_single",
+   "topic": "Verbal ability",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Choose the correctly spelt word.",
+   "explanation": "Accommodation has a double c and a double m.",
+   "options": [
+    {
+     "text": "Accomodation",
+     "correct": false
+    },
+    {
+     "text": "Acommodation",
+     "correct": false
+    },
+    {
+     "text": "Accommodation",
+     "correct": true
+    },
+    {
+     "text": "Acomodation",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-043",
+   "type": "mcq_single",
+   "topic": "Verbal ability",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Choose the sentence that is grammatically correct.",
+   "explanation": "Neither takes a singular verb, so \"Neither of the answers is right\".",
+   "options": [
+    {
+     "text": "Neither of the answers are right.",
+     "correct": false
+    },
+    {
+     "text": "Neither of the answers is right.",
+     "correct": true
+    },
+    {
+     "text": "Neither of the answer are right.",
+     "correct": false
+    },
+    {
+     "text": "Neither of answers is right.",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-044",
+   "type": "mcq_single",
+   "topic": "Verbal ability",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Fill in the blank: If it rains tomorrow, we ___ the match.",
+   "explanation": "A first conditional sentence uses the present tense after if and will in the result.",
+   "options": [
+    {
+     "text": "cancel",
+     "correct": false
+    },
+    {
+     "text": "will cancel",
+     "correct": true
+    },
+    {
+     "text": "cancelled",
+     "correct": false
+    },
+    {
+     "text": "would cancelled",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-045",
+   "type": "mcq_single",
+   "topic": "Verbal ability",
+   "department": null,
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "Arrange into a sentence: P. to arrive / Q. the meeting / R. was about / S. when he / T. to start.",
+   "explanation": "\"The meeting was about to start when he...\" is the order that makes sense and reads naturally.",
+   "options": [
+    {
+     "text": "PQRST",
+     "correct": false
+    },
+    {
+     "text": "QRTSP",
+     "correct": true
+    },
+    {
+     "text": "QRTPS",
+     "correct": false
+    },
+    {
+     "text": "SPQRT",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-046",
+   "type": "mcq_single",
+   "topic": "Verbal ability",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Choose the word closest in meaning to \"diligent\".",
+   "explanation": "A diligent person works carefully and steadily, which is hardworking.",
+   "options": [
+    {
+     "text": "Lazy",
+     "correct": false
+    },
+    {
+     "text": "Hardworking",
+     "correct": true
+    },
+    {
+     "text": "Clever",
+     "correct": false
+    },
+    {
+     "text": "Quiet",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-047",
+   "type": "mcq_single",
+   "topic": "Verbal ability",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Choose the word opposite in meaning to \"optimistic\".",
+   "explanation": "An optimist expects good outcomes and a pessimist expects bad ones.",
+   "options": [
+    {
+     "text": "Hopeful",
+     "correct": false
+    },
+    {
+     "text": "Cheerful",
+     "correct": false
+    },
+    {
+     "text": "Pessimistic",
+     "correct": true
+    },
+    {
+     "text": "Realistic",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-048",
+   "type": "mcq_single",
+   "topic": "Verbal ability",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Complete the analogy: Doctor is to Hospital as Teacher is to ?",
+   "explanation": "A doctor works in a hospital and a teacher works in a school.",
+   "options": [
+    {
+     "text": "Student",
+     "correct": false
+    },
+    {
+     "text": "School",
+     "correct": true
+    },
+    {
+     "text": "Book",
+     "correct": false
+    },
+    {
+     "text": "Class",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-049",
+   "type": "mcq_multi",
+   "topic": "Verbal ability",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 2,
+   "text": "Which of these sentences use the apostrophe correctly? Choose all that apply.",
+   "explanation": "Its (no apostrophe) is the possessive. \"Its a sunny day\" needs \"It's\" for \"it is\".",
+   "options": [
+    {
+     "text": "The dog wagged its tail.",
+     "correct": true
+    },
+    {
+     "text": "The girl's bags were heavy.",
+     "correct": true
+    },
+    {
+     "text": "Its a sunny day.",
+     "correct": false
+    },
+    {
+     "text": "The boys' football was lost.",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "key": "seed-050",
+   "type": "short_answer",
+   "topic": "Verbal ability",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Write one word for \"a person who does not eat meat or fish\".",
+   "explanation": "A person who avoids meat and fish is a vegetarian.",
+   "acceptedAnswers": [
+    "vegetarian"
+   ]
+  },
+  {
+   "key": "seed-051",
+   "type": "mcq_single",
+   "topic": "Data structures and algorithms",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Which data structure follows last in, first out order?",
+   "explanation": "A stack removes the most recently added item first.",
+   "options": [
+    {
+     "text": "Queue",
+     "correct": false
+    },
+    {
+     "text": "Stack",
+     "correct": true
+    },
+    {
+     "text": "Array",
+     "correct": false
+    },
+    {
+     "text": "Graph",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-052",
+   "type": "mcq_single",
+   "topic": "Data structures and algorithms",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "What is the time complexity of binary search on a sorted array of n elements?",
+   "explanation": "Each step halves the range that is left, so it takes about log n steps.",
+   "options": [
+    {
+     "text": "O(1)",
+     "correct": false
+    },
+    {
+     "text": "O(log n)",
+     "correct": true
+    },
+    {
+     "text": "O(n)",
+     "correct": false
+    },
+    {
+     "text": "O(n log n)",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-053",
+   "type": "mcq_single",
+   "topic": "Data structures and algorithms",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Which of these is the worst-case time complexity of inserting at the end of a singly linked list when only the head is stored?",
+   "explanation": "You must walk the whole list from the head to find the last node.",
+   "options": [
+    {
+     "text": "O(1)",
+     "correct": false
+    },
+    {
+     "text": "O(log n)",
+     "correct": false
+    },
+    {
+     "text": "O(n)",
+     "correct": true
+    },
+    {
+     "text": "O(n^2)",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-054",
+   "type": "numeric",
+   "topic": "Data structures and algorithms",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "How many nodes does a full binary tree of height 3 have, counting the root as height 0?",
+   "explanation": "Levels 0 to 3 hold 1 + 2 + 4 + 8 = 15 nodes, which is 2^4 - 1.",
+   "numericAnswer": 15
+  },
+  {
+   "key": "seed-055",
+   "type": "mcq_single",
+   "topic": "Data structures and algorithms",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "An inorder traversal of a binary search tree visits the keys in which order?",
+   "explanation": "Left subtree, node, right subtree gives the keys from smallest to largest.",
+   "options": [
+    {
+     "text": "Random order",
+     "correct": false
+    },
+    {
+     "text": "Descending order",
+     "correct": false
+    },
+    {
+     "text": "Ascending order",
+     "correct": true
+    },
+    {
+     "text": "Level by level",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-056",
+   "type": "mcq_single",
+   "topic": "Data structures and algorithms",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which sorting algorithm has an average time complexity of O(n log n) and a worst case of O(n^2)?",
+   "explanation": "Quick sort degrades to O(n^2) when the pivots are chosen badly. Merge sort and heap sort stay O(n log n).",
+   "options": [
+    {
+     "text": "Merge sort",
+     "correct": false
+    },
+    {
+     "text": "Quick sort",
+     "correct": true
+    },
+    {
+     "text": "Heap sort",
+     "correct": false
+    },
+    {
+     "text": "Bubble sort",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-057",
+   "type": "mcq_single",
+   "topic": "Data structures and algorithms",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which traversal uses a queue to visit a graph?",
+   "explanation": "Breadth-first search visits the nodes level by level, which is what a queue gives.",
+   "options": [
+    {
+     "text": "Depth-first search",
+     "correct": false
+    },
+    {
+     "text": "Breadth-first search",
+     "correct": true
+    },
+    {
+     "text": "Inorder traversal",
+     "correct": false
+    },
+    {
+     "text": "Topological sort",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-058",
+   "type": "mcq_multi",
+   "topic": "Data structures and algorithms",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 2,
+   "text": "Which of these structures can be used to implement a priority queue? Choose all that apply.",
+   "explanation": "A heap is the usual choice, but a sorted array or an unsorted list also works with different costs. A stack has no priority order.",
+   "options": [
+    {
+     "text": "Binary heap",
+     "correct": true
+    },
+    {
+     "text": "Sorted array",
+     "correct": true
+    },
+    {
+     "text": "Unsorted linked list",
+     "correct": true
+    },
+    {
+     "text": "Stack",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-059",
+   "type": "numeric",
+   "topic": "Data structures and algorithms",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "How many swaps does bubble sort make to sort 4, 3, 2, 1 in ascending order?",
+   "explanation": "Every pair is out of order, and there are 4C2 = 6 pairs. Each adjacent swap fixes exactly one such pair.",
+   "numericAnswer": 6
+  },
+  {
+   "key": "seed-060",
+   "type": "mcq_single",
+   "topic": "Data structures and algorithms",
+   "department": "CSE",
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "What is the time complexity of building a binary heap from n elements with the bottom-up method?",
+   "explanation": "Most nodes are near the bottom and move only a little, and the total work sums to O(n).",
+   "options": [
+    {
+     "text": "O(log n)",
+     "correct": false
+    },
+    {
+     "text": "O(n)",
+     "correct": true
+    },
+    {
+     "text": "O(n log n)",
+     "correct": false
+    },
+    {
+     "text": "O(n^2)",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-061",
+   "type": "mcq_single",
+   "topic": "Data structures and algorithms",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "What does a hash table do when two keys map to the same slot?",
+   "explanation": "Collisions are handled by chaining or by probing for another slot.",
+   "options": [
+    {
+     "text": "It rejects the second key",
+     "correct": false
+    },
+    {
+     "text": "It handles the collision, for example by chaining",
+     "correct": true
+    },
+    {
+     "text": "It overwrites the first key always",
+     "correct": false
+    },
+    {
+     "text": "It resizes to exactly one slot",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-062",
+   "type": "mcq_single",
+   "topic": "Data structures and algorithms",
+   "department": "CSE",
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "Which technique solves the 0/1 knapsack problem exactly in O(n x W) time?",
+   "explanation": "A table over items and capacities fills in O(n x W) steps. A greedy choice is only right for the fractional version.",
+   "options": [
+    {
+     "text": "Greedy choice",
+     "correct": false
+    },
+    {
+     "text": "Dynamic programming",
+     "correct": true
+    },
+    {
+     "text": "Divide and conquer",
+     "correct": false
+    },
+    {
+     "text": "Backtracking only",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-063",
+   "type": "mcq_single",
+   "topic": "Data structures and algorithms",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "What is the space complexity of a recursive function that calls itself n times before returning?",
+   "explanation": "Each pending call sits on the call stack, so n calls take O(n) space.",
+   "options": [
+    {
+     "text": "O(1)",
+     "correct": false
+    },
+    {
+     "text": "O(log n)",
+     "correct": false
+    },
+    {
+     "text": "O(n)",
+     "correct": true
+    },
+    {
+     "text": "O(n^2)",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-064",
+   "type": "short_answer",
+   "topic": "Data structures and algorithms",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Name the data structure that a compiler typically uses to check that brackets are balanced.",
+   "explanation": "Push an opening bracket and pop when a closing one arrives. Balanced means the stack ends up empty.",
+   "acceptedAnswers": [
+    "stack"
+   ]
+  },
+  {
+   "key": "seed-065",
+   "type": "mcq_single",
+   "topic": "Data structures and algorithms",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Which of these is not a linear data structure?",
+   "explanation": "A binary tree is hierarchical. The others store items in a sequence.",
+   "options": [
+    {
+     "text": "Array",
+     "correct": false
+    },
+    {
+     "text": "Queue",
+     "correct": false
+    },
+    {
+     "text": "Linked list",
+     "correct": false
+    },
+    {
+     "text": "Binary tree",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "key": "seed-066",
+   "type": "mcq_single",
+   "topic": "Object-oriented programming",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Which principle hides the internal details of an object and exposes only what is needed?",
+   "explanation": "Encapsulation keeps data private and offers a public interface.",
+   "options": [
+    {
+     "text": "Inheritance",
+     "correct": false
+    },
+    {
+     "text": "Encapsulation",
+     "correct": true
+    },
+    {
+     "text": "Polymorphism",
+     "correct": false
+    },
+    {
+     "text": "Recursion",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-067",
+   "type": "mcq_single",
+   "topic": "Object-oriented programming",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "What is a constructor?",
+   "explanation": "A constructor initialises a new object.",
+   "options": [
+    {
+     "text": "A method that destroys an object",
+     "correct": false
+    },
+    {
+     "text": "A method that runs when an object is created",
+     "correct": true
+    },
+    {
+     "text": "A method that copies a class",
+     "correct": false
+    },
+    {
+     "text": "A static variable",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-068",
+   "type": "mcq_single",
+   "topic": "Object-oriented programming",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which feature lets a subclass provide its own version of a method defined in its parent?",
+   "explanation": "Overriding replaces the inherited behaviour. Overloading uses the same name with different parameters in one class.",
+   "options": [
+    {
+     "text": "Overloading",
+     "correct": false
+    },
+    {
+     "text": "Overriding",
+     "correct": true
+    },
+    {
+     "text": "Encapsulation",
+     "correct": false
+    },
+    {
+     "text": "Abstraction",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-069",
+   "type": "mcq_multi",
+   "topic": "Object-oriented programming",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 2,
+   "text": "Which of these are pillars of object-oriented programming? Choose all that apply.",
+   "explanation": "Encapsulation, inheritance, polymorphism and abstraction are the usual four. Compilation is a build step.",
+   "options": [
+    {
+     "text": "Encapsulation",
+     "correct": true
+    },
+    {
+     "text": "Inheritance",
+     "correct": true
+    },
+    {
+     "text": "Compilation",
+     "correct": false
+    },
+    {
+     "text": "Polymorphism",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "key": "seed-070",
+   "type": "mcq_single",
+   "topic": "Object-oriented programming",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "What is the difference between an abstract class and an interface in Java?",
+   "explanation": "An abstract class can hold fields and some implementation. An interface mainly states what implementers must do.",
+   "options": [
+    {
+     "text": "There is none",
+     "correct": false
+    },
+    {
+     "text": "An abstract class can hold state and partly implemented methods, an interface describes a contract",
+     "correct": true
+    },
+    {
+     "text": "An interface can be instantiated",
+     "correct": false
+    },
+    {
+     "text": "An abstract class cannot have methods",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-071",
+   "type": "mcq_single",
+   "topic": "Object-oriented programming",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "What does the keyword \"static\" mean for a field in a class?",
+   "explanation": "One copy is shared by all objects of the class.",
+   "options": [
+    {
+     "text": "It is constant",
+     "correct": false
+    },
+    {
+     "text": "It belongs to the class, not to each object",
+     "correct": true
+    },
+    {
+     "text": "It is private",
+     "correct": false
+    },
+    {
+     "text": "It cannot be read",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-072",
+   "type": "mcq_single",
+   "topic": "Object-oriented programming",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which is an example of runtime polymorphism?",
+   "explanation": "The method that runs is chosen at runtime from the actual object.",
+   "options": [
+    {
+     "text": "A method overloaded with different parameters",
+     "correct": false
+    },
+    {
+     "text": "A parent reference calling an overridden method of a child object",
+     "correct": true
+    },
+    {
+     "text": "A static method call",
+     "correct": false
+    },
+    {
+     "text": "A constructor call",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-073",
+   "type": "mcq_single",
+   "topic": "Object-oriented programming",
+   "department": "CSE",
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "What problem does the diamond problem describe?",
+   "explanation": "When two parents both inherit from one grandparent, the child can receive the grandparent's members twice.",
+   "options": [
+    {
+     "text": "A class having too many fields",
+     "correct": false
+    },
+    {
+     "text": "A class inheriting the same member through two parent paths",
+     "correct": true
+    },
+    {
+     "text": "A loop that never ends",
+     "correct": false
+    },
+    {
+     "text": "A private constructor",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-074",
+   "type": "mcq_single",
+   "topic": "Object-oriented programming",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which relationship is \"has-a\"?",
+   "explanation": "A car has an engine, which is composition. Inheritance is the \"is-a\" relationship.",
+   "options": [
+    {
+     "text": "Inheritance",
+     "correct": false
+    },
+    {
+     "text": "Composition",
+     "correct": true
+    },
+    {
+     "text": "Overriding",
+     "correct": false
+    },
+    {
+     "text": "Recursion",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-075",
+   "type": "short_answer",
+   "topic": "Object-oriented programming",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "In one word, what is an instance of a class called?",
+   "explanation": "An object is created from a class.",
+   "acceptedAnswers": [
+    "object"
+   ]
+  },
+  {
+   "key": "seed-076",
+   "type": "mcq_single",
+   "topic": "Database management",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Which SQL command is used to remove all rows that match a condition?",
+   "explanation": "DELETE with a WHERE clause removes matching rows. DROP removes the whole table.",
+   "options": [
+    {
+     "text": "DROP",
+     "correct": false
+    },
+    {
+     "text": "DELETE",
+     "correct": true
+    },
+    {
+     "text": "REMOVE",
+     "correct": false
+    },
+    {
+     "text": "CUT",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-077",
+   "type": "mcq_single",
+   "topic": "Database management",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "What does a primary key do?",
+   "explanation": "A primary key is unique and not null, so it identifies exactly one row.",
+   "options": [
+    {
+     "text": "Lets a column hold duplicates",
+     "correct": false
+    },
+    {
+     "text": "Uniquely identifies each row",
+     "correct": true
+    },
+    {
+     "text": "Sorts the table",
+     "correct": false
+    },
+    {
+     "text": "Links to another database",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-078",
+   "type": "mcq_single",
+   "topic": "Database management",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which normal form removes partial dependencies on part of a composite key?",
+   "explanation": "Second normal form requires every non-key attribute to depend on the whole key.",
+   "options": [
+    {
+     "text": "First normal form",
+     "correct": false
+    },
+    {
+     "text": "Second normal form",
+     "correct": true
+    },
+    {
+     "text": "Third normal form",
+     "correct": false
+    },
+    {
+     "text": "BCNF",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-079",
+   "type": "mcq_single",
+   "topic": "Database management",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which join returns all rows from the left table and matching rows from the right?",
+   "explanation": "A left join keeps every left row and fills right columns with NULL when nothing matches.",
+   "options": [
+    {
+     "text": "INNER JOIN",
+     "correct": false
+    },
+    {
+     "text": "LEFT JOIN",
+     "correct": true
+    },
+    {
+     "text": "CROSS JOIN",
+     "correct": false
+    },
+    {
+     "text": "SELF JOIN",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-080",
+   "type": "mcq_multi",
+   "topic": "Database management",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 2,
+   "text": "Which are ACID properties of a transaction? Choose all that apply.",
+   "explanation": "ACID is atomicity, consistency, isolation and durability. Redundancy is not one of them.",
+   "options": [
+    {
+     "text": "Atomicity",
+     "correct": true
+    },
+    {
+     "text": "Consistency",
+     "correct": true
+    },
+    {
+     "text": "Isolation",
+     "correct": true
+    },
+    {
+     "text": "Redundancy",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-081",
+   "type": "mcq_single",
+   "topic": "Database management",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "What is the purpose of an index on a column?",
+   "explanation": "An index lets the database find rows without scanning the whole table.",
+   "options": [
+    {
+     "text": "To encrypt the column",
+     "correct": false
+    },
+    {
+     "text": "To speed up searches on the column",
+     "correct": true
+    },
+    {
+     "text": "To make the column unique always",
+     "correct": false
+    },
+    {
+     "text": "To reduce the disk space used",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-082",
+   "type": "numeric",
+   "topic": "Database management",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "A table has 4 rows. A cross join with a table of 5 rows returns how many rows?",
+   "explanation": "A cross join pairs every row with every row, so 4 x 5 = 20.",
+   "numericAnswer": 20
+  },
+  {
+   "key": "seed-083",
+   "type": "mcq_single",
+   "topic": "Database management",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which clause filters groups after aggregation?",
+   "explanation": "WHERE filters rows before grouping and HAVING filters groups after it.",
+   "options": [
+    {
+     "text": "WHERE",
+     "correct": false
+    },
+    {
+     "text": "HAVING",
+     "correct": true
+    },
+    {
+     "text": "ORDER BY",
+     "correct": false
+    },
+    {
+     "text": "LIMIT",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-084",
+   "type": "mcq_single",
+   "topic": "Database management",
+   "department": "CSE",
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "Which isolation problem happens when a transaction reads data that another transaction has not yet committed?",
+   "explanation": "Reading uncommitted changes is a dirty read.",
+   "options": [
+    {
+     "text": "Lost update",
+     "correct": false
+    },
+    {
+     "text": "Dirty read",
+     "correct": true
+    },
+    {
+     "text": "Phantom row",
+     "correct": false
+    },
+    {
+     "text": "Deadlock",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-085",
+   "type": "short_answer",
+   "topic": "Database management",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 2,
+   "text": "What does the SQL keyword DISTINCT do in a SELECT statement?",
+   "explanation": "DISTINCT removes duplicate rows from the result.",
+   "acceptedAnswers": [
+    "removes duplicate rows",
+    "removes duplicates",
+    "returns unique rows"
+   ]
+  },
+  {
+   "key": "seed-086",
+   "type": "mcq_single",
+   "topic": "Operating systems",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Which part of the operating system decides which process runs on the CPU next?",
+   "explanation": "The scheduler picks the next process to run.",
+   "options": [
+    {
+     "text": "File system",
+     "correct": false
+    },
+    {
+     "text": "Scheduler",
+     "correct": true
+    },
+    {
+     "text": "Compiler",
+     "correct": false
+    },
+    {
+     "text": "Loader",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-087",
+   "type": "mcq_single",
+   "topic": "Operating systems",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "What is a process?",
+   "explanation": "A process is a running instance of a program.",
+   "options": [
+    {
+     "text": "A file on disk",
+     "correct": false
+    },
+    {
+     "text": "A program in execution",
+     "correct": true
+    },
+    {
+     "text": "A CPU register",
+     "correct": false
+    },
+    {
+     "text": "A device driver",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-088",
+   "type": "mcq_single",
+   "topic": "Operating systems",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which condition is not necessary for a deadlock?",
+   "explanation": "The four conditions are mutual exclusion, hold and wait, no preemption and circular wait. Preemption would prevent deadlock.",
+   "options": [
+    {
+     "text": "Mutual exclusion",
+     "correct": false
+    },
+    {
+     "text": "Hold and wait",
+     "correct": false
+    },
+    {
+     "text": "Preemption of resources",
+     "correct": true
+    },
+    {
+     "text": "Circular wait",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-089",
+   "type": "numeric",
+   "topic": "Operating systems",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Three processes arrive together with CPU bursts of 5, 3 and 2 ms and run in that order under first come first served. What is the average waiting time in milliseconds?",
+   "explanation": "The waits are 0, 5 and 8 ms, so the average is 13 / 3, about 4.33 ms.",
+   "numericAnswer": 4.33,
+   "tolerance": 0.01
+  },
+  {
+   "key": "seed-090",
+   "type": "mcq_single",
+   "topic": "Operating systems",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "What does virtual memory let a system do?",
+   "explanation": "Pages are moved between memory and disk so a program can use more address space than RAM.",
+   "options": [
+    {
+     "text": "Run programs larger than physical memory",
+     "correct": true
+    },
+    {
+     "text": "Speed up the CPU clock",
+     "correct": false
+    },
+    {
+     "text": "Remove the need for a disk",
+     "correct": false
+    },
+    {
+     "text": "Encrypt memory",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-091",
+   "type": "mcq_single",
+   "topic": "Operating systems",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which page replacement policy replaces the page that has not been used for the longest time?",
+   "explanation": "LRU means least recently used.",
+   "options": [
+    {
+     "text": "FIFO",
+     "correct": false
+    },
+    {
+     "text": "LRU",
+     "correct": true
+    },
+    {
+     "text": "Optimal",
+     "correct": false
+    },
+    {
+     "text": "Random",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-092",
+   "type": "mcq_single",
+   "topic": "Operating systems",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Which is used to avoid two threads changing shared data at once?",
+   "explanation": "A mutex or semaphore lets only one thread in the critical section at a time.",
+   "options": [
+    {
+     "text": "A semaphore or mutex",
+     "correct": true
+    },
+    {
+     "text": "A compiler flag",
+     "correct": false
+    },
+    {
+     "text": "A larger cache",
+     "correct": false
+    },
+    {
+     "text": "A swap file",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-093",
+   "type": "mcq_single",
+   "topic": "Operating systems",
+   "department": "CSE",
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "What is thrashing?",
+   "explanation": "With too little memory for the working sets, the system keeps paging instead of doing useful work.",
+   "options": [
+    {
+     "text": "A CPU overheating",
+     "correct": false
+    },
+    {
+     "text": "A system spending most of its time swapping pages",
+     "correct": true
+    },
+    {
+     "text": "A deadlock between two processes",
+     "correct": false
+    },
+    {
+     "text": "A file system error",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-094",
+   "type": "mcq_single",
+   "topic": "Operating systems",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which scheduling algorithm can cause starvation of long jobs?",
+   "explanation": "A steady stream of short jobs can keep a long job waiting forever.",
+   "options": [
+    {
+     "text": "Round robin",
+     "correct": false
+    },
+    {
+     "text": "Shortest job first",
+     "correct": true
+    },
+    {
+     "text": "First come first served",
+     "correct": false
+    },
+    {
+     "text": "Multilevel feedback with aging",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-095",
+   "type": "short_answer",
+   "topic": "Operating systems",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Name the system call that creates a new process in Unix-like systems.",
+   "explanation": "fork creates a copy of the calling process.",
+   "acceptedAnswers": [
+    "fork",
+    "fork()"
+   ]
+  },
+  {
+   "key": "seed-096",
+   "type": "mcq_single",
+   "topic": "Computer networks",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "How many layers does the OSI model have?",
+   "explanation": "The OSI model has seven layers, from physical to application.",
+   "options": [
+    {
+     "text": "4",
+     "correct": false
+    },
+    {
+     "text": "5",
+     "correct": false
+    },
+    {
+     "text": "7",
+     "correct": true
+    },
+    {
+     "text": "9",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-097",
+   "type": "mcq_single",
+   "topic": "Computer networks",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Which protocol is used to load a web page securely?",
+   "explanation": "HTTPS is HTTP carried over TLS.",
+   "options": [
+    {
+     "text": "HTTP",
+     "correct": false
+    },
+    {
+     "text": "HTTPS",
+     "correct": true
+    },
+    {
+     "text": "FTP",
+     "correct": false
+    },
+    {
+     "text": "SMTP",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-098",
+   "type": "mcq_single",
+   "topic": "Computer networks",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which transport protocol gives reliable, ordered delivery?",
+   "explanation": "TCP uses acknowledgements and retransmission. UDP does not.",
+   "options": [
+    {
+     "text": "UDP",
+     "correct": false
+    },
+    {
+     "text": "TCP",
+     "correct": true
+    },
+    {
+     "text": "IP",
+     "correct": false
+    },
+    {
+     "text": "ICMP",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-099",
+   "type": "numeric",
+   "topic": "Computer networks",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "How many usable host addresses does a /24 IPv4 network have?",
+   "explanation": "A /24 has 256 addresses, minus the network and broadcast addresses, which leaves 254.",
+   "numericAnswer": 254
+  },
+  {
+   "key": "seed-100",
+   "type": "mcq_single",
+   "topic": "Computer networks",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "What does DNS do?",
+   "explanation": "DNS looks up the IP address for a domain name.",
+   "options": [
+    {
+     "text": "Assigns IP addresses to devices",
+     "correct": false
+    },
+    {
+     "text": "Translates names to IP addresses",
+     "correct": true
+    },
+    {
+     "text": "Encrypts traffic",
+     "correct": false
+    },
+    {
+     "text": "Routes packets",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-101",
+   "type": "mcq_single",
+   "topic": "Computer networks",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which device forwards packets between different networks?",
+   "explanation": "A router makes forwarding decisions using IP addresses.",
+   "options": [
+    {
+     "text": "Hub",
+     "correct": false
+    },
+    {
+     "text": "Switch",
+     "correct": false
+    },
+    {
+     "text": "Router",
+     "correct": true
+    },
+    {
+     "text": "Repeater",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-102",
+   "type": "mcq_multi",
+   "topic": "Computer networks",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 2,
+   "text": "Which of these are application layer protocols? Choose all that apply.",
+   "explanation": "HTTP, SMTP and DNS run at the application layer. TCP is a transport protocol.",
+   "options": [
+    {
+     "text": "HTTP",
+     "correct": true
+    },
+    {
+     "text": "SMTP",
+     "correct": true
+    },
+    {
+     "text": "TCP",
+     "correct": false
+    },
+    {
+     "text": "DNS",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "key": "seed-103",
+   "type": "mcq_single",
+   "topic": "Computer networks",
+   "department": "CSE",
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "What is the purpose of the three-way handshake in TCP?",
+   "explanation": "SYN, SYN-ACK and ACK set up both ends.",
+   "options": [
+    {
+     "text": "To encrypt the connection",
+     "correct": false
+    },
+    {
+     "text": "To establish a connection and agree on sequence numbers",
+     "correct": true
+    },
+    {
+     "text": "To find the shortest route",
+     "correct": false
+    },
+    {
+     "text": "To resolve a host name",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-104",
+   "type": "mcq_single",
+   "topic": "Computer networks",
+   "department": "CSE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which address identifies a network interface at the data link layer?",
+   "explanation": "A MAC address identifies a network card on its local network.",
+   "options": [
+    {
+     "text": "IP address",
+     "correct": false
+    },
+    {
+     "text": "MAC address",
+     "correct": true
+    },
+    {
+     "text": "Port number",
+     "correct": false
+    },
+    {
+     "text": "Domain name",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-105",
+   "type": "short_answer",
+   "topic": "Computer networks",
+   "department": "CSE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Which port number does HTTPS use by default?",
+   "explanation": "HTTPS uses port 443 by default.",
+   "acceptedAnswers": [
+    "443"
+   ]
+  },
+  {
+   "key": "seed-106",
+   "type": "mcq_single",
+   "topic": "Digital electronics",
+   "department": "ECE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Which logic gate is called a universal gate?",
+   "explanation": "Any logic function can be built from NAND gates alone.",
+   "options": [
+    {
+     "text": "AND",
+     "correct": false
+    },
+    {
+     "text": "OR",
+     "correct": false
+    },
+    {
+     "text": "NAND",
+     "correct": true
+    },
+    {
+     "text": "XOR",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-107",
+   "type": "numeric",
+   "topic": "Digital electronics",
+   "department": "ECE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "What is the decimal value of the binary number 101101?",
+   "explanation": "32 + 8 + 4 + 1 = 45.",
+   "numericAnswer": 45
+  },
+  {
+   "key": "seed-108",
+   "type": "mcq_single",
+   "topic": "Digital electronics",
+   "department": "ECE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "How many flip-flops are needed to build a counter that counts from 0 to 15?",
+   "explanation": "Sixteen states need 4 bits, so 4 flip-flops.",
+   "options": [
+    {
+     "text": "2",
+     "correct": false
+    },
+    {
+     "text": "3",
+     "correct": false
+    },
+    {
+     "text": "4",
+     "correct": true
+    },
+    {
+     "text": "5",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-109",
+   "type": "numeric",
+   "topic": "Signals and communication",
+   "department": "ECE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "A signal has a highest frequency of 3 kHz. What is the minimum sampling rate in kHz, according to the Nyquist theorem?",
+   "explanation": "The sampling rate must be at least twice the highest frequency: 2 x 3 = 6 kHz.",
+   "numericAnswer": 6
+  },
+  {
+   "key": "seed-110",
+   "type": "numeric",
+   "topic": "Signals and communication",
+   "department": "ECE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "A message signal of 5 kHz amplitude-modulates a carrier. What is the bandwidth of the AM signal in kHz?",
+   "explanation": "The bandwidth of AM is twice the message frequency: 2 x 5 = 10 kHz.",
+   "numericAnswer": 10
+  },
+  {
+   "key": "seed-111",
+   "type": "numeric",
+   "topic": "Analog electronics",
+   "department": "ECE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "An inverting op-amp has Rf = 100 kilohm and Rin = 10 kilohm. What is its voltage gain?",
+   "explanation": "The gain of an inverting amplifier is -Rf / Rin = -100 / 10 = -10.",
+   "numericAnswer": -10
+  },
+  {
+   "key": "seed-112",
+   "type": "mcq_single",
+   "topic": "Analog electronics",
+   "department": "ECE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "In which region does a BJT work as an amplifier?",
+   "explanation": "The active region keeps the base-emitter junction forward biased and the collector junction reverse biased.",
+   "options": [
+    {
+     "text": "Cut-off",
+     "correct": false
+    },
+    {
+     "text": "Saturation",
+     "correct": false
+    },
+    {
+     "text": "Active",
+     "correct": true
+    },
+    {
+     "text": "Breakdown",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-113",
+   "type": "mcq_multi",
+   "topic": "Signals and communication",
+   "department": "ECE",
+   "difficulty": "hard",
+   "marks": 2,
+   "text": "Which of these reduce the effect of noise in an FM system compared with AM? Choose all that apply.",
+   "explanation": "FM carries the message in frequency, so amplitude noise can be clipped off. FM uses more bandwidth, not less.",
+   "options": [
+    {
+     "text": "Information is carried in frequency, not amplitude",
+     "correct": true
+    },
+    {
+     "text": "A limiter removes amplitude changes",
+     "correct": true
+    },
+    {
+     "text": "It needs a narrower bandwidth",
+     "correct": false
+    },
+    {
+     "text": "Amplitude noise does not carry the message",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "key": "seed-114",
+   "type": "numeric",
+   "topic": "Electrical machines",
+   "department": "EEE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "A transformer has 1000 primary turns and 100 secondary turns. The primary voltage is 230 V. What is the secondary voltage?",
+   "explanation": "The voltage ratio equals the turns ratio, so 230 x 100 / 1000 = 23 V.",
+   "numericAnswer": 23
+  },
+  {
+   "key": "seed-115",
+   "type": "numeric",
+   "topic": "Electrical machines",
+   "department": "EEE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "An induction motor has a synchronous speed of 1500 rpm and runs at 1440 rpm. What is the slip in percent?",
+   "explanation": "Slip = (1500 - 1440) / 1500 = 0.04, which is 4%.",
+   "numericAnswer": 4
+  },
+  {
+   "key": "seed-116",
+   "type": "numeric",
+   "topic": "Circuits",
+   "department": "EEE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Two resistors of 6 ohm and 3 ohm are connected in parallel. What is the equivalent resistance in ohms?",
+   "explanation": "1/R = 1/6 + 1/3 = 1/2, so R = 2 ohm.",
+   "numericAnswer": 2
+  },
+  {
+   "key": "seed-117",
+   "type": "numeric",
+   "topic": "Circuits",
+   "department": "EEE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "A single-phase load takes 10 A from a 230 V supply at a power factor of 0.8. What is the real power in watts?",
+   "explanation": "P = V x I x power factor = 230 x 10 x 0.8 = 1,840 W.",
+   "numericAnswer": 1840
+  },
+  {
+   "key": "seed-118",
+   "type": "mcq_single",
+   "topic": "Circuits",
+   "department": "EEE",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Kirchhoff's current law states that at a node the algebraic sum of currents is ?",
+   "explanation": "Charge does not pile up at a node, so the currents entering and leaving balance to zero.",
+   "options": [
+    {
+     "text": "Maximum",
+     "correct": false
+    },
+    {
+     "text": "Zero",
+     "correct": true
+    },
+    {
+     "text": "Infinite",
+     "correct": false
+    },
+    {
+     "text": "Equal to voltage",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-119",
+   "type": "mcq_single",
+   "topic": "Electrical machines",
+   "department": "EEE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which motor has the best starting torque for heavy loads such as cranes?",
+   "explanation": "A DC series motor gives a very high torque at low speed.",
+   "options": [
+    {
+     "text": "DC series motor",
+     "correct": true
+    },
+    {
+     "text": "Synchronous motor",
+     "correct": false
+    },
+    {
+     "text": "Squirrel cage motor at light load",
+     "correct": false
+    },
+    {
+     "text": "Shaded pole motor",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-120",
+   "type": "numeric",
+   "topic": "Circuits",
+   "department": "EEE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Two 6 microfarad capacitors are connected in series. What is the equivalent capacitance in microfarads?",
+   "explanation": "For two equal capacitors in series, C = 6 / 2 = 3 microfarad.",
+   "numericAnswer": 3
+  },
+  {
+   "key": "seed-121",
+   "type": "mcq_single",
+   "topic": "Power systems",
+   "department": "EEE",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Why is electricity transmitted at a high voltage over long distances?",
+   "explanation": "For the same power a higher voltage gives a lower current, and losses are proportional to the current squared.",
+   "options": [
+    {
+     "text": "To increase the current",
+     "correct": false
+    },
+    {
+     "text": "To reduce the current and so the power loss",
+     "correct": true
+    },
+    {
+     "text": "To make the wires thinner at no cost",
+     "correct": false
+    },
+    {
+     "text": "To make the frequency higher",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-122",
+   "type": "numeric",
+   "topic": "Strength of materials",
+   "department": "MECH",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "A rod of cross-section 100 mm^2 carries a tensile force of 10 kN. What is the stress in MPa?",
+   "explanation": "Stress = force / area = 10,000 N / 100 mm^2 = 100 N/mm^2, which is 100 MPa.",
+   "numericAnswer": 100
+  },
+  {
+   "key": "seed-123",
+   "type": "numeric",
+   "topic": "Thermodynamics",
+   "department": "MECH",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "What is the Carnot efficiency, in percent, of a heat engine working between 600 K and 300 K?",
+   "explanation": "Efficiency = 1 - 300 / 600 = 0.5, which is 50%.",
+   "numericAnswer": 50
+  },
+  {
+   "key": "seed-124",
+   "type": "mcq_single",
+   "topic": "Thermodynamics",
+   "department": "MECH",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "The first law of thermodynamics is a statement of conservation of ?",
+   "explanation": "Energy cannot be created or destroyed, only changed from one form to another.",
+   "options": [
+    {
+     "text": "Mass",
+     "correct": false
+    },
+    {
+     "text": "Energy",
+     "correct": true
+    },
+    {
+     "text": "Momentum",
+     "correct": false
+    },
+    {
+     "text": "Entropy",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-125",
+   "type": "mcq_single",
+   "topic": "Fluid mechanics",
+   "department": "MECH",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Flow in a circular pipe is generally laminar when the Reynolds number is below about ?",
+   "explanation": "Below roughly 2,000 the flow is laminar, and above about 4,000 it is turbulent.",
+   "options": [
+    {
+     "text": "200",
+     "correct": false
+    },
+    {
+     "text": "2,000",
+     "correct": true
+    },
+    {
+     "text": "20,000",
+     "correct": false
+    },
+    {
+     "text": "200,000",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-126",
+   "type": "numeric",
+   "topic": "Machine design",
+   "department": "MECH",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "A driver gear has 20 teeth and meshes with a driven gear of 60 teeth. How many turns of the driver make one turn of the driven gear?",
+   "explanation": "The gear ratio is 60 / 20 = 3, so the driver turns 3 times for one turn of the driven gear.",
+   "numericAnswer": 3
+  },
+  {
+   "key": "seed-127",
+   "type": "numeric",
+   "topic": "Strength of materials",
+   "department": "MECH",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "A simply supported beam of span 4 m carries a uniformly distributed load of 10 kN/m. What is the maximum bending moment in kN m?",
+   "explanation": "For a simply supported beam with a uniform load, M = w L^2 / 8 = 10 x 16 / 8 = 20 kN m.",
+   "numericAnswer": 20
+  },
+  {
+   "key": "seed-128",
+   "type": "mcq_single",
+   "topic": "Manufacturing",
+   "department": "MECH",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which process removes material using a single-point cutting tool on a rotating workpiece?",
+   "explanation": "Turning is done on a lathe with a single-point tool.",
+   "options": [
+    {
+     "text": "Milling",
+     "correct": false
+    },
+    {
+     "text": "Turning",
+     "correct": true
+    },
+    {
+     "text": "Casting",
+     "correct": false
+    },
+    {
+     "text": "Forging",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-129",
+   "type": "short_answer",
+   "topic": "Thermodynamics",
+   "department": "MECH",
+   "difficulty": "medium",
+   "marks": 2,
+   "text": "State what the second law of thermodynamics says about a heat engine, in one sentence.",
+   "explanation": "A heat engine cannot turn all the heat it takes in into work. Some heat is always rejected to a colder body.",
+   "acceptedAnswers": [
+    "no heat engine can convert all heat into work",
+    "cannot be 100% efficient",
+    "some heat must be rejected to a cold reservoir"
+   ]
+  },
+  {
+   "key": "seed-130",
+   "type": "mcq_single",
+   "topic": "Concrete technology",
+   "department": "CIVIL",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "What is the nominal mix ratio (cement : sand : coarse aggregate) of M20 concrete?",
+   "explanation": "The nominal mix for M20 concrete is 1 : 1.5 : 3. The mix 1 : 2 : 4 is M15 and 1 : 3 : 6 is M10.",
+   "options": [
+    {
+     "text": "1 : 1 : 2",
+     "correct": false
+    },
+    {
+     "text": "1 : 1.5 : 3",
+     "correct": true
+    },
+    {
+     "text": "1 : 2 : 4",
+     "correct": false
+    },
+    {
+     "text": "1 : 3 : 6",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-131",
+   "type": "mcq_single",
+   "topic": "Concrete technology",
+   "department": "CIVIL",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "The slump test on fresh concrete measures its ?",
+   "explanation": "The slump shows how easily concrete flows and can be placed.",
+   "options": [
+    {
+     "text": "Strength",
+     "correct": false
+    },
+    {
+     "text": "Workability",
+     "correct": true
+    },
+    {
+     "text": "Density",
+     "correct": false
+    },
+    {
+     "text": "Setting time",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-132",
+   "type": "numeric",
+   "topic": "Structural analysis",
+   "department": "CIVIL",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "A simply supported beam of 6 m span carries a central point load of 12 kN. What is the maximum bending moment in kN m?",
+   "explanation": "M = P L / 4 = 12 x 6 / 4 = 18 kN m.",
+   "numericAnswer": 18
+  },
+  {
+   "key": "seed-133",
+   "type": "mcq_single",
+   "topic": "Surveying",
+   "department": "CIVIL",
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Which instrument measures both horizontal and vertical angles?",
+   "explanation": "A theodolite measures horizontal and vertical angles.",
+   "options": [
+    {
+     "text": "Dumpy level",
+     "correct": false
+    },
+    {
+     "text": "Theodolite",
+     "correct": true
+    },
+    {
+     "text": "Plane table",
+     "correct": false
+    },
+    {
+     "text": "Chain",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-134",
+   "type": "mcq_single",
+   "topic": "Geotechnical engineering",
+   "department": "CIVIL",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which soil has the highest plasticity?",
+   "explanation": "Clay particles are very fine and hold water, which makes clay plastic.",
+   "options": [
+    {
+     "text": "Sand",
+     "correct": false
+    },
+    {
+     "text": "Gravel",
+     "correct": false
+    },
+    {
+     "text": "Clay",
+     "correct": true
+    },
+    {
+     "text": "Silt",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-135",
+   "type": "numeric",
+   "topic": "Concrete technology",
+   "department": "CIVIL",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "A concrete cube of 150 mm side fails at a load of 675 kN. What is its compressive strength in MPa?",
+   "explanation": "Area = 150 x 150 = 22,500 mm^2. Strength = 675,000 N / 22,500 mm^2 = 30 N/mm^2, which is 30 MPa.",
+   "numericAnswer": 30
+  },
+  {
+   "key": "seed-136",
+   "type": "mcq_multi",
+   "topic": "Structural analysis",
+   "department": "CIVIL",
+   "difficulty": "medium",
+   "marks": 2,
+   "text": "Which of these are types of support for a beam? Choose all that apply.",
+   "explanation": "Roller, hinged and fixed supports are the standard idealisations used in analysis.",
+   "options": [
+    {
+     "text": "Roller",
+     "correct": true
+    },
+    {
+     "text": "Hinged",
+     "correct": true
+    },
+    {
+     "text": "Fixed",
+     "correct": true
+    },
+    {
+     "text": "Elastic",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-137",
+   "type": "mcq_single",
+   "topic": "Environmental engineering",
+   "department": "CIVIL",
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "Which treatment stage removes suspended solids by letting them settle?",
+   "explanation": "Sedimentation lets solids settle out of the water under gravity.",
+   "options": [
+    {
+     "text": "Aeration",
+     "correct": false
+    },
+    {
+     "text": "Sedimentation",
+     "correct": true
+    },
+    {
+     "text": "Disinfection",
+     "correct": false
+    },
+    {
+     "text": "Filtration",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-138",
+   "type": "mcq_single",
+   "topic": "Workplace communication",
+   "department": null,
+   "difficulty": "easy",
+   "marks": 1,
+   "text": "Which is the best way to begin a formal email to someone you have not met?",
+   "explanation": "A formal greeting with the person's title and name sets a respectful tone.",
+   "options": [
+    {
+     "text": "Hey there",
+     "correct": false
+    },
+    {
+     "text": "Dear Ms Rao",
+     "correct": true
+    },
+    {
+     "text": "Yo",
+     "correct": false
+    },
+    {
+     "text": "Hi guys",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-139",
+   "type": "mcq_single",
+   "topic": "Workplace communication",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "In the Eisenhower matrix, a task that is important but not urgent should be ?",
+   "explanation": "Important but not urgent work is planned so that it does not become urgent later.",
+   "options": [
+    {
+     "text": "Done at once",
+     "correct": false
+    },
+    {
+     "text": "Scheduled",
+     "correct": true
+    },
+    {
+     "text": "Delegated",
+     "correct": false
+    },
+    {
+     "text": "Dropped",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-140",
+   "type": "mcq_multi",
+   "topic": "Workplace communication",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 2,
+   "text": "Which of these show active listening? Choose all that apply.",
+   "explanation": "Clarifying, summarising and paying attention all show that you are listening.",
+   "options": [
+    {
+     "text": "Asking a clarifying question",
+     "correct": true
+    },
+    {
+     "text": "Summarising what you heard",
+     "correct": true
+    },
+    {
+     "text": "Checking your phone while they speak",
+     "correct": false
+    },
+    {
+     "text": "Nodding and keeping eye contact",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "key": "seed-141",
+   "type": "short_answer",
+   "topic": "Workplace communication",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 1,
+   "text": "What does the S in SMART goals stand for?",
+   "explanation": "SMART is specific, measurable, achievable, relevant and time-bound.",
+   "acceptedAnswers": [
+    "specific"
+   ]
+  },
+  {
+   "key": "seed-142",
+   "type": "short_answer",
+   "topic": "Workplace communication",
+   "department": null,
+   "difficulty": "medium",
+   "marks": 2,
+   "text": "Give one step you would take first if two teammates disagree and the work is being delayed.",
+   "explanation": "Hear each side first so you understand the real cause, then agree the next step together.",
+   "acceptedAnswers": [
+    "listen to both",
+    "talk to each",
+    "understand both",
+    "meet them",
+    "find the cause"
+   ]
+  },
+  {
+   "key": "seed-143",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "A tank is filled by pipe A in 12 hours and by pipe B in 4 hours. A drain empties a full tank in 6 hours. With all three open, how many hours does it take to fill the empty tank?",
+   "explanation": "The net rate is 1/12 + 1/4 - 1/6 = 1/6 of the tank an hour, so it takes 6 hours.",
+   "numericAnswer": 6
+  },
+  {
+   "key": "seed-144",
+   "type": "numeric",
+   "topic": "Quantitative aptitude",
+   "department": null,
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "The cost price of 10 articles equals the selling price of 8 articles. What is the profit percentage?",
+   "explanation": "Let each article cost 1. Then the selling price of 8 is 10, so one sells for 1.25, a profit of 25%.",
+   "numericAnswer": 25
+  },
+  {
+   "key": "seed-145",
+   "type": "numeric",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "In a row of 20 students, Ravi is 8th from the left end. What is his position from the right end?",
+   "explanation": "Position from the right = 20 - 8 + 1 = 13.",
+   "numericAnswer": 13
+  },
+  {
+   "key": "seed-146",
+   "type": "mcq_single",
+   "topic": "Logical reasoning",
+   "department": null,
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "If the statement \"All engineers are graduates\" is true, which statement must also be true?",
+   "explanation": "Every engineer is a graduate, so at least some graduates are engineers. The reverse does not follow.",
+   "options": [
+    {
+     "text": "All graduates are engineers",
+     "correct": false
+    },
+    {
+     "text": "No engineer is a graduate",
+     "correct": false
+    },
+    {
+     "text": "Some graduates are engineers",
+     "correct": true
+    },
+    {
+     "text": "Some engineers are not graduates",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-147",
+   "type": "mcq_single",
+   "topic": "Verbal ability",
+   "department": null,
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "Choose the best word: The committee's decision was ___, leaving no room for appeal.",
+   "explanation": "\"Leaving no room for appeal\" describes a decision that is final.",
+   "options": [
+    {
+     "text": "tentative",
+     "correct": false
+    },
+    {
+     "text": "final",
+     "correct": true
+    },
+    {
+     "text": "vague",
+     "correct": false
+    },
+    {
+     "text": "optional",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "key": "seed-148",
+   "type": "numeric",
+   "topic": "Digital electronics",
+   "department": "ECE",
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "How many 2-to-1 multiplexers are needed to build a 8-to-1 multiplexer?",
+   "explanation": "An 8-to-1 multiplexer needs 4 + 2 + 1 = 7 multiplexers of 2-to-1.",
+   "numericAnswer": 7
+  },
+  {
+   "key": "seed-149",
+   "type": "numeric",
+   "topic": "Circuits",
+   "department": "EEE",
+   "difficulty": "hard",
+   "marks": 1,
+   "text": "A 100 ohm resistor and an inductor of 100 ohm reactance are in series on an AC supply. What is the magnitude of the impedance in ohms, to one decimal place?",
+   "explanation": "Impedance = square root of (100^2 + 100^2) = 141.4 ohm.",
+   "numericAnswer": 141.4,
+   "tolerance": 0.1
+  },
+  {
+   "key": "seed-150",
+   "type": "mcq_multi",
+   "topic": "Data structures and algorithms",
+   "department": "CSE",
+   "difficulty": "hard",
+   "marks": 2,
+   "text": "Which of these problems can be solved in polynomial time with a known algorithm? Choose all that apply.",
+   "explanation": "Dijkstra, comparison sorting and Kruskal or Prim all run in polynomial time. Listing all subsets produces 2^n items.",
+   "options": [
+    {
+     "text": "Shortest path in a graph with non-negative edges",
+     "correct": true
+    },
+    {
+     "text": "Sorting n numbers",
+     "correct": true
+    },
+    {
+     "text": "Finding a minimum spanning tree",
+     "correct": true
+    },
+    {
+     "text": "Listing all subsets of n items",
+     "correct": false
+    }
+   ]
+  }
+ ]
+}

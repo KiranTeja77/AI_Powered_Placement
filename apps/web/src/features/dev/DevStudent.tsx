@@ -1,13 +1,11 @@
 import { useState } from 'react'
-import { toast } from 'sonner'
 import { DriveDetailView } from '@/features/student/drives/DriveDetailView'
-import { TestPlayer } from '@/features/student/assessments/TestPlayer'
 import { FullscreenWarning } from '@/features/student/assessments/MonitoringBanner'
 import { ResultView } from '@/features/student/results/ResultView'
 import { RoadmapView } from '@/features/student/roadmap/RoadmapView'
 import type { WeeklyTask } from '@/lib/api/student-types'
 import { DevSection } from './DevSection'
-import { SAMPLE_DRIVE, SAMPLE_QUESTIONS, SAMPLE_RESULT, SAMPLE_TASKS } from './studentSamples'
+import { SAMPLE_DRIVE, SAMPLE_RESULT, SAMPLE_TASKS } from './studentSamples'
 
 function SampleNote() {
   return (
@@ -22,17 +20,8 @@ export function DevStudent() {
   const [tasks, setTasks] = useState<WeeklyTask[]>(SAMPLE_TASKS)
   return (
     <>
-      <DevSection id="dev-test-player" title="Test player (sample)">
+      <DevSection id="dev-fullscreen" title="Full-screen warning (sample)">
         <SampleNote />
-        <div className="rounded-md border border-border p-3">
-          <TestPlayer
-            title="Sample aptitude and core CS test"
-            durationSeconds={30 * 60}
-            questions={SAMPLE_QUESTIONS}
-            onSubmit={() => toast("Saving isn't available yet")}
-          />
-        </div>
-        <p className="text-sm text-text-muted">Full-screen exit warning, shown on its own:</p>
         <FullscreenWarning onReturn={() => undefined} />
       </DevSection>
 

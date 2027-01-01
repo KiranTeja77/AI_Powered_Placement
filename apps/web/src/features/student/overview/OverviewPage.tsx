@@ -15,7 +15,8 @@ import { useCurrentUser } from '@/features/auth/auth-context'
 import { FeatureGate } from '@/features/flags/FeatureGate'
 import { useFeatureState } from '@/features/flags/useFeatures'
 import { FEATURE } from '@/features/flags/keys'
-import { useLatestScores, useUpcomingDrives, useWeeklyTasks } from '@/lib/api/pending'
+import { useLatestScores } from '@/lib/api/assessment-queries'
+import { useUpcomingDrives, useWeeklyTasks } from '@/lib/api/pending'
 import { formatDate, formatMinutes } from '@/lib/format'
 import { Section } from '@/components/Section'
 import { ChecklistPanel } from '../profile/ChecklistPanel'
@@ -58,7 +59,7 @@ function ScoresSection() {
   const scores = useLatestScores()
   return (
     <Section title="Latest scores" icon={ClipboardCheck} tone="teal">
-      {scores.data.length === 0 ? (
+      {(scores.data ?? []).length === 0 ? (
         <EmptyState
           icon={ClipboardCheck}
           title="No scores yet"
@@ -66,8 +67,8 @@ function ScoresSection() {
         />
       ) : (
         <ul className="divide-y divide-border">
-          {scores.data.map((s) => (
-            <li key={s.assessmentTitle + s.at} className="flex justify-between gap-3 px-4 py-3">
+          {(scores.data ?? []).map((s) => (
+            <li key={s.attemptId} className="flex justify-between gap-3 px-4 py-3">
               <span>{s.assessmentTitle}</span>
               <span className="tabular-nums">{s.percent}%</span>
             </li>

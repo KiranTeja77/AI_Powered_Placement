@@ -63,7 +63,7 @@ test('the question form checks each question type before it will save', async ({
   await expect(page.getByText('Enter the expected output')).toBeVisible()
   await page.getByLabel('Test case 1 expected output').fill('42')
 
-  // Valid now: saving is refused honestly rather than pretended.
+  // Valid now: the question is saved to the bank and the list opens.
   await page.getByRole('button', { name: 'Save question' }).click()
-  await expect(page.getByText("Saving isn't available yet", { exact: true })).toBeVisible()
+  await expect(page).toHaveURL(/\/f\/questions$/)
 })
