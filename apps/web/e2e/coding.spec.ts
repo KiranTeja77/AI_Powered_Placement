@@ -18,10 +18,12 @@ test('a student solves an easy problem in Python and is told Accepted', async ({
   test.setTimeout(180_000)
   await signIn(page, (await registerViaApi(request)).email)
   await page.goto('/s/practice')
-  await page.getByRole('textbox', { name: 'Search problems' }).fill('Sum of evens')
-  await page.getByText('Sum of evens').first().click()
+  await page.getByRole('textbox', { name: 'Search problems' }).fill('Sum of the even numbers')
+  await page.getByText('Sum of the even numbers').first().click()
   await expect(page).toHaveURL(/\/s\/practice\/coding\//)
-  await expect(page.getByRole('heading', { name: 'Sum of evens', level: 1 })).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'Sum of the even numbers', level: 1 }),
+  ).toBeVisible()
 
   // Replace the starter code. insertText types like a paste, so the editor adds no indentation.
   const editor = page.locator('.monaco-editor').first()
