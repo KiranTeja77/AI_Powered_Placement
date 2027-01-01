@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Screenshots the e2e specs write when they run (the committed ones are in docs/screenshots)
+e2e/audit-screenshots/

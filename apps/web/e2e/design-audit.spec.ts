@@ -5,7 +5,7 @@ import { PUBLIC_ROUTES, ROUTES, SHARED_ROUTES, type SignedInRole } from './route
 
 /**
  * Screenshots /dev/components at 375 and 1280 px in light and dark, and checks the rendered DOM
- * against the "Banned" list in CLAUDE.md. Screenshots go to e2e/screenshots (not committed).
+ * against the "Banned" list in CLAUDE.md. Screenshots go to e2e/audit-screenshots (gitignored).
  */
 const VIEWPORTS = [
   { name: '375', width: 375, height: 800 },
@@ -135,7 +135,7 @@ for (const viewport of VIEWPORTS) {
 
       if (SCREENSHOTS)
         await page.screenshot({
-          path: `e2e/screenshots/components-${viewport.name}-${theme}.png`,
+          path: `e2e/audit-screenshots/components-${viewport.name}-${theme}.png`,
           fullPage: true,
         })
 
@@ -174,7 +174,7 @@ test.describe('app screens', () => {
         const shot = async (name: string) =>
           SCREENSHOTS &&
           page.screenshot({
-            path: `e2e/screenshots/${name}-${viewport.name}-${theme}.png`,
+            path: `e2e/audit-screenshots/${name}-${viewport.name}-${theme}.png`,
             fullPage: true,
           })
 
@@ -229,7 +229,7 @@ test.describe('resume screens', () => {
         const shot = async (name: string) =>
           SCREENSHOTS &&
           page.screenshot({
-            path: `e2e/screenshots/${name}-${viewport.name}-${theme}.png`,
+            path: `e2e/audit-screenshots/${name}-${viewport.name}-${theme}.png`,
             fullPage: true,
           })
         await signIn(page, student.email)
@@ -323,7 +323,7 @@ function auditRole(role: SignedInRole) {
             await page.waitForLoadState('networkidle')
             if (SCREENSHOTS)
               await page.screenshot({
-                path: `e2e/screenshots/${prefix}-${route.name}-${viewport.name}-${theme}.png`,
+                path: `e2e/audit-screenshots/${prefix}-${route.name}-${viewport.name}-${theme}.png`,
                 fullPage: true,
               })
             const violations = await audit(page)

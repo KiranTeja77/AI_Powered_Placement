@@ -190,7 +190,7 @@ test.describe('review screenshots', () => {
     await expect(page.getByRole('table')).toBeVisible()
     await page.getByRole('button', { name: 'Create user' }).click()
     await expect(page.getByRole('dialog', { name: 'Create a staff account' })).toBeVisible()
-    await page.screenshot({ path: 'e2e/screenshots/admin-users-create-1280-light.png' })
+    await page.screenshot({ path: 'e2e/audit-screenshots/admin-users-create-1280-light.png' })
   })
 
   test('the recruiter drive page at 1280px, light', async ({ page, request }) => {
@@ -199,7 +199,7 @@ test.describe('review screenshots', () => {
     await page.goto('/r/drives/sample')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await page.screenshot({
-      path: 'e2e/screenshots/recruiter-drive-1280-light.png',
+      path: 'e2e/audit-screenshots/recruiter-drive-1280-light.png',
       fullPage: true,
     })
   })
@@ -210,7 +210,7 @@ test.describe('review screenshots', () => {
     await page.goto('/dev/components')
     const section = page.locator('#dev-candidates').locator('xpath=..')
     await expect(section.getByText('Sample Student A').first()).toBeVisible()
-    await section.screenshot({ path: 'e2e/screenshots/dev-recruiter-candidates-1280-light.png' })
+    await section.screenshot({ path: 'e2e/audit-screenshots/dev-recruiter-candidates-1280-light.png' })
   })
 })
 

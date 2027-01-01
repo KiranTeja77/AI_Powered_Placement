@@ -154,7 +154,7 @@ test.describe('review screenshots', () => {
     const section = page.locator('#dev-eligibility').locator('xpath=..')
     await expect(page.getByText('Sample Student C').first()).toBeVisible()
     await page.getByRole('button', { name: 'Why for Sample Student C' }).first().click()
-    await section.screenshot({ path: 'e2e/screenshots/dev-eligibility-1280-light.png' })
+    await section.screenshot({ path: 'e2e/audit-screenshots/dev-eligibility-1280-light.png' })
   })
 
   test('the academic import with a file loaded, at 1280px, light', async ({ page, request }) => {
@@ -164,7 +164,7 @@ test.describe('review screenshots', () => {
     await page.getByLabel('CSV file').setInputFiles(FIXTURE)
     await expect(page.getByText('Valid rows')).toBeVisible()
     await page.screenshot({
-      path: 'e2e/screenshots/tp-import-loaded-1280-light.png',
+      path: 'e2e/audit-screenshots/tp-import-loaded-1280-light.png',
       fullPage: true,
     })
   })
