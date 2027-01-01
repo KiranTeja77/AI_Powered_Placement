@@ -2,6 +2,8 @@ package com.placewise.api.coding;
 
 import com.placewise.api.coding.CodingDtos.AdminProblemDetail;
 import com.placewise.api.coding.CodingDtos.AdminProblemRow;
+import com.placewise.api.coding.CodingDtos.AdminSubmissionDetail;
+import com.placewise.api.coding.CodingDtos.AdminSubmissionPage;
 import com.placewise.api.coding.CodingDtos.AdminSubmissionRow;
 import com.placewise.api.coding.CodingDtos.AdminTest;
 import com.placewise.api.coding.CodingDtos.ProblemRequest;
@@ -124,16 +126,75 @@ class CodingAuthoringService {
 
     // --- Admin: submissions ---
 
-    List<AdminSubmissionRow> submissions(int limit) {
-        return jdbc.query("""
-                SELECT s.id, u.full_name, u.email, p.title, s.language, s.verdict, s.created_at
+    /** What an admin can narrow the submissions by. Every field is optional. */
+    record SubmissionFilter(String student, UUID problemId, String verdict, java.time.LocalDate from,
+            java.time.LocalDate to) {}
+
+    AdminSubmissionPage submissions(SubmissionFilter f, int page, int size) {
+        StringBuilder where = new StringBuilder(" WHERE 1 = 1");
+        List<Object> args = new java.util.ArrayList<>();
+        if (f.student() != null && !f.student().isBlank()) {
+            where.append(" AND (u.full_name ILIKE ? OR u.email ILIKE ? OR sp.roll_no ILIKE ?)");
+            String like = "%" + f.student().strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%";
+            args.add(like);
+            args.add(like);
+            args.add(like);
+        }
+        if (f.problemId() != null) {
+            where.append(" AND s.problem_id = ?");
+            args.add(f.problemId());
+        }
+        if (f.verdict() != null && !f.verdict().isBlank()) {
+            where.append(" AND s.verdict = ?");
+            args.add(f.verdict());
+        }
+        if (f.from() != null) {
+            where.append(" AND s.created_at >= ?");
+            args.add(java.sql.Timestamp.from(f.from().atStartOfDay(java.time.ZoneOffset.UTC).toInstant()));
+        }
+        if (f.to() != null) {
+            where.append(" AND s.created_at < ?");
+            args.add(java.sql.Timestamp.from(f.to().plusDays(1).atStartOfDay(java.time.ZoneOffset.UTC).toInstant()));
+        }
+        String from = """
+                 FROM coding_submission s
+                JOIN app_user u ON u.id = s.student_id
+                LEFT JOIN student sp ON sp.user_id = u.id
+                JOIN coding_problem p ON p.id = s.problem_id""";
+        Integer total = jdbc.queryForObject("SELECT count(*)" + from + where, Integer.class, args.toArray());
+        int safeSize = Math.min(Math.max(size, 1), 100);
+        int safePage = Math.max(page, 0);
+        List<Object> pageArgs = new java.util.ArrayList<>(args);
+        pageArgs.add(safeSize);
+        pageArgs.add(safePage * safeSize);
+        List<AdminSubmissionRow> rows = jdbc.query("""
+                SELECT s.id, u.full_name, u.email, s.problem_id, p.title, s.language, s.verdict, s.passed, s.total,
+                       s.created_at""" + from + where + " ORDER BY s.created_at DESC LIMIT ? OFFSET ?",
+                (rs, i) -> new AdminSubmissionRow(rs.getObject("id", UUID.class), rs.getString("full_name"),
+                        rs.getString("email"), rs.getObject("problem_id", UUID.class), rs.getString("title"),
+                        rs.getString("language"), rs.getString("verdict"), rs.getInt("passed"), rs.getInt("total"),
+                        rs.getTimestamp("created_at").toInstant()), pageArgs.toArray());
+        return new AdminSubmissionPage(rows, total == null ? 0 : total, safePage, safeSize);
+    }
+
+    AdminSubmissionDetail submission(UUID id) {
+        List<AdminSubmissionDetail> found = jdbc.query("""
+                SELECT s.id, u.full_name, u.email, sp.roll_no, s.problem_id, p.title, s.language, s.code, s.verdict,
+                       s.passed, s.total, s.runtime_ms, s.created_at
                 FROM coding_submission s
                 JOIN app_user u ON u.id = s.student_id
+                LEFT JOIN student sp ON sp.user_id = u.id
                 JOIN coding_problem p ON p.id = s.problem_id
-                ORDER BY s.created_at DESC LIMIT ?
-                """, (rs, i) -> new AdminSubmissionRow(rs.getObject("id", UUID.class), rs.getString("full_name"),
-                rs.getString("email"), rs.getString("title"), rs.getString("language"), rs.getString("verdict"),
-                rs.getTimestamp("created_at").toInstant()), limit);
+                WHERE s.id = ?
+                """, (rs, i) -> new AdminSubmissionDetail(rs.getObject("id", UUID.class), rs.getString("full_name"),
+                rs.getString("email"), rs.getString("roll_no"), rs.getObject("problem_id", UUID.class),
+                rs.getString("title"), rs.getString("language"), rs.getString("code"), rs.getString("verdict"),
+                rs.getInt("passed"), rs.getInt("total"), (Integer) rs.getObject("runtime_ms"),
+                rs.getTimestamp("created_at").toInstant()), id);
+        if (found.isEmpty()) {
+            throw ApiException.notFound("Submission not found.");
+        }
+        return found.get(0);
     }
 
     void deleteSubmission(UUID id) {

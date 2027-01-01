@@ -129,8 +129,8 @@ class CodingAuthoringIntegrationTest extends CodingTestBase {
         getAs("/api/v1/admin/coding/submissions", faculty).andExpect(status().isForbidden());
         getAs("/api/v1/admin/coding/submissions", token).andExpect(status().isForbidden());
         getAs("/api/v1/admin/coding/submissions", admin).andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(1)).andExpect(jsonPath("$[0].problemTitle").value("Add two numbers"))
-                .andExpect(jsonPath("$[0].code").doesNotExist());
+                .andExpect(jsonPath("$.total").value(1)).andExpect(jsonPath("$.items[0].problemTitle").value("Add two numbers"))
+                .andExpect(jsonPath("$.items[0].passed").value(5)).andExpect(jsonPath("$.items[0].code").doesNotExist());
 
         send("DELETE", "/api/v1/admin/coding/submissions/" + submission, faculty, null).andExpect(status().isForbidden());
         send("DELETE", "/api/v1/admin/coding/submissions/" + submission, admin, null).andExpect(status().isNoContent());
@@ -146,5 +146,43 @@ class CodingAuthoringIntegrationTest extends CodingTestBase {
                 .andExpect(status().isCreated());
         jdbc.update("DELETE FROM app_user WHERE email = 'a@college.edu'");
         assertThat(jdbc.queryForObject("SELECT count(*) FROM coding_submission", Integer.class)).isZero();
+    }
+
+    @Test
+    void anAdminCanFilterSubmissionsAndOnlyAnAdminOrTheOwnerCanReadTheCode() throws Exception {
+        String id = createProblem("Add two numbers");
+        String other = createProblem("Second problem");
+        String ann = student("ann@college.edu", "21CS001");
+        String bob = student("bob@college.edu", "21CS002");
+        String annSubmission = field(postBody("/api/v1/student/coding/problems/" + id + "/submit", ann,
+                code("python", "# PROGRAM:SUM")).andExpect(status().isCreated()), "$.id");
+        postBody("/api/v1/student/coding/problems/" + id + "/submit", bob, code("python", "# PROGRAM:WRONG"))
+                .andExpect(status().isCreated());
+        postBody("/api/v1/student/coding/problems/" + other + "/submit", bob, code("python", "# PROGRAM:SUM"))
+                .andExpect(status().isCreated());
+
+        String base = "/api/v1/admin/coding/submissions";
+        getAs(base, admin).andExpect(jsonPath("$.total").value(3));
+        getAs(base + "?student=ann", admin).andExpect(jsonPath("$.total").value(1));
+        getAs(base + "?student=21cs002", admin).andExpect(jsonPath("$.total").value(2));
+        getAs(base + "?student=%25", admin).andExpect(jsonPath("$.total").value(0));
+        getAs(base + "?problemId=" + id, admin).andExpect(jsonPath("$.total").value(2));
+        getAs(base + "?verdict=wrong_answer", admin).andExpect(jsonPath("$.total").value(1));
+        String today = java.time.LocalDate.now(java.time.ZoneOffset.UTC).toString();
+        getAs(base + "?from=" + today + "&to=" + today, admin).andExpect(jsonPath("$.total").value(3));
+        getAs(base + "?to=2000-01-01", admin).andExpect(jsonPath("$.total").value(0));
+        getAs(base + "?size=2&page=1", admin).andExpect(jsonPath("$.items.length()").value(1))
+                .andExpect(jsonPath("$.total").value(3));
+
+        // the code: the admin, and the student who wrote it, and nobody else
+        getAs(base + "/" + annSubmission, admin).andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value("# PROGRAM:SUM")).andExpect(jsonPath("$.rollNo").value("21CS001"));
+        getAs(base + "/" + annSubmission, faculty).andExpect(status().isForbidden());
+        getAs(base + "/" + annSubmission, bob).andExpect(status().isForbidden());
+        getAs("/api/v1/student/coding/submissions/" + annSubmission, ann).andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value("# PROGRAM:SUM"));
+        getAs("/api/v1/student/coding/submissions/" + annSubmission, bob).andExpect(status().isNotFound());
+        getAs("/api/v1/coding/manage/problems/" + id, faculty).andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").doesNotExist());
     }
 }
