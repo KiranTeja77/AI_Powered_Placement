@@ -163,3 +163,122 @@ jobs:
       - name: Stop the stack
         if: always()
         run: docker compose --profile e2e down -v
+
+  # The code runner (Piston) needs a privileged container and a 4 GB image, so its tests run here and
+  # not in the fast jobs: every starter problem's reference solution, the sandbox limits, and one
+  # browser test that solves a problem. Runs when the runner, the coding code or the problems change.
+  coding:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      # The runner image takes about ten minutes to build and is unchanged most of the time, so it
+      # is kept between runs, keyed on its Dockerfile.
+      - name: Look for the runner image
+        id: piston-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/piston-image.tar
+          key: piston-image-${{ hashFiles('infra/piston/Dockerfile') }}
+      - name: Build the runner image
+        if: steps.piston-cache.outputs.cache-hit != 'true'
+        run: |
+          docker build -t placewise-piston infra/piston
+          docker save placewise-piston -o /tmp/piston-image.tar
+      - name: Keep the runner image
+        if: steps.piston-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/piston-image.tar
+          key: piston-image-${{ hashFiles('infra/piston/Dockerfile') }}
+      - name: Load the runner image
+        if: steps.piston-cache.outputs.cache-hit == 'true'
+        run: docker load -i /tmp/piston-image.tar
+
+      - name: Write .env
+        run: |
+          {
+            echo "POSTGRES_DB=placewise"
+            echo "POSTGRES_USER=placewise"
+            echo "POSTGRES_PASSWORD=$(openssl rand -hex 16)"
+            echo "JWT_SECRET=$(openssl rand -hex 32)"
+            echo "ADMIN_EMAIL=ci.admin@college.edu"
+            echo "ADMIN_PASSWORD=Ci$(openssl rand -hex 8)A1"
+            echo "WEB_ORIGIN=http://localhost:5173"
+            echo "AI_SERVICE_URL=http://ai-service:8000"
+            echo "SMTP_HOST=mailpit"
+            echo "SMTP_PORT=1025"
+            echo "APP_SEED_DEMO_ACCOUNTS=false"
+          } > .env
+
+      - name: Start the runner, the database and the test API
+        run: |
+          COMPOSE="docker compose -f docker-compose.yml -f infra/piston/docker-compose.ci.yml --profile coding --profile e2e"
+          $COMPOSE build api-e2e
+          $COMPOSE up -d postgres mailpit piston api-e2e
+
+      # Piston answers only after it has loaded its four runtimes.
+      - name: Wait for the runner
+        run: |
+          for i in $(seq 1 120); do
+            count=$(curl -fsS http://localhost:2000/api/v2/runtimes 2>/dev/null | python3 -c "import json,sys; print(len(json.load(sys.stdin)))" 2>/dev/null || echo 0)
+            if [ "$count" -ge 4 ]; then echo "runner ready after ${i} checks"; exit 0; fi
+            sleep 5
+          done
+          echo "the runner did not become ready" >&2
+          docker compose --profile coding logs --tail=100 piston
+          exit 1
+
+      - name: Run every reference solution on the runner
+        run: python3 tools/coding-problems/verify_piston.py http://localhost:2000
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Run the runner tests (languages, limits and sandbox)
+        working-directory: apps/api
+        env:
+          PISTON_URL: http://localhost:2000
+        run: ./mvnw -B test -Dtest=PistonIntegrationTest -Dsurefire.failIfNoSpecifiedTests=false
+
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: apps/web/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: apps/web/.nvmrc
+          cache: pnpm
+          cache-dependency-path: apps/web/pnpm-lock.yaml
+      - name: Install web dependencies and the browser
+        working-directory: apps/web
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+      - name: Solve a problem in the browser
+        working-directory: apps/web
+        env:
+          E2E_CODING: "1"
+        run: pnpm exec playwright test e2e/coding.spec.ts --project=chromium
+
+      - name: Upload the report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coding-failure
+          if-no-files-found: ignore
+          retention-days: 14
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+
+      - name: Show the container logs
+        if: failure()
+        run: docker compose --profile e2e --profile coding logs --tail=200 piston api-e2e
+
+      - name: Stop everything
+        if: always()
+        run: docker compose --profile e2e --profile coding down -v

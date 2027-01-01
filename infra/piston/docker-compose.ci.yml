@@ -1,0 +1,11 @@
+# CI only. The runner is normally reachable from the API alone, on the internal network. The CI job
+# also runs the runner tests from the host, so this publishes its port on the CI machine's loopback
+# and joins the default network. The sandbox has no network either way: that is Piston's own
+# isolation (PISTON_DISABLE_NETWORKING), which the runner tests check.
+#
+#   docker compose -f docker-compose.yml -f infra/piston/docker-compose.ci.yml --profile coding up -d piston
+services:
+  piston:
+    ports:
+      - "127.0.0.1:2000:2000"
+    networks: [internal, backend]

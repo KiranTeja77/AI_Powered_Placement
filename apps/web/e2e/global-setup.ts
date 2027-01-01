@@ -44,7 +44,12 @@ function sql(...statements: string[]): string {
 /** A fingerprint of everything that decides what a freshly migrated database looks like. */
 function schemaFingerprint(): string {
   const hash = createHash('sha1')
-  for (const dir of ['apps/api/src/main/resources/db/migration', 'apps/ai-service/data']) {
+  for (const dir of [
+    'apps/api/src/main/resources/db/migration',
+    'apps/api/src/main/java/db/migration',
+    'apps/api/src/main/resources/seed',
+    'apps/ai-service/data',
+  ]) {
     for (const name of readdirSync(`${ROOT}${dir}`).sort()) {
       hash.update(name).update(readFileSync(`${ROOT}${dir}/${name}`))
     }
