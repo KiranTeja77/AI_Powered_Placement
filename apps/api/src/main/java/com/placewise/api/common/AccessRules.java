@@ -82,6 +82,11 @@ public final class AccessRules {
             forRoles("career-interests", "Preparation", "Save your career interests",
                     "/api/v1/me/career-interests", Set.of(Role.STUDENT), "/api/v1/me/career-interests"),
 
+            forRoles("faculty-assessments", "Assessments", "Write questions, build and mark tests",
+                    "/api/v1/faculty/assessments", Set.of(Role.FACULTY), "/api/v1/faculty/**"),
+            forRoles("student-assessments", "Assessments", "Take tests and see your results and progress",
+                    "/api/v1/student/assessments", Set.of(Role.STUDENT), "/api/v1/student/**"),
+
             signedIn("account", "Any signed-in account", "See your own account and change your password",
                     "/api/v1/me", "/api/v1/me", "/api/v1/me/password"),
             signedIn("features", "Any signed-in account", "See which features are switched on for your role",
