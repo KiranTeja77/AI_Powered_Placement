@@ -1,10 +1,13 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import {
+  createQuestion,
   openPasteTab,
   PASSWORD,
+  publishAssessment,
   registerAs,
   registerViaApi,
   sampleResume,
+  signIn,
   signInAsAdmin,
 } from './helpers.ts'
 
@@ -119,15 +122,34 @@ test('admin creates a user with the keyboard only', async ({ page }) => {
   await expect(page.getByText(/Account created/)).toBeVisible({ timeout: 15_000 })
 })
 
-test('test player sample is operable with the keyboard', async ({ page }) => {
-  await page.goto('/dev/components')
-  const player = page.getByRole('region', { name: /Test player/i }).first()
-  const target = (await player.count()) ? player : page.locator('main')
-  const mark = target.getByRole('button', { name: /Mark for review/i }).first()
-  await mark.focus()
+test('the test player is operable with the keyboard', async ({ browser, page, request }) => {
+  test.setTimeout(180_000)
+  const id = Date.now().toString(36)
+  const questionText = `E2E keys ${id}: what is 6 times 7?`
+  const title = `E2E keyboard test ${id}`
+
+  const facultyContext = await browser.newContext()
+  const faculty = await facultyContext.newPage()
+  const staff = await registerAs(request, 'FACULTY')
+  await signIn(faculty, staff.email, staff.home)
+  await createQuestion(faculty, questionText)
+  await publishAssessment(faculty, title, questionText)
+  await facultyContext.close()
+
+  await signIn(page, (await registerViaApi(request)).email)
+  await page.goto('/s/assessments')
+  const startLink = page.getByRole('link', { name: new RegExp(`Start.*${title}`) }).first()
+  await page.goto((await startLink.getAttribute('href'))!.replace(/\/start$/, '/take'))
+
+  const answer = page.getByLabel('Your answer (a number)')
+  await answer.focus()
   await focusRingVisible(page)
+  await page.keyboard.type('42')
+  await expect(page.getByText('All answers saved')).toBeVisible()
+  const mark = page.getByRole('button', { name: /Mark for review/i }).first()
+  await mark.focus()
   await page.keyboard.press('Space')
-  await expect(target.getByRole('button', { name: /Marked for review/i }).first()).toBeVisible()
+  await expect(page.getByRole('button', { name: /Marked for review/i }).first()).toBeVisible()
 })
 
 test('staff sign-in lands on the right home using the keyboard', async ({ page, request }) => {

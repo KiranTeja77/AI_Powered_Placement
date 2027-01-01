@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { registerViaApi, signIn } from './helpers.ts'
+import { createQuestion, publishAssessment, registerAs, registerViaApi, signIn } from './helpers.ts'
 
 // A fake camera and microphone, so the real check runs without hardware.
 test.use({
@@ -10,12 +10,29 @@ test.use({
 })
 
 test('Start unlocks only after consent, devices and full screen, then opens the test', async ({
+  browser,
   page,
   request,
 }) => {
+  test.setTimeout(180_000)
+  const id = Date.now().toString(36)
+  const questionText = `E2E camera ${id}: what is 6 times 7?`
+  const title = `E2E camera test ${id}`
+
+  // Faculty publishes a one-question test, in a separate browser context.
+  const facultyContext = await browser.newContext()
+  const faculty = await facultyContext.newPage()
+  const staff = await registerAs(request, 'FACULTY')
+  await signIn(faculty, staff.email, staff.home)
+  await createQuestion(faculty, questionText)
+  await publishAssessment(faculty, title, questionText)
+  await facultyContext.close()
+
   const student = await registerViaApi(request)
   await signIn(page, student.email)
-  await page.goto('/s/assessments/sample/start')
+  await page.goto('/s/assessments')
+  const startLink = page.getByRole('link', { name: new RegExp(`Start.*${title}`) }).first()
+  await page.goto((await startLink.getAttribute('href'))!)
   const start = page.getByRole('button', { name: 'Start assessment' })
   await expect(start).toBeDisabled()
 
@@ -32,6 +49,6 @@ test('Start unlocks only after consent, devices and full screen, then opens the 
   await expect(start).toBeEnabled()
 
   await start.click()
-  await expect(page).toHaveURL(/\/s\/assessments\/sample\/take$/)
-  await expect(page.getByText('This assessment has no questions yet')).toBeVisible()
+  await expect(page).toHaveURL(/\/s\/assessments\/[^/]+\/take$/)
+  await expect(page.getByText(questionText)).toBeVisible()
 })
