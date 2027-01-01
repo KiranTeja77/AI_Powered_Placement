@@ -38,7 +38,6 @@ export const ROUTES: Record<SignedInRole, { prefix: string; routes: Route[] }> =
       { name: 'profile', path: '/s/profile' },
       { name: 'roadmap', path: '/s/roadmap' },
       { name: 'practice', path: '/s/practice' },
-      { name: 'practice-problem', path: '/s/practice/coding/sample' },
       { name: 'training-technical', path: '/s/training/technical' },
       { name: 'training-non-technical', path: '/s/training/non-technical' },
       { name: 'lesson', path: '/s/training/topic/lesson' },
