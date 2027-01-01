@@ -15,7 +15,8 @@ public record AppProperties(
         @DefaultValue Ai ai,
         /** Creates the demo accounts at startup. For local demos only; refused under a production profile. */
         @DefaultValue("false") boolean seedDemoAccounts,
-        @DefaultValue Upload upload) {
+        @DefaultValue Upload upload,
+        @DefaultValue Coding coding) {
 
     public record Jwt(String secret, @DefaultValue("15m") Duration accessTtl) {}
 
@@ -53,4 +54,14 @@ public record AppProperties(
             @DefaultValue("20") int maxFilesPerStudent,
             /** Directory on a private volume. Created if missing. */
             @DefaultValue("./data/resume-files") String storagePath) {}
+
+    /** The code runner (Piston) that coding practice sends programs to. */
+    public record Coding(
+            @DefaultValue("http://localhost:2000") String pistonUrl,
+            /** How long to wait for one program, including its compile step, before giving up. */
+            @DefaultValue("30s") Duration requestTimeout,
+            /** Runs and submissions one student may start per minute. */
+            @DefaultValue("10") int perMinute,
+            /** How many of a submission's tests run at the same time. */
+            @DefaultValue("4") int parallelTests) {}
 }

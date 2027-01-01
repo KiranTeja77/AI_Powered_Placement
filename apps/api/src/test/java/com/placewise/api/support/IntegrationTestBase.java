@@ -51,6 +51,7 @@ public abstract class IntegrationTestBase {
     @DynamicPropertySource
     static void analyzerStub(DynamicPropertyRegistry registry) {
         registry.add("app.ai.base-url", AiStub.SHARED::url);
+        registry.add("app.coding.piston-url", PistonStub.SHARED::url);
     }
 
     /** Every feature flag as the migration seeded it, read once before any test changes one. */
@@ -74,6 +75,7 @@ public abstract class IntegrationTestBase {
     @BeforeEach
     protected void cleanDatabase() {
         AiStub.SHARED.reset();
+        PistonStub.SHARED.reset();
         jdbc.execute("TRUNCATE login_attempt, password_reset_token, refresh_token, faculty_assignment, "
                 + "student, app_user RESTART IDENTITY CASCADE");
         mailer.clear();
