@@ -1,7 +1,8 @@
 import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { AssessmentQuestion } from '@/lib/api/student-types'
+import type { AttemptView, TakeQuestion } from '@/lib/api/assessment-types'
+import { ApiError } from '@/lib/api/errors'
 import { TestPlayer } from '../assessments/TestPlayer'
 
 const fullscreen = vi.hoisted(() => ({ value: { supported: true, active: true, error: null } }))
@@ -9,38 +10,70 @@ vi.mock('../assessments/useFullscreen', () => ({
   useFullscreen: () => ({ ...fullscreen.value, enter: vi.fn(), exit: vi.fn() }),
 }))
 
-const QUESTIONS: AssessmentQuestion[] = [
-  { id: 'a', prompt: 'First question?', options: ['One', 'Two'] },
-  { id: 'b', prompt: 'Second question?', options: ['Red', 'Blue'] },
-  { id: 'c', prompt: 'Third question?', options: ['Yes', 'No'] },
+const api = vi.hoisted(() => ({ saveAnswer: vi.fn(), submit: vi.fn() }))
+vi.mock('@/lib/api/assessment-api', () => ({ studentApi: api }))
+
+const base = { marks: 1, section: 'Section A' }
+const QUESTIONS: TakeQuestion[] = [
+  { ...base, id: 'a', type: 'mcq_single', prompt: 'First question?', options: ['One', 'Two'] },
+  { ...base, id: 'b', type: 'mcq_single', prompt: 'Second question?', options: ['Red', 'Blue'] },
+  { ...base, id: 'c', type: 'mcq_single', prompt: 'Third question?', options: ['Yes', 'No'] },
 ]
 
-function setup(props: Partial<React.ComponentProps<typeof TestPlayer>> = {}) {
-  const onSubmit = vi.fn()
-  render(
-    <TestPlayer
-      title="Practice test"
-      durationSeconds={600}
-      questions={QUESTIONS}
-      onSubmit={onSubmit}
-      {...props}
-    />,
-  )
-  return { onSubmit }
+const NOW = '2027-01-01T10:00:00Z'
+
+function attempt(over: Partial<AttemptView> = {}): AttemptView {
+  return {
+    attemptId: 'att-1',
+    assessmentId: 'as-1',
+    title: 'Practice test',
+    attemptNo: 1,
+    status: 'in_progress',
+    startedAt: NOW,
+    deadlineAt: '2027-01-01T10:10:00Z',
+    serverNow: NOW,
+    questions: QUESTIONS,
+    answers: [],
+    ...over,
+  }
+}
+
+function setup(over: Partial<AttemptView> = {}, props: { monitored?: boolean } = {}) {
+  const onFinished = vi.fn()
+  render(<TestPlayer attempt={attempt(over)} onFinished={onFinished} {...props} />)
+  return { onFinished }
 }
 
 beforeEach(() => {
   fullscreen.value = { supported: true, active: true, error: null }
+  api.saveAnswer.mockReset().mockResolvedValue(undefined)
+  api.submit.mockReset().mockResolvedValue({
+    attemptId: 'att-1',
+    status: 'submitted',
+    score: 1,
+    maxScore: 3,
+    pendingCount: 0,
+  })
 })
 afterEach(() => vi.useRealTimers())
 
 describe('TestPlayer', () => {
-  it('shows the question, the timer and the monitoring notice', () => {
+  it('shows the question, the server deadline as the timer and the save state', () => {
     setup()
     expect(screen.getByText('First question?')).toBeInTheDocument()
     expect(screen.getByText('Question 1 of 3')).toBeInTheDocument()
     expect(screen.getByRole('timer')).toHaveTextContent('10:00')
+    expect(screen.getByText('All answers saved')).toBeInTheDocument()
+  })
+
+  it('shows the monitoring notice only when the test is monitored', () => {
+    setup({}, { monitored: true })
     expect(screen.getByRole('note')).toHaveTextContent('Alerts are for review, not proof')
+  })
+
+  it('does not show the monitoring notice on an unmonitored test', () => {
+    setup()
+    expect(screen.queryByRole('note')).not.toBeInTheDocument()
   })
 
   it('moves with Previous and Next and from the palette', async () => {
@@ -54,6 +87,15 @@ describe('TestPlayer', () => {
     expect(screen.getByRole('button', { name: 'Review and submit' })).toBeInTheDocument()
   })
 
+  it('resumes the saved answers and marks for review from the server', () => {
+    setup({ answers: [{ questionId: 'a', values: ['Two'], flagged: true }] })
+    expect(screen.getByRole('radio', { name: 'Two' })).toBeChecked()
+    const palette = screen.getByRole('navigation', { name: 'Question palette' })
+    expect(
+      within(palette).getByRole('button', { name: /^Question 1, answered, marked for review/ }),
+    ).toBeVisible()
+  })
+
   it('marks a question answered in the palette, and can clear the answer', async () => {
     setup()
     const palette = screen.getByRole('navigation', { name: 'Question palette' })
@@ -62,6 +104,28 @@ describe('TestPlayer', () => {
     expect(within(palette).getByRole('button', { name: /^Question 1, answered/ })).toBeVisible()
     await userEvent.click(screen.getByRole('button', { name: 'Clear answer' }))
     expect(within(palette).getByRole('button', { name: /^Question 1, not answered/ })).toBeVisible()
+  })
+
+  it('saves an answer to the server a moment after it changes', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    setup()
+    await userEvent.click(screen.getByRole('radio', { name: 'Two' }))
+    expect(api.saveAnswer).not.toHaveBeenCalled()
+    await act(() => vi.advanceTimersByTimeAsync(1000))
+    expect(api.saveAnswer).toHaveBeenCalledWith('att-1', 'a', ['Two'], false)
+    expect(screen.getByText('All answers saved')).toBeInTheDocument()
+  })
+
+  it('says so when a save fails and tries again', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    api.saveAnswer.mockRejectedValueOnce(new Error('offline'))
+    setup()
+    await userEvent.click(screen.getByRole('radio', { name: 'One' }))
+    await act(() => vi.advanceTimersByTimeAsync(1000))
+    expect(screen.getByText('Not saved, trying again')).toBeInTheDocument()
+    await act(() => vi.advanceTimersByTimeAsync(4500))
+    expect(api.saveAnswer).toHaveBeenCalledTimes(2)
+    expect(screen.getByText('All answers saved')).toBeInTheDocument()
   })
 
   it('marks a question for review and says so in the palette', async () => {
@@ -76,53 +140,57 @@ describe('TestPlayer', () => {
     ).toBeVisible()
   })
 
-  it('asks before submitting, reports what is open, and submits the answers', async () => {
-    const { onSubmit } = setup()
+  it('asks before submitting, saves what is waiting, then submits to the server', async () => {
+    const { onFinished } = setup()
     await userEvent.click(screen.getByRole('radio', { name: 'One' }))
     await userEvent.click(screen.getByRole('button', { name: 'Submit assessment' }))
     const dialog = await screen.findByRole('dialog', { name: 'Submit this assessment' })
     expect(dialog).toHaveTextContent('1 of 3 questions answered')
     expect(dialog).toHaveTextContent('2 not answered')
-    expect(onSubmit).not.toHaveBeenCalled()
+    expect(api.submit).not.toHaveBeenCalled()
 
     await userEvent.click(within(dialog).getByRole('button', { name: 'Keep working' }))
-    expect(onSubmit).not.toHaveBeenCalled()
+    expect(api.submit).not.toHaveBeenCalled()
 
     await userEvent.click(screen.getByRole('button', { name: 'Submit assessment' }))
     await userEvent.click(
       within(await screen.findByRole('dialog')).getByRole('button', { name: 'Submit assessment' }),
     )
-    expect(onSubmit).toHaveBeenCalledWith({ a: 'One' })
+    expect(api.saveAnswer).toHaveBeenCalledWith('att-1', 'a', ['One'], false)
+    expect(api.submit).toHaveBeenCalledWith('att-1')
+    expect(onFinished).toHaveBeenCalledWith(expect.objectContaining({ score: 1 }))
   })
 
-  it('submits by itself when time runs out', () => {
-    vi.useFakeTimers()
-    const { onSubmit } = setup({ durationSeconds: 3 })
+  it('submits by itself when the server deadline passes', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    const { onFinished } = setup({ deadlineAt: '2027-01-01T10:00:03Z' })
     expect(screen.getByRole('timer')).toHaveTextContent('0:03')
-    act(() => void vi.advanceTimersByTime(3100))
+    await act(() => vi.advanceTimersByTimeAsync(3100))
     expect(screen.getByRole('timer')).toHaveTextContent('0:00')
-    expect(onSubmit).toHaveBeenCalledTimes(1)
-    act(() => void vi.advanceTimersByTime(5000))
-    expect(onSubmit).toHaveBeenCalledTimes(1)
+    expect(api.submit).toHaveBeenCalledTimes(1)
+    await act(() => vi.advanceTimersByTimeAsync(5000))
+    expect(api.submit).toHaveBeenCalledTimes(1)
+    expect(onFinished).toHaveBeenCalledTimes(1)
   })
 
-  it('warns when full screen is left, only where it was asked for', () => {
-    fullscreen.value = { supported: true, active: false, error: null }
-    const { unmount } = render(
-      <TestPlayer title="t" durationSeconds={60} questions={QUESTIONS} onSubmit={vi.fn()} />,
+  it('goes to the result when the server says the attempt is already closed', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    api.saveAnswer.mockRejectedValueOnce(
+      new ApiError({ status: 409, code: 'attempt_closed', message: 'The attempt is closed.' }),
     )
+    const { onFinished } = setup()
+    await userEvent.click(screen.getByRole('radio', { name: 'One' }))
+    await act(() => vi.advanceTimersByTimeAsync(1000))
+    expect(onFinished).toHaveBeenCalledWith(null)
+  })
+
+  it('warns when full screen is left, only on monitored tests', () => {
+    fullscreen.value = { supported: true, active: false, error: null }
+    const { unmount } = render(<TestPlayer attempt={attempt()} onFinished={vi.fn()} />)
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     unmount()
 
-    render(
-      <TestPlayer
-        title="t"
-        durationSeconds={60}
-        questions={QUESTIONS}
-        expectFullscreen
-        onSubmit={vi.fn()}
-      />,
-    )
+    render(<TestPlayer attempt={attempt()} monitored expectFullscreen onFinished={vi.fn()} />)
     expect(screen.getByRole('alert')).toHaveTextContent('You left full screen')
     expect(screen.getByRole('button', { name: 'Return to full screen' })).toBeInTheDocument()
   })

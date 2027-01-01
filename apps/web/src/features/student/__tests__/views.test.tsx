@@ -141,7 +141,11 @@ describe('LessonView', () => {
 
 const RESULT: AttemptResult = {
   attemptId: 'a1',
+  assessmentId: 'as1',
   assessmentTitle: 'Core test',
+  pendingCount: 0,
+  accuracyPercent: 50,
+  autoSubmitted: false,
   score: 4,
   maxScore: 6,
   timeSpentSeconds: 1260,
@@ -149,6 +153,9 @@ const RESULT: AttemptResult = {
   answers: [
     {
       questionId: 'q1',
+      type: 'mcq_single',
+      marks: 1,
+      awarded: 1,
       prompt: 'Q one',
       yourAnswer: 'A',
       correctAnswer: 'A',
@@ -157,6 +164,9 @@ const RESULT: AttemptResult = {
     },
     {
       questionId: 'q2',
+      type: 'mcq_single',
+      marks: 1,
+      awarded: 0,
       prompt: 'Q two',
       yourAnswer: 'B',
       correctAnswer: 'C',
@@ -165,6 +175,9 @@ const RESULT: AttemptResult = {
     },
     {
       questionId: 'q3',
+      type: 'mcq_single',
+      marks: 1,
+      awarded: 0,
       prompt: 'Q three',
       yourAnswer: null,
       correctAnswer: 'D',
@@ -198,6 +211,18 @@ describe('ResultView', () => {
   it('shows an em dash for accuracy when nothing was answered', () => {
     renderScreen(<ResultView result={{ ...RESULT, answers: [RESULT.answers[2]!], score: 0 }} />)
     expect(screen.getByLabelText('Accuracy: no data')).toHaveTextContent('—')
+  })
+
+  it('says when short answers wait for a teacher and when time ran out', () => {
+    const waiting = { ...RESULT.answers[0]!, correct: null, awarded: null }
+    renderScreen(
+      <ResultView
+        result={{ ...RESULT, pendingCount: 1, autoSubmitted: true, answers: [waiting] }}
+      />,
+    )
+    expect(screen.getByRole('status')).toHaveTextContent('1 short answer is waiting')
+    expect(screen.getByText('Waiting for marks')).toBeInTheDocument()
+    expect(screen.getByText(/time ran out/)).toBeInTheDocument()
   })
 })
 

@@ -4,7 +4,7 @@ import { EmptyState } from '@/components/EmptyState'
 import { ErrorState } from '@/components/ErrorState'
 import { PageHeader } from '@/components/PageHeader'
 import { Skeleton } from '@/components/ui/skeleton'
-import { useAttemptResult } from '@/lib/api/pending'
+import { useAttemptResult } from '@/lib/api/assessment-queries'
 import { ResultView } from './ResultView'
 
 export default function ResultPage() {

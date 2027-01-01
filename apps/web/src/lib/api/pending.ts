@@ -30,22 +30,16 @@ import type {
   MentoringNote,
   ProctorAttempt,
   ProctorEvent,
-  QuestionRow,
   RecentResult,
   Student360,
 } from './faculty-types'
 import type {
-  Assessment,
-  AssessmentQuestion,
-  AttemptResult,
   CodingProblem,
   Drive,
   DriveRow,
   FeedbackNote,
   Interview,
   Lesson,
-  ScoreSummary,
-  TopicProgress,
   TrainingGroup,
   UpcomingDrive,
   WeeklyTask,
@@ -87,9 +81,6 @@ export function usePendingPage<T>(): PendingQuery<Page<T>> {
 /** TODO(api): GET /api/v1/student/tasks?week=current -> WeeklyTask[] */
 export const useWeeklyTasks = () => usePendingList<WeeklyTask>()
 
-/** TODO(api): GET /api/v1/student/scores?limit=5 -> ScoreSummary[] */
-export const useLatestScores = () => usePendingList<ScoreSummary>()
-
 /** TODO(api): GET /api/v1/student/drives?status=upcoming -> UpcomingDrive[] */
 export const useUpcomingDrives = () => usePendingList<UpcomingDrive>()
 
@@ -111,30 +102,6 @@ export const useCodingProblem = (id: string) => {
   void id
   return usePendingItem<CodingProblem>()
 }
-
-/** TODO(api): GET /api/v1/student/assessments -> Assessment[] (all three statuses) */
-export const useAssessments = () => usePendingList<Assessment>()
-
-/** TODO(api): GET /api/v1/student/assessments/{id} -> Assessment */
-export const useAssessment = (id: string) => {
-  void id
-  return usePendingItem<Assessment>()
-}
-
-/** TODO(api): GET /api/v1/student/assessments/{id}/questions -> AssessmentQuestion[] */
-export const useAssessmentQuestions = (id: string) => {
-  void id
-  return usePendingList<AssessmentQuestion>()
-}
-
-/** TODO(api): GET /api/v1/student/attempts/{attemptId}/result -> AttemptResult */
-export const useAttemptResult = (attemptId: string) => {
-  void attemptId
-  return usePendingItem<AttemptResult>()
-}
-
-/** TODO(api): GET /api/v1/student/progress/topics -> TopicProgress[] */
-export const useTopicProgress = () => usePendingList<TopicProgress>()
 
 /** TODO(api): GET /api/v1/student/interviews -> Interview[] */
 export const useInterviews = () => usePendingList<Interview>()
@@ -173,15 +140,6 @@ export const useStudent360 = (id: string) => {
 
 /** TODO(api): GET /api/v1/faculty/mentoring/notes -> MentoringNote[] */
 export const useMentoringNotes = () => usePendingList<MentoringNote>()
-
-/** TODO(api): GET /api/v1/questions -> QuestionRow[] */
-export const useQuestionBank = () => usePendingList<QuestionRow>()
-
-/** TODO(api): GET /api/v1/questions/{id} -> QuestionRow (full form values) */
-export const useQuestion = (id: string) => {
-  void id
-  return usePendingItem<QuestionRow>()
-}
 
 /** TODO(api): GET /api/v1/proctoring/attempts?status=pending -> ProctorAttempt[] */
 export const useProctorQueue = () => usePendingList<ProctorAttempt>()

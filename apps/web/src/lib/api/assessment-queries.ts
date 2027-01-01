@@ -1,0 +1,137 @@
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { facultyApi, studentApi } from './assessment-api'
+import type { AssessmentInput, QuestionInput, QuestionQuery } from './assessment-types'
+
+// ---- faculty ------------------------------------------------------------------------------------
+
+export function useQuestionBank(q: QuestionQuery) {
+  return useQuery({
+    queryKey: ['questions', q],
+    queryFn: () => facultyApi.questions(q),
+    placeholderData: keepPreviousData,
+  })
+}
+
+export function useQuestion(id: string | undefined) {
+  return useQuery({
+    queryKey: ['question', id],
+    queryFn: () => facultyApi.question(id ?? ''),
+    enabled: Boolean(id),
+    retry: false,
+  })
+}
+
+export function useSaveQuestion(id: string | undefined) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (body: QuestionInput) =>
+      id ? facultyApi.updateQuestion(id, body) : facultyApi.createQuestion(body),
+    onSuccess: (saved) => {
+      client.setQueryData(['question', saved.id], saved)
+      void client.invalidateQueries({ queryKey: ['questions'] })
+    },
+  })
+}
+
+export function useRetireQuestion() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => facultyApi.retireQuestion(id),
+    onSuccess: () => void client.invalidateQueries({ queryKey: ['questions'] }),
+  })
+}
+
+export function useFacultyAssessments() {
+  return useQuery({ queryKey: ['faculty-assessments'], queryFn: facultyApi.assessments })
+}
+
+export function useFacultyAssessment(id: string | undefined) {
+  return useQuery({
+    queryKey: ['faculty-assessment', id],
+    queryFn: () => facultyApi.assessment(id ?? ''),
+    enabled: Boolean(id),
+    retry: false,
+  })
+}
+
+export function useSaveAssessment(id: string | undefined) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (body: AssessmentInput) =>
+      id ? facultyApi.updateAssessment(id, body) : facultyApi.createAssessment(body),
+    onSuccess: (saved) => {
+      client.setQueryData(['faculty-assessment', saved.id], saved)
+      void client.invalidateQueries({ queryKey: ['faculty-assessments'] })
+    },
+  })
+}
+
+export function usePublishAssessment() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, publish }: { id: string; publish: boolean }) =>
+      publish ? facultyApi.publish(id) : facultyApi.unpublish(id),
+    onSuccess: (saved) => {
+      client.setQueryData(['faculty-assessment', saved.id], saved)
+      void client.invalidateQueries({ queryKey: ['faculty-assessments'] })
+    },
+  })
+}
+
+export function useDeleteAssessment() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => facultyApi.deleteAssessment(id),
+    onSuccess: () => void client.invalidateQueries({ queryKey: ['faculty-assessments'] }),
+  })
+}
+
+export function useAssessmentAttempts(id: string) {
+  return useQuery({ queryKey: ['faculty-attempts', id], queryFn: () => facultyApi.attempts(id) })
+}
+
+export function usePendingMarking(id: string) {
+  return useQuery({ queryKey: ['faculty-pending', id], queryFn: () => facultyApi.pending(id) })
+}
+
+export function useMarkAnswer(assessmentId: string) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (v: { attemptId: string; questionId: string; awarded: number }) =>
+      facultyApi.mark(v.attemptId, v.questionId, v.awarded),
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: ['faculty-pending', assessmentId] })
+      void client.invalidateQueries({ queryKey: ['faculty-attempts', assessmentId] })
+    },
+  })
+}
+
+// ---- student ------------------------------------------------------------------------------------
+
+export function useAssessments() {
+  return useQuery({ queryKey: ['assessments'], queryFn: studentApi.assessments })
+}
+
+export function useAssessment(id: string) {
+  return useQuery({
+    queryKey: ['assessment', id],
+    queryFn: () => studentApi.assessment(id),
+    retry: false,
+  })
+}
+
+export function useAttemptResult(attemptId: string) {
+  return useQuery({
+    queryKey: ['attempt-result', attemptId],
+    queryFn: () => studentApi.result(attemptId),
+    retry: false,
+  })
+}
+
+export function useTopicProgress() {
+  return useQuery({ queryKey: ['topic-progress'], queryFn: studentApi.progress })
+}
+
+export function useLatestScores(limit = 5) {
+  return useQuery({ queryKey: ['scores', limit], queryFn: () => studentApi.scores(limit) })
+}

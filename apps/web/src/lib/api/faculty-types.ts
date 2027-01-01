@@ -73,20 +73,7 @@ export interface Student360 {
   notes: MentoringNote[]
 }
 
-export type QuestionType = 'mcq_single' | 'mcq_multi' | 'numeric' | 'short' | 'coding'
-export type Difficulty = 'easy' | 'medium' | 'hard'
-export type ReviewStatus = 'draft' | 'in_review' | 'approved' | 'retired'
-
-export interface QuestionRow {
-  id: string
-  text: string
-  topic: string
-  department: string
-  difficulty: Difficulty
-  type: QuestionType
-  marks: number
-  status: ReviewStatus
-}
+export type { Difficulty, QuestionRow, QuestionType, ReviewStatus } from './assessment-types'
 
 export type ProctorReviewStatus = 'pending' | 'reviewed'
 

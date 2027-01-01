@@ -1,13 +1,21 @@
 import type { ColumnDef } from '@tanstack/react-table'
-import { ClipboardCheck, ClipboardList, History } from 'lucide-react'
+import { CalendarClock, ClipboardCheck, ClipboardList, History, Lock } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router'
 import { DataTable } from '@/components/DataTable'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { useAssessments } from '@/lib/api/pending'
-import type { Assessment, AssessmentStatus } from '@/lib/api/student-types'
+import { FEATURE } from '@/features/flags/keys'
+import { useFeature } from '@/features/flags/useFeatures'
+import { useAssessments } from '@/lib/api/assessment-queries'
+import type { Assessment, AssessmentStatus } from '@/lib/api/assessment-types'
 import { formatDateTime, formatMinutes } from '@/lib/format'
+
+const TRACK_LABEL = {
+  technical: 'Technical',
+  aptitude: 'Aptitude',
+  non_technical: 'Non-technical',
+} as const
 
 const TABS: {
   status: AssessmentStatus
@@ -18,12 +26,20 @@ const TABS: {
   action: string
 }[] = [
   {
+    status: 'available',
+    label: 'Available',
+    emptyTitle: 'Nothing to take right now',
+    emptyText: 'Assessments that are open for you appear here with a Start button.',
+    icon: ClipboardList,
+    action: 'Start',
+  },
+  {
     status: 'upcoming',
     label: 'Upcoming',
     emptyTitle: 'No upcoming assessments',
     emptyText: 'Assessments scheduled for you appear here with their start time and duration.',
-    icon: ClipboardList,
-    action: 'Start',
+    icon: CalendarClock,
+    action: 'Details',
   },
   {
     status: 'in_progress',
@@ -42,15 +58,27 @@ const TABS: {
     icon: ClipboardCheck,
     action: 'View result',
   },
+  {
+    status: 'closed',
+    label: 'Missed',
+    emptyTitle: 'No missed assessments',
+    emptyText: 'Assessments whose window closed before you started them are listed here.',
+    icon: Lock,
+    action: 'Details',
+  },
 ]
 
-function columnsFor(status: AssessmentStatus, action: string): ColumnDef<Assessment, unknown>[] {
+function columnsFor(
+  status: AssessmentStatus,
+  action: string,
+  resultsOn: boolean,
+): ColumnDef<Assessment, unknown>[] {
   return [
     { accessorKey: 'title', header: 'Assessment' },
-    { accessorKey: 'kind', header: 'Type' },
+    { accessorKey: 'track', header: 'Track', cell: ({ row }) => TRACK_LABEL[row.original.track] },
     {
       accessorKey: 'startsAt',
-      header: status === 'completed' ? 'Taken' : 'Starts',
+      header: status === 'upcoming' || status === 'available' ? 'Opens' : 'Window',
       cell: ({ row }) => formatDateTime(row.original.startsAt),
     },
     {
@@ -66,6 +94,12 @@ function columnsFor(status: AssessmentStatus, action: string): ColumnDef<Assessm
       enableSorting: false,
       cell: ({ row }) => {
         const a = row.original
+        if (status === 'completed' && !resultsOn) {
+          return <span className="text-text-muted">Submitted</span>
+        }
+        if (status === 'upcoming' || status === 'closed') {
+          return <span className="text-text-muted">{status === 'upcoming' ? 'Not open yet' : 'Closed'}</span>
+        }
         const to =
           status === 'completed' && a.attemptId
             ? `/s/results/${a.attemptId}`
@@ -83,9 +117,10 @@ function columnsFor(status: AssessmentStatus, action: string): ColumnDef<Assessm
 
 export default function AssessmentsPage() {
   const assessments = useAssessments()
+  const resultsOn = useFeature(FEATURE.results)
   const [params, setParams] = useSearchParams()
   const requested = params.get('tab')
-  const current = TABS.find((t) => t.status === requested)?.status ?? 'upcoming'
+  const current = TABS.find((t) => t.status === requested)?.status ?? 'available'
 
   return (
     <>
@@ -96,7 +131,7 @@ export default function AssessmentsPage() {
       />
       <Tabs
         value={current}
-        onValueChange={(tab) => setParams(tab === 'upcoming' ? {} : { tab }, { replace: true })}
+        onValueChange={(tab) => setParams(tab === 'available' ? {} : { tab }, { replace: true })}
         className="max-w-5xl"
       >
         <TabsList aria-label="Assessment status">
@@ -109,8 +144,8 @@ export default function AssessmentsPage() {
         {TABS.map((t) => (
           <TabsContent key={t.status} value={t.status}>
             <DataTable
-              columns={columnsFor(t.status, t.action)}
-              data={assessments.data.filter((a) => a.status === t.status)}
+              columns={columnsFor(t.status, t.action, resultsOn)}
+              data={(assessments.data ?? []).filter((a) => a.status === t.status)}
               loading={assessments.isLoading}
               error={assessments.isError}
               onRetry={assessments.refetch}

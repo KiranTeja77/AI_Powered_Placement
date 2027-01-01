@@ -3,10 +3,11 @@ import { Activity, ChartNoAxesColumn, TrendingDown, TrendingUp } from 'lucide-re
 import { DataTable } from '@/components/DataTable'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
-import { useTopicProgress } from '@/lib/api/pending'
-import type { TopicProgress } from '@/lib/api/student-types'
+import { useTopicProgress } from '@/lib/api/assessment-queries'
+import type { TopicProgress } from '@/lib/api/assessment-types'
 import { formatDate } from '@/lib/format'
 import { Section } from '@/components/Section'
+import { TopicTrendChart } from './TopicTrendChart'
 
 function Trend({ points }: { points: number | null }) {
   if (points === null) return <span className="text-text-muted">First attempt</span>
@@ -45,7 +46,8 @@ const COLUMNS: ColumnDef<TopicProgress, unknown>[] = [
 export default function ProgressPage() {
   const progress = useTopicProgress()
   // Recent activity is the topics with the latest activity, newest first.
-  const recent = [...progress.data]
+  const topics = progress.data ?? []
+  const recent = [...topics]
     .sort((a, b) => b.lastActivityAt.localeCompare(a.lastActivityAt))
     .slice(0, 5)
 
@@ -58,16 +60,22 @@ export default function ProgressPage() {
         description="How your scores are changing, topic by topic."
       />
       <div className="space-y-6">
+        <TopicTrendChart
+          topics={topics}
+          loading={progress.isLoading}
+          error={progress.isError}
+          onRetry={() => void progress.refetch()}
+        />
         <section aria-labelledby="topics-heading">
           <h2 id="topics-heading" className="mb-2 text-base font-semibold text-text">
             Topics
           </h2>
           <DataTable
             columns={COLUMNS}
-            data={progress.data}
+            data={topics}
             loading={progress.isLoading}
             error={progress.isError}
-            onRetry={progress.refetch}
+            onRetry={() => void progress.refetch()}
             searchLabel="Search topics"
             empty={
               <EmptyState
