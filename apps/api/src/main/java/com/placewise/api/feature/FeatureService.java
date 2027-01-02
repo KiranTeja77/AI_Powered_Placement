@@ -62,6 +62,12 @@ public class FeatureService {
         return flags.stream().filter(f -> live.contains(f.key()) && f.allowsRole(name)).map(FeatureFlag::key).toList();
     }
 
+    /** True when the feature is on and every feature it depends on is on, whatever the role. For code that adapts to a feature. */
+    @Transactional(readOnly = true)
+    public boolean isOn(String key) {
+        return effectivelyOn(store.all()).contains(key);
+    }
+
     /** True when the endpoint's feature is on for this role. An unknown key is never available. */
     @Transactional(readOnly = true)
     boolean isAvailable(String key, Role role) {
