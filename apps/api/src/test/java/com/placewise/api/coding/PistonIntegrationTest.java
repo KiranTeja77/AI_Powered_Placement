@@ -106,9 +106,7 @@ class PistonIntegrationTest {
         assertThat(cases.size()).isGreaterThanOrEqualTo(10);
         for (var entry : List.of(Map.entry(Language.PYTHON, PY_SUM), Map.entry(Language.JAVA, JAVA_SUM),
                 Map.entry(Language.CPP, CPP_SUM), Map.entry(Language.JAVASCRIPT, JS_SUM))) {
-            // This proves the answers are right, not that the machine is fast: a JVM start alone takes close to a
-            // second on a busy CI host, so the limit here is loose. The limit tests below keep the real 2 s.
-            List<Result> results = runner.runAll(entry.getKey(), entry.getValue(), cases, 10_000);
+            List<Result> results = runner.runAll(entry.getKey(), entry.getValue(), cases, 2000);
             assertThat(results).as(entry.getKey().code()).allSatisfy(r ->
                     assertThat(r.verdict()).as("%s on %s", entry.getKey(), r.test().label()).isEqualTo(Verdict.ACCEPTED));
         }
