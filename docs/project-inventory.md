@@ -691,3 +691,37 @@ default; the last two are named "Camera proctoring" and "Integrity reports"). A 
 - **Not built or limited:** it cannot see a second device or another person; the camera judges only the number
   of faces and head turn; there is no automatic action beyond the optional auto-submit; a reviewed outcome changes no
   score.
+
+## Addendum: Phase 5, roadmap and recommendations
+
+Behind the flags `learning.roadmap` ("Roadmaps"), `learning.recommendations` ("Recommendations", needs
+Roadmaps) and `learning.ai_plan` ("AI roadmap notes", needs Roadmaps and the Gemini advisor), all off by
+default. Full rules and formula: `docs/roadmap.md`; every resource link: `docs/roadmap-resources.md`.
+
+- **Planner (`apps/api/.../roadmap/Planner.java`):** pure Java, no database and no clock. Priority = role
+  weight (core 3, important 2, bonus 1) x gap size (missing 1.0, listed only 0.5) x weakness from tests and
+  coding (topic accuracy under 60% raises it). Weeks are filled up to the student's weekly hours; prerequisites
+  come first; a test or revision task every second week; a skill that is already "applied" is never scheduled.
+- **Inputs:** career interests, else the analysis's target roles, else the top 3 roles by score (never all 22);
+  the latest resume analysis; mock test results by topic; coding progress by topic; weekly hours and a target date.
+- **Guide data:** `apps/api/src/main/resources/roadmap/skill_guide.json` (495 skills, estimated hours for each,
+  98 with free links, 124 prerequisites), built by `tools/roadmap/build_guide.py`.
+- **Tables (V16):** `roadmap_plan` (one active plan per student, setup, week start) and `roadmap_task`
+  (week, kind, skill or problem, hours, reason, status, how it was completed).
+- **Progress:** tasks complete from the student's own activity (a problem solved, a test passed with 60% or more,
+  a skill now applied in a new analysis) or by a manual tick; a re-plan keeps completed tasks and moves missed
+  ones; a new week re-plans lazily on the next read.
+- **Student endpoints** (`STUDENT`), under `/api/v1/student/roadmap`: `GET`, `PUT` (setup), `POST /replan`,
+  `PATCH /tasks/{id}`, `GET /recommendations` (flag `learning.recommendations`), `POST /notes` (flag
+  `learning.ai_plan`, counts toward the 20 AI calls a day).
+- **Faculty hook** (`FACULTY`): `GET /api/v1/faculty/roadmaps/{studentId}`, read only, for assigned students;
+  its screen arrives in Phase 7.
+- **ai-service:** `POST /roadmap-notes` writes a summary and week tips from the de-identified plan only. In code,
+  every id must exist and belong to its week, a tip may name only skills of that week's tasks, no links, no
+  exclamation marks, length caps. Anything else is dropped and counted.
+- **Web:** `/s/roadmap` (setup form, weeks with tasks, planned versus done, Re-plan, notes card) and the
+  "Next best actions" card and "Tasks done" card on `/s`.
+- **Tests:** `PlannerTest` (22), `RoadmapIntegrationTest` (19), `RoadmapEvaluationTest` (1), ai-service
+  `test_roadmap_notes.py` (22), web `roadmap.test.tsx` (22), and `e2e/roadmap.spec.ts` (runs in the `coding` CI job).
+- **Limits:** the evaluation profiles are synthetic and have no test or coding data, so the weakness boost is
+  untested on real results; skills take 8 to 30 hours each, so few core gaps fit in four weeks.
