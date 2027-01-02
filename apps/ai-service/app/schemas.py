@@ -604,6 +604,54 @@ class RecommendRolesResponse(BaseModel):
     model: str | None = None
 
 
+# ------------------------------------------------------------------------------ roadmap notes
+class NotesTask(BaseModel):
+    """One task of a student's roadmap, with nothing that says who the student is."""
+
+    id: str = Field(max_length=64)
+    week: int = Field(ge=1, le=52)
+    kind: str = Field(max_length=16)
+    # The skill, practice problem or test the task is about, as the student sees it.
+    title: str = Field(max_length=200)
+    # Set for learn and project tasks; lets the checker know which catalogue skill the task covers.
+    skill_id: str | None = Field(default=None, max_length=80)
+
+
+class RoadmapNotesRequest(BaseModel):
+    tasks: list[NotesTask] = Field(max_length=300)
+    weekly_hours: int = Field(ge=1, le=60)
+
+
+class ModelWeekTip(BaseModel):
+    """What the model returns for one week. Every field is checked in code."""
+
+    week: int
+    tip: str
+    task_ids: list[str]
+
+
+class ModelNotes(BaseModel):
+    summary: str
+    summary_task_ids: list[str]
+    tips: list[ModelWeekTip]
+
+
+class WeekTip(BaseModel):
+    week: int
+    tip: str
+
+
+class RoadmapNotesResponse(BaseModel):
+    status: AdviceStatus
+    summary: str | None = None
+    week_tips: list[WeekTip] = []
+    # Pieces of the model's answer that failed a check and were removed (the page shows the count).
+    dropped: int = 0
+    drop_reasons: dict[str, int] = {}
+    provider: str | None = None
+    model: str | None = None
+
+
 # ------------------------------------------------------------------------------ file extraction
 class ExtractedPage(BaseModel):
     page: int

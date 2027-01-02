@@ -31,6 +31,7 @@ from app.data import load_data
 from app.extract import ExtractError, extract_resume
 from app.llm.advisor import recommend_roles
 from app.llm.provider import GeminiProvider
+from app.llm.roadmap_notes import roadmap_notes
 from app.llm.state import active_provider, set_active_provider
 from app.pipeline.analyze import analyze, compare_skills
 from app.pipeline.category import load_model, set_active_model
@@ -59,6 +60,8 @@ from app.schemas import (
     RecommendRolesResponse,
     ReviseRequest,
     ReviseResponse,
+    RoadmapNotesRequest,
+    RoadmapNotesResponse,
 )
 
 log = logging.getLogger("ai-service")
@@ -177,6 +180,15 @@ def jd_match(request: JdMatchRequest) -> JdMatchResponse:
     if index is not None and request.resume_text and semantic_similarity_enabled():
         result = add_jd_semantics(result, index, request.jd_text, request.resume_text)
     return result
+
+
+@app.post("/roadmap-notes")
+def roadmap_notes_endpoint(request: RoadmapNotesRequest) -> RoadmapNotesResponse:
+    """A summary and a tip per week for a roadmap, each checked against the plan it was given.
+
+    With the model off, out of quota or down it answers with a status and no notes."""
+    taxonomy, _ = load_data()
+    return roadmap_notes(request, active_provider(), taxonomy)
 
 
 @app.post("/recommend-roles")

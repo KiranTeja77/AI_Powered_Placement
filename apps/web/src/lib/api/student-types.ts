@@ -3,18 +3,6 @@
  * the screens that use these types get empty results from the hooks in `pending.ts`.
  */
 
-export type Priority = 'high' | 'medium' | 'low'
-
-export interface WeeklyTask {
-  id: string
-  title: string
-  priority: Priority
-  /** Why this task is in the plan. Every task explains itself. */
-  reason: string
-  estimatedMinutes: number
-  done: boolean
-}
-
 export interface LessonSummary {
   id: string
   title: string

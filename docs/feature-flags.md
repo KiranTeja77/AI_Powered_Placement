@@ -33,8 +33,9 @@ interests, admin charts) are **on**. Every feature planned for the later phases 
 | Proctoring | `proctoring.review` | Integrity reports | Off | Faculty | Proctoring |
 | Proctoring | `proctoring.camera_check` | Camera proctoring | Off | Student | Proctoring |
 | Learning | `learning.catalogue` | Training catalogue | Off | Student | — |
-| Learning | `learning.roadmap` | Learning roadmap | Off | Student | Training catalogue |
-| Learning | `learning.ai_plan` | AI-written roadmap text | Off | Student | Learning roadmap |
+| Learning | `learning.roadmap` | Roadmaps | Off | Student | Resume analyzer |
+| Learning | `learning.recommendations` | Recommendations | Off | Student | Roadmaps |
+| Learning | `learning.ai_plan` | AI roadmap notes | Off | Student | Roadmaps, Gemini advice |
 | Interviews | `interviews.mock` | AI mock interviews | Off | Student | — |
 | Interviews | `interviews.voice` | Voice answers | Off | Student | AI mock interviews |
 | Mentoring | `mentoring.assignments` | Mentor assignment | Off | Admin | — |
@@ -129,7 +130,8 @@ screen that was then a designed empty state (student, faculty, T&P, recruiter, n
 log, settings). A UI-only screen that is switched on still shows its empty state until its phase is
 built. This preset is applied on the local dev database as the starting state.
 
-- **On (27):** every flag except the six below.
+- **On (27):** every flag except the six below, and except `learning.recommendations`, which Phase 5
+  added after the preset was saved. Applying the preset leaves a flag it does not name as it is.
 - **Off (6):** the flags that gate no screen that existed at that review and that belong to features
   built in the phases: `resume.upload`, `coding.in_assessments`, `proctoring.camera_check`,
   `learning.ai_plan`, `interviews.voice`, `notifications.email`.

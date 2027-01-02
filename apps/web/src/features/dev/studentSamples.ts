@@ -3,7 +3,7 @@
  * It is imported only by the development catalogue and never by an app route.
  */
 import type { AttemptResult } from '@/lib/api/assessment-types'
-import type { Drive, WeeklyTask } from '@/lib/api/student-types'
+import type { Drive } from '@/lib/api/student-types'
 
 const Q1 = 'A train 150 m long passes a pole in 10 seconds. What is its speed in km/h?'
 const Q2 = 'Which data structure gives O(1) average time to look up a value by key?'
@@ -73,33 +73,6 @@ export const SAMPLE_RESULT: AttemptResult = {
     },
   ],
 }
-
-export const SAMPLE_TASKS: WeeklyTask[] = [
-  {
-    id: 't1',
-    title: 'Practise 10 SQL join questions',
-    priority: 'high',
-    reason: 'SQL is a core skill for Data Analyst, and your last test showed a gap in joins.',
-    estimatedMinutes: 45,
-    done: false,
-  },
-  {
-    id: 't2',
-    title: 'Add a measurable result to your main project',
-    priority: 'medium',
-    reason: 'Your resume analysis found no numbers in your project descriptions.',
-    estimatedMinutes: 20,
-    done: false,
-  },
-  {
-    id: 't3',
-    title: 'Read the lesson on hash tables',
-    priority: 'low',
-    reason: 'You marked Backend Developer as an interest, and data structures are a core skill.',
-    estimatedMinutes: 30,
-    done: true,
-  },
-]
 
 export const SAMPLE_DRIVE: Drive = {
   id: 'sample-drive',

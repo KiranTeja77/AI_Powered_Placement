@@ -25,6 +25,7 @@ export const FEATURE = {
   cameraCheck: 'proctoring.camera_check',
   catalogue: 'learning.catalogue',
   roadmap: 'learning.roadmap',
+  recommendations: 'learning.recommendations',
   aiPlan: 'learning.ai_plan',
   interviews: 'interviews.mock',
   voiceAnswers: 'interviews.voice',

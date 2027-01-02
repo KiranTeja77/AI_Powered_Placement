@@ -228,6 +228,35 @@ public class AiServiceClient {
         }
     }
 
+    /**
+     * Asks the analyzer for a short summary and a tip per week. Only the plan goes out: task ids,
+     * weeks, kinds and skill, problem and test names. Never a resume, and nothing about the student.
+     */
+    public RoadmapNotesResult roadmapNotes(NotesCall call) {
+        return parse(post("/roadmap-notes", call), RoadmapNotesResult.class);
+    }
+
+    public record NotesTaskCall(
+            @JsonProperty("id") String id,
+            @JsonProperty("week") int week,
+            @JsonProperty("kind") String kind,
+            @JsonProperty("title") String title,
+            @JsonProperty("skill_id") String skillId) {}
+
+    /** The request body of /roadmap-notes. Its toString prints a count, never task titles. */
+    public record NotesCall(
+            @JsonProperty("tasks") List<NotesTaskCall> tasks, @JsonProperty("weekly_hours") int weeklyHours) {
+        @Override
+        public String toString() {
+            return "NotesCall[tasks=" + tasks.size() + "]";
+        }
+    }
+
+    public record WeekTipResult(int week, String tip) {}
+
+    /** status is ok, disabled, unavailable or rate_limited (the provider's own limit). */
+    public record RoadmapNotesResult(String status, String summary, List<WeekTipResult> weekTips, int dropped) {}
+
     /** The student's corrections, relative to the analyzer's own answer. */
     public record Edits(List<String> confirmed, List<String> removed, List<String> added) {}
 

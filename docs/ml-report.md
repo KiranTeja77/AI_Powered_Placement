@@ -1444,3 +1444,39 @@ This is a one-afternoon observation of Google's capacity and may not hold later.
 - The checks prove that a reason is grounded in the analysis, not that it is wise. Quality was judged
   by hand on 10 resumes only.
 - The prompt was changed once, on `ml/dev`. `ml/eval` was never used.
+
+## 9. Phase 5: roadmap planner and AI notes
+
+The planner is deterministic code (`docs/roadmap.md`); there is no trained model in it. Gemini only writes
+optional notes from the de-identified plan.
+
+### Planner, on the 18 `ml/dev` profiles
+
+Each profile is a resume analysis (engine 1.4.0, no resume text) planned for its top 3 best-fit roles over
+8 weeks. Reproduce with `uv run python -m ml.roadmap.export_profiles` and the `RoadmapEvaluationTest`.
+
+| Weekly hours | Core gaps | Covered in weeks 1 to 4 | Tasks for applied skills | Weeks over budget | Skill tasks in weeks 1 to 4 that serve a core gap | Mean tasks per plan |
+|---|---|---|---|---|---|---|
+| 4 | 266 | 29 (10.9%) | 0 | 0 | 44 of 44 | 8.8 |
+| 6 | 266 | 36 (13.5%) | 0 | 0 | 55 of 55 | 10.4 |
+| 10 | 266 | 65 (24.4%) | 0 | 0 | 125 of 125 | 18.5 |
+
+- **The two hard rules hold:** no task for a skill the student already applies, and no week over the hours.
+- **Low coverage is a capacity limit, not a ranking fault:** each profile has about 15 core gaps, and a skill
+  takes 8 to 30 hours, so 4 to 10 hours a week cannot cover them in a month. Everything in weeks 1 to 4 serves a core gap.
+- **Not measured:** the weakness boost from test and coding results, because synthetic profiles have none.
+
+### Gemini notes, on the same 18 plans (6 hours a week)
+
+Model `gemini-3.1-flash-lite`, 8 s between calls, 18 calls used.
+
+| Measure | Result |
+|---|---|
+| Plans answered | 17 of 18 (1 unavailable, not investigated) |
+| Pieces produced (summary and week tips) | 153 |
+| Kept after the code checks | 127 |
+| Dropped | 26 (17.0%), all `tip_skill_not_in_plan` |
+| Latency | mean 1.69 s, median 1.66 s, max 2.1 s |
+
+- **Limit:** the checks prove that a tip names only skills of its week, not that the tip is good advice.
+- Raw output: `apps/ai-service/ml/roadmap/results/notes_run.json`.
