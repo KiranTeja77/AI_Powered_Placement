@@ -66,6 +66,7 @@ class RoadmapService {
     private static final int MAX_WEEKS = 26;
     private static final int RECOMMENDATIONS = 5;
     private static final int MAX_NOTE_TASKS = 200;
+    private static final int BEST_FIT_ROLES = 3;
 
     private final JdbcTemplate jdbc;
     private final Planner planner;
@@ -269,13 +270,29 @@ class RoadmapService {
                 planned.unscheduled(), plan.id());
     }
 
+    /**
+     * The roles a plan is built for when the student saved no interests: the roles they picked for this
+     * analysis, or, when they picked none, the three the resume fits best. Never every role in the
+     * catalogue: a computer science student has no use for a plan for a civil engineer.
+     */
+    private static List<RoleReadiness> targeted(AnalysisDetail analysis, List<RoleReadiness> roles) {
+        Set<String> picked = analysis.targetRoles() == null ? Set.of()
+                : analysis.targetRoles().stream().map(t -> t.slug()).collect(Collectors.toSet());
+        List<RoleReadiness> chosen = roles.stream().filter(r -> picked.contains(r.roleId())).toList();
+        if (!chosen.isEmpty()) {
+            return chosen;
+        }
+        return roles.stream().sorted(java.util.Comparator.comparingDouble(RoleReadiness::score).reversed())
+                .limit(BEST_FIT_ROLES).toList();
+    }
+
     private Input inputs(UUID student, AnalysisDetail analysis, Settings settings, Map<String, Integer> done) {
         Set<String> interests = new HashSet<>(jdbc.queryForList("SELECT r.slug FROM career_interest ci "
                 + "JOIN job_role r ON r.id = ci.role_id WHERE ci.student_id = ?", String.class, student));
         List<RoleReadiness> roles = analysis.effective().roles();
         List<RoleReadiness> chosen = roles.stream().filter(r -> interests.contains(r.roleId())).toList();
         if (chosen.isEmpty()) {
-            chosen = roles;
+            chosen = targeted(analysis, roles);
         }
         List<Gap> gaps = new ArrayList<>();
         for (RoleReadiness role : chosen) {
