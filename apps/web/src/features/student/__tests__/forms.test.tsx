@@ -2,6 +2,7 @@ import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { authApi } from '@/lib/api/auth-api'
+import { roadmapApi } from '@/lib/api/roadmap-api'
 import { resumeApi } from '@/lib/api/resume-api'
 import { ROLES } from '@/features/resume/__tests__/support'
 import { formatClock, formatMinutes, percent } from '@/lib/format'
@@ -14,6 +15,9 @@ import { renderScreen } from './testing'
 const toast = vi.hoisted(() => Object.assign(vi.fn(), { error: vi.fn() }))
 vi.mock('sonner', () => ({ toast }))
 vi.mock('@/lib/api/auth-api', () => ({ authApi: { departments: vi.fn() } }))
+vi.mock('@/lib/api/roadmap-api', () => ({
+  roadmapApi: { get: vi.fn(), recommendations: vi.fn() },
+}))
 vi.mock('@/lib/api/resume-api', () => ({
   resumeApi: {
     roles: vi.fn(),
@@ -26,6 +30,7 @@ vi.mock('@/lib/api/resume-api', () => ({
 
 const auth = vi.mocked(authApi)
 const resume = vi.mocked(resumeApi)
+const roadmap = vi.mocked(roadmapApi)
 
 beforeEach(() => {
   vi.resetAllMocks()
@@ -34,6 +39,19 @@ beforeEach(() => {
   resume.roles.mockResolvedValue(ROLES)
   resume.careerInterests.mockResolvedValue({ roleSlugs: [] })
   resume.analyses.mockResolvedValue({ items: [], page: 0, size: 10, totalItems: 0, totalPages: 0 })
+  roadmap.get.mockResolvedValue({
+    configured: false,
+    settings: null,
+    weeks: [],
+    doneCount: 0,
+    taskCount: 0,
+    unscheduled: 0,
+    outdated: false,
+    notes: null,
+    notesAvailable: false,
+    notesLeftToday: 0,
+  })
+  roadmap.recommendations.mockResolvedValue([])
 })
 
 describe('schemas', () => {
@@ -85,11 +103,11 @@ describe('format helpers', () => {
 describe('OverviewPage', () => {
   it('shows dashes and empty states for everything without a backend, and real completeness', async () => {
     renderScreen(<OverviewPage />)
-    expect(screen.getByText('No tasks this week')).toBeInTheDocument()
+    expect(await screen.findByText('No next steps yet')).toBeInTheDocument()
     expect(screen.getByText('No scores yet')).toBeInTheDocument()
     expect(screen.getByText('No upcoming drives')).toBeInTheDocument()
     expect(screen.getByLabelText('Latest score: no data')).toHaveTextContent('—')
-    expect(screen.getByLabelText('Tasks done this week: no data')).toHaveTextContent('—')
+    expect(await screen.findByLabelText('Tasks done this week: no data')).toHaveTextContent('—')
     // Account and department are known from the signed-in user; interests and resume are not done.
     expect((await screen.findAllByText('2 of 5')).length).toBeGreaterThan(0)
     expect(screen.getByText('Academic record')).toBeInTheDocument()

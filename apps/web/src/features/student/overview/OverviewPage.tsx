@@ -1,11 +1,4 @@
-import {
-  Briefcase,
-  CalendarClock,
-  CircleCheckBig,
-  ClipboardCheck,
-  ListChecks,
-  ListTodo,
-} from 'lucide-react'
+import { Briefcase, CalendarClock, CircleCheckBig, ClipboardCheck, ListChecks } from 'lucide-react'
 import { Link } from 'react-router'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
@@ -16,42 +9,26 @@ import { FeatureGate } from '@/features/flags/FeatureGate'
 import { useFeatureState } from '@/features/flags/useFeatures'
 import { FEATURE } from '@/features/flags/keys'
 import { useLatestScores } from '@/lib/api/assessment-queries'
-import { useUpcomingDrives, useWeeklyTasks } from '@/lib/api/pending'
-import { formatDate, formatMinutes } from '@/lib/format'
+import { useUpcomingDrives } from '@/lib/api/pending'
+import { useRoadmap } from '@/lib/api/roadmap-queries'
+import { formatDate } from '@/lib/format'
 import { Section } from '@/components/Section'
 import { ChecklistPanel } from '../profile/ChecklistPanel'
 import { useProfileChecklist } from '../profile/completeness'
+import { RecommendationsCard } from '../roadmap/RecommendationsCard'
 
-function TasksSection() {
-  const tasks = useWeeklyTasks()
+function TasksDoneCard() {
+  const roadmap = useRoadmap()
+  const week = roadmap.data?.weeks.find((w) => w.current)
   return (
-    <Section
-      title="This week's tasks"
-      icon={ListChecks}
-      tone="primary"
-      action={
-        <Link to="/s/roadmap" className="text-base text-primary hover:underline">
-          Open roadmap
-        </Link>
-      }
-    >
-      {tasks.data.length === 0 ? (
-        <EmptyState
-          icon={ListTodo}
-          title="No tasks this week"
-          description="Your weekly plan will list what to practise and why, once it is generated."
-        />
-      ) : (
-        <ul className="divide-y divide-border">
-          {tasks.data.map((t) => (
-            <li key={t.id} className="flex items-center justify-between gap-3 px-4 py-3 text-base">
-              <span>{t.title}</span>
-              <span className="text-text-muted">{formatMinutes(t.estimatedMinutes)}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Section>
+    <StatCard
+      label="Tasks done this week"
+      icon={CircleCheckBig}
+      tone="success"
+      value={week ? `${week.doneCount} of ${week.taskCount}` : null}
+      loading={roadmap.isLoading}
+      hint={week ? 'From your roadmap' : 'Once a plan exists'}
+    />
   )
 }
 
@@ -119,7 +96,7 @@ export default function OverviewPage() {
   const { complete, total, loading } = useProfileChecklist()
   const { has } = useFeatureState()
   // With neither section on, the checklist takes the width instead of sitting in a half column.
-  const hasLeftColumn = has(FEATURE.roadmap) || has(FEATURE.results)
+  const hasLeftColumn = has(FEATURE.recommendations) || has(FEATURE.results)
   return (
     <>
       <PageHeader wide title="Overview" description={`Signed in as ${user.fullName}.`} />
@@ -142,20 +119,14 @@ export default function OverviewPage() {
           />
         </FeatureGate>
         <FeatureGate flag={FEATURE.roadmap}>
-          <StatCard
-            label="Tasks done this week"
-            icon={CircleCheckBig}
-            tone="success"
-            value={null}
-            hint="Once a plan exists"
-          />
+          <TasksDoneCard />
         </FeatureGate>
       </div>
       <div className={hasLeftColumn ? 'grid gap-6 lg:grid-cols-2' : 'max-w-3xl'}>
         {hasLeftColumn && (
           <div className="space-y-6">
-            <FeatureGate flag={FEATURE.roadmap}>
-              <TasksSection />
+            <FeatureGate flag={FEATURE.recommendations}>
+              <RecommendationsCard />
             </FeatureGate>
             <FeatureGate flag={FEATURE.results}>
               <ScoresSection />

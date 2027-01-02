@@ -1,16 +1,9 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type {
-  AttemptResult,
-  Drive,
-  Lesson,
-  TrainingGroup,
-  WeeklyTask,
-} from '@/lib/api/student-types'
+import type { AttemptResult, Drive, Lesson, TrainingGroup } from '@/lib/api/student-types'
 import { DriveDetailView } from '../drives/DriveDetailView'
 import { ResultView } from '../results/ResultView'
-import { RoadmapView } from '../roadmap/RoadmapView'
 import { LessonView } from '../training/LessonView'
 import { TrackView } from '../training/TrackView'
 import { renderScreen } from './testing'
@@ -20,55 +13,6 @@ vi.mock('sonner', () => ({ toast }))
 beforeEach(() => toast.mockClear())
 
 // Small typed values used only by these tests.
-const TASKS: WeeklyTask[] = [
-  {
-    id: '1',
-    title: 'Practise joins',
-    priority: 'high',
-    reason: 'A gap in SQL',
-    estimatedMinutes: 45,
-    done: false,
-  },
-  {
-    id: '2',
-    title: 'Read hashing',
-    priority: 'low',
-    reason: 'Core for backend',
-    estimatedMinutes: 90,
-    done: true,
-  },
-]
-
-describe('RoadmapView', () => {
-  it('shows priority, reason and time on every row and reports a toggle', async () => {
-    const onToggle = vi.fn()
-    renderScreen(<RoadmapView tasks={TASKS} onToggle={onToggle} />)
-    const first = screen.getByRole('checkbox', { name: 'Practise joins' })
-    expect(first).not.toBeChecked()
-    expect(screen.getByRole('checkbox', { name: 'Read hashing' })).toBeChecked()
-    expect(screen.getByText('High priority')).toBeInTheDocument()
-    expect(screen.getByText(/A gap in SQL/)).toBeInTheDocument()
-    expect(screen.getByText('45 min')).toBeInTheDocument()
-    expect(screen.getByText('1 h 30 min')).toBeInTheDocument()
-    expect(screen.getByText(/1 of 2 done/)).toBeInTheDocument()
-    await userEvent.click(first)
-    expect(onToggle).toHaveBeenCalledWith(TASKS[0], true)
-  })
-
-  it('has loading, empty and error states', async () => {
-    const { unmount } = renderScreen(<RoadmapView tasks={[]} loading onToggle={vi.fn()} />)
-    expect(screen.getByRole('status', { name: 'Loading plan' })).toBeInTheDocument()
-    unmount()
-    const empty = renderScreen(<RoadmapView tasks={[]} onToggle={vi.fn()} />)
-    expect(screen.getByText('No plan for this week')).toBeInTheDocument()
-    empty.unmount()
-    const onRetry = vi.fn()
-    renderScreen(<RoadmapView tasks={[]} error onRetry={onRetry} onToggle={vi.fn()} />)
-    await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
-    expect(onRetry).toHaveBeenCalled()
-  })
-})
-
 const GROUPS: TrainingGroup[] = [
   {
     name: 'Computer science',

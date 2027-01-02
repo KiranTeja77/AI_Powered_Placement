@@ -41,7 +41,6 @@ import type {
   Lesson,
   TrainingGroup,
   UpcomingDrive,
-  WeeklyTask,
 } from './student-types'
 
 export interface PendingQuery<T> {
@@ -76,9 +75,6 @@ export function usePendingPage<T>(): PendingQuery<Page<T>> {
 }
 
 // Student screens. Each hook is a placeholder for the endpoint in its TODO and makes no request.
-
-/** TODO(api): GET /api/v1/student/tasks?week=current -> WeeklyTask[] */
-export const useWeeklyTasks = () => usePendingList<WeeklyTask>()
 
 /** TODO(api): GET /api/v1/student/drives?status=upcoming -> UpcomingDrive[] */
 export const useUpcomingDrives = () => usePendingList<UpcomingDrive>()

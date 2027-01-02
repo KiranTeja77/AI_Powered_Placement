@@ -4,7 +4,6 @@ import DrivePage from '../drives/DrivePage'
 import DrivesPage from '../drives/DrivesPage'
 import FeedbackPage from '../misc/FeedbackPage'
 import InterviewsPage from '../misc/InterviewsPage'
-import RoadmapPage from '../roadmap/RoadmapPage'
 import LessonPage from '../training/LessonPage'
 import TrackPage from '../training/TrackPage'
 import { renderScreen } from './testing'
@@ -19,7 +18,6 @@ afterEach(() => {
 
 /** Every screen without a backend renders its designed empty state and makes no request. */
 describe.each([
-  ['roadmap', <RoadmapPage />, 'No plan for this week'],
   ['technical training', <TrackPage kind="technical" />, 'No training yet'],
   ['non-technical training', <TrackPage kind="non-technical" />, 'No training yet'],
   ['interviews', <InterviewsPage />, 'No interviews scheduled'],
