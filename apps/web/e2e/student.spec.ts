@@ -125,7 +125,7 @@ test.describe('review screenshots', () => {
     await signIn(page, student.email)
     await mockStrictTest(page)
     await page.goto('/s/assessments/sample/start')
-    await expect(page.getByRole('heading', { name: 'Before you start', level: 1 })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Sample test', level: 1 })).toBeVisible()
     await page.screenshot({
       path: 'e2e/audit-screenshots/assessment-start-1280-light.png',
       fullPage: true,
