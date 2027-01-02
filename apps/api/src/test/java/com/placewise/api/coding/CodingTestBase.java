@@ -79,7 +79,7 @@ abstract class CodingTestBase extends IntegrationTestBase {
                 "constraints", "-1000 <= a, b <= 1000", "difficulty", "easy", "topics", List.of("arrays"),
                 "similarUrl", "https://example.org/practice/add", "status", status,
                 "tests", List.of(test(true, "1 2\n", "3\n"), test(true, "5 5\n", "10\n"),
-                        test(false, "10 20\n", "30\n"), test(false, "-3 3\n", "0\n"), test(false, "100 200\n", "300\n")));
+                        test(false, "10 20\n", "30\n"), test(false, "-3 3\n", "0\n"), test(false, "4711 1234\n", "5945\n")));
     }
 
     protected String createProblem(String title) throws Exception {

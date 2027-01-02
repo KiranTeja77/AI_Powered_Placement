@@ -26,7 +26,7 @@ public final class CodingDtos {
 
     public record ProblemDetail(UUID id, String title, String statement, List<String> constraints,
             String difficulty, List<String> topics, Map<String, String> starterCode, List<SampleTest> sampleTests,
-            String similarUrl, int timeLimitMs, boolean solved) {}
+            String similarUrl, int timeLimitMs, Map<String, Integer> timeLimitsMs, boolean solved) {}
 
     public record RunRequest(
             @NotBlank String language,

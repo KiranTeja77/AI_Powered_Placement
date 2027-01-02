@@ -9,7 +9,7 @@ import type { CodeLanguage, ProblemDetail } from '@/lib/api/coding-types'
 import { describeError } from '@/lib/api/errors'
 import { ResultPanel, type Outcome } from './ResultPanel'
 import { SubmissionHistory } from './SubmissionHistory'
-import { LANGUAGES } from './labels'
+import { LANGUAGES, languageLabel } from './labels'
 
 // Monaco is large, so it loads only where a problem is being solved.
 const CodeEditor = lazy(() => import('./CodeEditor'))
@@ -86,8 +86,8 @@ export function CodingWorkspace({
           </Suspense>
         </div>
         <p className="mt-1.5 text-sm text-text-muted">
-          Press Ctrl+M to make Tab move focus out of the editor. Your code runs with a{' '}
-          {problem.timeLimitMs / 1000} second limit per test and no network.
+          Press Ctrl+M to make Tab move focus out of the editor. In {languageLabel(language)} your
+          code gets {problem.timeLimitsMs[language] / 1000} seconds per test, with no network.
         </p>
       </section>
       <ResultPanel outcome={outcome} />

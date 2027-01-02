@@ -30,3 +30,7 @@ export const LANGUAGES: { value: CodeLanguage; label: string }[] = [
   { value: 'cpp', label: 'C++' },
   { value: 'javascript', label: 'JavaScript' },
 ]
+
+export function languageLabel(language: CodeLanguage): string {
+  return LANGUAGES.find((l) => l.value === language)?.label ?? language
+}

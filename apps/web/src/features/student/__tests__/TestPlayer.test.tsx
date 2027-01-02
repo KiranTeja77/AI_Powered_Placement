@@ -251,6 +251,7 @@ describe('coding questions', () => {
       sampleTests: [],
       similarUrl: null,
       timeLimitMs: 2000,
+      timeLimitsMs: { python: 3000, java: 4000, cpp: 2000, javascript: 3000 },
       solved: false,
     })
     setup({ questions: [question] })

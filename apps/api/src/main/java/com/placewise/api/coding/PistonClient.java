@@ -24,8 +24,13 @@ import tools.jackson.databind.json.JsonMapper;
 @Component
 public class PistonClient {
 
-    /** Wall-clock limit for one test, in milliseconds. */
-    static final int RUN_TIMEOUT_MS = 2000;
+    /**
+     * The longest wall-clock limit for one test: the largest base limit a problem may have (2 s) times
+     * the largest language factor (Java, 2). The runner is configured to allow as much, and no more.
+     */
+    static final int MAX_RUN_TIMEOUT_MS = 4000;
+    /** CPU time may run a little past wall time (a Java machine uses several threads to start). */
+    static final int CPU_HEADROOM_MS = 1000;
     /** Compiling C++ is slower than running what it makes. */
     static final int COMPILE_TIMEOUT_MS = 10_000;
     /** 256 MB. */
@@ -45,17 +50,13 @@ public class PistonClient {
                 .defaultHeader("Accept", MediaType.APPLICATION_JSON_VALUE).build();
     }
 
-    /** Runs {@code code} once with {@code stdin}. Throws {@link RunnerUnavailableException} if it cannot. */
+    /**
+     * Runs {@code code} once with {@code stdin}, allowing {@code timeLimitMs} of wall-clock time: the
+     * limit for this language, already scaled by {@link Language#limitMs(int)}. Throws
+     * {@link RunnerUnavailableException} if the runner cannot be reached.
+     */
     public RunOutcome run(Language language, String code, String stdin, int timeLimitMs) {
-        Map<String, Object> body = Map.of(
-                "language", language.runtime(),
-                "version", language.version(),
-                "files", List.of(Map.of("name", language.fileName(), "content", code)),
-                "stdin", stdin,
-                "run_timeout", Math.min(timeLimitMs, RUN_TIMEOUT_MS),
-                "compile_timeout", COMPILE_TIMEOUT_MS,
-                "run_memory_limit", MEMORY_LIMIT_BYTES,
-                "compile_memory_limit", MEMORY_LIMIT_BYTES);
+        Map<String, Object> body = request(language, code, stdin, timeLimitMs);
         String response;
         try {
             response = client.post().uri("/api/v2/execute").contentType(MediaType.APPLICATION_JSON).body(body)
@@ -64,6 +65,21 @@ public class PistonClient {
             throw new RunnerUnavailableException("The code runner did not answer", null);
         }
         return read(response);
+    }
+
+    /** The request sent to the runner, with the wall-clock limit capped at {@link #MAX_RUN_TIMEOUT_MS}. */
+    static Map<String, Object> request(Language language, String code, String stdin, int timeLimitMs) {
+        int limit = Math.min(timeLimitMs, MAX_RUN_TIMEOUT_MS);
+        return Map.of(
+                "language", language.runtime(),
+                "version", language.version(),
+                "files", List.of(Map.of("name", language.fileName(), "content", code)),
+                "stdin", stdin,
+                "run_timeout", limit,
+                "run_cpu_time", limit + CPU_HEADROOM_MS,
+                "compile_timeout", COMPILE_TIMEOUT_MS,
+                "run_memory_limit", MEMORY_LIMIT_BYTES,
+                "compile_memory_limit", MEMORY_LIMIT_BYTES);
     }
 
     /** True when the runner answers its runtime list. Used by the integration test and health checks. */

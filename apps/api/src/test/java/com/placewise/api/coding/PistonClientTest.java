@@ -73,6 +73,14 @@ class PistonClientTest {
     }
 
     @Test
+    void theRunTimeLimitSentIsTheOneGivenAndNeverMoreThanTheCeiling() {
+        assertThat(PistonClient.request(Language.JAVA, "x", "", 4000)).containsEntry("run_timeout", 4000)
+                .containsEntry("run_cpu_time", 5000);
+        assertThat(PistonClient.request(Language.CPP, "x", "", 2000)).containsEntry("run_timeout", 2000);
+        assertThat(PistonClient.request(Language.PYTHON, "x", "", 60_000)).containsEntry("run_timeout", 4000);
+    }
+
+    @Test
     void aRunnerThatCannotBeReachedIsUnavailableAndTheErrorCarriesNoCode() {
         assertThatThrownBy(() -> client.run(Language.PYTHON, "print('secret source')", "secret input", 2000))
                 .isInstanceOf(RunnerUnavailableException.class)

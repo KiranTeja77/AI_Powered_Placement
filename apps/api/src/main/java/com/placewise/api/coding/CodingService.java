@@ -94,6 +94,15 @@ class CodingService {
         return new ProblemList(shown, all.size(), solved, streak(student));
     }
 
+    /** The limit per test in each language: the problem's base limit times the language's factor. */
+    static Map<String, Integer> limits(int baseLimitMs) {
+        Map<String, Integer> limits = new LinkedHashMap<>();
+        for (Language language : Language.values()) {
+            limits.put(language.code(), language.limitMs(baseLimitMs));
+        }
+        return limits;
+    }
+
     ProblemDetail detail(UUID student, UUID id) {
         List<ProblemDetail> found = jdbc.query("""
                 SELECT p.id, p.title, p.statement, p.constraints, p.difficulty, p.topics, p.starter_code::text AS starter,
@@ -104,7 +113,8 @@ class CodingService {
                 """, (rs, i) -> new ProblemDetail(rs.getObject("id", UUID.class), rs.getString("title"),
                 rs.getString("statement"), lines(rs.getString("constraints")), rs.getString("difficulty"),
                 topics(rs.getArray("topics")), starter(rs.getString("starter")), samples(id),
-                rs.getString("similar_url"), rs.getInt("time_limit_ms"), rs.getBoolean("solved")), student, id);
+                rs.getString("similar_url"), rs.getInt("time_limit_ms"),
+                limits(rs.getInt("time_limit_ms")), rs.getBoolean("solved")), student, id);
         if (found.isEmpty()) {
             throw ApiException.notFound("Problem not found.");
         }
