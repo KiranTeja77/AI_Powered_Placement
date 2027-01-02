@@ -14,7 +14,9 @@ export default defineConfig({
   fullyParallel: true,
   workers: '50%',
   // In CI an HTML report is written too, so a failed run can be uploaded and opened.
-  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : [['list']],
+  reporter: process.env.CI
+    ? [['list'], ['html', { open: 'never' }], ['json', { outputFile: 'test-results/results.json' }]]
+    : [['list']],
   use: {
     baseURL: 'http://localhost:5174',
     trace: 'retain-on-failure',

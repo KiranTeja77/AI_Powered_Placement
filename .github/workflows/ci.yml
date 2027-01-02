@@ -144,6 +144,31 @@ jobs:
         working-directory: apps/web
         run: pnpm exec playwright test
 
+      # A failed run's logs need a sign-in to read, annotations do not: name the tests that failed and why.
+      - name: Say which end-to-end tests failed
+        if: failure()
+        working-directory: apps/web
+        run: |
+          python3 - <<'PY'
+          import json, os
+          path = "test-results/results.json"
+          if not os.path.exists(path):
+              raise SystemExit(0)
+          def walk(suite, trail):
+              for spec in suite.get("specs", []):
+                  for t in spec.get("tests", []):
+                      for r in t.get("results", []):
+                          if r.get("status") in ("failed", "timedOut"):
+                              err = (r.get("error") or {}).get("message", "")
+                              first = " ".join(err.split())[:300]
+                              print(f"::error::{' > '.join(trail + [spec['title']])} [{t.get('projectName')}] {first}")
+                              break
+              for child in suite.get("suites", []):
+                  walk(child, trail + [child["title"]])
+          for top in json.load(open(path)).get("suites", []):
+              walk(top, [top["title"]])
+          PY
+
       - name: Upload the report and screenshots
         if: failure()
         uses: actions/upload-artifact@v7
