@@ -1,0 +1,2717 @@
+{
+ "version": 1,
+ "note": "Hours are estimates for using a skill in a small project. Links are free public material, written from memory and listed in docs/roadmap-resources.md for checking by hand.",
+ "fallbackResources": [
+  {
+   "title": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/learn",
+   "provider": "freeCodeCamp"
+  },
+  {
+   "title": "NPTEL courses",
+   "url": "https://nptel.ac.in/courses",
+   "provider": "NPTEL"
+  }
+ ],
+ "topicSkills": {
+  "Data structures and algorithms": [
+   "data-structures",
+   "algorithms",
+   "problem-solving"
+  ],
+  "Object-oriented programming": [
+   "object-oriented-programming",
+   "design-patterns"
+  ],
+  "Database management": [
+   "dbms",
+   "sql",
+   "database-design"
+  ],
+  "Operating systems": [
+   "operating-systems",
+   "linux"
+  ],
+  "Computer networks": [
+   "computer-networks",
+   "network-security"
+  ],
+  "Digital electronics": [
+   "digital-electronics"
+  ],
+  "Analog electronics": [
+   "analog-electronics"
+  ],
+  "Electrical machines": [
+   "electrical-machines"
+  ],
+  "Power systems": [
+   "power-systems"
+  ],
+  "Thermodynamics": [
+   "thermodynamics"
+  ],
+  "Fluid mechanics": [
+   "fluid-mechanics"
+  ],
+  "Strength of materials": [
+   "strength-of-materials"
+  ],
+  "Structural analysis": [
+   "structural-analysis"
+  ],
+  "Concrete technology": [
+   "concrete-technology"
+  ],
+  "Machine design": [
+   "machine-design"
+  ],
+  "Manufacturing": [
+   "manufacturing-processes"
+  ],
+  "Surveying": [
+   "surveying"
+  ],
+  "Geotechnical engineering": [
+   "soil-mechanics",
+   "foundation-engineering"
+  ],
+  "Workplace communication": [
+   "communication-skills"
+  ],
+  "Quantitative aptitude": [
+   "aptitude"
+  ],
+  "Logical reasoning": [
+   "aptitude",
+   "critical-thinking"
+  ],
+  "Verbal ability": [
+   "aptitude",
+   "communication-skills"
+  ]
+ },
+ "codingTopicSkills": {
+  "arrays": [
+   "data-structures",
+   "algorithms"
+  ],
+  "strings": [
+   "data-structures",
+   "algorithms"
+  ],
+  "hashing": [
+   "data-structures"
+  ],
+  "two-pointers": [
+   "algorithms"
+  ],
+  "stack": [
+   "data-structures"
+  ],
+  "binary-search": [
+   "algorithms"
+  ],
+  "trees": [
+   "data-structures"
+  ],
+  "graphs": [
+   "data-structures",
+   "algorithms"
+  ],
+  "dp": [
+   "algorithms"
+  ],
+  "greedy": [
+   "algorithms"
+  ]
+ },
+ "skills": {
+  "3d-modeling": {
+   "hours": 10
+  },
+  "3d-printing": {
+   "hours": 10
+  },
+  "5g": {
+   "hours": 8
+  },
+  "8051-microcontroller": {
+   "hours": 12
+  },
+  "a-b-testing": {
+   "hours": 10,
+   "prerequisites": [
+    "hypothesis-testing"
+   ]
+  },
+  "account-management": {
+   "hours": 6,
+   "prerequisites": [
+    "sales"
+   ]
+  },
+  "accounting": {
+   "hours": 6
+  },
+  "accounts-payable": {
+   "hours": 6,
+   "prerequisites": [
+    "accounting"
+   ]
+  },
+  "accounts-receivable": {
+   "hours": 6,
+   "prerequisites": [
+    "accounting"
+   ]
+  },
+  "active-listening": {
+   "hours": 4
+  },
+  "adaptability": {
+   "hours": 4
+  },
+  "agile": {
+   "hours": 12,
+   "resources": [
+    {
+     "title": "Agile manifesto",
+     "url": "https://agilemanifesto.org/",
+     "provider": "Public site"
+    }
+   ]
+  },
+  "algorithms": {
+   "hours": 30,
+   "prerequisites": [
+    "data-structures"
+   ],
+   "resources": [
+    {
+     "title": "Algorithms (GeeksforGeeks)",
+     "url": "https://www.geeksforgeeks.org/fundamentals-of-algorithms/",
+     "provider": "Public site"
+    },
+    {
+     "title": "NPTEL courses",
+     "url": "https://nptel.ac.in/courses",
+     "provider": "NPTEL"
+    }
+   ]
+  },
+  "altium-designer": {
+   "hours": 12
+  },
+  "analog-communication": {
+   "hours": 8
+  },
+  "analog-electronics": {
+   "hours": 12
+  },
+  "analytical-skills": {
+   "hours": 4
+  },
+  "android-development": {
+   "hours": 14
+  },
+  "angular": {
+   "hours": 14,
+   "prerequisites": [
+    "typescript",
+    "html",
+    "css"
+   ],
+   "resources": [
+    {
+     "title": "Angular overview",
+     "url": "https://angular.dev/overview",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "ansible": {
+   "hours": 8,
+   "prerequisites": [
+    "linux"
+   ],
+   "resources": [
+    {
+     "title": "Ansible getting started",
+     "url": "https://docs.ansible.com/ansible/latest/getting_started/index.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "ansys": {
+   "hours": 10,
+   "prerequisites": [
+    "finite-element-analysis"
+   ],
+   "resources": [
+    {
+     "title": "Ansys learning resources",
+     "url": "https://www.ansys.com/academic/learning-resources",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "antenna-design": {
+   "hours": 8
+  },
+  "apache-airflow": {
+   "hours": 10
+  },
+  "apache-kafka": {
+   "hours": 10,
+   "resources": [
+    {
+     "title": "Kafka quickstart",
+     "url": "https://kafka.apache.org/quickstart",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "apache-spark": {
+   "hours": 10,
+   "resources": [
+    {
+     "title": "Spark quick start",
+     "url": "https://spark.apache.org/docs/latest/quick-start.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "api-design": {
+   "hours": 12
+  },
+  "api-testing": {
+   "hours": 8,
+   "prerequisites": [
+    "rest-api"
+   ]
+  },
+  "appium": {
+   "hours": 8,
+   "prerequisites": [
+    "test-automation"
+   ],
+   "resources": [
+    {
+     "title": "Appium introduction",
+     "url": "https://appium.io/docs/en/latest/intro/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "aptitude": {
+   "hours": 4
+  },
+  "arcgis": {
+   "hours": 10
+  },
+  "arduino": {
+   "hours": 12,
+   "prerequisites": [
+    "microcontrollers"
+   ],
+   "resources": [
+    {
+     "title": "Arduino learn",
+     "url": "https://docs.arduino.cc/learn/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "arm-cortex": {
+   "hours": 12,
+   "prerequisites": [
+    "microcontrollers"
+   ]
+  },
+  "asic-design": {
+   "hours": 14
+  },
+  "asp-net": {
+   "hours": 14
+  },
+  "assembly-language": {
+   "hours": 25
+  },
+  "attention-to-detail": {
+   "hours": 4
+  },
+  "autocad": {
+   "hours": 10,
+   "resources": [
+    {
+     "title": "AutoCAD learning",
+     "url": "https://www.autodesk.com/learn/ondemand/curated/autocad",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "autocad-electrical": {
+   "hours": 12
+  },
+  "autodesk-inventor": {
+   "hours": 10
+  },
+  "automotive-engineering": {
+   "hours": 10
+  },
+  "avr": {
+   "hours": 12
+  },
+  "aws": {
+   "hours": 12,
+   "prerequisites": [
+    "cloud-computing"
+   ],
+   "resources": [
+    {
+     "title": "AWS getting started",
+     "url": "https://aws.amazon.com/getting-started/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "aws-lambda": {
+   "hours": 8
+  },
+  "bamboohr": {
+   "hours": 6,
+   "prerequisites": [
+    "hris"
+   ]
+  },
+  "bash": {
+   "hours": 25
+  },
+  "battery-management-systems": {
+   "hours": 12
+  },
+  "big-data": {
+   "hours": 10
+  },
+  "bill-of-materials": {
+   "hours": 10
+  },
+  "bim": {
+   "hours": 10
+  },
+  "bitbucket": {
+   "hours": 8
+  },
+  "blockchain": {
+   "hours": 15
+  },
+  "bluetooth": {
+   "hours": 8
+  },
+  "bootstrap": {
+   "hours": 14,
+   "prerequisites": [
+    "html",
+    "css"
+   ],
+   "resources": [
+    {
+     "title": "Bootstrap documentation",
+     "url": "https://getbootstrap.com/docs/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "bridge-engineering": {
+   "hours": 10
+  },
+  "budgeting": {
+   "hours": 6
+  },
+  "bug-tracking": {
+   "hours": 8
+  },
+  "building-codes": {
+   "hours": 10
+  },
+  "building-design": {
+   "hours": 10
+  },
+  "business-analysis": {
+   "hours": 6
+  },
+  "business-development": {
+   "hours": 6,
+   "prerequisites": [
+    "sales"
+   ]
+  },
+  "business-requirements-document": {
+   "hours": 6
+  },
+  "c": {
+   "hours": 25
+  },
+  "cable-sizing": {
+   "hours": 12
+  },
+  "cadence-virtuoso": {
+   "hours": 14
+  },
+  "can-bus": {
+   "hours": 12
+  },
+  "candidate-sourcing": {
+   "hours": 6,
+   "prerequisites": [
+    "recruitment"
+   ]
+  },
+  "canva": {
+   "hours": 6,
+   "resources": [
+    {
+     "title": "Canva design school",
+     "url": "https://www.canva.com/designschool/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "cassandra": {
+   "hours": 10
+  },
+  "catia": {
+   "hours": 10,
+   "prerequisites": [
+    "3d-modeling"
+   ]
+  },
+  "ci-cd": {
+   "hours": 8,
+   "prerequisites": [
+    "git"
+   ]
+  },
+  "civil-3d": {
+   "hours": 10
+  },
+  "cloud-computing": {
+   "hours": 8
+  },
+  "cmos-design": {
+   "hours": 14
+  },
+  "cnc-machining": {
+   "hours": 10
+  },
+  "code-review": {
+   "hours": 12
+  },
+  "communication-skills": {
+   "hours": 4
+  },
+  "compensation-and-benefits": {
+   "hours": 6,
+   "prerequisites": [
+    "payroll"
+   ]
+  },
+  "competitive-programming": {
+   "hours": 12
+  },
+  "compiler-design": {
+   "hours": 15
+  },
+  "computational-fluid-dynamics": {
+   "hours": 10
+  },
+  "computer-architecture": {
+   "hours": 15
+  },
+  "computer-networks": {
+   "hours": 20,
+   "resources": [
+    {
+     "title": "Computer networking lectures",
+     "url": "https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm",
+     "provider": "Free lectures"
+    },
+    {
+     "title": "NPTEL courses",
+     "url": "https://nptel.ac.in/courses",
+     "provider": "NPTEL"
+    }
+   ]
+  },
+  "computer-vision": {
+   "hours": 20,
+   "prerequisites": [
+    "deep-learning"
+   ]
+  },
+  "concrete-technology": {
+   "hours": 10
+  },
+  "concurrency": {
+   "hours": 12
+  },
+  "confidentiality": {
+   "hours": 4
+  },
+  "conflict-resolution": {
+   "hours": 4
+  },
+  "confluence": {
+   "hours": 12
+  },
+  "construction-inspection": {
+   "hours": 10
+  },
+  "construction-management": {
+   "hours": 10
+  },
+  "construction-safety": {
+   "hours": 10
+  },
+  "content-writing": {
+   "hours": 4
+  },
+  "contract-management": {
+   "hours": 10
+  },
+  "control-systems": {
+   "hours": 12
+  },
+  "cost-estimation": {
+   "hours": 10
+  },
+  "cpp": {
+   "hours": 30
+  },
+  "creativity": {
+   "hours": 4
+  },
+  "creo": {
+   "hours": 10
+  },
+  "critical-thinking": {
+   "hours": 4
+  },
+  "crm": {
+   "hours": 6
+  },
+  "cross-functional-collaboration": {
+   "hours": 4
+  },
+  "cryptography": {
+   "hours": 15
+  },
+  "csharp": {
+   "hours": 25
+  },
+  "css": {
+   "hours": 10,
+   "prerequisites": [
+    "html"
+   ],
+   "resources": [
+    {
+     "title": "CSS on MDN",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+     "provider": "MDN"
+    }
+   ]
+  },
+  "cucumber": {
+   "hours": 8,
+   "prerequisites": [
+    "test-automation"
+   ],
+   "resources": [
+    {
+     "title": "Cucumber 10-minute tutorial",
+     "url": "https://cucumber.io/docs/guides/10-minute-tutorial/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "customer-service": {
+   "hours": 4
+  },
+  "customer-success": {
+   "hours": 6
+  },
+  "cyber-security": {
+   "hours": 15
+  },
+  "cypress": {
+   "hours": 8,
+   "prerequisites": [
+    "javascript",
+    "test-automation"
+   ],
+   "resources": [
+    {
+     "title": "Cypress documentation",
+     "url": "https://docs.cypress.io/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "dart": {
+   "hours": 25
+  },
+  "data-analysis": {
+   "hours": 10
+  },
+  "data-cleaning": {
+   "hours": 10
+  },
+  "data-entry": {
+   "hours": 6
+  },
+  "data-mining": {
+   "hours": 10
+  },
+  "data-modeling": {
+   "hours": 10
+  },
+  "data-structures": {
+   "hours": 30,
+   "resources": [
+    {
+     "title": "Data structures (GeeksforGeeks)",
+     "url": "https://www.geeksforgeeks.org/data-structures/",
+     "provider": "Public site"
+    },
+    {
+     "title": "NPTEL courses",
+     "url": "https://nptel.ac.in/courses",
+     "provider": "NPTEL"
+    }
+   ]
+  },
+  "data-visualization": {
+   "hours": 10,
+   "prerequisites": [
+    "data-analysis"
+   ]
+  },
+  "data-warehousing": {
+   "hours": 10,
+   "prerequisites": [
+    "sql",
+    "database-design"
+   ]
+  },
+  "database-design": {
+   "hours": 10,
+   "prerequisites": [
+    "sql",
+    "dbms"
+   ]
+  },
+  "dbms": {
+   "hours": 15,
+   "resources": [
+    {
+     "title": "NPTEL courses",
+     "url": "https://nptel.ac.in/courses",
+     "provider": "NPTEL"
+    }
+   ]
+  },
+  "debugging": {
+   "hours": 12
+  },
+  "decision-making": {
+   "hours": 4
+  },
+  "deep-learning": {
+   "hours": 30,
+   "prerequisites": [
+    "machine-learning"
+   ]
+  },
+  "design-for-manufacturing": {
+   "hours": 10
+  },
+  "design-for-testability": {
+   "hours": 14
+  },
+  "design-patterns": {
+   "hours": 12,
+   "prerequisites": [
+    "object-oriented-programming"
+   ],
+   "resources": [
+    {
+     "title": "Design patterns",
+     "url": "https://refactoring.guru/design-patterns",
+     "provider": "Public site"
+    }
+   ]
+  },
+  "design-verification": {
+   "hours": 14
+  },
+  "device-drivers": {
+   "hours": 12
+  },
+  "digital-communication": {
+   "hours": 8
+  },
+  "digital-electronics": {
+   "hours": 12
+  },
+  "digital-marketing": {
+   "hours": 6,
+   "resources": [
+    {
+     "title": "Google Digital Garage",
+     "url": "https://learndigital.withgoogle.com/digitalgarage",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "digital-signal-processing": {
+   "hours": 12
+  },
+  "distributed-systems": {
+   "hours": 15
+  },
+  "django": {
+   "hours": 14,
+   "prerequisites": [
+    "python"
+   ],
+   "resources": [
+    {
+     "title": "Django tutorial",
+     "url": "https://docs.djangoproject.com/en/stable/intro/tutorial01/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "docker": {
+   "hours": 8,
+   "prerequisites": [
+    "linux"
+   ],
+   "resources": [
+    {
+     "title": "Docker get started",
+     "url": "https://docs.docker.com/get-started/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "documentation": {
+   "hours": 6
+  },
+  "dotnet": {
+   "hours": 14
+  },
+  "dynamodb": {
+   "hours": 10
+  },
+  "earthing-and-lightning-protection": {
+   "hours": 12
+  },
+  "earthquake-engineering": {
+   "hours": 10
+  },
+  "elasticsearch": {
+   "hours": 10
+  },
+  "electric-vehicles": {
+   "hours": 12
+  },
+  "electrical-design": {
+   "hours": 12
+  },
+  "electrical-machines": {
+   "hours": 12
+  },
+  "electrical-safety": {
+   "hours": 12
+  },
+  "electronic-measurement": {
+   "hours": 12
+  },
+  "email-marketing": {
+   "hours": 6,
+   "prerequisites": [
+    "digital-marketing"
+   ]
+  },
+  "embedded-c": {
+   "hours": 25,
+   "prerequisites": [
+    "c",
+    "microcontrollers"
+   ]
+  },
+  "embedded-linux": {
+   "hours": 12
+  },
+  "embedded-systems": {
+   "hours": 12,
+   "prerequisites": [
+    "digital-electronics",
+    "embedded-c"
+   ]
+  },
+  "emotional-intelligence": {
+   "hours": 4
+  },
+  "employee-engagement": {
+   "hours": 6
+  },
+  "employee-relations": {
+   "hours": 6
+  },
+  "energy-auditing": {
+   "hours": 12
+  },
+  "engineering-drawing": {
+   "hours": 10
+  },
+  "entrepreneurship": {
+   "hours": 4
+  },
+  "environmental-engineering": {
+   "hours": 10
+  },
+  "erp": {
+   "hours": 6
+  },
+  "esp32": {
+   "hours": 12,
+   "prerequisites": [
+    "embedded-c"
+   ],
+   "resources": [
+    {
+     "title": "ESP-IDF get started",
+     "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "etabs": {
+   "hours": 10,
+   "prerequisites": [
+    "structural-analysis"
+   ]
+  },
+  "etap": {
+   "hours": 12
+  },
+  "ethical-hacking": {
+   "hours": 15
+  },
+  "etl": {
+   "hours": 10,
+   "prerequisites": [
+    "sql"
+   ]
+  },
+  "event-management": {
+   "hours": 4
+  },
+  "express": {
+   "hours": 14
+  },
+  "fastapi": {
+   "hours": 14
+  },
+  "fault-analysis": {
+   "hours": 12
+  },
+  "feature-engineering": {
+   "hours": 20
+  },
+  "fiber-optics": {
+   "hours": 8
+  },
+  "figma": {
+   "hours": 6,
+   "resources": [
+    {
+     "title": "Figma help centre",
+     "url": "https://help.figma.com/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "financial-analysis": {
+   "hours": 6,
+   "prerequisites": [
+    "accounting",
+    "microsoft-excel"
+   ]
+  },
+  "financial-reporting": {
+   "hours": 6,
+   "prerequisites": [
+    "accounting"
+   ]
+  },
+  "finite-element-analysis": {
+   "hours": 10,
+   "prerequisites": [
+    "strength-of-materials"
+   ]
+  },
+  "firebase": {
+   "hours": 10
+  },
+  "firmware-development": {
+   "hours": 12,
+   "prerequisites": [
+    "embedded-c"
+   ]
+  },
+  "flask": {
+   "hours": 14
+  },
+  "fluid-mechanics": {
+   "hours": 10
+  },
+  "flutter": {
+   "hours": 14
+  },
+  "fmea": {
+   "hours": 10
+  },
+  "foundation-engineering": {
+   "hours": 10
+  },
+  "fpga": {
+   "hours": 14,
+   "prerequisites": [
+    "verilog"
+   ]
+  },
+  "freertos": {
+   "hours": 12,
+   "prerequisites": [
+    "rtos"
+   ],
+   "resources": [
+    {
+     "title": "FreeRTOS documentation",
+     "url": "https://www.freertos.org/Documentation/00-Overview",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "fusion-360": {
+   "hours": 10,
+   "resources": [
+    {
+     "title": "Fusion learning",
+     "url": "https://www.autodesk.com/learn/ondemand/curated/fusion",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "gap-analysis": {
+   "hours": 6
+  },
+  "gdandt": {
+   "hours": 10
+  },
+  "generative-ai": {
+   "hours": 20,
+   "prerequisites": [
+    "large-language-models"
+   ]
+  },
+  "gis": {
+   "hours": 10,
+   "resources": [
+    {
+     "title": "QGIS training manual",
+     "url": "https://docs.qgis.org/latest/en/docs/training_manual/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "git": {
+   "hours": 4,
+   "resources": [
+    {
+     "title": "Git documentation",
+     "url": "https://git-scm.com/doc",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "github": {
+   "hours": 8
+  },
+  "github-actions": {
+   "hours": 8,
+   "prerequisites": [
+    "git",
+    "ci-cd"
+   ],
+   "resources": [
+    {
+     "title": "Learn GitHub Actions",
+     "url": "https://docs.github.com/en/actions/learn-github-actions",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "gitlab": {
+   "hours": 8,
+   "prerequisites": [
+    "git"
+   ],
+   "resources": [
+    {
+     "title": "GitLab tutorials",
+     "url": "https://docs.gitlab.com/ee/tutorials/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "go": {
+   "hours": 25
+  },
+  "google-ads": {
+   "hours": 6,
+   "prerequisites": [
+    "digital-marketing"
+   ],
+   "resources": [
+    {
+     "title": "Google Skillshop",
+     "url": "https://skillshop.withgoogle.com/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "google-analytics": {
+   "hours": 10,
+   "resources": [
+    {
+     "title": "Google Skillshop",
+     "url": "https://skillshop.withgoogle.com/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "google-cloud": {
+   "hours": 8,
+   "prerequisites": [
+    "cloud-computing"
+   ],
+   "resources": [
+    {
+     "title": "Google Cloud get started",
+     "url": "https://cloud.google.com/docs/get-started",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "google-sheets": {
+   "hours": 6,
+   "resources": [
+    {
+     "title": "Google Docs editors help",
+     "url": "https://support.google.com/docs",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "gradle": {
+   "hours": 8,
+   "resources": [
+    {
+     "title": "Gradle user guide",
+     "url": "https://docs.gradle.org/current/userguide/userguide.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "grafana": {
+   "hours": 8,
+   "prerequisites": [
+    "prometheus"
+   ],
+   "resources": [
+    {
+     "title": "Grafana getting started",
+     "url": "https://grafana.com/docs/grafana/latest/getting-started/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "graphql": {
+   "hours": 14,
+   "prerequisites": [
+    "rest-api"
+   ],
+   "resources": [
+    {
+     "title": "Learn GraphQL",
+     "url": "https://graphql.org/learn/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "gst": {
+   "hours": 6,
+   "prerequisites": [
+    "accounting"
+   ]
+  },
+  "hadoop": {
+   "hours": 10
+  },
+  "haskell": {
+   "hours": 25
+  },
+  "heat-transfer": {
+   "hours": 10
+  },
+  "helm": {
+   "hours": 8,
+   "prerequisites": [
+    "kubernetes"
+   ],
+   "resources": [
+    {
+     "title": "Helm quickstart",
+     "url": "https://helm.sh/docs/intro/quickstart/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "hibernate": {
+   "hours": 14
+  },
+  "highway-engineering": {
+   "hours": 10
+  },
+  "hmi": {
+   "hours": 12
+  },
+  "hr-analytics": {
+   "hours": 6,
+   "prerequisites": [
+    "hris",
+    "microsoft-excel"
+   ]
+  },
+  "hr-policies": {
+   "hours": 6
+  },
+  "hris": {
+   "hours": 6,
+   "prerequisites": [
+    "hr-policies"
+   ]
+  },
+  "html": {
+   "hours": 8,
+   "resources": [
+    {
+     "title": "HTML on MDN",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+     "provider": "MDN"
+    }
+   ]
+  },
+  "hugging-face": {
+   "hours": 20,
+   "prerequisites": [
+    "deep-learning"
+   ],
+   "resources": [
+    {
+     "title": "Hugging Face learn",
+     "url": "https://huggingface.co/learn",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "hvac": {
+   "hours": 10
+  },
+  "hydraulic-structures": {
+   "hours": 10
+  },
+  "hydraulics-and-pneumatics": {
+   "hours": 10
+  },
+  "hypermesh": {
+   "hours": 10
+  },
+  "hypothesis-testing": {
+   "hours": 10,
+   "prerequisites": [
+    "statistics"
+   ]
+  },
+  "i2c": {
+   "hours": 12,
+   "prerequisites": [
+    "embedded-c"
+   ]
+  },
+  "ic-layout": {
+   "hours": 14
+  },
+  "illumination-design": {
+   "hours": 12
+  },
+  "image-processing": {
+   "hours": 8
+  },
+  "industrial-automation": {
+   "hours": 12
+  },
+  "industrial-engineering": {
+   "hours": 10
+  },
+  "infrastructure-as-code": {
+   "hours": 8
+  },
+  "instrumentation": {
+   "hours": 12
+  },
+  "integration-testing": {
+   "hours": 8
+  },
+  "intel-quartus": {
+   "hours": 14
+  },
+  "internal-combustion-engines": {
+   "hours": 10
+  },
+  "internet-of-things": {
+   "hours": 12
+  },
+  "interpersonal-skills": {
+   "hours": 4
+  },
+  "interview-coordination": {
+   "hours": 6
+  },
+  "invoicing": {
+   "hours": 6
+  },
+  "ios-development": {
+   "hours": 14
+  },
+  "java": {
+   "hours": 30,
+   "resources": [
+    {
+     "title": "Learn Java (dev.java)",
+     "url": "https://dev.java/learn/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "javascript": {
+   "hours": 30,
+   "resources": [
+    {
+     "title": "JavaScript on MDN",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+     "provider": "MDN"
+    }
+   ]
+  },
+  "jenkins": {
+   "hours": 8,
+   "prerequisites": [
+    "ci-cd"
+   ],
+   "resources": [
+    {
+     "title": "Jenkins tutorials",
+     "url": "https://www.jenkins.io/doc/tutorials/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "jest": {
+   "hours": 8,
+   "prerequisites": [
+    "javascript"
+   ],
+   "resources": [
+    {
+     "title": "Jest getting started",
+     "url": "https://jestjs.io/docs/getting-started",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "jira": {
+   "hours": 12,
+   "resources": [
+    {
+     "title": "Jira guides",
+     "url": "https://www.atlassian.com/software/jira/guides",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "jmeter": {
+   "hours": 8,
+   "prerequisites": [
+    "performance-testing"
+   ],
+   "resources": [
+    {
+     "title": "JMeter getting started",
+     "url": "https://jmeter.apache.org/usermanual/get-started.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "jquery": {
+   "hours": 14
+  },
+  "jtag": {
+   "hours": 12
+  },
+  "junit": {
+   "hours": 8,
+   "prerequisites": [
+    "java",
+    "unit-testing"
+   ],
+   "resources": [
+    {
+     "title": "JUnit 5 user guide",
+     "url": "https://junit.org/junit5/docs/current/user-guide/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "keil": {
+   "hours": 12
+  },
+  "keras": {
+   "hours": 20,
+   "prerequisites": [
+    "deep-learning"
+   ],
+   "resources": [
+    {
+     "title": "Keras getting started",
+     "url": "https://keras.io/getting_started/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "kicad": {
+   "hours": 12
+  },
+  "kotlin": {
+   "hours": 25
+  },
+  "kubernetes": {
+   "hours": 12,
+   "prerequisites": [
+    "docker"
+   ],
+   "resources": [
+    {
+     "title": "Kubernetes tutorials",
+     "url": "https://kubernetes.io/docs/tutorials/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "labour-law-compliance": {
+   "hours": 6
+  },
+  "langchain": {
+   "hours": 20
+  },
+  "laravel": {
+   "hours": 14
+  },
+  "large-language-models": {
+   "hours": 20,
+   "prerequisites": [
+    "deep-learning"
+   ]
+  },
+  "lead-generation": {
+   "hours": 6,
+   "prerequisites": [
+    "sales"
+   ]
+  },
+  "leadership": {
+   "hours": 4
+  },
+  "lean-manufacturing": {
+   "hours": 10
+  },
+  "learning-and-development": {
+   "hours": 6
+  },
+  "linux": {
+   "hours": 10,
+   "resources": [
+    {
+     "title": "Linux Journey",
+     "url": "https://linuxjourney.com/",
+     "provider": "Public site"
+    }
+   ]
+  },
+  "load-flow-analysis": {
+   "hours": 12
+  },
+  "logic-synthesis": {
+   "hours": 14
+  },
+  "lora": {
+   "hours": 8
+  },
+  "low-power-design": {
+   "hours": 14
+  },
+  "lte": {
+   "hours": 8
+  },
+  "ltspice": {
+   "hours": 12
+  },
+  "lua": {
+   "hours": 25
+  },
+  "machine-design": {
+   "hours": 10
+  },
+  "machine-learning": {
+   "hours": 30,
+   "prerequisites": [
+    "python",
+    "statistics"
+   ],
+   "resources": [
+    {
+     "title": "scikit-learn user guide",
+     "url": "https://scikit-learn.org/stable/user_guide.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "maintenance-engineering": {
+   "hours": 10
+  },
+  "manual-testing": {
+   "hours": 8
+  },
+  "manufacturing-processes": {
+   "hours": 10
+  },
+  "market-research": {
+   "hours": 6
+  },
+  "material-testing": {
+   "hours": 10
+  },
+  "materials-science": {
+   "hours": 10
+  },
+  "matlab": {
+   "hours": 12,
+   "resources": [
+    {
+     "title": "MATLAB Onramp",
+     "url": "https://www.mathworks.com/learn/tutorials/matlab-onramp.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "matplotlib": {
+   "hours": 10,
+   "prerequisites": [
+    "python"
+   ],
+   "resources": [
+    {
+     "title": "Matplotlib quick start",
+     "url": "https://matplotlib.org/stable/users/explain/quick_start.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "maven": {
+   "hours": 8,
+   "resources": [
+    {
+     "title": "Maven getting started",
+     "url": "https://maven.apache.org/guides/getting-started/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "mechatronics": {
+   "hours": 10
+  },
+  "mentoring": {
+   "hours": 4
+  },
+  "microcontrollers": {
+   "hours": 12
+  },
+  "microgrids": {
+   "hours": 12
+  },
+  "microservices": {
+   "hours": 14,
+   "prerequisites": [
+    "rest-api",
+    "docker"
+   ],
+   "resources": [
+    {
+     "title": "Microservices patterns",
+     "url": "https://microservices.io/",
+     "provider": "Public site"
+    }
+   ]
+  },
+  "microsoft-azure": {
+   "hours": 8,
+   "prerequisites": [
+    "cloud-computing"
+   ],
+   "resources": [
+    {
+     "title": "Azure training",
+     "url": "https://learn.microsoft.com/en-us/training/azure/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "microsoft-excel": {
+   "hours": 6,
+   "resources": [
+    {
+     "title": "Excel help",
+     "url": "https://support.microsoft.com/en-us/excel",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "microsoft-powerpoint": {
+   "hours": 6
+  },
+  "microsoft-project": {
+   "hours": 10
+  },
+  "microsoft-word": {
+   "hours": 6
+  },
+  "microwave-engineering": {
+   "hours": 8
+  },
+  "mis-reporting": {
+   "hours": 6
+  },
+  "mlops": {
+   "hours": 20,
+   "prerequisites": [
+    "machine-learning",
+    "docker"
+   ]
+  },
+  "modbus": {
+   "hours": 12
+  },
+  "model-evaluation": {
+   "hours": 20
+  },
+  "modelsim": {
+   "hours": 14
+  },
+  "mongodb": {
+   "hours": 10,
+   "resources": [
+    {
+     "title": "MongoDB University",
+     "url": "https://learn.mongodb.com/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "motor-drives": {
+   "hours": 12
+  },
+  "mplab": {
+   "hours": 12
+  },
+  "mqtt": {
+   "hours": 12,
+   "resources": [
+    {
+     "title": "MQTT getting started",
+     "url": "https://mqtt.org/getting-started/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "multisim": {
+   "hours": 12
+  },
+  "multitasking": {
+   "hours": 4
+  },
+  "mysql": {
+   "hours": 10,
+   "prerequisites": [
+    "sql"
+   ],
+   "resources": [
+    {
+     "title": "MySQL tutorial",
+     "url": "https://dev.mysql.com/doc/refman/8.0/en/tutorial.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "natural-language-processing": {
+   "hours": 20,
+   "prerequisites": [
+    "machine-learning"
+   ]
+  },
+  "negotiation": {
+   "hours": 4
+  },
+  "network-security": {
+   "hours": 15
+  },
+  "neural-networks": {
+   "hours": 20,
+   "prerequisites": [
+    "machine-learning"
+   ]
+  },
+  "next-js": {
+   "hours": 14,
+   "prerequisites": [
+    "react"
+   ],
+   "resources": [
+    {
+     "title": "Next.js documentation",
+     "url": "https://nextjs.org/docs",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "nginx": {
+   "hours": 8,
+   "resources": [
+    {
+     "title": "Nginx beginner's guide",
+     "url": "https://nginx.org/en/docs/beginners_guide.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "node-js": {
+   "hours": 15,
+   "prerequisites": [
+    "javascript"
+   ],
+   "resources": [
+    {
+     "title": "Learn Node.js",
+     "url": "https://nodejs.org/en/learn",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "nosql": {
+   "hours": 10
+  },
+  "numpy": {
+   "hours": 10,
+   "prerequisites": [
+    "python"
+   ],
+   "resources": [
+    {
+     "title": "NumPy absolute beginners",
+     "url": "https://numpy.org/doc/stable/user/absolute_beginners.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "object-oriented-programming": {
+   "hours": 15,
+   "resources": [
+    {
+     "title": "Learn Java: classes and objects",
+     "url": "https://dev.java/learn/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "objective-c": {
+   "hours": 25
+  },
+  "onboarding": {
+   "hours": 6
+  },
+  "opencv": {
+   "hours": 20
+  },
+  "operating-systems": {
+   "hours": 20,
+   "resources": [
+    {
+     "title": "Operating Systems: Three Easy Pieces",
+     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+     "provider": "Free book"
+    },
+    {
+     "title": "NPTEL courses",
+     "url": "https://nptel.ac.in/courses",
+     "provider": "NPTEL"
+    }
+   ]
+  },
+  "operational-amplifiers": {
+   "hours": 12
+  },
+  "operations-management": {
+   "hours": 6
+  },
+  "oracle-database": {
+   "hours": 10
+  },
+  "pandas": {
+   "hours": 10,
+   "prerequisites": [
+    "python"
+   ],
+   "resources": [
+    {
+     "title": "pandas getting started",
+     "url": "https://pandas.pydata.org/docs/getting_started/index.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "payroll": {
+   "hours": 6,
+   "prerequisites": [
+    "hr-policies"
+   ]
+  },
+  "pcb-design": {
+   "hours": 12
+  },
+  "performance-management": {
+   "hours": 6,
+   "prerequisites": [
+    "hr-policies"
+   ]
+  },
+  "performance-testing": {
+   "hours": 8
+  },
+  "perl": {
+   "hours": 25
+  },
+  "php": {
+   "hours": 25
+  },
+  "physical-design": {
+   "hours": 14
+  },
+  "pic-microcontroller": {
+   "hours": 12
+  },
+  "pl-sql": {
+   "hours": 10
+  },
+  "playwright": {
+   "hours": 8,
+   "prerequisites": [
+    "javascript",
+    "test-automation"
+   ],
+   "resources": [
+    {
+     "title": "Playwright introduction",
+     "url": "https://playwright.dev/docs/intro",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "plc": {
+   "hours": 12
+  },
+  "postgresql": {
+   "hours": 10,
+   "prerequisites": [
+    "sql"
+   ],
+   "resources": [
+    {
+     "title": "PostgreSQL tutorial",
+     "url": "https://www.postgresql.org/docs/current/tutorial.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "postman": {
+   "hours": 12,
+   "resources": [
+    {
+     "title": "Postman learning centre",
+     "url": "https://learning.postman.com/docs/getting-started/overview/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "power-bi": {
+   "hours": 10,
+   "prerequisites": [
+    "data-analysis"
+   ],
+   "resources": [
+    {
+     "title": "Power BI fundamentals",
+     "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "power-electronics": {
+   "hours": 12
+  },
+  "power-quality": {
+   "hours": 12
+  },
+  "power-systems": {
+   "hours": 12
+  },
+  "powershell": {
+   "hours": 25
+  },
+  "presentation-design": {
+   "hours": 4
+  },
+  "primavera-p6": {
+   "hours": 10,
+   "prerequisites": [
+    "project-scheduling"
+   ]
+  },
+  "problem-solving": {
+   "hours": 4
+  },
+  "process-engineering": {
+   "hours": 10
+  },
+  "process-mapping": {
+   "hours": 6
+  },
+  "procurement": {
+   "hours": 6
+  },
+  "product-design": {
+   "hours": 10
+  },
+  "product-lifecycle-management": {
+   "hours": 10
+  },
+  "product-management": {
+   "hours": 6
+  },
+  "production-planning": {
+   "hours": 10
+  },
+  "project-management": {
+   "hours": 6
+  },
+  "project-scheduling": {
+   "hours": 10
+  },
+  "prometheus": {
+   "hours": 8,
+   "prerequisites": [
+    "linux"
+   ],
+   "resources": [
+    {
+     "title": "Prometheus overview",
+     "url": "https://prometheus.io/docs/introduction/overview/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "prompt-engineering": {
+   "hours": 20
+  },
+  "proteus": {
+   "hours": 12
+  },
+  "pscad": {
+   "hours": 12
+  },
+  "public-speaking": {
+   "hours": 4
+  },
+  "pytest": {
+   "hours": 8
+  },
+  "python": {
+   "hours": 25,
+   "resources": [
+    {
+     "title": "Python tutorial",
+     "url": "https://docs.python.org/3/tutorial/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "pytorch": {
+   "hours": 20,
+   "prerequisites": [
+    "deep-learning"
+   ],
+   "resources": [
+    {
+     "title": "PyTorch tutorials",
+     "url": "https://pytorch.org/tutorials/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "qgis": {
+   "hours": 10
+  },
+  "quality-control": {
+   "hours": 10
+  },
+  "quantity-surveying": {
+   "hours": 10
+  },
+  "quick-learner": {
+   "hours": 4
+  },
+  "r": {
+   "hours": 25
+  },
+  "raspberry-pi": {
+   "hours": 12,
+   "resources": [
+    {
+     "title": "Raspberry Pi documentation",
+     "url": "https://www.raspberrypi.com/documentation/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "rcc-design": {
+   "hours": 10,
+   "prerequisites": [
+    "structural-analysis",
+    "concrete-technology"
+   ]
+  },
+  "react": {
+   "hours": 20,
+   "prerequisites": [
+    "javascript",
+    "html",
+    "css"
+   ],
+   "resources": [
+    {
+     "title": "Learn React",
+     "url": "https://react.dev/learn",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "react-native": {
+   "hours": 14
+  },
+  "recommendation-systems": {
+   "hours": 20
+  },
+  "reconciliation": {
+   "hours": 6,
+   "prerequisites": [
+    "accounting"
+   ]
+  },
+  "recruitment": {
+   "hours": 6
+  },
+  "redis": {
+   "hours": 10,
+   "resources": [
+    {
+     "title": "Redis get started",
+     "url": "https://redis.io/docs/latest/get-started/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "redux": {
+   "hours": 14,
+   "prerequisites": [
+    "react"
+   ],
+   "resources": [
+    {
+     "title": "Redux essentials",
+     "url": "https://redux.js.org/tutorials/essentials/part-1-overview-concepts",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "regression-analysis": {
+   "hours": 20
+  },
+  "regression-testing": {
+   "hours": 8,
+   "prerequisites": [
+    "test-cases"
+   ]
+  },
+  "reinforcement-learning": {
+   "hours": 20
+  },
+  "renewable-energy": {
+   "hours": 12
+  },
+  "report-writing": {
+   "hours": 4
+  },
+  "reporting-and-dashboards": {
+   "hours": 10
+  },
+  "requirements-gathering": {
+   "hours": 6
+  },
+  "research-skills": {
+   "hours": 4
+  },
+  "responsive-design": {
+   "hours": 14,
+   "prerequisites": [
+    "css"
+   ]
+  },
+  "rest-api": {
+   "hours": 14,
+   "resources": [
+    {
+     "title": "RESTful API tutorial",
+     "url": "https://restfulapi.net/",
+     "provider": "Public site"
+    }
+   ]
+  },
+  "revit": {
+   "hours": 10,
+   "resources": [
+    {
+     "title": "Revit learning",
+     "url": "https://www.autodesk.com/learn/ondemand/curated/revit",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "rf-design": {
+   "hours": 8
+  },
+  "risk-management": {
+   "hours": 6
+  },
+  "robotics": {
+   "hours": 10
+  },
+  "root-cause-analysis": {
+   "hours": 10
+  },
+  "rtl-design": {
+   "hours": 14,
+   "prerequisites": [
+    "verilog"
+   ]
+  },
+  "rtos": {
+   "hours": 12,
+   "prerequisites": [
+    "embedded-c"
+   ]
+  },
+  "ruby": {
+   "hours": 25
+  },
+  "ruby-on-rails": {
+   "hours": 14
+  },
+  "rust": {
+   "hours": 25
+  },
+  "sales": {
+   "hours": 6
+  },
+  "salesforce": {
+   "hours": 6,
+   "resources": [
+    {
+     "title": "Trailhead",
+     "url": "https://trailhead.salesforce.com/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "sap": {
+   "hours": 6
+  },
+  "sap2000": {
+   "hours": 10
+  },
+  "sass": {
+   "hours": 14
+  },
+  "satellite-communication": {
+   "hours": 8
+  },
+  "scada": {
+   "hours": 12
+  },
+  "scala": {
+   "hours": 25
+  },
+  "scikit-learn": {
+   "hours": 20,
+   "prerequisites": [
+    "python",
+    "machine-learning"
+   ],
+   "resources": [
+    {
+     "title": "scikit-learn user guide",
+     "url": "https://scikit-learn.org/stable/user_guide.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "scipy": {
+   "hours": 10
+  },
+  "scrum": {
+   "hours": 12
+  },
+  "seaborn": {
+   "hours": 10,
+   "prerequisites": [
+    "matplotlib"
+   ],
+   "resources": [
+    {
+     "title": "Seaborn tutorial",
+     "url": "https://seaborn.pydata.org/tutorial.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "selenium": {
+   "hours": 8,
+   "prerequisites": [
+    "test-automation"
+   ],
+   "resources": [
+    {
+     "title": "Selenium documentation",
+     "url": "https://www.selenium.dev/documentation/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "self-motivation": {
+   "hours": 4
+  },
+  "semiconductor-devices": {
+   "hours": 14
+  },
+  "sensor-interfacing": {
+   "hours": 12
+  },
+  "sheet-metal-design": {
+   "hours": 10
+  },
+  "siemens-nx": {
+   "hours": 10
+  },
+  "siemens-tia-portal": {
+   "hours": 12
+  },
+  "signals-and-systems": {
+   "hours": 8
+  },
+  "simulink": {
+   "hours": 12
+  },
+  "site-reliability": {
+   "hours": 8
+  },
+  "site-supervision": {
+   "hours": 10
+  },
+  "six-sigma": {
+   "hours": 10
+  },
+  "sketchup": {
+   "hours": 10
+  },
+  "smart-grid": {
+   "hours": 12
+  },
+  "software-architecture": {
+   "hours": 12,
+   "prerequisites": [
+    "design-patterns"
+   ]
+  },
+  "software-development-life-cycle": {
+   "hours": 12
+  },
+  "software-quality-assurance": {
+   "hours": 8
+  },
+  "soil-mechanics": {
+   "hours": 10
+  },
+  "solar-pv-design": {
+   "hours": 12
+  },
+  "solidworks": {
+   "hours": 10,
+   "prerequisites": [
+    "engineering-drawing"
+   ]
+  },
+  "spi": {
+   "hours": 12,
+   "prerequisites": [
+    "embedded-c"
+   ]
+  },
+  "spring-boot": {
+   "hours": 14,
+   "prerequisites": [
+    "java",
+    "rest-api"
+   ],
+   "resources": [
+    {
+     "title": "Spring guides",
+     "url": "https://spring.io/guides",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "spring-framework": {
+   "hours": 14
+  },
+  "spss": {
+   "hours": 10
+  },
+  "sql": {
+   "hours": 15,
+   "resources": [
+    {
+     "title": "PostgreSQL SQL tutorial",
+     "url": "https://www.postgresql.org/docs/current/tutorial-sql.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "sql-server": {
+   "hours": 10
+  },
+  "sqlite": {
+   "hours": 10
+  },
+  "staad-pro": {
+   "hours": 10,
+   "prerequisites": [
+    "structural-analysis"
+   ]
+  },
+  "stakeholder-management": {
+   "hours": 6
+  },
+  "static-timing-analysis": {
+   "hours": 14,
+   "prerequisites": [
+    "rtl-design"
+   ]
+  },
+  "statistics": {
+   "hours": 20,
+   "resources": [
+    {
+     "title": "Statistics and probability (Khan Academy)",
+     "url": "https://www.khanacademy.org/math/statistics-probability",
+     "provider": "Khan Academy"
+    }
+   ]
+  },
+  "steel-structures": {
+   "hours": 10
+  },
+  "stm32": {
+   "hours": 12,
+   "prerequisites": [
+    "embedded-c",
+    "microcontrollers"
+   ]
+  },
+  "strength-of-materials": {
+   "hours": 10
+  },
+  "stress-management": {
+   "hours": 4
+  },
+  "structural-analysis": {
+   "hours": 10
+  },
+  "structural-design": {
+   "hours": 10,
+   "prerequisites": [
+    "structural-analysis"
+   ]
+  },
+  "structural-drawings": {
+   "hours": 10
+  },
+  "supply-chain-management": {
+   "hours": 10
+  },
+  "surveying": {
+   "hours": 10
+  },
+  "swagger": {
+   "hours": 12
+  },
+  "swift": {
+   "hours": 25
+  },
+  "switchgear-and-protection": {
+   "hours": 12
+  },
+  "swot-analysis": {
+   "hours": 6
+  },
+  "synopsys-design-compiler": {
+   "hours": 14
+  },
+  "system-design": {
+   "hours": 20,
+   "prerequisites": [
+    "dbms",
+    "rest-api"
+   ],
+   "resources": [
+    {
+     "title": "System design primer",
+     "url": "https://github.com/donnemartin/system-design-primer",
+     "provider": "Public repository"
+    }
+   ]
+  },
+  "systemverilog": {
+   "hours": 14,
+   "prerequisites": [
+    "verilog"
+   ]
+  },
+  "tableau": {
+   "hours": 10,
+   "prerequisites": [
+    "data-analysis"
+   ],
+   "resources": [
+    {
+     "title": "Tableau training",
+     "url": "https://www.tableau.com/learn/training",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "tailwind-css": {
+   "hours": 14,
+   "prerequisites": [
+    "css"
+   ],
+   "resources": [
+    {
+     "title": "Tailwind CSS documentation",
+     "url": "https://tailwindcss.com/docs",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "talent-acquisition": {
+   "hours": 6,
+   "prerequisites": [
+    "recruitment"
+   ]
+  },
+  "tcl-scripting": {
+   "hours": 14
+  },
+  "teamwork": {
+   "hours": 4
+  },
+  "tensorflow": {
+   "hours": 20,
+   "prerequisites": [
+    "deep-learning"
+   ],
+   "resources": [
+    {
+     "title": "TensorFlow tutorials",
+     "url": "https://www.tensorflow.org/tutorials",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "terraform": {
+   "hours": 8,
+   "prerequisites": [
+    "cloud-computing"
+   ],
+   "resources": [
+    {
+     "title": "Terraform tutorials",
+     "url": "https://developer.hashicorp.com/terraform/tutorials",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "test-automation": {
+   "hours": 8,
+   "prerequisites": [
+    "manual-testing"
+   ]
+  },
+  "test-cases": {
+   "hours": 8,
+   "prerequisites": [
+    "manual-testing"
+   ]
+  },
+  "test-driven-development": {
+   "hours": 12
+  },
+  "test-plan": {
+   "hours": 8
+  },
+  "testng": {
+   "hours": 8,
+   "prerequisites": [
+    "java"
+   ]
+  },
+  "theory-of-computation": {
+   "hours": 15
+  },
+  "thermodynamics": {
+   "hours": 10
+  },
+  "time-management": {
+   "hours": 4
+  },
+  "time-series-analysis": {
+   "hours": 20
+  },
+  "total-station": {
+   "hours": 10
+  },
+  "transformers-electrical": {
+   "hours": 12
+  },
+  "transportation-engineering": {
+   "hours": 10
+  },
+  "typescript": {
+   "hours": 12,
+   "prerequisites": [
+    "javascript"
+   ],
+   "resources": [
+    {
+     "title": "TypeScript documentation",
+     "url": "https://www.typescriptlang.org/docs/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "uart": {
+   "hours": 12,
+   "prerequisites": [
+    "embedded-c"
+   ]
+  },
+  "ui-ux-design": {
+   "hours": 14
+  },
+  "uml": {
+   "hours": 12
+  },
+  "unit-testing": {
+   "hours": 12
+  },
+  "use-case-modeling": {
+   "hours": 6
+  },
+  "user-stories": {
+   "hours": 6
+  },
+  "uvm": {
+   "hours": 14,
+   "prerequisites": [
+    "systemverilog"
+   ]
+  },
+  "vendor-management": {
+   "hours": 6
+  },
+  "verilog": {
+   "hours": 14,
+   "prerequisites": [
+    "digital-electronics"
+   ],
+   "resources": [
+    {
+     "title": "Verilog tutorial (ChipVerify)",
+     "url": "https://www.chipverify.com/verilog/verilog-tutorial",
+     "provider": "Public site"
+    }
+   ]
+  },
+  "version-control": {
+   "hours": 12
+  },
+  "vhdl": {
+   "hours": 14
+  },
+  "vibration-analysis": {
+   "hours": 10
+  },
+  "vite": {
+   "hours": 14
+  },
+  "vlsi-design": {
+   "hours": 14
+  },
+  "volunteering": {
+   "hours": 4
+  },
+  "vue-js": {
+   "hours": 14,
+   "prerequisites": [
+    "javascript"
+   ],
+   "resources": [
+    {
+     "title": "Vue guide",
+     "url": "https://vuejs.org/guide/introduction.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "vulnerability-management": {
+   "hours": 15
+  },
+  "water-resources-engineering": {
+   "hours": 10
+  },
+  "webpack": {
+   "hours": 14,
+   "prerequisites": [
+    "javascript"
+   ],
+   "resources": [
+    {
+     "title": "Webpack concepts",
+     "url": "https://webpack.js.org/concepts/",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "websocket": {
+   "hours": 14
+  },
+  "welding": {
+   "hours": 10
+  },
+  "wi-fi": {
+   "hours": 8
+  },
+  "wireframing": {
+   "hours": 6
+  },
+  "wireless-communication": {
+   "hours": 8
+  },
+  "workday": {
+   "hours": 6,
+   "prerequisites": [
+    "hris"
+   ]
+  },
+  "xgboost": {
+   "hours": 20,
+   "prerequisites": [
+    "machine-learning"
+   ],
+   "resources": [
+    {
+     "title": "XGBoost tutorials",
+     "url": "https://xgboost.readthedocs.io/en/stable/tutorials/index.html",
+     "provider": "Official docs"
+    }
+   ]
+  },
+  "xilinx-vivado": {
+   "hours": 14,
+   "prerequisites": [
+    "fpga"
+   ]
+  },
+  "zigbee": {
+   "hours": 8
+  },
+  "zoho-people": {
+   "hours": 6,
+   "prerequisites": [
+    "hris"
+   ]
+  }
+ }
+}
