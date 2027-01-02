@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -18,6 +19,13 @@ const api = vi.hoisted(() => ({
   sendEvent: vi.fn(),
 }))
 vi.mock('@/lib/api/assessment-api', () => ({ studentApi: api }))
+
+const coding = vi.hoisted(() => ({ problem: vi.fn() }))
+vi.mock('@/lib/api/coding-api', () => ({ codingApi: coding }))
+// Monaco needs a real browser; a plain text area stands in for it here.
+vi.mock('../practice/CodeEditor', () => ({
+  default: ({ value }: { value: string }) => <textarea aria-label="Code" defaultValue={value} />,
+}))
 
 const base = { marks: 1, section: 'Section A' }
 const QUESTIONS: TakeQuestion[] = [
@@ -54,7 +62,12 @@ function attempt(over: Partial<AttemptView> = {}): AttemptView {
 
 function setup(over: Partial<AttemptView> = {}, props: { monitored?: boolean } = {}) {
   const onFinished = vi.fn()
-  render(<TestPlayer attempt={attempt(over)} onFinished={onFinished} {...props} />)
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  render(
+    <QueryClientProvider client={client}>
+      <TestPlayer attempt={attempt(over)} onFinished={onFinished} {...props} />
+    </QueryClientProvider>,
+  )
   return { onFinished }
 }
 
@@ -217,8 +230,8 @@ describe('TestPlayer', () => {
 })
 
 describe('coding questions', () => {
-  it('names the practice problem and links to it', () => {
-    const coding: TakeQuestion = {
+  it('shows the problem and editor inside the page', async () => {
+    const question: TakeQuestion = {
       ...base,
       id: 'k',
       type: 'coding',
@@ -227,12 +240,27 @@ describe('coding questions', () => {
       problemId: 'p-1',
       problemTitle: 'Sum of the even numbers',
     }
-    setup({ questions: [coding] })
-    expect(screen.getByText('Sum of the even numbers')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Open the problem in a new tab' })).toHaveAttribute(
-      'href',
-      '/s/practice/coding/p-1',
-    )
+    coding.problem.mockResolvedValue({
+      id: 'p-1',
+      title: 'Sum of the even numbers',
+      statement: 'Add up the even numbers in the list.',
+      constraints: [],
+      difficulty: 'easy',
+      topics: ['arrays'],
+      starterCode: { python: '', java: '', cpp: '', javascript: '' },
+      sampleTests: [],
+      similarUrl: null,
+      timeLimitMs: 2000,
+      solved: false,
+    })
+    setup({ questions: [question] })
+    // The problem, the editor and the buttons are in the page; nothing opens in another tab.
+    expect(await screen.findByRole('heading', { name: 'Problem' })).toBeInTheDocument()
+    expect(screen.getByText('Add up the even numbers in the list.')).toBeInTheDocument()
+    expect(await screen.findByLabelText('Code')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Run' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Submit' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /new tab/i })).not.toBeInTheDocument()
   })
 
   it('says a teacher marks a coding question that has no practice problem', () => {

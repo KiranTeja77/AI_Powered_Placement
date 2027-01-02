@@ -604,7 +604,7 @@ Input: synthetic fixture `apps/ai-service/tests/fixtures/resumes/01_cse_fullstac
 - The accuracy figure (1.0 precision and recall) is on synthetic, self-labelled resumes and should not be quoted as real-world accuracy. No test on real resumes was found.
 - Contact and CGPA extraction rely on regular expressions and miss unusual formats.
 - Real areas are admin, the resume analyzer and, behind flags that are off by default, the question bank and mock tests (Phase 2). T&P, recruiter, training, drives, coding, proctoring, notifications, audit log and settings have no backend and show empty states; their forms say saving is not available.
-- Mock tests: short answers are marked by hand only (there is no automatic matching of the accepted answers), there is no negative marking, coding questions cannot be used in a test yet, and a coding question opens its practice problem in another tab, which a proctored test counts as a tab switch. A question or assessment cannot be changed once a student has started it.
+- Mock tests: short answers are marked by hand only (there is no automatic matching of the accepted answers), there is no negative marking, coding questions cannot be used in a test yet. A question or assessment cannot be changed once a student has started it.
 - Proctoring is a deterrent, not proof. It cannot see a second device, a person beside the student or a phone, and the camera check judges only the number of faces and the head turn, so glasses, poor light or a webcam placed to the side can raise false alerts. Events need human review. It needs a desktop browser with full screen.
 - `faculty_assignment` is created but unused. Department create and edit have no endpoint.
 - The ai-service has no authentication of its own; it relies on the internal Docker network.
@@ -683,6 +683,5 @@ default; the last two are named "Camera proctoring" and "Integrity reports"). A 
   this test" on the result page; level, limit and fallback fields in the test builder; `/f/proctoring`
   (per-test table, timeline, counts, review form, exemptions).
 - **Not built or limited:** it cannot see a second device or another person; the camera judges only the number
-  of faces and head turn; a coding question opens its problem in another tab, which counts as a tab switch in a
-  proctored test; there is no automatic action beyond the optional auto-submit; a reviewed outcome changes no
+  of faces and head turn; there is no automatic action beyond the optional auto-submit; a reviewed outcome changes no
   score.

@@ -308,11 +308,11 @@ jobs:
           $COMPOSE build api-e2e
           $COMPOSE up -d api-e2e
 
-      - name: Solve a problem in the browser
+      - name: Solve problems in the browser, alone and inside a test
         working-directory: apps/web
         env:
           E2E_CODING: "1"
-        run: pnpm exec playwright test e2e/coding.spec.ts --project=chromium
+        run: pnpm exec playwright test e2e/coding.spec.ts e2e/coding-in-test.spec.ts --project=chromium
 
       - name: Upload the report
         if: failure()

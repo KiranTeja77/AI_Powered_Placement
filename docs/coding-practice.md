@@ -87,8 +87,8 @@ readable only by an admin and by the student who wrote it.
 With `coding.in_assessments` on, a coding question in the bank can point at a practice problem. When
 the attempt ends, the question is marked from the student's best submission on that problem made
 between the start of the attempt and now: marks are the share of tests passed. No submission is zero.
-The test player names the practice problem and links to it; the student solves it in the code editor
-(in a new tab) while the attempt is open.
+The test player shows the problem, the editor, Run and Submit inside the test page, so nothing opens
+in another tab and a proctored test never counts a tab switch for it.
 
 ## Tests
 
