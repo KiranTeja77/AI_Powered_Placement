@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
@@ -25,6 +26,7 @@ public class SkillGuide {
 
     private final Data data;
 
+    @Autowired
     SkillGuide(JsonMapper json) throws IOException {
         try (InputStream in = new ClassPathResource("roadmap/skill_guide.json").getInputStream()) {
             this.data = json.readValue(in, Data.class);

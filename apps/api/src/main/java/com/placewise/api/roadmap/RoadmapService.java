@@ -115,6 +115,9 @@ class RoadmapService {
     /** A teacher's view of one student's roadmap: only for a student assigned to that teacher. */
     @Transactional(readOnly = true)
     RoadmapView forFaculty(UUID faculty, UUID student) {
+        if (!features.isOn("learning.roadmap")) {
+            throw ApiException.notFound("Not found.");
+        }
         Integer assigned = jdbc.queryForObject(
                 "SELECT count(*) FROM faculty_assignment WHERE faculty_id = ? AND student_id = ?", Integer.class,
                 faculty, student);

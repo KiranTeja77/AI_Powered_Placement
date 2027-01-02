@@ -47,6 +47,9 @@ public final class AiStub implements AutoCloseable {
     private final List<String> reviseRequests = new CopyOnWriteArrayList<>();
     private final List<String> jdMatchRequests = new CopyOnWriteArrayList<>();
     private final List<String> adviceRequests = new CopyOnWriteArrayList<>();
+    private final List<String> notesRequests = new CopyOnWriteArrayList<>();
+    /** The status /roadmap-notes answers with: ok, rate_limited, unavailable. */
+    private volatile String notesStatus = "ok";
     /** Whether /health says career advice is available, and the status /recommend-roles answers with. */
     private volatile boolean llmEnabled = false;
     private volatile String adviceStatus = "ok";
@@ -72,6 +75,7 @@ public final class AiStub implements AutoCloseable {
             // Several requests at once: a deliberately slow one must not block the next test's.
             server.createContext("/jd-match", this::handleJdMatch);
             server.createContext("/recommend-roles", this::handleAdvice);
+            server.createContext("/roadmap-notes", this::handleNotes);
             server.createContext("/extract", this::handleExtract);
             server.setExecutor(Executors.newCachedThreadPool());
             server.start();
@@ -100,6 +104,8 @@ public final class AiStub implements AutoCloseable {
         reviseRequests.clear();
         jdMatchRequests.clear();
         adviceRequests.clear();
+        notesRequests.clear();
+        notesStatus = "ok";
         llmEnabled = false;
         adviceStatus = "ok";
         extractRequests.clear();
@@ -124,6 +130,16 @@ public final class AiStub implements AutoCloseable {
     /** The status /recommend-roles answers with: ok, rate_limited, unavailable. */
     public void adviceStatus(String status) {
         this.adviceStatus = status;
+    }
+
+    /** The status /roadmap-notes answers with: ok, rate_limited, unavailable. */
+    public void notesStatus(String status) {
+        this.notesStatus = status;
+    }
+
+    /** The JSON bodies the API sent to /roadmap-notes. */
+    public List<String> notesRequests() {
+        return new ArrayList<>(notesRequests);
     }
 
     /** The JSON bodies the API sent to /recommend-roles. */
@@ -189,6 +205,22 @@ public final class AiStub implements AutoCloseable {
             ObjectNode low = body.putArray("low_confidence_lines").addObject();
             low.put("page", 1).put("text", text.lines().findFirst().orElse("")).put("confidence", 41.0);
             respond(exchange, 200, MAPPER.writeValueAsString(body));
+        }
+    }
+
+    /** One canned, already-checked answer: a summary and a tip for week 1. */
+    private void handleNotes(HttpExchange exchange) throws IOException {
+        notesRequests.add(new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+        switch (mode) {
+            case DROP -> exchange.close();
+            case ERROR_500 -> respond(exchange, 500, "{\"detail\":\"The analysis could not be completed.\"}");
+            default -> respond(exchange, 200, "ok".equals(notesStatus)
+                    ? "{\"status\":\"ok\",\"summary\":\"Start with the core gaps, then practise.\","
+                            + "\"week_tips\":[{\"week\":1,\"tip\":\"Finish the first skill before the practice.\"}],"
+                            + "\"dropped\":1,\"drop_reasons\":{\"tip_unknown_task\":1},"
+                            + "\"provider\":\"Gemini\",\"model\":\"gemini-test\"}"
+                    : "{\"status\":\"" + notesStatus + "\",\"week_tips\":[],\"dropped\":0,"
+                            + "\"provider\":\"Gemini\",\"model\":\"gemini-test\"}");
         }
     }
 
