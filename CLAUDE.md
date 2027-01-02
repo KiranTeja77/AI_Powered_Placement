@@ -114,7 +114,16 @@ a consent screen is required first; faculty get integrity reports, review outcom
 exemptions; every mock test gets a server-authoritative timer, one active session per attempt and
 per-student shuffled questions. Alerts are signals for review, not proof.
 
-Not built yet (each arrives with its phase and flag): roadmap, mock
+Phase 5 (roadmap and recommendations, flags `learning.roadmap`, `learning.recommendations` and
+`learning.ai_plan`, all off by default; see `docs/roadmap.md`): a deterministic planner in code (priority =
+importance weight x gap size x weakness from test and coding results) turns resume gaps, weak test topics and
+unsolved coding topics into a week-by-week plan within the student's weekly hours, with prerequisites first,
+a test or revision every second week and a reason on every task; tasks tick themselves from the student's own
+activity, and a re-plan keeps what is done and moves what was missed; the dashboard shows the next best actions;
+optional Gemini notes are written from the de-identified plan only and every id and skill they name is
+checked in code.
+
+Not built yet (each arrives with its phase and flag): mock
 interviews, mentoring, eligibility engine, exports, recruiter access control, notification delivery,
 audit log page, settings.
 
