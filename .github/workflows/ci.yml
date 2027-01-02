@@ -308,7 +308,7 @@ jobs:
           # GitHub shows only "exit code 1" for a failed step unless a person is signed in, so a failure
           # puts the end of the output and the free disk space into one annotation.
           code=0
-          { $COMPOSE build api-e2e && $COMPOSE up -d api-e2e; } > start.log 2>&1 || code=$?
+          { $COMPOSE build api-e2e ai-service && $COMPOSE up -d ai-service api-e2e; } > start.log 2>&1 || code=$?
           tail -40 start.log
           if [ "$code" -ne 0 ]; then
             df -h / | tail -1 >> start.log
@@ -319,6 +319,19 @@ jobs:
           PY
           fi
           exit "$code"
+
+      # The roadmap spec analyzes a resume first, so the analyzer must answer before the browser starts.
+      - name: Wait for the analyzer
+        run: |
+          COMPOSE="docker compose -f docker-compose.yml -f infra/piston/docker-compose.ci.yml --profile coding --profile e2e"
+          for i in $(seq 1 60); do
+            if $COMPOSE exec -T ai-service python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" > /dev/null 2>&1; then
+              echo "analyzer ready"; exit 0
+            fi
+            sleep 5
+          done
+          echo "::error title=The analyzer did not start::ai-service did not answer /health in 5 minutes"
+          exit 1
 
       - name: Solve problems in the browser, alone and inside a test
         working-directory: apps/web
