@@ -238,11 +238,12 @@ jobs:
             echo "APP_SEED_DEMO_ACCOUNTS=false"
           } > .env
 
-      - name: Start the runner, the database and the test API
+      # Only the runner and the database now. The test API is a Spring Boot start that would share the two
+      # CPUs with the runner tests, and a Java program close to its 2 s limit then runs out of time.
+      - name: Start the runner and the database
         run: |
           COMPOSE="docker compose -f docker-compose.yml -f infra/piston/docker-compose.ci.yml --profile coding --profile e2e"
-          $COMPOSE build api-e2e
-          $COMPOSE up -d postgres mailpit piston api-e2e
+          $COMPOSE up -d postgres mailpit piston
 
       # Piston answers only after it has loaded its four runtimes.
       - name: Wait for the runner
@@ -301,6 +302,12 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm exec playwright install --with-deps chromium
+      - name: Start the test API
+        run: |
+          COMPOSE="docker compose -f docker-compose.yml -f infra/piston/docker-compose.ci.yml --profile coding --profile e2e"
+          $COMPOSE build api-e2e
+          $COMPOSE up -d api-e2e
+
       - name: Solve a problem in the browser
         working-directory: apps/web
         env:
