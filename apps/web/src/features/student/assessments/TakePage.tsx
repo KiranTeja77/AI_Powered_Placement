@@ -1,6 +1,6 @@
 import { FileQuestion } from 'lucide-react'
 import { useEffect, useRef } from 'react'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { useMutation } from '@tanstack/react-query'
 import { EmptyState } from '@/components/EmptyState'
 import { ErrorState } from '@/components/ErrorState'
@@ -54,6 +54,13 @@ export default function TakePage() {
       </div>
     )
   }
+  // A proctored test cannot begin without the consent screen (and the camera check, in a strict one).
+  if (
+    start.error instanceof ApiError &&
+    (start.error.code === 'consent_required' || start.error.code === 'camera_required')
+  ) {
+    return <Navigate to={`/s/assessments/${id}/start`} replace />
+  }
   if (start.isError) {
     const notAllowed = start.error instanceof ApiError && start.error.status !== 0
     return (
@@ -106,7 +113,7 @@ export default function TakePage() {
     <TestPlayer
       attempt={attempt}
       monitored={monitored}
-      expectFullscreen={monitored}
+      expectFullscreen={attempt.proctoring.level !== 'off'}
       onFinished={finish}
     />
   )

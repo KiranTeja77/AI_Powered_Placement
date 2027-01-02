@@ -1,16 +1,16 @@
-import { zodResolver } from '@hookform/resolvers/zod'
+import { useEffect, useRef } from 'react'
 import { History, MessageSquare, MousePointerClick, ShieldCheck } from 'lucide-react'
-import { Controller, useForm } from 'react-hook-form'
 import { EmptyState } from '@/components/EmptyState'
 import { Section } from '@/components/Section'
-import { TextareaField } from '@/components/TextareaField'
-import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import type { ProctorAttempt, ProctorEvent } from '@/lib/api/faculty-types'
-import { formatClock, formatDateTime } from '@/lib/format'
-import { notifyUnavailable } from '@/lib/notify'
-import { OUTCOMES, reviewSchema, type ReviewValues } from './reviewSchema'
+import { Skeleton } from '@/components/ui/skeleton'
+import type {
+  ProctorAttemptDetail,
+  ProctorAttemptRow,
+  ProctorEvent,
+} from '@/lib/api/assessment-types'
+import { formatDateTime } from '@/lib/format'
+import { EVENT_LABEL } from '@/features/student/assessments/proctoring/events'
+import { ReviewForm } from './ReviewForm'
 
 function Timeline({ events }: { events: ProctorEvent[] }) {
   if (events.length === 0) {
@@ -18,7 +18,7 @@ function Timeline({ events }: { events: ProctorEvent[] }) {
       <EmptyState
         icon={ShieldCheck}
         title="No events recorded"
-        description="Events logged during this attempt appear here with the time and how long each lasted."
+        description="Events logged during this attempt appear here with the time and the question."
       />
     )
   }
@@ -26,95 +26,99 @@ function Timeline({ events }: { events: ProctorEvent[] }) {
     <ol className="divide-y divide-border">
       {events.map((e) => (
         <li key={e.id} className="flex flex-wrap justify-between gap-2 px-4 py-2.5 text-base">
-          <span className="text-text">{e.type}</span>
-          <span className="text-text-muted tabular-nums">
-            {formatDateTime(e.at)}
-            {e.durationSeconds !== null && `, ${formatClock(e.durationSeconds)}`}
+          <span className="text-text">
+            {EVENT_LABEL[e.type] ?? e.type}
+            {e.questionNo !== null && (
+              <span className="text-text-muted"> Question {e.questionNo}.</span>
+            )}
+            {!e.counted && <span className="text-text-muted"> Not counted.</span>}
           </span>
+          <span className="text-text-muted tabular-nums">{formatDateTime(e.at)}</span>
         </li>
       ))}
     </ol>
   )
 }
 
-function ReviewForm() {
-  const {
-    register,
-    control,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<ReviewValues>({
-    resolver: zodResolver(reviewSchema),
-    defaultValues: { notes: '' },
-  })
+function Counts({ counts }: { counts: Record<string, number> }) {
+  const entries = Object.entries(counts).sort((a, b) => b[1] - a[1])
+  if (entries.length === 0) return null
   return (
-    <form noValidate onSubmit={handleSubmit(notifyUnavailable)} className="grid gap-4 p-4">
-      <Controller
-        control={control}
-        name="outcome"
-        render={({ field }) => (
-          <fieldset>
-            <legend className="mb-2 text-sm font-medium text-text">Review outcome</legend>
-            <RadioGroup value={field.value ?? ''} onValueChange={field.onChange}>
-              {OUTCOMES.map((o) => (
-                <div key={o.value} className="flex items-start gap-2">
-                  <RadioGroupItem id={`outcome-${o.value}`} value={o.value} className="mt-1" />
-                  <Label htmlFor={`outcome-${o.value}`} className="grid gap-0.5 font-normal">
-                    <span className="font-medium text-text">{o.label}</span>
-                    <span className="text-sm text-text-muted">{o.help}</span>
-                  </Label>
-                </div>
-              ))}
-            </RadioGroup>
-            {errors.outcome && <p className="mt-1 text-sm text-danger">{errors.outcome.message}</p>}
-          </fieldset>
-        )}
-      />
-      <TextareaField
-        label="Notes"
-        hint="Required unless there is no issue."
-        error={errors.notes?.message}
-        {...register('notes')}
-      />
-      <div>
-        <Button type="submit">Save review</Button>
-      </div>
-    </form>
+    <dl className="grid gap-x-4 gap-y-1 p-4 text-base sm:grid-cols-2">
+      {entries.map(([type, n]) => (
+        <div key={type} className="flex justify-between gap-2">
+          <dt className="text-text-muted">{EVENT_LABEL[type] ?? type}</dt>
+          <dd className="font-medium tabular-nums text-text">{n}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }
 
 interface ReviewPanelProps {
-  attempt: ProctorAttempt | null
-  events: ProctorEvent[]
+  row: ProctorAttemptRow | null
+  detail: ProctorAttemptDetail | null
+  loading?: boolean
 }
 
-/** The selected attempt: its event timeline and the review form. */
-export function ReviewPanel({ attempt, events }: ReviewPanelProps) {
-  if (!attempt) {
+/** The selected attempt: what was counted, the timeline of events and the review form. */
+export function ReviewPanel({ row, detail, loading }: ReviewPanelProps) {
+  const panel = useRef<HTMLDivElement>(null)
+  // The panel sits under the table, so bring it into view when an attempt is chosen.
+  const chosen = row?.id
+  useEffect(() => {
+    if (chosen) panel.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+  }, [chosen])
+  if (!row) {
     return (
-      <div className="rounded-md border border-border bg-surface">
+      <div className="max-w-3xl rounded-md border border-border bg-surface">
         <EmptyState
           icon={MousePointerClick}
           title="Select an attempt"
-          description="Choose an attempt from the queue to see its events and record your review."
+          description="Choose an attempt from the list to see its events and record your review."
         />
       </div>
     )
   }
   return (
-    <div className="space-y-4" aria-label={`Review of ${attempt.studentName}`} role="region">
+    <div
+      ref={panel}
+      className="max-w-3xl space-y-4"
+      aria-label={`Review of ${row.studentName}`}
+      role="region"
+    >
       <div>
-        <h2 className="text-base font-semibold text-text">{attempt.studentName}</h2>
+        <h2 className="text-base font-semibold text-text">{row.studentName}</h2>
         <p className="text-sm text-text-muted">
-          <span className="font-mono">{attempt.rollNo}</span>, {attempt.assessmentTitle}
+          <span className="font-mono">{row.rollNo}</span>, {row.assessmentTitle}
+        </p>
+        <p className="text-sm text-text-muted">
+          Warnings {row.warnings} of {row.warningLimit}.
+          {detail?.autoReason === 'warnings' && ' Submitted when the warning limit was reached.'}
+          {detail?.autoReason === 'time' && ' Submitted when the time ran out.'}
+          {row.exempt && ' This student has an exemption for this test.'}
         </p>
       </div>
-      <Section title="Event timeline" icon={History} tone="teal">
-        <Timeline events={events} />
-      </Section>
-      <Section title="Your review" icon={MessageSquare} tone="primary">
-        <ReviewForm key={attempt.id} />
-      </Section>
+      {loading || !detail ? (
+        <Skeleton className="h-40 w-full" />
+      ) : (
+        <>
+          <Section title="Counts by type" icon={ShieldCheck} tone="violet">
+            <Counts counts={detail.countsByType} />
+          </Section>
+          <Section title="Event timeline" icon={History} tone="teal">
+            <Timeline events={detail.events} />
+          </Section>
+          <Section title="Your review" icon={MessageSquare} tone="primary">
+            <ReviewForm
+              key={row.id}
+              attemptId={row.id}
+              outcome={detail.attempt.outcome}
+              note={detail.note}
+            />
+          </Section>
+        </>
+      )}
     </div>
   )
 }

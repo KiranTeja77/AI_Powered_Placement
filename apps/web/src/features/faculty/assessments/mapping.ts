@@ -26,11 +26,15 @@ export function toInput(v: AssessmentValues): AssessmentInput {
       marks: q.marks,
     })),
     proctoring: {
-      fullScreenRequired: v.fullScreenRequired,
-      tabSwitchLogging: v.tabSwitchLogging,
-      cameraRequired: v.cameraRequired,
-      microphoneRequired: v.microphoneRequired,
+      level: v.proctoringLevel,
       warningThreshold: Number(v.warningThreshold),
+      autoSubmit: v.proctoringLevel !== 'off' && v.autoSubmit,
+      allowBasicFallback: v.proctoringLevel === 'strict' && v.allowBasicFallback,
+      // What older versions stored; the server keeps these in step with the level.
+      fullScreenRequired: v.proctoringLevel !== 'off',
+      tabSwitchLogging: v.proctoringLevel !== 'off',
+      cameraRequired: v.proctoringLevel === 'strict',
+      microphoneRequired: false,
     },
     maxAttempts: Number(v.maxAttempts),
   }
@@ -52,10 +56,9 @@ export function toValues(a: FacultyAssessmentDetail): AssessmentValues {
       sectionId: q.sectionId,
       marks: q.marks,
     })),
-    fullScreenRequired: a.proctoring.fullScreenRequired,
-    tabSwitchLogging: a.proctoring.tabSwitchLogging,
-    cameraRequired: a.proctoring.cameraRequired,
-    microphoneRequired: a.proctoring.microphoneRequired,
+    proctoringLevel: a.proctoring.level,
+    autoSubmit: a.proctoring.autoSubmit,
+    allowBasicFallback: a.proctoring.allowBasicFallback,
     warningThreshold: String(a.proctoring.warningThreshold),
     maxAttempts: String(a.maxAttempts),
   }

@@ -32,7 +32,8 @@ Snapshot of the repository as of the hybrid AI program (Phases 1 to 4, 6 and 7 o
 | Question bank (faculty create, edit, retire, delete; 150 read-only seed questions), assessment builder, publish and unpublish, attempts list and marking of short answers | Real, behind flags `assessments.question_bank` and `assessments.mock_tests` (off by default) | `QuestionController`, `FacultyAssessmentController`, `R__SeedQuestionBank`, tables `question`, `assessment`, `assessment_question` |
 | Student tests (list, start, take with server timer, autosave, resume, auto-submit), results, per-topic progress and latest scores | Real, behind `assessments.mock_tests` and `assessments.results` (off by default) | `StudentAssessmentController`, `AttemptService`, `AttemptSweeper`, tables `attempt`, `answer` |
 | Student overview (except latest scores), onboarding, profile checklist, roadmap, training, practice, interviews, drives, feedback | UI only | hooks in `apps/web/src/lib/api/pending.ts` return empty results without a network call |
-| Faculty overview, students, student 360, mentoring, proctoring review | UI only | same |
+| Faculty overview, students, student 360, mentoring | UI only | same |
+| Proctoring: levels, consent, events, warnings, integrity reports, exemptions (flags `proctoring.*`, off by default) | Real (Phase 4) | `attempt`, `attempt_event`, `proctoring_exemption`, `attempt_review` |
 | T&P overview, analytics, drives, create drive, eligibility, shortlist, academic import, placements | UI only | same |
 | Admin audit log, admin settings | UI only | `useAuditLog` is pending; settings form calls `notifyUnavailable` |
 | Recruiter overview, drive, candidates | UI only | pending hooks |
@@ -434,7 +435,7 @@ PostgreSQL 18, UUID primary keys `DEFAULT uuidv7()`, `ddl-auto: validate`, all c
 | `resume_analysis` (V3) | saved analyses | `raw_text` (200 to 20,000 chars), `target_roles` JSONB, `result` JSONB, `confirmed_skills` JSONB, `engine_version`, `top_role`, `top_score` (0 to 100), `skill_count` | FK `student` cascade; index (student, created_at desc); GIN index on `result` |
 | `sign_in_event` (V6) | successful sign-ins for the admin chart | `user_id`, `signed_in_at` | FK cascade; index on time |
 | `question` (V13, rows from `R__SeedQuestionBank`) | the question bank | `seed_key` (unique, for seed rows), `type` (mcq_single, mcq_multi, numeric, short_answer, coding), `topic`, `department_id` (null means all), `difficulty`, `marks`, `explanation`, `options`, `numeric_answer`, `tolerance`, `accepted_answers`, `test_cases`, `status` (draft, in_review, approved, retired), `source` (seed or faculty), `created_by` (no foreign key, so seed rows survive account deletion) | |
-| `assessment` (V13) | a timed test | `title`, `track` (technical, aptitude, non_technical), `department_id` (null means all), `duration_minutes` (5 to 300), `starts_at`, `ends_at`, `total_marks`, `sections`, `proctoring` (stored, not enforced yet), `max_attempts` (1 to 10), `published`, `created_by` | FK `app_user` cascade |
+| `assessment` (V13) | a timed test | `title`, `track` (technical, aptitude, non_technical), `department_id` (null means all), `duration_minutes` (5 to 300), `starts_at`, `ends_at`, `total_marks`, `sections`, `proctoring` (JSON: `level` off, basic or strict; `warningThreshold`; `autoSubmit`; `allowBasicFallback`), `max_attempts` (1 to 10), `published`, `created_by` | FK `app_user` cascade |
 | `assessment_question` (V13) | questions in a test | `section_id`, `position`, `marks` | PK (assessment, question) |
 | `attempt` (V13) | one student's go at a test | `attempt_no`, `started_at`, `deadline_at` (started plus duration), `submitted_at`, `status` (in_progress, submitted, auto_submitted), `score`, `max_score`, `pending_count` | FKs cascade; unique (assessment, student, attempt_no) |
 | `answer` (V13) | saved answers | `response` (list of texts), `flagged`, `correct` (null while a teacher has to mark), `awarded`, `graded_by` | PK (attempt, question) |
@@ -462,7 +463,7 @@ Flyway history lives in `flyway_schema_history`. Repeatable migration: `R__SeedC
 | Other headers and CORS | stateless, CSRF disabled (bearer tokens); CORS only for `WEB_ORIGIN`; nosniff, frame deny, no-referrer, and `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'` on `/api/**` |
 | Demo accounts guard | `DemoAccountSeeder` refuses to start the API if enabled under a `prod` or `production` profile |
 
-**Privacy:** resume and job text are never logged: the request records override `toString`, the ai-service strips echoed input from error bodies and logs only exception types, and Hibernate's core logger is held at INFO. Only the owning student can read an analysis or match. Consent screens exist only as UI (proctoring); no recording or event logging exists.
+**Privacy:** resume and job text are never logged: the request records override `toString`, the ai-service strips echoed input from error bodies and logs only exception types, and Hibernate's core logger is held at INFO. Only the owning student can read an analysis or match. Proctored tests log only the event type, the time and the question number; no video, picture, audio or typed text is sent or stored, and the camera check runs in the browser.
 
 ---
 
@@ -480,12 +481,13 @@ Auth (public): `/login`, `/register`, `/forgot-password`, `/reset-password`, `/s
 | | `/s/resume` | analyzer input and history | Real | `/resumes/*`, `/roles` |
 | | `/s/resume/:id` | report with Skills, Gaps, Quality, Suggestions, Job match and AI insights (predicted field, meaning-level fit, how the layers work) | Real | `/resumes/analyses/{id}`, skills PATCH, `/jd-matches` |
 | | `/s/career` | roles and interests | Real | `/roles`, `/me/career-interests` |
-| | `/s/assessments`, `/s/assessments/:id/start`, `/s/assessments/:id/take` | test list (Available, Upcoming, In progress, Completed, Missed), rules page (consent, device check and full screen only when proctoring is on), the timed test | Real (flag `assessments.mock_tests`) | `/student/assessments*`, `/student/attempts/*` |
+| | `/s/assessments`, `/s/assessments/:id/start`, `/s/assessments/:id/take` | test list (Available, Upcoming, In progress, Completed, Missed), rules page (consent, device check and full screen only when proctoring is on), the timed test (with consent, camera step and warnings when proctored) | Real (flag `assessments.mock_tests`; proctoring by `proctoring.*`) | `/student/assessments*`, `/student/attempts/*` |
 | | `/s/results/:attemptId`, `/s/progress` | score, accuracy, topic breakdown, answer review; per-topic trend chart and table | Real (flag `assessments.results`) | `/student/attempts/{id}/result`, `/student/progress/topics` |
 | | `/s/roadmap`, `/s/training/technical`, `/s/training/non-technical`, `/s/training/:topic/:lesson`, `/s/practice/coding/:id`, `/s/interviews`, `/s/drives`, `/s/drives/:id`, `/s/feedback` | learning, drives | UI only | none (pending hooks) |
 | Faculty `/f` | `/f/questions`, `/f/questions/new`, `/f/questions/:id` | question bank list with filters, question form for every type | Real (flag `assessments.question_bank`) | `/faculty/questions*`, `/departments` |
 | | `/f/assessments`, `/f/assessments/new`, `/f/assessments/:id`, `/f/assessments/:id/results` | assessment list with publish, unpublish and delete, builder, attempts and marking of short answers | Real (flag `assessments.mock_tests`) | `/faculty/assessments*`, `/faculty/attempts/*` |
-| | `/f`, `/f/students`, `/f/students/:id`, `/f/mentoring`, `/f/proctoring` | mentoring, proctoring review | UI only | none |
+| | `/f`, `/f/students`, `/f/students/:id`, `/f/mentoring` | overview, students, mentoring | UI only | none |
+| | `/f/proctoring` | integrity reports: per-test table, event timeline, review outcome and notes, exemptions | Real (flag `proctoring.review`) | `/faculty/proctoring/attempts*`, `/faculty/assessments/{id}/exemptions` |
 | T&P `/tp` | `/tp`, `/tp/analytics`, `/tp/drives`, `/tp/drives/new`, `/tp/drives/:id/eligibility`, `/tp/drives/:id/shortlist`, `/tp/academic-import`, `/tp/placements` | drives and analytics | UI only | none |
 | Admin `/admin` | `/admin` | overview and charts | Real | `/admin/overview`, `/admin/stats/*` |
 | | `/admin/users` | users | Real | `/admin/users*`, `/departments` |
@@ -602,8 +604,8 @@ Input: synthetic fixture `apps/ai-service/tests/fixtures/resumes/01_cse_fullstac
 - The accuracy figure (1.0 precision and recall) is on synthetic, self-labelled resumes and should not be quoted as real-world accuracy. No test on real resumes was found.
 - Contact and CGPA extraction rely on regular expressions and miss unusual formats.
 - Real areas are admin, the resume analyzer and, behind flags that are off by default, the question bank and mock tests (Phase 2). T&P, recruiter, training, drives, coding, proctoring, notifications, audit log and settings have no backend and show empty states; their forms say saving is not available.
-- Mock tests: short answers are marked by hand only (there is no automatic matching of the accepted answers), there is no negative marking, coding questions cannot be used in a test yet, and the proctoring settings of an assessment are stored but not enforced. A question or assessment cannot be changed once a student has started it.
-- Proctoring is UI only: no consent storage, events, recording or review data.
+- Mock tests: short answers are marked by hand only (there is no automatic matching of the accepted answers), there is no negative marking, coding questions cannot be used in a test yet, and a coding question opens its practice problem in another tab, which a proctored test counts as a tab switch. A question or assessment cannot be changed once a student has started it.
+- Proctoring is a deterrent, not proof. It cannot see a second device, a person beside the student or a phone, and the camera check judges only the number of faces and the head turn, so glasses, poor light or a webcam placed to the side can raise false alerts. Events need human review. It needs a desktop browser with full screen.
 - `faculty_assignment` is created but unused. Department create and edit have no endpoint.
 - The ai-service has no authentication of its own; it relies on the internal Docker network.
 - No retention or purge job was found for tokens, login attempts, sign-in events or old analyses.
@@ -613,7 +615,7 @@ Input: synthetic fixture `apps/ai-service/tests/fixtures/resumes/01_cse_fullstac
 **Planned next (from `CLAUDE.md` and `docs/milestone-1-status.md`; none of it exists yet)**
 - Real-data student overview and a demo mode with labelled sample data.
 - PDF and image resume upload with OCR.
-- Secure proctoring logic, the eligibility engine and shortlists, drives, exports, recruiter access control, notification delivery, and the personalised roadmap.
+- The eligibility engine and shortlists, drives, exports, recruiter access control, notification delivery, and the personalised roadmap.
 - Evaluating all layers on real student resumes with consent; growing the taxonomy from reviewed NER candidates.
 - Learning from placement outcomes: no plan found beyond "continuous updates" listed as future.
 
@@ -641,3 +643,46 @@ Details and limits are in `docs/coding-practice.md`.
   during the attempt.
 - **Tests:** API unit and integration tests for the verdicts, limits, rate limit, endpoints, seed and
   coding in tests; `PistonIntegrationTest` and `e2e/coding.spec.ts` run in the `coding` CI job.
+
+## Addendum: Phase 4, proctoring
+
+Behind the flags `proctoring.monitoring`, `proctoring.camera_check` and `proctoring.review` (all off by
+default; the last two are named "Camera proctoring" and "Integrity reports"). A deterrent, not proof.
+
+- **Levels:** each assessment's `proctoring` JSON has `level` (`off`, `basic`, `strict`),
+  `warningThreshold` (1 to 20, default 5), `autoSubmit` and `allowBasicFallback`. The level a student gets is
+  limited by the flags: no `proctoring.monitoring` means off, no `proctoring.camera_check` turns strict into basic.
+- **Tables (V15):** `attempt` gains `shuffle_seed`, `session_id`, `session_seen_at`, `proctoring_level`,
+  `consented_at`, `warnings`, `extra_minutes`, `exempt`, `auto_reason`; new `attempt_event` (type, question
+  number, time, whether it was counted as a warning), `proctoring_exemption` and `attempt_review`.
+- **Events stored:** `tab_hidden`, `tab_visible`, `window_blur`, `window_focus`, `fullscreen_exit`,
+  `fullscreen_enter`, `copy_attempt`, `paste_attempt`, `context_menu`, `no_face`, `multiple_faces`, `face_away`,
+  `camera_lost`, `second_session`, `consent_given`, `camera_denied`. Never stored: video, frames, pictures,
+  audio, what the student typed or the page they switched to. The same event within a second is stored once
+  (camera events within 5 s), a tab hide that follows a counted blur is not counted twice, and an attempt keeps
+  at most 500 events.
+- **Camera check (browser only):** MediaPipe Tasks Vision 1.5.0 with the short-range face detector model
+  (`apps/web/public/mediapipe`, served from this site; the WASM is copied by a Vite plugin). About 1 frame a
+  second. `no_face` after 3 s, `multiple_faces` after 2 s, `face_away` after more than 5 s with the nose more
+  than half an eye distance from the middle of the eyes. One event per episode. The rules are pure code with unit
+  tests on made-up landmarks. The CSP allows `wasm-unsafe-eval` for it.
+- **Server-side, every mock test:** the server's deadline is the only clock and `AttemptSweeper` (every 15 s)
+  submits expired attempts, so a closed tab does not extend a test; answers are saved on change and every 20 s;
+  one active session per attempt (a second tab or device takes over, the first is paused and gets a 409
+  `session_replaced` on its next save); per-student seeded order of questions and of options.
+- **Student endpoints** (`STUDENT`), under `/api/v1/student`: `POST assessments/{id}/attempts` (now takes an
+  optional `{consent, camera}`; 409 `consent_required` or `camera_required`), `PUT attempts/{id}/session`,
+  `POST attempts/{id}/heartbeat`, `POST attempts/{id}/events` (flag `proctoring.monitoring`),
+  `GET attempts/{id}/events` (own events, after the attempt is over).
+- **Faculty endpoints** (`FACULTY`, only for tests they created), under `/api/v1/faculty`:
+  `GET/PUT assessments/{id}/exemptions`, `DELETE assessments/{id}/exemptions/{studentId}`,
+  `GET proctoring/attempts`, `GET proctoring/attempts/{id}`, `PUT proctoring/attempts/{id}/review`
+  (the last three also need `proctoring.review`).
+- **Web:** the consent, camera and full-screen steps on `/s/assessments/:id/start`; the proctoring panel,
+  warnings (announced with `aria-live`), pause dialog and camera preview in the test player; "Monitoring during
+  this test" on the result page; level, limit and fallback fields in the test builder; `/f/proctoring`
+  (per-test table, timeline, counts, review form, exemptions).
+- **Not built or limited:** it cannot see a second device or another person; the camera judges only the number
+  of faces and head turn; a coding question opens its problem in another tab, which counts as a tab switch in a
+  proctored test; there is no automatic action beyond the optional auto-submit; a reviewed outcome changes no
+  score.

@@ -86,12 +86,21 @@ export interface QuestionQuery {
 
 export type QuestionPage = Page<QuestionRow>
 
+/** How strictly a test is watched. Off, basic (full screen, tab switches, copy and paste) or strict (plus a camera check). */
+export type ProctoringLevel = 'off' | 'basic' | 'strict'
+
 export interface Proctoring {
+  level: ProctoringLevel
+  /** Warnings a student may be shown before the limit is reached. */
+  warningThreshold: number
+  /** Submit the attempt when the limit is reached. */
+  autoSubmit: boolean
+  /** Let a student whose camera is unavailable take a strict test at the basic level. */
+  allowBasicFallback: boolean
   fullScreenRequired: boolean
   tabSwitchLogging: boolean
   cameraRequired: boolean
   microphoneRequired: boolean
-  warningThreshold: number
 }
 
 export interface Section {
@@ -229,6 +238,17 @@ export interface SavedAnswer {
   flagged: boolean
 }
 
+/** How an open attempt is being watched, and the warnings shown so far. */
+export interface ProctoringState {
+  level: ProctoringLevel
+  warnings: number
+  warningLimit: number
+  autoSubmit: boolean
+  exempt: boolean
+  /** A strict test taken at the basic level because the camera was not used. */
+  cameraFallback: boolean
+}
+
 export interface AttemptView {
   attemptId: string
   assessmentId: string
@@ -240,6 +260,7 @@ export interface AttemptView {
   serverNow: string
   questions: TakeQuestion[]
   answers: SavedAnswer[]
+  proctoring: ProctoringState
 }
 
 export interface SubmitResult {
@@ -309,4 +330,87 @@ export interface ScoreSummary {
   percent: number
   at: string
   attemptId: string
+}
+
+/** What the student agreed to, and what their camera said, when starting a proctored test. */
+export interface StartBody {
+  consent: boolean
+  camera?: 'ok' | 'denied'
+}
+
+export interface Heartbeat {
+  /** False when another tab or device has taken the attempt over, or it is closed. */
+  active: boolean
+  status: string
+  deadlineAt: string
+  serverNow: string
+  warnings: number
+}
+
+export interface EventResult {
+  counted: boolean
+  warnings: number
+  warningLimit: number
+  autoSubmitted: boolean
+  status: string
+}
+
+export type ReviewOutcome = 'no_issue' | 'needs_discussion' | 'escalate'
+
+export interface ProctorAttemptRow {
+  id: string
+  assessmentId: string
+  assessmentTitle: string
+  studentName: string
+  rollNo: string
+  level: ProctoringLevel
+  warnings: number
+  warningLimit: number
+  eventCount: number
+  autoSubmitted: boolean
+  exempt: boolean
+  status: string
+  outcome: ReviewOutcome | null
+  startedAt: string
+}
+
+export interface ProctorEvent {
+  id: string
+  type: string
+  at: string
+  questionNo: number | null
+  counted: boolean
+}
+
+export interface ProctorAttemptDetail {
+  attempt: ProctorAttemptRow
+  autoReason: 'time' | 'warnings' | null
+  note: string | null
+  events: ProctorEvent[]
+  countsByType: Record<string, number>
+}
+
+export interface MyEvents {
+  level: ProctoringLevel
+  warnings: number
+  warningLimit: number
+  autoSubmitted: boolean
+  events: ProctorEvent[]
+}
+
+export interface Exemption {
+  studentId: string
+  studentName: string
+  studentEmail: string
+  extraMinutes: number
+  noCamera: boolean
+  note: string | null
+  createdAt: string
+}
+
+export interface ExemptionInput {
+  studentEmail: string
+  extraMinutes: number
+  noCamera: boolean
+  note?: string
 }

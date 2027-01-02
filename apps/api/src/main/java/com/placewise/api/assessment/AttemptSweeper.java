@@ -6,7 +6,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 /**
- * Every minute, submits the attempts whose time ran out, so a student who closed the tab still gets a
+ * Every 15 seconds, submits the attempts whose time ran out, so a student who closed the tab still gets a
  * score and the teacher sees the attempt. Only a count is logged.
  */
 @Component
@@ -20,7 +20,7 @@ class AttemptSweeper {
         this.attempts = attempts;
     }
 
-    @Scheduled(fixedDelayString = "${app.assessments.sweep-delay:PT1M}", initialDelayString = "PT30S")
+    @Scheduled(fixedDelayString = "${app.assessments.sweep-delay:PT15S}", initialDelayString = "PT30S")
     void sweep() {
         int closed = attempts.sweepExpired();
         if (closed > 0) {

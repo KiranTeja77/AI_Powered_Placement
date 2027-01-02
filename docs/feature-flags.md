@@ -30,8 +30,8 @@ interests, admin charts) are **on**. Every feature planned for the later phases 
 | Coding | `coding.authoring` | Problem authoring | Off | Faculty, Admin | Coding practice |
 | Coding | `coding.in_assessments` | Coding questions in tests | Off | Faculty, Student | Coding practice, Mock tests |
 | Proctoring | `proctoring.monitoring` | Proctoring | Off | Faculty, Student | Mock tests |
-| Proctoring | `proctoring.review` | Proctoring review queue | Off | Faculty | Proctoring |
-| Proctoring | `proctoring.camera_check` | Camera presence check | Off | Student | Proctoring |
+| Proctoring | `proctoring.review` | Integrity reports | Off | Faculty | Proctoring |
+| Proctoring | `proctoring.camera_check` | Camera proctoring | Off | Student | Proctoring |
 | Learning | `learning.catalogue` | Training catalogue | Off | Student | — |
 | Learning | `learning.roadmap` | Learning roadmap | Off | Student | Training catalogue |
 | Learning | `learning.ai_plan` | AI-written roadmap text | Off | Student | Learning roadmap |
@@ -85,9 +85,28 @@ The three assessment flags (Phase 2) switch on real screens and endpoints:
   `/api/v1/student/attempts/{id}/result`, `/progress/topics` and `/scores`. With it off, a finished
   test returns the student to the list and shows "Submitted" without a score.
 
-Proctoring is not enforced by these flags. The test page asks for consent, a device check and full
-screen only when `proctoring.monitoring` is on, and the proctoring settings of an assessment are
-stored but not acted on until Phase 4.
+Proctoring (Phase 4) is a deterrent, not proof, and the screens say so. Each test has a level set by
+faculty: Off, Basic or Strict.
+
+- `proctoring.monitoring` (Proctoring): the level setting in the test builder, the consent screen,
+  the warnings and the events. Basic requires full screen (a prompt to return when it is left),
+  logs tab and window switches and blocks copy, paste and right-click on questions (allowed in the
+  coding area). The teacher sets a warning limit (default 5) and can submit the test when it is
+  reached. Each event is the type, the time and the question number, nothing else. A student sees
+  their own list after the attempt.
+- `proctoring.camera_check` (Camera proctoring): makes a Strict test use the camera. The face
+  detector (MediaPipe Tasks Vision, files served from this site, no CDN) runs in the browser about
+  once a second and reports only "no face" (3 s), "more than one face" (2 s) or "looking away" (5 s).
+  No video, frame or picture is uploaded or stored. With the flag off a Strict test runs at Basic.
+  When the camera is denied the student can continue at Basic only if the teacher allowed that for
+  the test.
+- `proctoring.review` (Integrity reports): `/f/proctoring` with the per-test table, each attempt's
+  timeline, counts, review outcome and notes, and per-student exemptions (extra time, no camera).
+
+These apply to every mock test, proctored or not, and need no flag: the server keeps the time and
+submits at time-up even if the tab is closed, answers are saved on change and every 20 seconds, a
+second tab or device pauses the first (and logs an event when the test is proctored), and each
+student gets their own seeded order of questions and options.
 
 Notes on three flags:
 

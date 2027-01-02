@@ -4,20 +4,31 @@ import { DataTable } from '@/components/DataTable'
 import { EmptyState } from '@/components/EmptyState'
 import { StatusBadge } from '@/components/StatusBadge'
 import { Button } from '@/components/ui/button'
-import type { ProctorAttempt, ProctorEvent } from '@/lib/api/faculty-types'
+import type { ProctorAttemptDetail, ProctorAttemptRow } from '@/lib/api/assessment-types'
 import { ReviewPanel } from './ReviewPanel'
 
+const LEVEL = { off: 'Off', basic: 'Basic', strict: 'Strict' } as const
+const OUTCOME = {
+  no_issue: { tone: 'success', label: 'No issue' },
+  needs_discussion: { tone: 'warning', label: 'Needs discussion' },
+  escalate: { tone: 'danger', label: 'Escalated' },
+} as const
+
 interface ProctoringReviewProps {
-  attempts: ProctorAttempt[]
+  attempts: ProctorAttemptRow[]
   loading?: boolean
   error?: boolean
   onRetry?: () => void
   selectedId: string | null
   onSelect: (id: string) => void
-  events: ProctorEvent[]
+  detail: ProctorAttemptDetail | null
+  detailLoading?: boolean
+  tests: { id: string; title: string }[]
+  assessmentId: string
+  onAssessmentChange: (id: string) => void
 }
 
-/** The review queue beside the detail of the selected attempt. */
+/** The attempts of proctored tests beside the detail of the selected one. */
 export function ProctoringReview({
   attempts,
   loading,
@@ -25,26 +36,54 @@ export function ProctoringReview({
   onRetry,
   selectedId,
   onSelect,
-  events,
+  detail,
+  detailLoading,
+  tests,
+  assessmentId,
+  onAssessmentChange,
 }: ProctoringReviewProps) {
-  const columns: ColumnDef<ProctorAttempt, unknown>[] = [
-    { accessorKey: 'studentName', header: 'Student' },
+  const columns: ColumnDef<ProctorAttemptRow, unknown>[] = [
+    {
+      accessorKey: 'studentName',
+      header: 'Student',
+      cell: ({ row }) => (
+        <span className="flex flex-wrap items-center gap-2">
+          {row.original.studentName}
+          {row.original.exempt && <StatusBadge tone="neutral" label="Exempt" />}
+        </span>
+      ),
+    },
     {
       accessorKey: 'rollNo',
       header: 'Roll no',
       cell: ({ row }) => <span className="font-mono text-sm">{row.original.rollNo}</span>,
     },
     { accessorKey: 'assessmentTitle', header: 'Assessment' },
+    { accessorKey: 'level', header: 'Level', cell: ({ row }) => LEVEL[row.original.level] },
+    {
+      accessorKey: 'warnings',
+      header: 'Warnings',
+      meta: { numeric: true },
+      cell: ({ row }) => `${row.original.warnings} of ${row.original.warningLimit}`,
+    },
     { accessorKey: 'eventCount', header: 'Events', meta: { numeric: true } },
     {
-      accessorKey: 'status',
-      header: 'Status',
+      accessorKey: 'autoSubmitted',
+      header: 'Auto-submitted',
       cell: ({ row }) =>
-        row.original.status === 'pending' ? (
-          <StatusBadge tone="warning" label="Needs review" />
+        row.original.autoSubmitted ? <StatusBadge tone="warning" label="Yes" /> : 'No',
+    },
+    {
+      accessorKey: 'outcome',
+      header: 'Review',
+      cell: ({ row }) => {
+        const o = row.original.outcome
+        return o ? (
+          <StatusBadge tone={OUTCOME[o].tone} label={OUTCOME[o].label} />
         ) : (
-          <StatusBadge tone="success" label="Reviewed" />
-        ),
+          <StatusBadge tone="neutral" label="Not reviewed" />
+        )
+      },
     },
     {
       id: 'open',
@@ -64,23 +103,47 @@ export function ProctoringReview({
   ]
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
-      <DataTable
-        columns={columns}
-        data={attempts}
-        loading={loading}
-        error={error}
-        onRetry={onRetry}
-        searchLabel="Search attempts"
-        empty={
-          <EmptyState
-            icon={ShieldCheck}
-            title="Nothing to review"
-            description="Attempts with monitoring alerts appear here for you to review."
-          />
-        }
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
+      <div className="min-w-0 space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <label htmlFor="proctor-test" className="text-sm font-medium text-text">
+            Test
+          </label>
+          <select
+            id="proctor-test"
+            value={assessmentId}
+            onChange={(e) => onAssessmentChange(e.target.value)}
+            className="h-9 rounded-sm border border-border bg-surface px-2 text-base text-text"
+          >
+            <option value="">All tests</option>
+            {tests.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.title}
+              </option>
+            ))}
+          </select>
+        </div>
+        <DataTable
+          columns={columns}
+          data={attempts}
+          loading={loading}
+          error={error}
+          onRetry={onRetry}
+          searchLabel="Search attempts"
+          empty={
+            <EmptyState
+              icon={ShieldCheck}
+              title="Nothing to review"
+              description="Attempts of proctored tests appear here with their events once students have taken them."
+            />
+          }
+        />
+      </div>
+      <ReviewPanel
+        row={attempts.find((a) => a.id === selectedId) ?? null}
+        detail={detail}
+        loading={detailLoading}
       />
-      <ReviewPanel attempt={attempts.find((a) => a.id === selectedId) ?? null} events={events} />
     </div>
   )
 }

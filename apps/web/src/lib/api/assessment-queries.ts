@@ -1,6 +1,12 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { facultyApi, studentApi } from './assessment-api'
-import type { AssessmentInput, QuestionInput, QuestionQuery } from './assessment-types'
+import type {
+  AssessmentInput,
+  ExemptionInput,
+  QuestionInput,
+  QuestionQuery,
+  ReviewOutcome,
+} from './assessment-types'
 
 // ---- faculty ------------------------------------------------------------------------------------
 
@@ -119,6 +125,66 @@ export function useMarkAnswer(assessmentId: string) {
   })
 }
 
+// ---- proctoring (faculty) -----------------------------------------------------------------------
+
+export function useProctorAttempts(assessmentId?: string) {
+  return useQuery({
+    queryKey: ['proctor-attempts', assessmentId ?? 'all'],
+    queryFn: () => facultyApi.proctorAttempts(assessmentId),
+  })
+}
+
+export function useProctorAttempt(attemptId: string | null) {
+  return useQuery({
+    queryKey: ['proctor-attempt', attemptId],
+    queryFn: () => facultyApi.proctorAttempt(attemptId ?? ''),
+    enabled: Boolean(attemptId),
+    retry: false,
+  })
+}
+
+export function useReviewAttempt(attemptId: string) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (v: { outcome: ReviewOutcome; note: string }) =>
+      facultyApi.review(attemptId, v.outcome, v.note),
+    onSuccess: (detail) => {
+      client.setQueryData(['proctor-attempt', attemptId], detail)
+      void client.invalidateQueries({ queryKey: ['proctor-attempts'] })
+    },
+  })
+}
+
+export function useExemptions(assessmentId: string | undefined) {
+  return useQuery({
+    queryKey: ['exemptions', assessmentId],
+    queryFn: () => facultyApi.exemptions(assessmentId ?? ''),
+    enabled: Boolean(assessmentId),
+  })
+}
+
+export function useGrantExemption(assessmentId: string) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (body: ExemptionInput) => facultyApi.exempt(assessmentId, body),
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: ['exemptions', assessmentId] })
+      void client.invalidateQueries({ queryKey: ['proctor-attempts'] })
+    },
+  })
+}
+
+export function useRemoveExemption(assessmentId: string) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (studentId: string) => facultyApi.removeExemption(assessmentId, studentId),
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: ['exemptions', assessmentId] })
+      void client.invalidateQueries({ queryKey: ['proctor-attempts'] })
+    },
+  })
+}
+
 // ---- student ------------------------------------------------------------------------------------
 
 export function useAssessments() {
@@ -129,6 +195,15 @@ export function useAssessment(id: string) {
   return useQuery({
     queryKey: ['assessment', id],
     queryFn: () => studentApi.assessment(id),
+    retry: false,
+  })
+}
+
+/** The monitoring events of the student's own finished attempt. Quiet when proctoring is off. */
+export function useMyEvents(attemptId: string) {
+  return useQuery({
+    queryKey: ['attempt-events', attemptId],
+    queryFn: () => studentApi.myEvents(attemptId),
     retry: false,
   })
 }

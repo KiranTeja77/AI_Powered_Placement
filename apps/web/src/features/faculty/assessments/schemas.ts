@@ -39,11 +39,10 @@ export const assessmentSchema = z
     questions: z.array(
       z.object({ id: z.string(), text: z.string(), sectionId: z.string(), marks: z.number() }),
     ),
-    fullScreenRequired: z.boolean(),
-    tabSwitchLogging: z.boolean(),
-    cameraRequired: z.boolean(),
-    microphoneRequired: z.boolean(),
-    warningThreshold: numberIn(1, 10, 'a warning threshold'),
+    proctoringLevel: z.enum(['off', 'basic', 'strict']),
+    autoSubmit: z.boolean(),
+    allowBasicFallback: z.boolean(),
+    warningThreshold: numberIn(1, 20, 'a warning limit'),
     maxAttempts: numberIn(1, 10, 'the number of attempts'),
   })
   .superRefine((a, ctx) => {

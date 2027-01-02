@@ -2,39 +2,61 @@
  * Labelled sample content for laying out the proctoring review in the component catalogue.
  * It is imported only by the development catalogue and never by an app route.
  */
-import type { ProctorAttempt, ProctorEvent } from '@/lib/api/faculty-types'
+import type { ProctorAttemptDetail, ProctorAttemptRow } from '@/lib/api/assessment-types'
 
-export const SAMPLE_ATTEMPTS: ProctorAttempt[] = [
+const base = {
+  assessmentId: 'sample',
+  level: 'basic' as const,
+  warningLimit: 5,
+  autoSubmitted: false,
+  exempt: false,
+  status: 'submitted',
+  startedAt: '2026-11-10T10:00:00Z',
+}
+
+export const SAMPLE_ATTEMPTS: ProctorAttemptRow[] = [
   {
+    ...base,
     id: 'a1',
+    assessmentTitle: 'Sample aptitude test',
     studentName: 'Sample Student A',
     rollNo: '21CS101',
-    assessmentTitle: 'Sample aptitude test',
+    warnings: 4,
     eventCount: 5,
-    status: 'pending',
+    outcome: null,
   },
   {
+    ...base,
     id: 'a2',
+    assessmentTitle: 'Sample aptitude test',
     studentName: 'Sample Student B',
     rollNo: '21CS102',
-    assessmentTitle: 'Sample aptitude test',
+    warnings: 1,
     eventCount: 2,
-    status: 'pending',
+    outcome: null,
   },
   {
+    ...base,
     id: 'a3',
+    assessmentTitle: 'Sample core CS test',
     studentName: 'Sample Student C',
     rollNo: '21EC103',
-    assessmentTitle: 'Sample core CS test',
+    warnings: 0,
     eventCount: 1,
-    status: 'reviewed',
+    outcome: 'no_issue',
   },
 ]
 
-export const SAMPLE_EVENTS: ProctorEvent[] = [
-  { id: 'e1', type: 'Left full screen', at: '2026-11-10T10:12:04Z', durationSeconds: 18 },
-  { id: 'e2', type: 'Switched to another tab', at: '2026-11-10T10:14:40Z', durationSeconds: 42 },
-  { id: 'e3', type: 'Camera disconnected', at: '2026-11-10T10:21:09Z', durationSeconds: 7 },
-  { id: 'e4', type: 'Pasted text', at: '2026-11-10T10:30:51Z', durationSeconds: null },
-  { id: 'e5', type: 'Left full screen', at: '2026-11-10T10:41:30Z', durationSeconds: 11 },
-]
+export const SAMPLE_DETAIL: ProctorAttemptDetail = {
+  attempt: SAMPLE_ATTEMPTS[0]!,
+  autoReason: null,
+  note: null,
+  countsByType: { fullscreen_exit: 2, tab_hidden: 1, paste_attempt: 1, camera_lost: 1 },
+  events: [
+    { id: 'e1', type: 'fullscreen_exit', at: '2026-11-10T10:12:04Z', questionNo: 3, counted: true },
+    { id: 'e2', type: 'tab_hidden', at: '2026-11-10T10:14:40Z', questionNo: 4, counted: true },
+    { id: 'e3', type: 'camera_lost', at: '2026-11-10T10:21:09Z', questionNo: 6, counted: true },
+    { id: 'e4', type: 'paste_attempt', at: '2026-11-10T10:30:51Z', questionNo: 8, counted: true },
+    { id: 'e5', type: 'fullscreen_exit', at: '2026-11-10T10:41:30Z', questionNo: 9, counted: true },
+  ],
+}

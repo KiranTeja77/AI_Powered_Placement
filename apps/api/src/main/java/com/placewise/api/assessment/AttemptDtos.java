@@ -30,10 +30,17 @@ final class AttemptDtos {
 
     record SavedAnswer(UUID questionId, List<String> values, boolean flagged) {}
 
+    /**
+     * How an attempt is being proctored: "off", "basic" or "strict" (the level it was really taken at, which
+     * can be lower than the test's when the camera was not used), the warnings shown so far and the limit.
+     */
+    record ProctoringState(String level, int warnings, int warningLimit, boolean autoSubmit, boolean exempt,
+            boolean cameraFallback) {}
+
     /** Everything the test player needs, including after a refresh. */
     record AttemptView(UUID attemptId, UUID assessmentId, String title, int attemptNo, String status,
             Instant startedAt, Instant deadlineAt, Instant serverNow, List<TakeQuestion> questions,
-            List<SavedAnswer> answers) {}
+            List<SavedAnswer> answers, ProctoringState proctoring) {}
 
     record AnswerRequest(@NotNull @Size(max = 20) List<@Size(max = 2000) String> values, boolean flagged) {}
 

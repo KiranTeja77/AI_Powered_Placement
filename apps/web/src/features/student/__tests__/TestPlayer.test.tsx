@@ -10,7 +10,13 @@ vi.mock('../assessments/useFullscreen', () => ({
   useFullscreen: () => ({ ...fullscreen.value, enter: vi.fn(), exit: vi.fn() }),
 }))
 
-const api = vi.hoisted(() => ({ saveAnswer: vi.fn(), submit: vi.fn() }))
+const api = vi.hoisted(() => ({
+  saveAnswer: vi.fn(),
+  submit: vi.fn(),
+  claimSession: vi.fn(),
+  heartbeat: vi.fn(),
+  sendEvent: vi.fn(),
+}))
 vi.mock('@/lib/api/assessment-api', () => ({ studentApi: api }))
 
 const base = { marks: 1, section: 'Section A' }
@@ -34,6 +40,14 @@ function attempt(over: Partial<AttemptView> = {}): AttemptView {
     serverNow: NOW,
     questions: QUESTIONS,
     answers: [],
+    proctoring: {
+      level: 'off',
+      warnings: 0,
+      warningLimit: 5,
+      autoSubmit: false,
+      exempt: false,
+      cameraFallback: false,
+    },
     ...over,
   }
 }
@@ -46,6 +60,12 @@ function setup(over: Partial<AttemptView> = {}, props: { monitored?: boolean } =
 
 beforeEach(() => {
   fullscreen.value = { supported: true, active: true, error: null }
+  const held = { active: true, status: 'in_progress', serverNow: NOW }
+  api.claimSession.mockReset().mockResolvedValue(held)
+  api.heartbeat.mockReset().mockResolvedValue(held)
+  api.sendEvent
+    .mockReset()
+    .mockResolvedValue({ counted: false, warnings: 0, warningLimit: 5, autoSubmitted: false })
   api.saveAnswer.mockReset().mockResolvedValue(undefined)
   api.submit.mockReset().mockResolvedValue({
     attemptId: 'att-1',
@@ -112,7 +132,7 @@ describe('TestPlayer', () => {
     await userEvent.click(screen.getByRole('radio', { name: 'Two' }))
     expect(api.saveAnswer).not.toHaveBeenCalled()
     await act(() => vi.advanceTimersByTimeAsync(1000))
-    expect(api.saveAnswer).toHaveBeenCalledWith('att-1', 'a', ['Two'], false)
+    expect(api.saveAnswer).toHaveBeenCalledWith('att-1', 'a', ['Two'], false, expect.any(String))
     expect(screen.getByText('All answers saved')).toBeInTheDocument()
   })
 
@@ -156,7 +176,7 @@ describe('TestPlayer', () => {
     await userEvent.click(
       within(await screen.findByRole('dialog')).getByRole('button', { name: 'Submit assessment' }),
     )
-    expect(api.saveAnswer).toHaveBeenCalledWith('att-1', 'a', ['One'], false)
+    expect(api.saveAnswer).toHaveBeenCalledWith('att-1', 'a', ['One'], false, expect.any(String))
     expect(api.submit).toHaveBeenCalledWith('att-1')
     expect(onFinished).toHaveBeenCalledWith(expect.objectContaining({ score: 1 }))
   })

@@ -170,11 +170,19 @@ export async function createQuestion(page: Page, text: string) {
   await expect(page).toHaveURL(/\/f\/questions$/)
 }
 
+export interface ProctoringChoice {
+  level: 'basic' | 'strict'
+  warningLimit?: string
+  autoSubmit?: boolean
+  allowBasicFallback?: boolean
+}
+
 export async function publishAssessment(
   page: Page,
   title: string,
   questionText: string,
   totalMarks = '1',
+  proctoring?: ProctoringChoice,
 ) {
   await page.goto('/f/assessments/new')
   await page.getByLabel('Title').fill(title)
@@ -187,6 +195,17 @@ export async function publishAssessment(
   await page.getByRole('checkbox', { name: new RegExp(questionText) }).click()
   await page.getByRole('button', { name: 'Add selected' }).click()
   await expect(page.getByLabel('Total marks')).toHaveValue(totalMarks)
+  if (proctoring) {
+    await page.getByRole('radio', { name: new RegExp(proctoring.level, 'i') }).click()
+    if (proctoring.warningLimit)
+      await page.getByLabel('Warning limit').fill(proctoring.warningLimit)
+    if (proctoring.autoSubmit)
+      await page.getByRole('switch', { name: 'Submit when the limit is reached' }).click()
+    if (proctoring.allowBasicFallback)
+      await page
+        .getByRole('switch', { name: 'Allow the basic level if the camera is not available' })
+        .click()
+  }
   await page.getByRole('button', { name: 'Publish' }).click()
   await expect(page).toHaveURL(/\/f\/assessments$/)
 }

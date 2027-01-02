@@ -1,44 +1,43 @@
 import { useId } from 'react'
-import { Controller, type Control, type FieldErrors, type UseFormRegister } from 'react-hook-form'
+import {
+  Controller,
+  type Control,
+  type FieldErrors,
+  type UseFormRegister,
+  useWatch,
+} from 'react-hook-form'
 import { TextField } from '@/components/TextField'
 import { Label } from '@/components/ui/label'
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Switch } from '@/components/ui/switch'
 import type { AssessmentValues } from './schemas'
 
-type SwitchName =
-  'fullScreenRequired' | 'tabSwitchLogging' | 'cameraRequired' | 'microphoneRequired'
+const LEVELS = [
+  {
+    value: 'off',
+    label: 'Off',
+    help: 'Nothing is watched. Answers are still saved, timed and shuffled for every student.',
+  },
+  {
+    value: 'basic',
+    label: 'Basic',
+    help: 'Full screen is required, and leaving the tab or window, copying, pasting and right-clicking are logged as warnings.',
+  },
+  {
+    value: 'strict',
+    label: 'Strict',
+    help: 'Basic, plus a camera check in the browser: no face, more than one face, or looking away for more than five seconds. Video stays on the device.',
+  },
+] as const
 
-const SWITCHES: { name: SwitchName; label: string; help: string }[] = [
-  {
-    name: 'fullScreenRequired',
-    label: 'Require full screen',
-    help: 'Students must enter full screen to start. Leaving it shows a warning and is logged for review.',
-  },
-  {
-    name: 'tabSwitchLogging',
-    label: 'Log tab and window switches',
-    help: 'Records when a student leaves the test tab, with the time and how long they were away.',
-  },
-  {
-    name: 'cameraRequired',
-    label: 'Require camera',
-    help: 'Students must pass a camera check before starting. Nothing is recorded in this version.',
-  },
-  {
-    name: 'microphoneRequired',
-    label: 'Require microphone',
-    help: 'Students must pass a microphone check before starting. Nothing is recorded in this version.',
-  },
-]
-
-function Row({
+function Toggle({
   control,
   name,
   label,
   help,
 }: {
   control: Control<AssessmentValues>
-  name: SwitchName
+  name: 'autoSubmit' | 'allowBasicFallback'
   label: string
   help: string
 }) {
@@ -73,28 +72,70 @@ interface ProctoringFieldsProps {
   errors: FieldErrors<AssessmentValues>
 }
 
-/** What the monitoring covers for this assessment, each setting explained. */
+/** How closely the test is watched, and what happens at the warning limit. */
 export function ProctoringFields({ control, register, errors }: ProctoringFieldsProps) {
+  const level = useWatch({ control, name: 'proctoringLevel' })
+  const legend = useId()
   return (
     <div>
       <p className="text-sm text-text-muted">
-        Alerts are signals for review, not proof of misconduct. Students see these settings before
-        they consent.
+        Proctoring is a deterrent, not proof. Alerts are signals for a person to review. Students
+        read what is watched and must agree before they start.
       </p>
-      <div className="divide-y divide-border">
-        {SWITCHES.map((s) => (
-          <Row key={s.name} control={control} {...s} />
-        ))}
-      </div>
-      <div className="max-w-xs pt-3">
-        <TextField
-          label="Warning threshold"
-          inputMode="numeric"
-          hint="Number of events after which an attempt is flagged for review."
-          error={errors.warningThreshold?.message}
-          {...register('warningThreshold')}
-        />
-      </div>
+      <p id={legend} className="pt-3 text-base font-medium text-text">
+        Proctoring level
+      </p>
+      <Controller
+        control={control}
+        name="proctoringLevel"
+        render={({ field }) => (
+          <RadioGroup
+            aria-labelledby={legend}
+            value={field.value}
+            onValueChange={field.onChange}
+            className="gap-0 divide-y divide-border"
+          >
+            {LEVELS.map((l) => (
+              <div key={l.value} className="flex items-start gap-3 py-3">
+                <RadioGroupItem id={`level-${l.value}`} value={l.value} className="mt-1" />
+                <div>
+                  <Label htmlFor={`level-${l.value}`}>{l.label}</Label>
+                  <p className="text-sm text-text-muted">{l.help}</p>
+                </div>
+              </div>
+            ))}
+          </RadioGroup>
+        )}
+      />
+      {level !== 'off' && (
+        <div className="border-t border-border pt-3">
+          <div className="max-w-xs">
+            <TextField
+              label="Warning limit"
+              inputMode="numeric"
+              hint="Each warning is shown to the student. Default 5."
+              error={errors.warningThreshold?.message}
+              {...register('warningThreshold')}
+            />
+          </div>
+          <div className="divide-y divide-border">
+            <Toggle
+              control={control}
+              name="autoSubmit"
+              label="Submit when the limit is reached"
+              help="The attempt is submitted with the answers saved so far. Off means the student can go on, and the teacher sees the warnings."
+            />
+            {level === 'strict' && (
+              <Toggle
+                control={control}
+                name="allowBasicFallback"
+                label="Allow the basic level if the camera is not available"
+                help="A student whose camera is blocked or missing can still take the test at the basic level. It is noted in the report."
+              />
+            )}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

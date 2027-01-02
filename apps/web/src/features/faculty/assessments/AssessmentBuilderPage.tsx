@@ -39,11 +39,10 @@ const BLANK: AssessmentValues = {
   endsAt: '',
   sections: [firstSection()],
   questions: [],
-  fullScreenRequired: true,
-  tabSwitchLogging: true,
-  cameraRequired: false,
-  microphoneRequired: false,
-  warningThreshold: '3',
+  proctoringLevel: 'off',
+  autoSubmit: false,
+  allowBasicFallback: false,
+  warningThreshold: '5',
   maxAttempts: '1',
 }
 

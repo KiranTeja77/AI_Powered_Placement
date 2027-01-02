@@ -1,15 +1,20 @@
-import { ClipboardList, ListChecks, Maximize, ShieldCheck, Video } from 'lucide-react'
+import { ClipboardList, ListChecks, Maximize, ShieldCheck } from 'lucide-react'
+import { toast } from 'sonner'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { PageHeader } from '@/components/PageHeader'
 import { StatusBadge } from '@/components/StatusBadge'
 import { Button } from '@/components/ui/button'
+import { studentApi } from '@/lib/api/assessment-api'
+import type { ProctoringLevel } from '@/lib/api/assessment-types'
+import { describeError } from '@/lib/api/errors'
 import { FEATURE } from '@/features/flags/keys'
 import { useFeature } from '@/features/flags/useFeatures'
 import { useAssessment } from '@/lib/api/assessment-queries'
 import { formatDateTime, formatMinutes } from '@/lib/format'
 import { Section } from '@/components/Section'
-import { DeviceCheck } from './DeviceCheck'
+import { CameraStep } from './CameraStep'
+import { FullscreenStep } from './FullscreenStep'
 import { MonitoringDisclosure } from './MonitoringDisclosure'
 import { useFullscreen } from './useFullscreen'
 import { useMediaCheck } from './useMediaCheck'
@@ -24,6 +29,7 @@ const RULES = [
 ]
 
 const MONITORED_RULE = 'Stay on this tab, in full screen, for the whole assessment.'
+const STRICT_RULE = 'Keep your face in view of the camera. The check runs in this browser only.'
 
 function Done({ done }: { done: boolean }) {
   return <StatusBadge tone={done ? 'success' : 'neutral'} label={done ? 'Done' : 'Not done'} />
@@ -38,26 +44,53 @@ function Detail({ label, value }: { label: string; value: string }) {
   )
 }
 
-/** Everything a student does before a test: read the rules, consent, check devices, go full screen. */
+/** Everything a student does before a test: read the rules, consent, check the camera, go full screen. */
 export default function StartPage() {
   const { id = '' } = useParams()
   const navigate = useNavigate()
   const query = useAssessment(id)
   const assessment = query.data
-  const monitored = useFeature(FEATURE.proctoring)
+  const proctoringOn = useFeature(FEATURE.proctoring)
+  const cameraOn = useFeature(FEATURE.cameraCheck)
+  // The level this student will really get: the test's level, limited by the flags that are on.
+  const level: ProctoringLevel = !proctoringOn
+    ? 'off'
+    : assessment?.proctoring.level === 'strict' && !cameraOn
+      ? 'basic'
+      : (assessment?.proctoring.level ?? 'off')
+  const monitored = level !== 'off'
+  const strict = level === 'strict'
+  const fallbackAllowed = assessment?.proctoring.allowBasicFallback === true
   const [consented, setConsented] = useState(false)
-  const media = useMediaCheck()
+  const [withoutCamera, setWithoutCamera] = useState(false)
+  const [starting, setStarting] = useState(false)
+  const media = useMediaCheck({ audio: false })
   const fullscreen = useFullscreen()
 
-  const devicesDone = media.status === 'ready'
-  const remaining = !monitored
-    ? []
-    : [
-        !consented && 'agree to monitoring',
-        !devicesDone && 'check your camera and microphone',
-        !fullscreen.active && 'enter full screen',
-      ].filter((x): x is string => Boolean(x))
+  const cameraDone = media.status === 'ready' || (withoutCamera && fallbackAllowed)
+  const remaining = [
+    !assessment && 'wait for the assessment to load',
+    monitored && !consented && 'agree to monitoring',
+    strict && !cameraDone && 'check your camera',
+    monitored && !fullscreen.active && 'enter full screen',
+  ].filter((x): x is string => Boolean(x))
   const ready = remaining.length === 0
+
+  // The server records the consent and the camera result, and refuses a proctored start without them.
+  async function begin() {
+    setStarting(true)
+    try {
+      await studentApi.start(
+        id,
+        monitored ? { consent: true, camera: withoutCamera ? 'denied' : 'ok' } : undefined,
+      )
+      media.stop()
+      navigate(`/s/assessments/${id}/take`)
+    } catch (error) {
+      setStarting(false)
+      toast.error(`The assessment could not be started. ${describeError(error)}`)
+    }
+  }
 
   return (
     <>
@@ -90,7 +123,11 @@ export default function StartPage() {
           description="Read these before you begin."
         >
           <ul className="list-disc space-y-1 py-4 pr-4 pl-9 text-base text-text">
-            {(monitored ? [...RULES, MONITORED_RULE] : RULES).map((rule) => (
+            {[
+              ...RULES,
+              ...(monitored ? [MONITORED_RULE] : []),
+              ...(strict ? [STRICT_RULE] : []),
+            ].map((rule) => (
               <li key={rule}>{rule}</li>
             ))}
           </ul>
@@ -104,59 +141,36 @@ export default function StartPage() {
               tone="teal"
               action={<Done done={consented} />}
             >
-              <MonitoringDisclosure consented={consented} onConsentChange={setConsented} />
+              <MonitoringDisclosure
+                level={level}
+                consented={consented}
+                onConsentChange={setConsented}
+              />
             </Section>
 
-            <Section
-              title="3. Camera and microphone"
-              icon={Video}
-              tone="primary"
-              action={<Done done={devicesDone} />}
-            >
-              <DeviceCheck check={media} />
-            </Section>
+            {strict && (
+              <CameraStep
+                check={media}
+                done={cameraDone}
+                fallbackAllowed={fallbackAllowed}
+                withoutCamera={withoutCamera}
+                onContinueWithout={() => setWithoutCamera(true)}
+              />
+            )}
 
             <Section
-              title="4. Full screen"
+              title={strict ? '4. Full screen' : '3. Full screen'}
               icon={Maximize}
               tone="primary"
               action={<Done done={fullscreen.active} />}
             >
-              <div className="space-y-3 p-4">
-                <p className="text-base text-text">
-                  The assessment runs in full screen. Leaving it shows a warning and may raise an
-                  alert for review.
-                </p>
-                {fullscreen.active ? (
-                  <Button variant="secondary" size="sm" onClick={() => void fullscreen.exit()}>
-                    Leave full screen
-                  </Button>
-                ) : (
-                  <Button
-                    variant="secondary"
-                    disabled={!fullscreen.supported}
-                    onClick={() => void fullscreen.enter()}
-                  >
-                    <Maximize /> Enter full screen
-                  </Button>
-                )}
-                {!fullscreen.supported && (
-                  <p role="alert" className="text-base text-danger">
-                    This browser does not support full screen. Use a current desktop browser.
-                  </p>
-                )}
-                {fullscreen.error && (
-                  <p role="alert" className="text-base text-danger">
-                    {fullscreen.error}
-                  </p>
-                )}
-              </div>
+              <FullscreenStep fullscreen={fullscreen} />
             </Section>
           </>
         )}
 
         <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">
-          <Button disabled={!ready} onClick={() => navigate(`/s/assessments/${id}/take`)}>
+          <Button disabled={!ready || starting} onClick={() => void begin()}>
             Start assessment
           </Button>
           <Link to="/s/assessments" className="text-base text-primary hover:underline">

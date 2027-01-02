@@ -8,8 +8,6 @@ import { assessmentSchema } from '../assessments/schemas'
 import FacultyOverviewPage from '../overview/FacultyOverviewPage'
 import MentoringPage from '../mentoring/MentoringPage'
 import { noteSchema } from '../mentoring/schemas'
-import ProctoringPage from '../proctoring/ProctoringPage'
-import { ReviewPanel } from '../proctoring/ReviewPanel'
 import { reviewSchema } from '../proctoring/reviewSchema'
 import QuestionFormPage from '../questions/QuestionFormPage'
 import { questionSchema, type QuestionValues } from '../questions/schemas'
@@ -40,7 +38,6 @@ describe.each([
   ['overview', <FacultyOverviewPage />, 'No students need attention'],
   ['students', <StudentsPage />, 'No students assigned yet'],
   ['mentoring', <MentoringPage />, 'No mentoring notes yet'],
-  ['proctoring', <ProctoringPage />, 'Nothing to review'],
 ])('%s', (_name, page, title) => {
   it(`shows "${title}" without calling the network`, () => {
     renderScreen(page)
@@ -61,14 +58,6 @@ describe('faculty pages', () => {
   it('student 360 says when the student cannot be found', () => {
     renderScreen(<Student360Page />, { route: '/f/students/x', path: '/f/students/:id' })
     expect(screen.getByText('Student not found')).toBeInTheDocument()
-  })
-
-  it('proctoring always carries the signals note, and asks for a selection', () => {
-    renderScreen(<ProctoringPage />)
-    expect(screen.getByRole('note')).toHaveTextContent(
-      'Alerts are signals for review, not proof of misconduct.',
-    )
-    expect(screen.getByText('Select an attempt')).toBeInTheDocument()
   })
 
   it('editing an unknown question is not found, creating one shows the form', async () => {
@@ -173,10 +162,9 @@ describe('other schemas', () => {
     endsAt: '2026-12-01T12:00',
     sections: [sec],
     questions: [],
-    fullScreenRequired: true,
-    tabSwitchLogging: true,
-    cameraRequired: false,
-    microphoneRequired: false,
+    proctoringLevel: 'basic',
+    autoSubmit: false,
+    allowBasicFallback: false,
     warningThreshold: '3',
     maxAttempts: '1',
   }
@@ -189,7 +177,7 @@ describe('other schemas', () => {
         .success,
     ).toBe(false)
     expect(assessmentSchema.safeParse({ ...base, durationMinutes: '2' }).success).toBe(false)
-    expect(assessmentSchema.safeParse({ ...base, warningThreshold: '11' }).success).toBe(false)
+    expect(assessmentSchema.safeParse({ ...base, warningThreshold: '21' }).success).toBe(false)
   })
 
   it('review: notes are required unless there is no issue', () => {
@@ -224,46 +212,6 @@ describe('mentoring note dialog', () => {
   })
 })
 
-describe('review panel', () => {
-  const attempt = {
-    id: 'a',
-    studentName: 'Sample Student',
-    rollNo: '21CS1',
-    assessmentTitle: 'Sample test',
-    eventCount: 1,
-    status: 'pending' as const,
-  }
-
-  it('lists events and requires notes for anything but no issue', async () => {
-    renderScreen(
-      <ReviewPanel
-        attempt={attempt}
-        events={[
-          { id: 'e', type: 'Left full screen', at: '2026-11-10T10:00:00Z', durationSeconds: 65 },
-        ]}
-      />,
-    )
-    expect(screen.getByText('Left full screen')).toBeInTheDocument()
-    expect(screen.getByText(/1:05/)).toBeInTheDocument()
-
-    await userEvent.click(screen.getByRole('button', { name: 'Save review' }))
-    expect(await screen.findByText('Choose an outcome')).toBeInTheDocument()
-
-    await userEvent.click(screen.getByRole('radio', { name: /Escalate/ }))
-    await userEvent.click(screen.getByRole('button', { name: 'Save review' }))
-    expect(await screen.findByText(/Write what you saw and why/)).toBeInTheDocument()
-
-    await userEvent.click(screen.getByRole('radio', { name: /No issue/ }))
-    await userEvent.click(screen.getByRole('button', { name: 'Save review' }))
-    await waitFor(() => expect(toast).toHaveBeenCalledWith("Saving isn't available yet"))
-  })
-
-  it('shows an empty state when an attempt has no events', () => {
-    renderScreen(<ReviewPanel attempt={attempt} events={[]} />)
-    expect(screen.getByText('No events recorded')).toBeInTheDocument()
-  })
-})
-
 describe('assessment builder', () => {
   it('reorders sections and refuses to publish an invalid form', async () => {
     renderScreen(<AssessmentBuilderPage />)
@@ -285,16 +233,22 @@ describe('assessment builder', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Preview' }))
     const dialog = await screen.findByRole('dialog', { name: 'Untitled assessment' })
     expect(dialog).toHaveTextContent('This assessment has no questions yet')
-    expect(dialog).toHaveTextContent('Full screenRequired')
+    expect(dialog).toHaveTextContent('ProctoringOff')
   })
 
-  it('explains every proctoring setting', () => {
+  it('explains every proctoring level and that alerts are not proof', async () => {
     renderScreen(<AssessmentBuilderPage />)
-    expect(screen.getByText(/Students must enter full screen to start/)).toBeInTheDocument()
-    expect(screen.getByText(/Records when a student leaves the test tab/)).toBeInTheDocument()
-    expect(screen.getByRole('switch', { name: 'Require camera' })).not.toBeChecked()
+    expect(screen.getByRole('radio', { name: /Off/ })).toBeChecked()
+    expect(screen.getByText(/Nothing is watched/)).toBeInTheDocument()
+    expect(screen.getByText(/Full screen is required, and leaving the tab/)).toBeInTheDocument()
+    expect(screen.getByText(/a camera check in the browser/)).toBeInTheDocument()
+    expect(screen.getByText(/deterrent, not proof/)).toBeInTheDocument()
+    expect(screen.queryByLabelText('Warning limit')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('radio', { name: /Strict/ }))
+    expect(screen.getByLabelText('Warning limit')).toHaveValue('5')
     expect(
-      screen.getByText(/Alerts are signals for review, not proof of misconduct/),
-    ).toBeInTheDocument()
+      screen.getByRole('switch', { name: /Submit when the limit is reached/ }),
+    ).not.toBeChecked()
+    expect(screen.getByRole('switch', { name: /basic level/ })).toBeInTheDocument()
   })
 })

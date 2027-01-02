@@ -155,7 +155,7 @@ describe('navigation', () => {
     )
     expect(screen.getByRole('link', { name: 'Question bank' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Students' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: 'Proctoring review' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Integrity reports' })).not.toBeInTheDocument()
     expect(screen.getByText('Assessments')).toBeInTheDocument()
   })
 

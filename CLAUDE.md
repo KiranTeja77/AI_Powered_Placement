@@ -21,7 +21,7 @@ approved candidates.
 | Admin users list | Real (lists users from DB)                                                                                                                                         |
 | Everything else  | **UI only. No mock or fake data.** Screens render zero records with a designed empty state, each with a faint layout preview                                          |
 | Demo mode        | Off by default. `VITE_DEMO_MODE=true` (docker-compose `demo` profile only) makes the pending hooks return clearly labelled sample data from `src/demo/`            |
-| Proctoring       | **UI only**: consent screen, device-check layout, full-screen prompt, monitoring banner, review-queue layout. No event logging, recording or upload                |
+| Proctoring       | Real since Phase 4 (flags off by default): levels Off / Basic / Strict per test, consent, event logging (type, time, question number only), warnings, integrity reports. Video is processed in the browser and never sent or stored |
 
 Resume input is **pasted text** by default. File upload (PDF, DOCX, PNG, JPG, WEBP; 5 MB, 4 pages; type
 checked from the first bytes; scanned pages and photos read with Tesseract OCR) is Milestone 2 Phase 1, behind
@@ -83,8 +83,9 @@ settings, 10 demo data and release. Rules for it:
 - Libraries approved for Milestone 2, to be added only in the phase that needs them: ai-service
   `pdfplumber`, `python-docx`, `pypdfium2`, `pytesseract`, `Pillow` (OpenCV was dropped: image clean-up uses Pillow and numpy); API Apache
   POI (Excel export), OpenPDF or similar (PDF export), Spring WebSocket only if needed; Docker images
-  tesseract (inside the ai-service image) and Piston (`engineer-man/piston`, code execution). Ask before
-  adding anything else.
+  tesseract (inside the ai-service image) and Piston (`engineer-man/piston`, code execution); web
+  `@mediapipe/tasks-vision` (Apache-2.0, Phase 4 camera check; the WASM and the face model are served from
+  this site, never a CDN). Ask before adding anything else.
 - Each phase ends with a stop: a summary and screenshots of the main new screens, then the next phase
   starts only on the user's word.
 
@@ -97,15 +98,23 @@ bank, timed mock tests, scoring, results and progress, behind `assessments.quest
 questions and build, publish and mark assessments; a seeded bank of 150 original questions is read
 only; students take a test with a server-side timer, autosave, resume after a refresh and auto-submit
 at time-up; MCQ and numeric answers are scored by the server, short answers wait for a teacher; a
-question or assessment is frozen once a student has started. Proctoring is not enforced until Phase 4.
+question or assessment is frozen once a student has started.
 Phase 3 (coding practice, flags `coding.practice`, `coding.authoring` and `coding.in_assessments`, all off
 by default): students solve 40 original problems in Python, Java, C++ or JavaScript in the browser, run
 code on the sample tests and submit against hidden tests; code runs in a self-hosted Piston container
 (privileged, no network, 2 s and 256 MB per test, local and CI only, see `docs/coding-practice.md`);
 faculty and admins write problems and tests; a coding question in a mock test can point at a practice
 problem and is marked from the student's best submission made during the attempt.
+Phase 4 (proctoring, flags `proctoring.monitoring`, `proctoring.camera_check` and `proctoring.review`, all
+off by default): each test has a level (Off, Basic or Strict) and a warning limit with optional auto-submit;
+the browser logs tab and window switches, full-screen exits and blocked copy, paste and right-click, and in a
+Strict test a face check (MediaPipe Tasks Vision, self-hosted WASM and model, about 1 frame a second, no
+video or image leaves the device); only the event type, time and question number go to the server;
+a consent screen is required first; faculty get integrity reports, review outcomes and per-student
+exemptions; every mock test gets a server-authoritative timer, one active session per attempt and
+per-student shuffled questions. Alerts are signals for review, not proof.
 
-Not built yet (each arrives with its phase and flag): proctoring logic, roadmap, mock
+Not built yet (each arrives with its phase and flag): roadmap, mock
 interviews, mentoring, eligibility engine, exports, recruiter access control, notification delivery,
 audit log page, settings.
 
