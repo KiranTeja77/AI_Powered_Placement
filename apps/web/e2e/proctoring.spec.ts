@@ -173,7 +173,7 @@ test('a second tab pauses the first', async ({ browser, page, request }) => {
   await second.close()
 })
 
-test('strict: the camera check runs in the browser and the fake picture, with no face, raises a warning', async ({
+test('strict: the camera check runs in the browser and a picture with no face raises a warning', async ({
   browser,
   page,
   request,
@@ -184,6 +184,21 @@ test('strict: the camera check runs in the browser and the fake picture, with no
     warningLimit: '5',
   })
   await context.close()
+  // Chromium's fake camera draws a pattern that the face detector sometimes takes for a face, so the
+  // camera is replaced by a plain grey picture, which never has one. No real person's face is used.
+  await page.addInitScript(() => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 320
+    canvas.height = 240
+    const draw = canvas.getContext('2d')!
+    const paint = () => {
+      draw.fillStyle = '#808080'
+      draw.fillRect(0, 0, 320, 240)
+      requestAnimationFrame(paint)
+    }
+    paint()
+    navigator.mediaDevices.getUserMedia = () => Promise.resolve(canvas.captureStream(10))
+  })
   const uploads: string[] = []
   page.on('request', (r) => {
     if (r.method() !== 'GET' && /\/(events|answers)/.test(r.url())) uploads.push(r.postData() ?? '')

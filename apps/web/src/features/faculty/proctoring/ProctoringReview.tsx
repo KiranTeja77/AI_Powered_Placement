@@ -103,8 +103,8 @@ export function ProctoringReview({
   ]
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
-      <div className="space-y-3">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
+      <div className="min-w-0 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <label htmlFor="proctor-test" className="text-sm font-medium text-text">
             Test

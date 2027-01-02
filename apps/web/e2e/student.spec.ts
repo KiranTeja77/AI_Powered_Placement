@@ -1,5 +1,34 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { openPasteTab, registerViaApi, signIn } from './helpers.ts'
+
+/** The start page needs the test's level; this gives the id `sample` a strict test, with no backend row. */
+async function mockStrictTest(page: Page) {
+  await page.route(/\/api\/v1\/student\/assessments\/sample$/, (route) =>
+    route.fulfill({
+      json: {
+        id: 'sample',
+        title: 'Sample test',
+        track: 'technical',
+        status: 'available',
+        startsAt: '2026-01-01T00:00:00Z',
+        endsAt: '2099-01-01T00:00:00Z',
+        durationMinutes: 30,
+        questionCount: 10,
+        totalMarks: 10,
+        maxAttempts: 1,
+        attemptsUsed: 0,
+        attemptId: null,
+        sections: ['A'],
+        proctoring: {
+          level: 'strict',
+          warningThreshold: 5,
+          autoSubmit: false,
+          allowBasicFallback: false,
+        },
+      },
+    }),
+  )
+}
 
 test('the onboarding wizard validates early steps and saves career interests for real', async ({
   page,
@@ -53,9 +82,10 @@ test.describe('camera and microphone check', () => {
     })
     const student = await registerViaApi(request)
     await signIn(page, student.email)
+    await mockStrictTest(page)
     await page.goto('/s/assessments/sample/start')
 
-    await page.getByRole('button', { name: 'Check camera and microphone' }).click()
+    await page.getByRole('button', { name: 'Check camera' }).click()
     await expect(page.getByRole('alert')).toContainText('Camera and microphone access is blocked')
     await expect(page.getByRole('alert')).toContainText('Allow access for this site')
     await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
@@ -69,8 +99,9 @@ test.describe('camera and microphone check', () => {
     })
     const student = await registerViaApi(request)
     await signIn(page, student.email)
+    await mockStrictTest(page)
     await page.goto('/s/assessments/sample/start')
-    await page.getByRole('button', { name: 'Check camera and microphone' }).click()
+    await page.getByRole('button', { name: 'Check camera' }).click()
     await expect(page.getByRole('alert')).toContainText('No camera or microphone was found')
 
     await page.evaluate(() => {
@@ -92,6 +123,7 @@ test.describe('review screenshots', () => {
   test('the pre-test page at 1280px, light', async ({ page, request }) => {
     const student = await registerViaApi(request)
     await signIn(page, student.email)
+    await mockStrictTest(page)
     await page.goto('/s/assessments/sample/start')
     await expect(page.getByRole('heading', { name: 'Before you start', level: 1 })).toBeVisible()
     await page.screenshot({

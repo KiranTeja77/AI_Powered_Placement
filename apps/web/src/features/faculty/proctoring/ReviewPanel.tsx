@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { History, MessageSquare, MousePointerClick, ShieldCheck } from 'lucide-react'
 import { EmptyState } from '@/components/EmptyState'
 import { Section } from '@/components/Section'
@@ -62,9 +63,15 @@ interface ReviewPanelProps {
 
 /** The selected attempt: what was counted, the timeline of events and the review form. */
 export function ReviewPanel({ row, detail, loading }: ReviewPanelProps) {
+  const panel = useRef<HTMLDivElement>(null)
+  // The panel sits under the table, so bring it into view when an attempt is chosen.
+  const chosen = row?.id
+  useEffect(() => {
+    if (chosen) panel.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+  }, [chosen])
   if (!row) {
     return (
-      <div className="rounded-md border border-border bg-surface">
+      <div className="max-w-3xl rounded-md border border-border bg-surface">
         <EmptyState
           icon={MousePointerClick}
           title="Select an attempt"
@@ -74,7 +81,12 @@ export function ReviewPanel({ row, detail, loading }: ReviewPanelProps) {
     )
   }
   return (
-    <div className="space-y-4" aria-label={`Review of ${row.studentName}`} role="region">
+    <div
+      ref={panel}
+      className="max-w-3xl space-y-4"
+      aria-label={`Review of ${row.studentName}`}
+      role="region"
+    >
       <div>
         <h2 className="text-base font-semibold text-text">{row.studentName}</h2>
         <p className="text-sm text-text-muted">
