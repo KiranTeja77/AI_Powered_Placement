@@ -7,6 +7,7 @@ import { Progress } from '@/components/ui/progress'
 import type { AnswerReview, AttemptResult } from '@/lib/api/assessment-types'
 import { formatClock, percent } from '@/lib/format'
 import { Section } from '@/components/Section'
+import { MyEventsSection } from './MyEventsSection'
 
 function verdictTone(a: AnswerReview) {
   if (a.yourAnswer === null) return 'warning'
@@ -152,6 +153,8 @@ export function ResultView({ result }: { result: AttemptResult }) {
             </ul>
           )}
         </Section>
+
+        <MyEventsSection attemptId={result.attemptId} />
       </div>
     </>
   )

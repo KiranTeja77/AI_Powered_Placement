@@ -17,6 +17,9 @@ const api = vi.hoisted(() => ({
   scores: vi.fn(),
   saveAnswer: vi.fn(),
   submit: vi.fn(),
+  claimSession: vi.fn(),
+  heartbeat: vi.fn(),
+  sendEvent: vi.fn(),
 }))
 vi.mock('@/lib/api/assessment-api', () => ({ studentApi: api, facultyApi: {} }))
 
@@ -37,6 +40,9 @@ const ASSESSMENT: Assessment = {
 
 beforeEach(() => {
   Object.values(api).forEach((m) => m.mockReset())
+  const held = { active: true, status: 'in_progress' }
+  api.claimSession.mockResolvedValue(held)
+  api.heartbeat.mockResolvedValue(held)
 })
 
 describe('AssessmentsPage', () => {
@@ -107,6 +113,14 @@ describe('TakePage', () => {
         },
       ],
       answers: [],
+      proctoring: {
+        level: 'off',
+        warnings: 0,
+        warningLimit: 5,
+        autoSubmit: false,
+        exempt: false,
+        cameraFallback: false,
+      },
     })
     renderScreen(<TakePage />, {
       route: '/s/assessments/as1/take',

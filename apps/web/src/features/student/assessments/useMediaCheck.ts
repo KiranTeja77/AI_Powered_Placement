@@ -49,7 +49,7 @@ export interface MediaCheck {
  * a <video> element on this page and nowhere else: nothing is recorded, stored or sent. Every
  * track and the audio analyser are released on stop and when the page is left.
  */
-export function useMediaCheck(): MediaCheck {
+export function useMediaCheck({ audio = true }: { audio?: boolean } = {}): MediaCheck {
   const [status, setStatus] = useState<MediaStatus>('idle')
   const [stream, setStream] = useState<MediaStream | null>(null)
   const [hearing, setHearing] = useState(false)
@@ -80,7 +80,7 @@ export function useMediaCheck(): MediaCheck {
     setStatus('requesting')
     let media: MediaStream
     try {
-      media = await navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+      media = await navigator.mediaDevices.getUserMedia({ video: true, audio })
     } catch (error) {
       setStatus(statusForError(error))
       return
@@ -108,6 +108,7 @@ export function useMediaCheck(): MediaCheck {
     )
 
     try {
+      if (!audio) throw new Error('no audio wanted')
       context = new AudioContext()
       const analyser = context.createAnalyser()
       analyser.fftSize = 512
@@ -131,7 +132,7 @@ export function useMediaCheck(): MediaCheck {
 
     setStream(media)
     setStatus('ready')
-  }, [])
+  }, [audio])
 
   return { status, stream, hearing, start, stop }
 }

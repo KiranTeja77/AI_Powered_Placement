@@ -8,7 +8,13 @@ import { MEDIA_MESSAGES, type MediaCheck } from './useMediaCheck'
  * recorded, stored or sent. The text says so, because a camera light with no explanation is
  * alarming.
  */
-export function DeviceCheck({ check }: { check: MediaCheck }) {
+export function DeviceCheck({
+  check,
+  microphone = true,
+}: {
+  check: MediaCheck
+  microphone?: boolean
+}) {
   const { status, stream, hearing, start, stop } = check
   const video = useRef<HTMLVideoElement>(null)
 
@@ -21,8 +27,8 @@ export function DeviceCheck({ check }: { check: MediaCheck }) {
   return (
     <div className="space-y-3 p-4">
       <p className="text-base text-text">
-        Check that your camera and microphone work. The preview stays on this device. Nothing is
-        recorded or sent.
+        Check that your camera{microphone ? ' and microphone' : ''} work{microphone ? '' : 's'}. The
+        preview stays on this device. Nothing is recorded or sent.
       </p>
 
       {status === 'ready' ? (
@@ -36,12 +42,16 @@ export function DeviceCheck({ check }: { check: MediaCheck }) {
             className="aspect-video w-full rounded-md border border-border bg-surface-muted"
           />
           <div className="space-y-2">
-            <p className="flex items-center gap-2 text-base text-text">
-              <Mic className="size-4 text-text-muted" aria-hidden="true" />
-              {hearing ? 'Microphone is picking up sound' : 'Say something to test the microphone'}
-            </p>
+            {microphone && (
+              <p className="flex items-center gap-2 text-base text-text">
+                <Mic className="size-4 text-text-muted" aria-hidden="true" />
+                {hearing
+                  ? 'Microphone is picking up sound'
+                  : 'Say something to test the microphone'}
+              </p>
+            )}
             <p role="status" className="text-sm text-text-muted">
-              Camera and microphone are working.
+              {microphone ? 'Camera and microphone are working.' : 'The camera is working.'}
             </p>
             <Button variant="secondary" size="sm" onClick={stop}>
               Turn off preview
@@ -59,7 +69,9 @@ export function DeviceCheck({ check }: { check: MediaCheck }) {
               ? 'Waiting for permission'
               : failed
                 ? 'Try again'
-                : 'Check camera and microphone'}
+                : microphone
+                  ? 'Check camera and microphone'
+                  : 'Check camera'}
           </Button>
         </div>
       )}

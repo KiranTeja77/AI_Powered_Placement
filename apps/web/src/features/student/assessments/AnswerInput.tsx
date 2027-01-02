@@ -55,7 +55,7 @@ export function AnswerInput({ question, values, onChange }: AnswerInputProps) {
   }
   if (question.type === 'coding') {
     return question.problemId ? (
-      <div className="grid gap-2 text-sm text-text">
+      <div data-allow-clipboard className="grid gap-2 text-sm text-text">
         <p>
           Solve <span className="font-medium">{question.problemTitle}</span> in the code editor.
           Your marks follow the share of its tests you pass, using your best submission made during

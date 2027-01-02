@@ -8,6 +8,15 @@ export type SaveState = 'saved' | 'saving' | 'error'
 /** How long to wait after the last change before saving, and before trying again after a failure. */
 const SAVE_DELAY_MS = 800
 const RETRY_DELAY_MS = 4000
+/** Whatever is still waiting is also sent this often, as a safety net. */
+export const SAFETY_SAVE_MS = 20_000
+
+export interface AutosaveOptions {
+  /** This browser tab's id, so the server can tell a second tab from this one. */
+  sessionId?: string
+  /** Another tab holds the attempt now; nothing more is sent from here. */
+  onReplaced?: () => void
+}
 
 export interface Autosave {
   answers: Record<string, string[]>
@@ -28,6 +37,7 @@ export function useAutosave(
   attemptId: string,
   initial: SavedAnswer[],
   onClosed: () => void,
+  options: AutosaveOptions = {},
 ): Autosave {
   const [answers, setAnswers] = useState<Record<string, string[]>>(() =>
     Object.fromEntries(initial.map((a) => [a.questionId, a.values])),
@@ -41,9 +51,12 @@ export function useAutosave(
   const dirty = useRef(new Set<string>())
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const closed = useRef(onClosed)
+  const replaced = useRef(options.onReplaced)
+  const sessionId = options.sessionId
   useEffect(() => {
     closed.current = onClosed
-  }, [onClosed])
+    replaced.current = options.onReplaced
+  }, [onClosed, options.onReplaced])
 
   const queueRef = useRef<() => Promise<boolean>>(() => Promise.resolve(true))
 
@@ -61,6 +74,7 @@ export function useAutosave(
             id,
             latest.current.answers[id] ?? [],
             latest.current.flagged.has(id),
+            sessionId,
           )
         } catch (error) {
           if (error instanceof ApiError && error.code === 'attempt_closed') {
@@ -70,6 +84,11 @@ export function useAutosave(
             return true
           }
           dirty.current.add(id)
+          if (error instanceof ApiError && error.code === 'session_replaced') {
+            setState('error')
+            replaced.current?.()
+            return false
+          }
           ok = false
         }
       }
@@ -80,7 +99,7 @@ export function useAutosave(
       timer.current = setTimeout(() => void queueRef.current(), RETRY_DELAY_MS)
     }
     return ok
-  }, [attemptId])
+  }, [attemptId, sessionId])
 
   const chain = useRef<Promise<boolean>>(Promise.resolve(true))
   const queue = useCallback((): Promise<boolean> => {
@@ -103,6 +122,12 @@ export function useAutosave(
     },
     [],
   )
+
+  // Anything still waiting, for example after a failed save, is sent again every 20 seconds.
+  useEffect(() => {
+    const safety = setInterval(() => void queueRef.current(), SAFETY_SAVE_MS)
+    return () => clearInterval(safety)
+  }, [])
 
   const setAnswer = useCallback(
     (questionId: string, values: string[]) => {
