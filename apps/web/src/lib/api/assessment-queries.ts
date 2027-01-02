@@ -133,6 +133,15 @@ export function useAssessment(id: string) {
   })
 }
 
+/** The monitoring events of the student's own finished attempt. Quiet when proctoring is off. */
+export function useMyEvents(attemptId: string) {
+  return useQuery({
+    queryKey: ['attempt-events', attemptId],
+    queryFn: () => studentApi.myEvents(attemptId),
+    retry: false,
+  })
+}
+
 export function useAttemptResult(attemptId: string) {
   return useQuery({
     queryKey: ['attempt-result', attemptId],

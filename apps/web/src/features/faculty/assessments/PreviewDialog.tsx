@@ -19,7 +19,8 @@ function Row({ label, value }: { label: string; value: string }) {
   )
 }
 
-const yes = (v: boolean) => (v ? 'Required' : 'Not required')
+const yes = (v: boolean) => (v ? 'Yes' : 'No')
+const LEVELS = { off: 'Off', basic: 'Basic', strict: 'Strict' } as const
 
 /** What a student sees about this assessment before they start. Works on an unfinished form. */
 export function PreviewDialog({
@@ -51,10 +52,13 @@ export function PreviewDialog({
             value={sections.length ? sections.map((s) => s.name).join(', ') : '—'}
           />
           <Row label="Questions" value={String(values.questions.length)} />
-          <Row label="Full screen" value={yes(values.fullScreenRequired)} />
-          <Row label="Tab switches logged" value={values.tabSwitchLogging ? 'Yes' : 'No'} />
-          <Row label="Camera" value={yes(values.cameraRequired)} />
-          <Row label="Microphone" value={yes(values.microphoneRequired)} />
+          <Row label="Proctoring" value={LEVELS[values.proctoringLevel]} />
+          {values.proctoringLevel !== 'off' && (
+            <>
+              <Row label="Warning limit" value={values.warningThreshold || '—'} />
+              <Row label="Submits at the limit" value={yes(values.autoSubmit)} />
+            </>
+          )}
         </dl>
         {values.questions.length === 0 && (
           <p className="text-sm text-warning-text">This assessment has no questions yet.</p>

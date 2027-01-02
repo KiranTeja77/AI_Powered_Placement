@@ -65,10 +65,9 @@ const base = {
     { id: 'q1', text: 'Question one', sectionId: 's1', marks: 2 },
     { id: 'q2', text: 'Question two', sectionId: 's1', marks: 3 },
   ],
-  fullScreenRequired: true,
-  tabSwitchLogging: true,
-  cameraRequired: false,
-  microphoneRequired: false,
+  proctoringLevel: 'basic',
+  autoSubmit: false,
+  allowBasicFallback: false,
   warningThreshold: '3',
   maxAttempts: '1',
 }

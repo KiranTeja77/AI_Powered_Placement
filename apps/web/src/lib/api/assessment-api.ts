@@ -6,6 +6,15 @@ import type {
   AttemptResult,
   AttemptRow,
   AttemptView,
+  EventResult,
+  Exemption,
+  ExemptionInput,
+  Heartbeat,
+  MyEvents,
+  ProctorAttemptDetail,
+  ProctorAttemptRow,
+  ReviewOutcome,
+  StartBody,
   FacultyAssessmentDetail,
   FacultyAssessmentRow,
   PendingAnswer,
@@ -56,6 +65,26 @@ export const facultyApi = {
   attempts: (id: string) => apiRequest<AttemptRow[]>(`/faculty/assessments/${id}/attempts`),
   pending: (id: string) =>
     apiRequest<PendingAnswer[]>(`/faculty/assessments/${id}/pending-marking`),
+  exemptions: (assessmentId: string) =>
+    apiRequest<Exemption[]>(`/faculty/assessments/${assessmentId}/exemptions`),
+  exempt: (assessmentId: string, body: ExemptionInput) =>
+    apiRequest<Exemption>(`/faculty/assessments/${assessmentId}/exemptions`, {
+      method: 'PUT',
+      body,
+    }),
+  removeExemption: (assessmentId: string, studentId: string) =>
+    apiRequest<void>(`/faculty/assessments/${assessmentId}/exemptions/${studentId}`, {
+      method: 'DELETE',
+    }),
+  proctorAttempts: (assessmentId?: string) =>
+    apiRequest<ProctorAttemptRow[]>(`/faculty/proctoring/attempts${query({ assessmentId })}`),
+  proctorAttempt: (attemptId: string) =>
+    apiRequest<ProctorAttemptDetail>(`/faculty/proctoring/attempts/${attemptId}`),
+  review: (attemptId: string, outcome: ReviewOutcome, note: string) =>
+    apiRequest<ProctorAttemptDetail>(`/faculty/proctoring/attempts/${attemptId}/review`, {
+      method: 'PUT',
+      body: { outcome, note },
+    }),
   mark: (attemptId: string, questionId: string, awarded: number) =>
     apiRequest<void>(`/faculty/attempts/${attemptId}/answers/${questionId}/marks`, {
       method: 'PUT',
@@ -66,14 +95,40 @@ export const facultyApi = {
 export const studentApi = {
   assessments: () => apiRequest<Assessment[]>('/student/assessments'),
   assessment: (id: string) => apiRequest<AssessmentDetail>(`/student/assessments/${id}`),
-  start: (id: string) =>
-    apiRequest<AttemptView>(`/student/assessments/${id}/attempts`, { method: 'POST' }),
+  start: (id: string, body?: StartBody) =>
+    apiRequest<AttemptView>(`/student/assessments/${id}/attempts`, { method: 'POST', body }),
   attempt: (attemptId: string) => apiRequest<AttemptView>(`/student/attempts/${attemptId}`),
-  saveAnswer: (attemptId: string, questionId: string, values: string[], flagged: boolean) =>
+  saveAnswer: (
+    attemptId: string,
+    questionId: string,
+    values: string[],
+    flagged: boolean,
+    sessionId?: string,
+  ) =>
     apiRequest<void>(`/student/attempts/${attemptId}/answers/${questionId}`, {
       method: 'PUT',
       body: { values, flagged },
+      headers: sessionId ? { 'X-Session-Id': sessionId } : undefined,
     }),
+  /** Makes this browser tab the one that holds the attempt; a tab that held it is paused. */
+  claimSession: (attemptId: string, sessionId: string) =>
+    apiRequest<Heartbeat>(`/student/attempts/${attemptId}/session`, {
+      method: 'PUT',
+      body: { sessionId },
+    }),
+  heartbeat: (attemptId: string, sessionId: string) =>
+    apiRequest<Heartbeat>(`/student/attempts/${attemptId}/heartbeat`, {
+      method: 'POST',
+      body: { sessionId },
+    }),
+  /** Only a type and a question number leave the browser. */
+  sendEvent: (attemptId: string, sessionId: string, type: string, questionNo: number) =>
+    apiRequest<EventResult>(`/student/attempts/${attemptId}/events`, {
+      method: 'POST',
+      body: { type, questionNo },
+      headers: { 'X-Session-Id': sessionId },
+    }),
+  myEvents: (attemptId: string) => apiRequest<MyEvents>(`/student/attempts/${attemptId}/events`),
   submit: (attemptId: string) =>
     apiRequest<SubmitResult>(`/student/attempts/${attemptId}/submit`, { method: 'POST' }),
   result: (attemptId: string) => apiRequest<AttemptResult>(`/student/attempts/${attemptId}/result`),

@@ -34,10 +34,15 @@ export interface RequestOptions {
   signal?: AbortSignal
   /** The Accept header. JSON unless a file is being downloaded. */
   accept?: string
+  /** Extra request headers, for example the id of this browser tab. */
+  headers?: Record<string, string>
 }
 
 async function send(path: string, options: RequestOptions): Promise<Response> {
-  const headers: Record<string, string> = { Accept: options.accept ?? 'application/json' }
+  const headers: Record<string, string> = {
+    Accept: options.accept ?? 'application/json',
+    ...options.headers,
+  }
   if (options.body !== undefined) headers['Content-Type'] = 'application/json'
   if (options.auth !== false && accessToken) headers.Authorization = `Bearer ${accessToken}`
   try {

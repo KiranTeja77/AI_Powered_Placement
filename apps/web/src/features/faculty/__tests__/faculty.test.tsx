@@ -173,10 +173,9 @@ describe('other schemas', () => {
     endsAt: '2026-12-01T12:00',
     sections: [sec],
     questions: [],
-    fullScreenRequired: true,
-    tabSwitchLogging: true,
-    cameraRequired: false,
-    microphoneRequired: false,
+    proctoringLevel: 'basic',
+    autoSubmit: false,
+    allowBasicFallback: false,
     warningThreshold: '3',
     maxAttempts: '1',
   }
@@ -189,7 +188,7 @@ describe('other schemas', () => {
         .success,
     ).toBe(false)
     expect(assessmentSchema.safeParse({ ...base, durationMinutes: '2' }).success).toBe(false)
-    expect(assessmentSchema.safeParse({ ...base, warningThreshold: '11' }).success).toBe(false)
+    expect(assessmentSchema.safeParse({ ...base, warningThreshold: '21' }).success).toBe(false)
   })
 
   it('review: notes are required unless there is no issue', () => {
@@ -285,16 +284,22 @@ describe('assessment builder', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Preview' }))
     const dialog = await screen.findByRole('dialog', { name: 'Untitled assessment' })
     expect(dialog).toHaveTextContent('This assessment has no questions yet')
-    expect(dialog).toHaveTextContent('Full screenRequired')
+    expect(dialog).toHaveTextContent('ProctoringOff')
   })
 
-  it('explains every proctoring setting', () => {
+  it('explains every proctoring level and that alerts are not proof', async () => {
     renderScreen(<AssessmentBuilderPage />)
-    expect(screen.getByText(/Students must enter full screen to start/)).toBeInTheDocument()
-    expect(screen.getByText(/Records when a student leaves the test tab/)).toBeInTheDocument()
-    expect(screen.getByRole('switch', { name: 'Require camera' })).not.toBeChecked()
+    expect(screen.getByRole('radio', { name: /Off/ })).toBeChecked()
+    expect(screen.getByText(/Nothing is watched/)).toBeInTheDocument()
+    expect(screen.getByText(/Full screen is required, and leaving the tab/)).toBeInTheDocument()
+    expect(screen.getByText(/a camera check in the browser/)).toBeInTheDocument()
+    expect(screen.getByText(/deterrent, not proof/)).toBeInTheDocument()
+    expect(screen.queryByLabelText('Warning limit')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('radio', { name: /Strict/ }))
+    expect(screen.getByLabelText('Warning limit')).toHaveValue('5')
     expect(
-      screen.getByText(/Alerts are signals for review, not proof of misconduct/),
-    ).toBeInTheDocument()
+      screen.getByRole('switch', { name: /Submit when the limit is reached/ }),
+    ).not.toBeChecked()
+    expect(screen.getByRole('switch', { name: /basic level/ })).toBeInTheDocument()
   })
 })
