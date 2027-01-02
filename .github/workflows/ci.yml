@@ -305,8 +305,20 @@ jobs:
       - name: Start the test API
         run: |
           COMPOSE="docker compose -f docker-compose.yml -f infra/piston/docker-compose.ci.yml --profile coding --profile e2e"
-          $COMPOSE build api-e2e
-          $COMPOSE up -d api-e2e
+          # GitHub shows only "exit code 1" for a failed step unless a person is signed in, so a failure
+          # puts the end of the output and the free disk space into one annotation.
+          code=0
+          { $COMPOSE build api-e2e && $COMPOSE up -d api-e2e; } > start.log 2>&1 || code=$?
+          tail -40 start.log
+          if [ "$code" -ne 0 ]; then
+            df -h / | tail -1 >> start.log
+            python3 - <<'PY'
+          lines = open("start.log", encoding="utf-8", errors="replace").read().strip().splitlines()[-25:]
+          text = " | ".join(line.strip() for line in lines)[:3500]
+          print("::error title=Start the test API failed::" + text.replace("%", "%25").replace("\r", ""))
+          PY
+          fi
+          exit "$code"
 
       - name: Solve problems in the browser, alone and inside a test
         working-directory: apps/web
