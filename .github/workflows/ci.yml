@@ -279,6 +279,10 @@ jobs:
             grep -E -A14 "<<< (FAILURE|ERROR)" "$f" | cut -c1-300 | head -60 | while IFS= read -r line; do
               echo "::error::${line:0:400}"
             done
+            # The answers that were not accepted, with what the runner said.
+            grep -E -B2 -A3 "verdict=" "$f" | grep -E -B2 -A3 "verdict=(WRONG|TIME|RUNTIME|COMPILE)" | cut -c1-300 | head -40 | while IFS= read -r line; do
+              echo "::error::${line:0:400}"
+            done
           done
 
       - uses: pnpm/action-setup@v6
