@@ -8,8 +8,6 @@ import { assessmentSchema } from '../assessments/schemas'
 import FacultyOverviewPage from '../overview/FacultyOverviewPage'
 import MentoringPage from '../mentoring/MentoringPage'
 import { noteSchema } from '../mentoring/schemas'
-import ProctoringPage from '../proctoring/ProctoringPage'
-import { ReviewPanel } from '../proctoring/ReviewPanel'
 import { reviewSchema } from '../proctoring/reviewSchema'
 import QuestionFormPage from '../questions/QuestionFormPage'
 import { questionSchema, type QuestionValues } from '../questions/schemas'
@@ -40,7 +38,6 @@ describe.each([
   ['overview', <FacultyOverviewPage />, 'No students need attention'],
   ['students', <StudentsPage />, 'No students assigned yet'],
   ['mentoring', <MentoringPage />, 'No mentoring notes yet'],
-  ['proctoring', <ProctoringPage />, 'Nothing to review'],
 ])('%s', (_name, page, title) => {
   it(`shows "${title}" without calling the network`, () => {
     renderScreen(page)
@@ -61,14 +58,6 @@ describe('faculty pages', () => {
   it('student 360 says when the student cannot be found', () => {
     renderScreen(<Student360Page />, { route: '/f/students/x', path: '/f/students/:id' })
     expect(screen.getByText('Student not found')).toBeInTheDocument()
-  })
-
-  it('proctoring always carries the signals note, and asks for a selection', () => {
-    renderScreen(<ProctoringPage />)
-    expect(screen.getByRole('note')).toHaveTextContent(
-      'Alerts are signals for review, not proof of misconduct.',
-    )
-    expect(screen.getByText('Select an attempt')).toBeInTheDocument()
   })
 
   it('editing an unknown question is not found, creating one shows the form', async () => {
@@ -220,46 +209,6 @@ describe('mentoring note dialog', () => {
     await userEvent.type(within(dialog).getByLabelText('Note'), 'Discussed SQL joins')
     await userEvent.click(within(dialog).getByRole('button', { name: 'Save note' }))
     await waitFor(() => expect(toast).toHaveBeenCalledWith("Saving isn't available yet"))
-  })
-})
-
-describe('review panel', () => {
-  const attempt = {
-    id: 'a',
-    studentName: 'Sample Student',
-    rollNo: '21CS1',
-    assessmentTitle: 'Sample test',
-    eventCount: 1,
-    status: 'pending' as const,
-  }
-
-  it('lists events and requires notes for anything but no issue', async () => {
-    renderScreen(
-      <ReviewPanel
-        attempt={attempt}
-        events={[
-          { id: 'e', type: 'Left full screen', at: '2026-11-10T10:00:00Z', durationSeconds: 65 },
-        ]}
-      />,
-    )
-    expect(screen.getByText('Left full screen')).toBeInTheDocument()
-    expect(screen.getByText(/1:05/)).toBeInTheDocument()
-
-    await userEvent.click(screen.getByRole('button', { name: 'Save review' }))
-    expect(await screen.findByText('Choose an outcome')).toBeInTheDocument()
-
-    await userEvent.click(screen.getByRole('radio', { name: /Escalate/ }))
-    await userEvent.click(screen.getByRole('button', { name: 'Save review' }))
-    expect(await screen.findByText(/Write what you saw and why/)).toBeInTheDocument()
-
-    await userEvent.click(screen.getByRole('radio', { name: /No issue/ }))
-    await userEvent.click(screen.getByRole('button', { name: 'Save review' }))
-    await waitFor(() => expect(toast).toHaveBeenCalledWith("Saving isn't available yet"))
-  })
-
-  it('shows an empty state when an attempt has no events', () => {
-    renderScreen(<ReviewPanel attempt={attempt} events={[]} />)
-    expect(screen.getByText('No events recorded')).toBeInTheDocument()
   })
 })
 

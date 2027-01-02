@@ -1,7 +1,12 @@
 import { Info } from 'lucide-react'
 import { useState } from 'react'
 import { PageHeader } from '@/components/PageHeader'
-import { useProctorEvents, useProctorQueue } from '@/lib/api/pending'
+import {
+  useFacultyAssessments,
+  useProctorAttempt,
+  useProctorAttempts,
+} from '@/lib/api/assessment-queries'
+import { ExemptionsPanel } from './ExemptionsPanel'
 import { ProctoringReview } from './ProctoringReview'
 
 /** The visible reminder that sits on every proctoring screen. */
@@ -18,28 +23,38 @@ export function SignalsNote() {
 }
 
 export default function ProctoringPage() {
-  const queue = useProctorQueue()
+  const tests = useFacultyAssessments()
+  const [assessmentId, setAssessmentId] = useState('')
   const [selected, setSelected] = useState<string | null>(null)
-  const events = useProctorEvents(selected)
+  const queue = useProctorAttempts(assessmentId || undefined)
+  const detail = useProctorAttempt(selected)
   return (
     <>
       <PageHeader
         wide
-        breadcrumbs={[{ label: 'Home', to: '/f' }, { label: 'Proctoring review' }]}
-        title="Proctoring review"
-        description="Attempts with monitoring alerts, for a person to look at."
+        breadcrumbs={[{ label: 'Home', to: '/f' }, { label: 'Integrity reports' }]}
+        title="Integrity reports"
+        description="What the browser noticed during proctored tests, for a person to look at. Events need human review."
       />
       <SignalsNote />
-      <div>
+      <div className="space-y-6">
         <ProctoringReview
-          attempts={queue.data}
+          attempts={queue.data ?? []}
           loading={queue.isLoading}
           error={queue.isError}
-          onRetry={queue.refetch}
+          onRetry={() => void queue.refetch()}
           selectedId={selected}
           onSelect={setSelected}
-          events={events.data}
+          detail={detail.data ?? null}
+          detailLoading={Boolean(selected) && detail.isLoading}
+          tests={(tests.data ?? []).map((t) => ({ id: t.id, title: t.title }))}
+          assessmentId={assessmentId}
+          onAssessmentChange={(id) => {
+            setAssessmentId(id)
+            setSelected(null)
+          }}
         />
+        {assessmentId && <ExemptionsPanel assessmentId={assessmentId} />}
       </div>
     </>
   )

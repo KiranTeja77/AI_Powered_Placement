@@ -110,7 +110,7 @@ export const NAV: Record<Role, NavItem[]> = {
       feature: FEATURE.codingAuthoring,
     },
     {
-      label: 'Proctoring review',
+      label: 'Integrity reports',
       to: '/f/proctoring',
       icon: ShieldCheck,
       feature: FEATURE.proctoringReview,

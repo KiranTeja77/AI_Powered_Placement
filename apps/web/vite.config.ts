@@ -64,7 +64,10 @@ function mediapipePlugin(): Plugin {
       server.middlewares.use('/mediapipe/wasm', (req, res, next) => {
         const name = path.basename((req.url ?? '').split('?')[0] ?? '')
         if (!files.includes(name)) return next()
-        res.setHeader('Content-Type', name.endsWith('.wasm') ? 'application/wasm' : 'text/javascript')
+        res.setHeader(
+          'Content-Type',
+          name.endsWith('.wasm') ? 'application/wasm' : 'text/javascript',
+        )
         fs.createReadStream(path.join(dir, name)).pipe(res)
       })
     },

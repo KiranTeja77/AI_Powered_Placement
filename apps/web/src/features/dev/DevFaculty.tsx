@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ProctoringReview } from '@/features/faculty/proctoring/ProctoringReview'
 import { SignalsNote } from '@/features/faculty/proctoring/ProctoringPage'
 import { DevSection } from './DevSection'
-import { SAMPLE_ATTEMPTS, SAMPLE_EVENTS } from './facultySamples'
+import { SAMPLE_ATTEMPTS, SAMPLE_DETAIL } from './facultySamples'
 
 /** Faculty screens that need content to show their layout. Everything here is sample data. */
 export function DevFaculty() {
@@ -17,7 +17,10 @@ export function DevFaculty() {
         attempts={SAMPLE_ATTEMPTS}
         selectedId={selected}
         onSelect={setSelected}
-        events={SAMPLE_EVENTS}
+        detail={SAMPLE_DETAIL}
+        tests={[]}
+        assessmentId=""
+        onAssessmentChange={() => undefined}
       />
     </DevSection>
   )
