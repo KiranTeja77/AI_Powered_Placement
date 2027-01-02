@@ -665,7 +665,13 @@ default; the last two are named "Camera proctoring" and "Integrity reports"). A 
   (`apps/web/public/mediapipe`, served from this site; the WASM is copied by a Vite plugin). About 1 frame a
   second. `no_face` after 3 s, `multiple_faces` after 2 s, `face_away` after more than 5 s with the nose more
   than half an eye distance from the middle of the eyes. One event per episode. The rules are pure code with unit
-  tests on made-up landmarks. The CSP allows `wasm-unsafe-eval` for it.
+  tests on made-up landmarks. The library loads only when a Strict test starts (a dynamic import in
+  `useFaceCheck.ts`, its own 167 KB `vision_bundle` chunk; a test fails if it becomes a static import). The CSP
+  allows `wasm-unsafe-eval` for it on every page, not only on test-taking routes: the CSP is a `<meta>` tag in the
+  one `index.html` that serves every route, a meta policy is fixed when the document loads and does not change on
+  client-side navigation, and the repo ships no web server that could send a different header per path. A host
+  that does (nginx, a CDN) can send `Content-Security-Policy` headers per path instead, with `wasm-unsafe-eval`
+  only on `/s/assessments/*/take`, and drop the meta tag. It allows WebAssembly only, not `eval()`.
 - **Server-side, every mock test:** the server's deadline is the only clock and `AttemptSweeper` (every 15 s)
   submits expired attempts, so a closed tab does not extend a test; answers are saved on change and every 20 s;
   one active session per attempt (a second tab or device takes over, the first is paused and gets a 409
