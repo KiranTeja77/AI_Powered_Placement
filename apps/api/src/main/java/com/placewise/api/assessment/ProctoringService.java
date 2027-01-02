@@ -20,6 +20,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -49,6 +51,15 @@ class ProctoringService {
             "copy_attempt", "paste_attempt", "context_menu", "no_face", "multiple_faces", "face_away", "camera_lost");
     /** Events the browser may report that are only written down. */
     private static final Set<String> NOTED = Set.of("tab_visible", "window_focus", "fullscreen_enter");
+    /**
+     * The events a teacher counts: the ones that use a warning, plus a second session. Consent, a denied
+     * camera, returning to the tab or full screen and the like stay in the timeline but are not counted,
+     * so a calm attempt shows zero events.
+     */
+    private static final Set<String> INTEGRITY = Stream.concat(COUNTED.stream(), Stream.of("second_session"))
+            .collect(Collectors.toUnmodifiableSet());
+    private static final String INTEGRITY_SQL = INTEGRITY.stream().sorted().map(t -> "'" + t + "'")
+            .collect(Collectors.joining(", ", "(", ")"));
     private static final Set<String> CAMERA = Set.of("no_face", "multiple_faces", "face_away", "camera_lost");
 
     private final JdbcTemplate jdbc;
@@ -298,12 +309,13 @@ class ProctoringService {
     private static final String ROW_SQL = """
             SELECT t.id, t.assessment_id, a.title, u.full_name, s.roll_no, t.proctoring_level, t.warnings,
                    a.proctoring->>'warningThreshold' AS warning_limit, t.status, t.exempt, t.started_at,
-                   (SELECT count(*) FROM attempt_event e WHERE e.attempt_id = t.id) AS events,
+                   (SELECT count(*) FROM attempt_event e WHERE e.attempt_id = t.id
+                                                   AND e.type IN %s) AS events,
                    r.outcome
             FROM attempt t JOIN assessment a ON a.id = t.assessment_id
             JOIN app_user u ON u.id = t.student_id JOIN student s ON s.user_id = t.student_id
             LEFT JOIN attempt_review r ON r.attempt_id = t.id
-            WHERE a.created_by = ?""";
+            WHERE a.created_by = ?""".formatted(INTEGRITY_SQL);
 
     private ProctorAttemptRow row(java.sql.ResultSet rs) throws java.sql.SQLException {
         return new ProctorAttemptRow(rs.getObject("id", UUID.class), rs.getObject("assessment_id", UUID.class),
@@ -337,7 +349,7 @@ class ProctoringService {
         }
         List<ProctorEvent> events = events(attemptId);
         Map<String, Integer> counts = new LinkedHashMap<>();
-        events.forEach(e -> counts.merge(e.type(), 1, Integer::sum));
+        events.stream().filter(e -> INTEGRITY.contains(e.type())).forEach(e -> counts.merge(e.type(), 1, Integer::sum));
         String reason = jdbc.queryForObject("SELECT auto_reason FROM attempt WHERE id = ?", String.class, attemptId);
         String note = jdbc.query("SELECT note FROM attempt_review WHERE attempt_id = ?",
                 rs -> rs.next() ? rs.getString(1) : null, attemptId);
