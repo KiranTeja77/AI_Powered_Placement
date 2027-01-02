@@ -1,0 +1,742 @@
+{
+  "summary": {
+    "model": "gemini-3.1-flash-lite",
+    "plans": 18,
+    "answered": 17,
+    "calls_made": 18,
+    "pieces_produced": 153,
+    "pieces_kept": 127,
+    "pieces_dropped": 26,
+    "drop_rate": 0.17,
+    "drop_reasons": {
+      "tip_skill_not_in_plan": 26
+    },
+    "plans_with_a_summary": 17,
+    "latency_mean_s": 1.69,
+    "latency_p50_s": 1.66,
+    "latency_max_s": 2.1,
+    "statuses": {
+      "ok": 17,
+      "unavailable": 1
+    }
+  },
+  "rows": [
+    {
+      "resume": "d01_cse_web_fullstack",
+      "tasks": 8,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 2.1,
+      "summary_kept": true,
+      "tips_kept": 7,
+      "dropped": 1,
+      "drop_reasons": {
+        "tip_skill_not_in_plan": 1
+      },
+      "summary": "This plan focuses on learning data structures through a series of lessons and periodic revision sessions. These tasks cover the first four parts of the data structures curriculum.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Focus on understanding the core concepts introduced in the first part of Data Structures."
+        },
+        {
+          "week": 2,
+          "tip": "Review the material covered in the previous week to ensure foundational knowledge."
+        },
+        {
+          "week": 3,
+          "tip": "Build upon your previous knowledge by working through the second part of Data Structures."
+        },
+        {
+          "week": 4,
+          "tip": "Use this time to consolidate your understanding of the topics studied in the first three weeks."
+        },
+        {
+          "week": 5,
+          "tip": "Continue your progress by engaging with the third part of Data Structures."
+        },
+        {
+          "week": 6,
+          "tip": "Revisit your notes and previous exercises to reinforce what you have covered so far."
+        },
+        {
+          "week": 7,
+          "tip": "Advance your skills by completing the fourth part of Data Structures."
+        }
+      ]
+    },
+    {
+      "resume": "d02_cse_vision",
+      "tasks": 8,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 1.88,
+      "summary_kept": true,
+      "tips_kept": 8,
+      "dropped": 0,
+      "drop_reasons": {},
+      "summary": "This plan focuses on learning Data Structures through a series of lessons and periodic revisions. These tasks cover the first four parts of the Data Structures curriculum.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Focus on understanding the core concepts of Data Structures as you begin the first part."
+        },
+        {
+          "week": 2,
+          "tip": "Review the material covered in the first week to ensure you have a solid foundation."
+        },
+        {
+          "week": 3,
+          "tip": "Continue building your knowledge by working through the second part of Data Structures."
+        },
+        {
+          "week": 4,
+          "tip": "Use this time to consolidate your understanding of the topics studied in the previous weeks."
+        },
+        {
+          "week": 5,
+          "tip": "Proceed to the third part of Data Structures to expand your technical skills."
+        },
+        {
+          "week": 6,
+          "tip": "Look back at your notes to reinforce the concepts learned in the third part."
+        },
+        {
+          "week": 7,
+          "tip": "Engage with the fourth part of Data Structures to advance your learning progress."
+        },
+        {
+          "week": 8,
+          "tip": "Review all the material covered up to this point to maintain your progress."
+        }
+      ]
+    },
+    {
+      "resume": "d03_it_database",
+      "tasks": 8,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 1.51,
+      "summary_kept": true,
+      "tips_kept": 7,
+      "dropped": 1,
+      "drop_reasons": {
+        "tip_skill_not_in_plan": 1
+      },
+      "summary": "This plan focuses on learning data structures through a series of lessons and periodic revision sessions. These tasks cover the first four parts of the data structures curriculum.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Focus on understanding the core concepts introduced in the first part of Data Structures."
+        },
+        {
+          "week": 2,
+          "tip": "Review the material covered in the previous week to ensure foundational knowledge."
+        },
+        {
+          "week": 3,
+          "tip": "Continue building your knowledge by working through the second part of Data Structures."
+        },
+        {
+          "week": 4,
+          "tip": "Use this time to consolidate your understanding of the topics studied in the first three weeks."
+        },
+        {
+          "week": 5,
+          "tip": "Apply your current knowledge to the third part of Data Structures."
+        },
+        {
+          "week": 6,
+          "tip": "Reflect on the concepts learned so far to identify areas that need further attention."
+        },
+        {
+          "week": 7,
+          "tip": "Progress to the fourth part of Data Structures to expand your technical skills."
+        }
+      ]
+    },
+    {
+      "resume": "d04_cse_messy",
+      "tasks": 8,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 1.41,
+      "summary_kept": true,
+      "tips_kept": 6,
+      "dropped": 2,
+      "drop_reasons": {
+        "tip_skill_not_in_plan": 2
+      },
+      "summary": "This plan focuses on learning data structures through a series of lessons and periodic revisions. These tasks cover the foundational concepts of data structures.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Begin your study of data structures by focusing on the first part of the material."
+        },
+        {
+          "week": 2,
+          "tip": "Review the concepts covered in the first week to ensure you have a solid understanding."
+        },
+        {
+          "week": 3,
+          "tip": "Continue your progress by working through the second part of the data structures lessons."
+        },
+        {
+          "week": 5,
+          "tip": "Advance to the third part of the data structures curriculum."
+        },
+        {
+          "week": 6,
+          "tip": "Reflect on the material studied so far to identify areas that need further review."
+        },
+        {
+          "week": 7,
+          "tip": "Proceed with the fourth part of the data structures lessons."
+        }
+      ]
+    },
+    {
+      "resume": "d05_ece_lora",
+      "tasks": 10,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 1.64,
+      "summary_kept": true,
+      "tips_kept": 6,
+      "dropped": 2,
+      "drop_reasons": {
+        "tip_skill_not_in_plan": 2
+      },
+      "summary": "This plan covers learning AutoCAD, Cable Sizing, and Python, interspersed with regular revision sessions. These tasks build foundational technical skills through structured learning and project work.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Focus on the initial concepts of AutoCAD to build a strong foundation."
+        },
+        {
+          "week": 3,
+          "tip": "Complete the second part of the AutoCAD learning to finalize your knowledge of the software."
+        },
+        {
+          "week": 5,
+          "tip": "Continue your progress by working through the second part of Cable Sizing."
+        },
+        {
+          "week": 6,
+          "tip": "Review your Cable Sizing progress and finish the final part of the Cable Sizing learning."
+        },
+        {
+          "week": 7,
+          "tip": "Apply your knowledge by building a small project using Python."
+        },
+        {
+          "week": 8,
+          "tip": "Perform a final review of all topics covered throughout the plan."
+        }
+      ]
+    },
+    {
+      "resume": "d06_ece_verification",
+      "tasks": 8,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 1.98,
+      "summary_kept": true,
+      "tips_kept": 5,
+      "dropped": 3,
+      "drop_reasons": {
+        "tip_skill_not_in_plan": 3
+      },
+      "summary": "This plan focuses on learning Bash in stages and includes regular revision sessions to consolidate knowledge. These tasks cover the entire progression from part 1 to part 4 of the Bash learning series.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Begin your study of Bash by focusing on the first part of the material."
+        },
+        {
+          "week": 2,
+          "tip": "Review the material covered in the previous week to ensure you understand the basics."
+        },
+        {
+          "week": 3,
+          "tip": "Continue your progress by working through the second part of the Bash learning material."
+        },
+        {
+          "week": 5,
+          "tip": "Advance your skills by completing the third part of the Bash learning material."
+        },
+        {
+          "week": 7,
+          "tip": "Focus on the fourth part of the Bash learning material to build on your existing knowledge."
+        }
+      ]
+    },
+    {
+      "resume": "d07_eee_substation",
+      "tasks": 13,
+      "weeks": 8,
+      "status": "unavailable",
+      "seconds": 1.35,
+      "summary_kept": false,
+      "tips_kept": 0,
+      "dropped": 0,
+      "drop_reasons": {},
+      "summary": null,
+      "week_tips": []
+    },
+    {
+      "resume": "d08_eee_motor_embedded",
+      "tasks": 10,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 1.77,
+      "summary_kept": true,
+      "tips_kept": 5,
+      "dropped": 3,
+      "drop_reasons": {
+        "tip_skill_not_in_plan": 3
+      },
+      "summary": "This plan covers analytical skills, AutoCAD, and cable sizing through a series of learning and revision tasks. These tasks are designed to build your technical proficiency over eight weeks.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Focus on understanding the core concepts of analytical skills."
+        },
+        {
+          "week": 3,
+          "tip": "Begin your study of AutoCAD with the first part of the material."
+        },
+        {
+          "week": 5,
+          "tip": "Complete the second part of the AutoCAD material."
+        },
+        {
+          "week": 7,
+          "tip": "Continue your progress by working through the second part of cable sizing."
+        },
+        {
+          "week": 8,
+          "tip": "Review your previous progress and finish the final part of cable sizing."
+        }
+      ]
+    },
+    {
+      "resume": "d09_mech_cnc_workshop",
+      "tasks": 9,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 1.59,
+      "summary_kept": true,
+      "tips_kept": 7,
+      "dropped": 1,
+      "drop_reasons": {
+        "tip_skill_not_in_plan": 1
+      },
+      "summary": "This plan covers 3D modeling, analytical skills, attention to detail, and AutoCAD through a series of learning modules and revision sessions. These tasks are designed to build your technical proficiency across these specific areas.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Focus on the foundational concepts of 3D modeling to prepare for the second part."
+        },
+        {
+          "week": 3,
+          "tip": "Complete the second part of 3D modeling to finalize your understanding of the skill."
+        },
+        {
+          "week": 4,
+          "tip": "Balance your revision of previous topics with the introduction of analytical skills."
+        },
+        {
+          "week": 5,
+          "tip": "Dedicate time to understanding the principles of attention to detail."
+        },
+        {
+          "week": 6,
+          "tip": "Use this time to consolidate your knowledge of all skills learned up to this point."
+        },
+        {
+          "week": 7,
+          "tip": "Begin the first part of AutoCAD to start building your proficiency with this tool."
+        },
+        {
+          "week": 8,
+          "tip": "Review your progress on all topics to ensure you have retained the information covered."
+        }
+      ]
+    },
+    {
+      "resume": "d10_mech_hvac",
+      "tasks": 9,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 1.46,
+      "summary_kept": true,
+      "tips_kept": 4,
+      "dropped": 4,
+      "drop_reasons": {
+        "tip_skill_not_in_plan": 4
+      },
+      "summary": "This plan covers 3D Modeling, Building Codes, and Cable Sizing through a series of learning sessions and revision periods. These tasks build foundational knowledge across three distinct technical areas.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Begin your study of 3D Modeling by focusing on the core concepts presented in the first part."
+        },
+        {
+          "week": 3,
+          "tip": "Complete your study of 3D Modeling by working through the second part of the material."
+        },
+        {
+          "week": 5,
+          "tip": "Start your introduction to Building Codes by focusing on the first part of the curriculum."
+        },
+        {
+          "week": 7,
+          "tip": "Finish the second part of the Building Codes material to complete this subject area."
+        }
+      ]
+    },
+    {
+      "resume": "d11_civil_highway",
+      "tasks": 9,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 1.43,
+      "summary_kept": true,
+      "tips_kept": 4,
+      "dropped": 4,
+      "drop_reasons": {
+        "tip_skill_not_in_plan": 4
+      },
+      "summary": "This plan covers 3D Modeling, Building Codes, and Cable Sizing through a series of learning sessions and revision periods. These tasks build foundational knowledge across three distinct technical areas.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Focus on the initial concepts of 3D Modeling to build a strong foundation for the next part."
+        },
+        {
+          "week": 3,
+          "tip": "Complete the second part of 3D Modeling to finalize your understanding of the skill."
+        },
+        {
+          "week": 5,
+          "tip": "Begin the first part of Building Codes by identifying the core regulations."
+        },
+        {
+          "week": 7,
+          "tip": "Finish the second part of Building Codes to complete this topic."
+        }
+      ]
+    },
+    {
+      "resume": "d12_civil_seismic",
+      "tasks": 8,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 1.48,
+      "summary_kept": true,
+      "tips_kept": 7,
+      "dropped": 1,
+      "drop_reasons": {
+        "tip_skill_not_in_plan": 1
+      },
+      "summary": "This plan focuses on learning data structures through a series of lessons and periodic revisions. These tasks cover the foundational concepts of data structures and provide time to consolidate your knowledge.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Focus on understanding the core concepts introduced in the first part of data structures."
+        },
+        {
+          "week": 2,
+          "tip": "Review the material covered in the previous week to ensure you have a solid grasp of the basics."
+        },
+        {
+          "week": 3,
+          "tip": "Continue building your knowledge by working through the second part of data structures."
+        },
+        {
+          "week": 5,
+          "tip": "Progress to the third part of data structures to expand your understanding."
+        },
+        {
+          "week": 6,
+          "tip": "Take this opportunity to reinforce the concepts you have learned in the previous weeks."
+        },
+        {
+          "week": 7,
+          "tip": "Engage with the fourth part of data structures to deepen your technical knowledge."
+        },
+        {
+          "week": 8,
+          "tip": "Complete a final review of the material covered to ensure all concepts are clear."
+        }
+      ]
+    },
+    {
+      "resume": "d13_nt_hr",
+      "tasks": 11,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 2.05,
+      "summary_kept": true,
+      "tips_kept": 6,
+      "dropped": 2,
+      "drop_reasons": {
+        "tip_skill_not_in_plan": 2
+      },
+      "summary": "This plan covers active listening, CRM, recruitment, candidate sourcing, and communication skills through learning, revision, and project work. These tasks build a foundation in professional interaction and recruitment processes.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Focus on the core concepts of active listening to prepare for future communication tasks."
+        },
+        {
+          "week": 2,
+          "tip": "Review previous material before starting the first part of CRM."
+        },
+        {
+          "week": 3,
+          "tip": "Complete the second part of CRM to finalize your understanding of the topic."
+        },
+        {
+          "week": 5,
+          "tip": "Apply your knowledge to build a project focused on recruitment."
+        },
+        {
+          "week": 7,
+          "tip": "Finish the second part of candidate sourcing to complete this skill area."
+        },
+        {
+          "week": 8,
+          "tip": "Review all covered topics and learn communication skills to conclude the plan."
+        }
+      ]
+    },
+    {
+      "resume": "d14_nt_sales",
+      "tasks": 15,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 1.66,
+      "summary_kept": true,
+      "tips_kept": 7,
+      "dropped": 1,
+      "drop_reasons": {
+        "tip_skill_not_in_plan": 1
+      },
+      "summary": "This plan covers a progression through active listening, sales, business development, CRM, recruitment, and candidate sourcing. Regular revision sessions are included to help consolidate these skills.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Focus on understanding the core principles of active listening."
+        },
+        {
+          "week": 2,
+          "tip": "Use the revision session to reinforce your initial learning before starting sales."
+        },
+        {
+          "week": 3,
+          "tip": "Complete the second part of sales and begin your introduction to business development."
+        },
+        {
+          "week": 5,
+          "tip": "Dedicate time to understanding both parts of CRM."
+        },
+        {
+          "week": 6,
+          "tip": "Take time to revise your previous topics before starting recruitment."
+        },
+        {
+          "week": 7,
+          "tip": "Finish the recruitment module and start learning candidate sourcing."
+        },
+        {
+          "week": 8,
+          "tip": "Use the final revision session to reflect on your learning before completing candidate sourcing."
+        }
+      ]
+    },
+    {
+      "resume": "d15_nt_content",
+      "tasks": 14,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 1.69,
+      "summary_kept": true,
+      "tips_kept": 8,
+      "dropped": 0,
+      "drop_reasons": {},
+      "summary": "This plan covers a range of professional skills including sales, business development, CRM, and communication. Consistent revision is scheduled to help consolidate your learning throughout the program.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Focus on understanding the core principles of attention to detail."
+        },
+        {
+          "week": 2,
+          "tip": "Review your previous notes before starting the first part of sales."
+        },
+        {
+          "week": 3,
+          "tip": "Complete the second part of sales and begin the first part of business development."
+        },
+        {
+          "week": 4,
+          "tip": "Use the revision session to solidify your understanding of business development before finishing the second part."
+        },
+        {
+          "week": 5,
+          "tip": "Work through both parts of CRM to build a comprehensive understanding of the topic."
+        },
+        {
+          "week": 6,
+          "tip": "After your revision, apply your focus to learning communication skills."
+        },
+        {
+          "week": 7,
+          "tip": "Dedicate time to exploring the concepts of creativity."
+        },
+        {
+          "week": 8,
+          "tip": "Ensure you revise all previous topics before starting the first part of digital marketing."
+        }
+      ]
+    },
+    {
+      "resume": "d16_nt_talent_acquisition",
+      "tasks": 13,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 1.93,
+      "summary_kept": true,
+      "tips_kept": 8,
+      "dropped": 0,
+      "drop_reasons": {},
+      "summary": "This plan covers a range of professional skills including active listening, CRM, communication, confidentiality, customer service, customer success, and employee engagement. Regular revision sessions are included to help consolidate your learning.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Focus on understanding the core principles of active listening."
+        },
+        {
+          "week": 2,
+          "tip": "Use the revision session to reflect on your progress before starting CRM part 1 of 2."
+        },
+        {
+          "week": 3,
+          "tip": "Complete CRM part 2 of 2 to finish your study of this topic."
+        },
+        {
+          "week": 4,
+          "tip": "Review your previous notes before beginning to learn communication skills."
+        },
+        {
+          "week": 5,
+          "tip": "Dedicate time to understanding the importance of confidentiality."
+        },
+        {
+          "week": 6,
+          "tip": "Review your past work before moving on to learn customer service."
+        },
+        {
+          "week": 7,
+          "tip": "Work through both parts of customer success to gain a complete overview."
+        },
+        {
+          "week": 8,
+          "tip": "Use the revision session to solidify your knowledge before starting employee engagement part 1 of 2."
+        }
+      ]
+    },
+    {
+      "resume": "d17_nt_accounts_ops",
+      "tasks": 13,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 1.71,
+      "summary_kept": true,
+      "tips_kept": 8,
+      "dropped": 0,
+      "drop_reasons": {},
+      "summary": "This plan covers a range of professional skills including communication, writing, management, and problem solving. It balances new learning with periodic revision sessions.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Focus on understanding the core principles of communication skills."
+        },
+        {
+          "week": 2,
+          "tip": "Review your previous notes before starting content writing."
+        },
+        {
+          "week": 3,
+          "tip": "Apply your creativity to practical scenarios."
+        },
+        {
+          "week": 4,
+          "tip": "Ensure you grasp the basics of financial reporting before the revision session."
+        },
+        {
+          "week": 5,
+          "tip": "Complete the second part of financial reporting and begin operations management."
+        },
+        {
+          "week": 6,
+          "tip": "Use the revision session to consolidate your knowledge of operations management."
+        },
+        {
+          "week": 7,
+          "tip": "Practice applying problem solving techniques to different situations."
+        },
+        {
+          "week": 8,
+          "tip": "Review your progress before starting process mapping."
+        }
+      ]
+    },
+    {
+      "resume": "d18_nt_digital_marketing",
+      "tasks": 14,
+      "weeks": 8,
+      "status": "ok",
+      "seconds": 1.48,
+      "summary_kept": true,
+      "tips_kept": 7,
+      "dropped": 1,
+      "drop_reasons": {
+        "tip_skill_not_in_plan": 1
+      },
+      "summary": "This plan covers a range of professional skills including communication, CRM, and problem solving. It incorporates regular revision sessions to consolidate learning.",
+      "week_tips": [
+        {
+          "week": 1,
+          "tip": "Focus on understanding the core principles of Active Listening."
+        },
+        {
+          "week": 2,
+          "tip": "Use the revision session to reinforce previous topics before starting Attention to Detail."
+        },
+        {
+          "week": 3,
+          "tip": "Break down the CRM learning into two distinct parts to manage the workload effectively."
+        },
+        {
+          "week": 4,
+          "tip": "Review your progress before moving on to Communication Skills."
+        },
+        {
+          "week": 5,
+          "tip": "Apply the concepts of Creativity to your current study routine."
+        },
+        {
+          "week": 6,
+          "tip": "Ensure you have a solid grasp of previous material before tackling Problem Solving."
+        },
+        {
+          "week": 7,
+          "tip": "Focus on practical application while learning Research Skills."
+        }
+      ]
+    }
+  ]
+}
