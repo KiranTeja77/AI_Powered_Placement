@@ -7,6 +7,8 @@ import {
   registerAs,
   registerViaApi,
   signIn,
+  startTest,
+  startUrl,
   type ProctoringChoice,
 } from './helpers.ts'
 
@@ -42,26 +44,6 @@ async function publishProctored(
   await createQuestion(faculty, questionText)
   await publishAssessment(faculty, title, questionText, '1', proctoring)
   return { title, questionText, faculty, staff, context }
-}
-
-async function startUrl(page: Page, title: string) {
-  await page.goto('/s/assessments')
-  const link = page.getByRole('link', { name: new RegExp(`Start.*${title}`) }).first()
-  return (await link.getAttribute('href'))!
-}
-
-/** The consent screen, the camera step when there is one, full screen, then Start. */
-async function startTest(page: Page, href: string, { camera }: { camera: boolean }) {
-  await page.goto(href)
-  const start = page.getByRole('button', { name: 'Start assessment' })
-  await expect(start).toBeDisabled()
-  await page.getByRole('checkbox', { name: /I have read what is checked/ }).click()
-  if (camera) {
-    await page.getByRole('button', { name: 'Check camera' }).click()
-    await expect(page.getByText('The camera is working.')).toBeVisible()
-  }
-  await page.getByRole('button', { name: 'Enter full screen' }).click()
-  await expect(start).toBeEnabled()
 }
 
 /** What a tab switch looks like to the page: it becomes hidden and the browser says so. */

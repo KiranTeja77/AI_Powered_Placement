@@ -8,17 +8,19 @@ import java.util.Optional;
  * the ones baked into the runner image (infra/piston); a student never picks a version.
  */
 public enum Language {
-    PYTHON("python", "python", "3.12.0", "main.py"),
-    JAVA("java", "java", "21.0.5", "Main.java"),
-    CPP("cpp", "c++", "10.2.0", "main.cpp"),
-    JAVASCRIPT("javascript", "javascript", "20.11.1", "main.js");
+    PYTHON("python", "python", "3.12.0", "main.py", 1.5),
+    JAVA("java", "java", "21.0.5", "Main.java", 2.0),
+    CPP("cpp", "c++", "10.2.0", "main.cpp", 1.0),
+    JAVASCRIPT("javascript", "javascript", "20.11.1", "main.js", 1.5);
 
     private final String code;
     private final String runtime;
     private final String version;
     private final String fileName;
+    private final double timeFactor;
 
-    Language(String code, String runtime, String version, String fileName) {
+    Language(String code, String runtime, String version, String fileName, double timeFactor) {
+        this.timeFactor = timeFactor;
         this.code = code;
         this.runtime = runtime;
         this.version = version;
@@ -41,6 +43,19 @@ public enum Language {
 
     public String fileName() {
         return fileName;
+    }
+
+    /**
+     * How many times the problem's base limit this language gets: Java starts a virtual machine and
+     * Python and JavaScript are interpreted, so they are given longer than compiled C++.
+     */
+    public double timeFactor() {
+        return timeFactor;
+    }
+
+    /** The limit for one test in this language, in milliseconds, from the problem's base limit. */
+    public int limitMs(int baseLimitMs) {
+        return (int) Math.round(baseLimitMs * timeFactor);
     }
 
     public static Optional<Language> fromCode(String code) {

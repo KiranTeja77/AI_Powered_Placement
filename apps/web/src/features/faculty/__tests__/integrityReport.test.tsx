@@ -92,6 +92,34 @@ describe('integrity report', () => {
     expect(within(region).getByText(/Not counted/)).toBeInTheDocument()
   })
 
+  it('says no events were flagged when only consent and returns are in the timeline', async () => {
+    api.proctorAttempt.mockResolvedValue({
+      ...DETAIL,
+      countsByType: {},
+      events: [
+        {
+          id: 'e0',
+          type: 'consent_given',
+          at: '2027-01-01T10:00:00Z',
+          questionNo: null,
+          counted: false,
+        },
+        {
+          id: 'e2',
+          type: 'tab_visible',
+          at: '2027-01-01T10:05:09Z',
+          questionNo: 2,
+          counted: false,
+        },
+      ],
+    })
+    renderScreen(<ProctoringPage />)
+    await openAsha()
+    const region = await screen.findByRole('region', { name: 'Review of Asha Rao' })
+    expect(await within(region).findByText('No flagged events.')).toBeInTheDocument()
+    expect(within(region).getByText('Returned to the test tab.')).toBeInTheDocument()
+  })
+
   it('saves a review, and asks for notes unless there is no issue', async () => {
     api.review.mockResolvedValue({ ...DETAIL, attempt: { ...ROW, outcome: 'escalate' } })
     renderScreen(<ProctoringPage />)

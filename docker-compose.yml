@@ -69,6 +69,10 @@ services:
       # No network inside a running program, and at most 64 KB of output from one.
       PISTON_DISABLE_NETWORKING: "true"
       PISTON_OUTPUT_MAX_SIZE: "65536"
+      # The most a request may ask for: 2 s base limit x 2 for Java, plus 1 s of CPU headroom. The API
+      # sends the real per-language limit with each run.
+      PISTON_RUN_TIMEOUT: "4000"
+      PISTON_RUN_CPU_TIME: "5000"
     expose:
       - "2000"
     networks: [internal]

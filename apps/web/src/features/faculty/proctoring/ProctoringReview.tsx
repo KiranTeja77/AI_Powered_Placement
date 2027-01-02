@@ -66,7 +66,7 @@ export function ProctoringReview({
       meta: { numeric: true },
       cell: ({ row }) => `${row.original.warnings} of ${row.original.warningLimit}`,
     },
-    { accessorKey: 'eventCount', header: 'Events', meta: { numeric: true } },
+    { accessorKey: 'eventCount', header: 'Flagged events', meta: { numeric: true } },
     {
       accessorKey: 'autoSubmitted',
       header: 'Auto-submitted',

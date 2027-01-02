@@ -32,6 +32,14 @@ const api = vi.hoisted(() => ({
   sendEvent: vi.fn(),
 }))
 vi.mock('@/lib/api/assessment-api', () => ({ studentApi: api }))
+// The coding question shows its problem inside the page; a stub keeps this test about events.
+vi.mock('../assessments/CodingAnswer', () => ({
+  CodingAnswer: ({ title }: { title: string }) => (
+    <div data-allow-clipboard>
+      <p>Solve {title} below.</p>
+    </div>
+  ),
+}))
 
 const NOW = '2027-01-01T10:00:00Z'
 const QUESTIONS: TakeQuestion[] = [
@@ -144,7 +152,7 @@ describe('a proctored test', () => {
   it('allows copy and paste inside the coding area without an event', async () => {
     setup()
     await userEvent.click(screen.getByRole('button', { name: 'Next' }))
-    const area = screen.getByText(/in the code editor/).closest('[data-allow-clipboard]')!
+    const area = screen.getByText(/Solve Two sum below/).closest('[data-allow-clipboard]')!
     expect(fireEvent.paste(area)).toBe(true)
     expect(api.sendEvent).not.toHaveBeenCalled()
   })

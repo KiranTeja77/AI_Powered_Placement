@@ -45,7 +45,10 @@ export interface ProblemDetail {
   starterCode: Record<CodeLanguage, string>
   sampleTests: SampleTest[]
   similarUrl: string | null
+  /** The problem's base limit per test. */
   timeLimitMs: number
+  /** The limit per test in each language: the base limit times the language's factor. */
+  timeLimitsMs: Record<CodeLanguage, number>
   solved: boolean
 }
 

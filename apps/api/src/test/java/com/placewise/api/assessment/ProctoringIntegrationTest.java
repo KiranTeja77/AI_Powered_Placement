@@ -275,14 +275,16 @@ class ProctoringIntegrationTest extends AssessmentTestBase {
 
         getAs("/api/v1/faculty/proctoring/attempts", faculty).andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1)).andExpect(jsonPath("$[0].warnings").value(2))
-                .andExpect(jsonPath("$[0].eventCount").value(3)).andExpect(jsonPath("$[0].outcome").doesNotExist())
+                .andExpect(jsonPath("$[0].eventCount").value(2)).andExpect(jsonPath("$[0].outcome").doesNotExist())
                 .andExpect(jsonPath("$[0].studentName").exists()).andExpect(jsonPath("$[0].rollNo").value("21CS101"));
         getAs("/api/v1/faculty/proctoring/attempts?assessmentId=" + UUID.randomUUID(), faculty)
                 .andExpect(jsonPath("$.length()").value(0));
         getAs("/api/v1/faculty/proctoring/attempts/" + attempt, faculty).andExpect(status().isOk())
+                // the timeline keeps the consent; the counts do not
                 .andExpect(jsonPath("$.events.length()").value(3))
                 .andExpect(jsonPath("$.countsByType.tab_hidden").value(1))
-                .andExpect(jsonPath("$.countsByType.copy_attempt").value(1));
+                .andExpect(jsonPath("$.countsByType.copy_attempt").value(1))
+                .andExpect(jsonPath("$.countsByType.consent_given").doesNotExist());
 
         putBody("/api/v1/faculty/proctoring/attempts/" + attempt + "/review", faculty,
                 Map.of("outcome", "needs_discussion", "note", "Talk to the student")).andExpect(status().isOk())
@@ -295,6 +297,35 @@ class ProctoringIntegrationTest extends AssessmentTestBase {
         getAs("/api/v1/faculty/proctoring/attempts/" + attempt, otherFaculty).andExpect(status().isNotFound());
         getAs("/api/v1/faculty/proctoring/attempts", otherFaculty).andExpect(jsonPath("$.length()").value(0));
         getAs("/api/v1/faculty/proctoring/attempts", token).andExpect(status().isForbidden());
+    }
+
+    @Test
+    void consentAndReturningToTheTestAreInTheTimelineButNotInTheCounts() throws Exception {
+        String test = publishedTest(settings("basic", 5, false, false));
+        String attempt = start(test, Map.of("consent", true));
+        ageEvents();
+        send(attempt, "tab_visible", null).andExpect(status().isOk()).andExpect(jsonPath("$.counted").value(false));
+        ageEvents();
+        send(attempt, "fullscreen_enter", null).andExpect(status().isOk());
+
+        getAs("/api/v1/faculty/proctoring/attempts", faculty).andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].warnings").value(0)).andExpect(jsonPath("$[0].eventCount").value(0));
+        getAs("/api/v1/faculty/proctoring/attempts/" + attempt, faculty).andExpect(status().isOk())
+                .andExpect(jsonPath("$.events.length()").value(3))
+                .andExpect(jsonPath("$.events[0].type").value("consent_given"))
+                .andExpect(jsonPath("$.countsByType").isEmpty());
+    }
+
+    @Test
+    void aSecondSessionIsCountedAsAnEventButNotAsAWarning() throws Exception {
+        String test = publishedTest(settings("basic", 5, false, false));
+        String attempt = start(test, Map.of("consent", true));
+        jdbc.update("INSERT INTO attempt_event (attempt_id, type, occurred_at, counted) VALUES (?::uuid, "
+                + "'second_session', now(), false)", attempt);
+        getAs("/api/v1/faculty/proctoring/attempts/" + attempt, faculty).andExpect(status().isOk())
+                .andExpect(jsonPath("$.attempt.warnings").value(0))
+                .andExpect(jsonPath("$.attempt.eventCount").value(1))
+                .andExpect(jsonPath("$.countsByType.second_session").value(1));
     }
 
     @Test

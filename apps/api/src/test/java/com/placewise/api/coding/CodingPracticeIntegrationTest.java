@@ -52,7 +52,7 @@ class CodingPracticeIntegrationTest extends CodingTestBase {
                 .andExpect(jsonPath("$.starterCode.python").exists())
                 .andExpect(jsonPath("$.similarUrl").value("https://example.org/practice/add"));
         String raw = detail.andReturn().getResponse().getContentAsString();
-        assertThat(raw).doesNotContain("10 20").doesNotContain("300").doesNotContain("hidden");
+        assertThat(raw).doesNotContain("10 20").doesNotContain("5945").doesNotContain("hidden");
     }
 
     @Test
@@ -87,13 +87,16 @@ class CodingPracticeIntegrationTest extends CodingTestBase {
                 .andExpect(jsonPath("$.results[2].label").value("Hidden 1"))
                 .andExpect(jsonPath("$.results[2].verdict").value("accepted"));
         String raw = result.andReturn().getResponse().getContentAsString();
-        assertThat(raw).doesNotContain("10 20").doesNotContain("300").doesNotContain("input")
+        assertThat(raw).doesNotContain("10 20").doesNotContain("5945").doesNotContain("input")
                 .doesNotContain("expected");
         assertThat(PistonStub.SHARED.executions()).isEqualTo(5);
         // every program the student's submission ran was Java (the rest are the runner's readiness probes)
         assertThat(PistonStub.SHARED.languages().stream().filter("java"::equals).count()).isGreaterThanOrEqualTo(5);
 
-        getAs(BASE + "/problems/" + id, token).andExpect(jsonPath("$.solved").value(true));
+        getAs(BASE + "/problems/" + id, token).andExpect(jsonPath("$.solved").value(true))
+                .andExpect(jsonPath("$.timeLimitsMs.java").value(4000))
+                .andExpect(jsonPath("$.timeLimitsMs.python").value(3000))
+                .andExpect(jsonPath("$.timeLimitsMs.cpp").value(2000));
         getAs(BASE + "/problems", token).andExpect(jsonPath("$.solved").value(1))
                 .andExpect(jsonPath("$.streakDays").value(1));
     }

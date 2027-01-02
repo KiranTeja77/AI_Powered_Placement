@@ -21,7 +21,8 @@ SEED = HERE.parent.parent / "apps/api/src/main/resources/seed/coding_problems.js
 def execute(url: str, code: str, stdin: str) -> dict:
     body = json.dumps({
         "language": "python", "version": "3.12.0", "files": [{"name": "main.py", "content": code}], "stdin": stdin,
-        "run_timeout": 2000, "compile_timeout": 10000, "run_memory_limit": 268435456,
+        # The reference solutions are Python, so they get Python's limit: the 2 s base limit times 1.5.
+        "run_timeout": 3000, "run_cpu_time": 4000, "compile_timeout": 10000, "run_memory_limit": 268435456,
     }).encode()
     request = urllib.request.Request(f"{url}/api/v2/execute", body, {"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=30) as response:

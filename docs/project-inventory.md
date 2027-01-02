@@ -604,7 +604,7 @@ Input: synthetic fixture `apps/ai-service/tests/fixtures/resumes/01_cse_fullstac
 - The accuracy figure (1.0 precision and recall) is on synthetic, self-labelled resumes and should not be quoted as real-world accuracy. No test on real resumes was found.
 - Contact and CGPA extraction rely on regular expressions and miss unusual formats.
 - Real areas are admin, the resume analyzer and, behind flags that are off by default, the question bank and mock tests (Phase 2). T&P, recruiter, training, drives, coding, proctoring, notifications, audit log and settings have no backend and show empty states; their forms say saving is not available.
-- Mock tests: short answers are marked by hand only (there is no automatic matching of the accepted answers), there is no negative marking, coding questions cannot be used in a test yet, and a coding question opens its practice problem in another tab, which a proctored test counts as a tab switch. A question or assessment cannot be changed once a student has started it.
+- Mock tests: short answers are marked by hand only (there is no automatic matching of the accepted answers), there is no negative marking, coding questions cannot be used in a test yet. A question or assessment cannot be changed once a student has started it.
 - Proctoring is a deterrent, not proof. It cannot see a second device, a person beside the student or a phone, and the camera check judges only the number of faces and the head turn, so glasses, poor light or a webcam placed to the side can raise false alerts. Events need human review. It needs a desktop browser with full screen.
 - `faculty_assignment` is created but unused. Department create and edit have no endpoint.
 - The ai-service has no authentication of its own; it relies on the internal Docker network.
@@ -665,7 +665,13 @@ default; the last two are named "Camera proctoring" and "Integrity reports"). A 
   (`apps/web/public/mediapipe`, served from this site; the WASM is copied by a Vite plugin). About 1 frame a
   second. `no_face` after 3 s, `multiple_faces` after 2 s, `face_away` after more than 5 s with the nose more
   than half an eye distance from the middle of the eyes. One event per episode. The rules are pure code with unit
-  tests on made-up landmarks. The CSP allows `wasm-unsafe-eval` for it.
+  tests on made-up landmarks. The library loads only when a Strict test starts (a dynamic import in
+  `useFaceCheck.ts`, its own 167 KB `vision_bundle` chunk; a test fails if it becomes a static import). The CSP
+  allows `wasm-unsafe-eval` for it on every page, not only on test-taking routes: the CSP is a `<meta>` tag in the
+  one `index.html` that serves every route, a meta policy is fixed when the document loads and does not change on
+  client-side navigation, and the repo ships no web server that could send a different header per path. A host
+  that does (nginx, a CDN) can send `Content-Security-Policy` headers per path instead, with `wasm-unsafe-eval`
+  only on `/s/assessments/*/take`, and drop the meta tag. It allows WebAssembly only, not `eval()`.
 - **Server-side, every mock test:** the server's deadline is the only clock and `AttemptSweeper` (every 15 s)
   submits expired attempts, so a closed tab does not extend a test; answers are saved on change and every 20 s;
   one active session per attempt (a second tab or device takes over, the first is paused and gets a 409
@@ -683,6 +689,5 @@ default; the last two are named "Camera proctoring" and "Integrity reports"). A 
   this test" on the result page; level, limit and fallback fields in the test builder; `/f/proctoring`
   (per-test table, timeline, counts, review form, exemptions).
 - **Not built or limited:** it cannot see a second device or another person; the camera judges only the number
-  of faces and head turn; a coding question opens its problem in another tab, which counts as a tab switch in a
-  proctored test; there is no automatic action beyond the optional auto-submit; a reviewed outcome changes no
+  of faces and head turn; there is no automatic action beyond the optional auto-submit; a reviewed outcome changes no
   score.

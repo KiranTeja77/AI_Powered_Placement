@@ -42,16 +42,24 @@ function Timeline({ events }: { events: ProctorEvent[] }) {
 
 function Counts({ counts }: { counts: Record<string, number> }) {
   const entries = Object.entries(counts).sort((a, b) => b[1] - a[1])
-  if (entries.length === 0) return null
   return (
-    <dl className="grid gap-x-4 gap-y-1 p-4 text-base sm:grid-cols-2">
-      {entries.map(([type, n]) => (
-        <div key={type} className="flex justify-between gap-2">
-          <dt className="text-text-muted">{EVENT_LABEL[type] ?? type}</dt>
-          <dd className="font-medium tabular-nums text-text">{n}</dd>
-        </div>
-      ))}
-    </dl>
+    <div className="space-y-2 p-4">
+      {entries.length === 0 ? (
+        <p className="text-base text-text-muted">No flagged events.</p>
+      ) : (
+        <dl className="grid gap-x-4 gap-y-1 text-base sm:grid-cols-2">
+          {entries.map(([type, n]) => (
+            <div key={type} className="flex justify-between gap-2">
+              <dt className="text-text-muted">{EVENT_LABEL[type] ?? type}</dt>
+              <dd className="font-medium tabular-nums text-text">{n}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <p className="text-sm text-text-muted">
+        Consent, returning to the test and entering full screen are in the timeline but not counted.
+      </p>
+    </div>
   )
 }
 

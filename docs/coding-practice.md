@@ -46,12 +46,19 @@ Pinned in `infra/piston/Dockerfile`: Python 3.12.0, GCC and G++ 10.2.0, Node 20.
 
 | Limit | Value |
 | --- | --- |
-| Time per test | 2 s (each problem may set less) |
+| Time per test | Base limit 2 s (each problem may set less), times a factor for the language: C++ x1 (2 s), Python x1.5 (3 s), JavaScript x1.5 (3 s), Java x2 (4 s) |
 | Memory | 256 MB |
 | Output | 64 KB |
 | Compile time | 10 s |
 | Code size | 64 KB |
 | Runs and submits | 10 per student per minute (held in memory, so one API instance) |
+
+The factors exist because Java starts a virtual machine and Python and JavaScript are interpreted, so
+the same correct solution is slower there than in C++. `Language.limitMs` applies the factor, the problem
+page shows the limit for the chosen language, and a problem's detail carries `timeLimitsMs` with all four.
+Piston caps each request at its own configured maximum, so `docker-compose.yml` sets
+`PISTON_RUN_TIMEOUT=4000` (2 s base x 2) and `PISTON_RUN_CPU_TIME=5000` (1 s of CPU headroom, because
+a Java machine uses several threads to start). The API never asks for more than 4 s.
 
 ## Verdicts
 
@@ -87,8 +94,8 @@ readable only by an admin and by the student who wrote it.
 With `coding.in_assessments` on, a coding question in the bank can point at a practice problem. When
 the attempt ends, the question is marked from the student's best submission on that problem made
 between the start of the attempt and now: marks are the share of tests passed. No submission is zero.
-The test player names the practice problem and links to it; the student solves it in the code editor
-(in a new tab) while the attempt is open.
+The test player shows the problem, the editor, Run and Submit inside the test page, so nothing opens
+in another tab and a proctored test never counts a tab switch for it.
 
 ## Tests
 

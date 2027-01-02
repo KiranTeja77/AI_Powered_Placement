@@ -35,6 +35,7 @@ const PROBLEM = {
   sampleTests: [{ position: 1, input: '3\n1 2 4\n', expectedOutput: '6\n', explanation: null }],
   similarUrl: 'https://example.org/practice',
   timeLimitMs: 2000,
+  timeLimitsMs: { python: 3000, java: 4000, cpp: 2000, javascript: 3000 },
   solved: false,
 }
 
@@ -117,6 +118,22 @@ describe('problem page', () => {
     await userEvent.click(await screen.findByRole('option', { name: 'Python' }))
     expect(screen.getByLabelText('Code')).toHaveValue('print(1)')
     expect(screen.getByText('No submissions yet')).toBeInTheDocument()
+  })
+
+  it('shows the time limit of the chosen language', async () => {
+    routeTo({
+      'GET /api/v1/student/coding/problems/p1': () => json(PROBLEM),
+      'GET /api/v1/student/coding/problems/p1/submissions': () => json([]),
+    })
+    open()
+    await screen.findByLabelText('Code')
+    expect(screen.getByText(/In Python your code gets 3 seconds per test/)).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('combobox', { name: 'Language' }))
+    await userEvent.click(await screen.findByRole('option', { name: 'Java' }))
+    expect(screen.getByText(/In Java your code gets 4 seconds per test/)).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('combobox', { name: 'Language' }))
+    await userEvent.click(await screen.findByRole('option', { name: 'C++' }))
+    expect(screen.getByText(/In C\+\+ your code gets 2 seconds per test/)).toBeInTheDocument()
   })
 
   it('run shows the sample results with the expected and actual output', async () => {

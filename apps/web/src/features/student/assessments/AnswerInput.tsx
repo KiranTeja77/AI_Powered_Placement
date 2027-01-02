@@ -4,6 +4,7 @@ import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Textarea } from '@/components/ui/textarea'
 import type { TakeQuestion } from '@/lib/api/assessment-types'
+import { CodingAnswer } from './CodingAnswer'
 
 interface AnswerInputProps {
   question: TakeQuestion
@@ -55,21 +56,7 @@ export function AnswerInput({ question, values, onChange }: AnswerInputProps) {
   }
   if (question.type === 'coding') {
     return question.problemId ? (
-      <div data-allow-clipboard className="grid gap-2 text-sm text-text">
-        <p>
-          Solve <span className="font-medium">{question.problemTitle}</span> in the code editor.
-          Your marks follow the share of its tests you pass, using your best submission made during
-          this attempt.
-        </p>
-        <a
-          href={`/s/practice/coding/${question.problemId}`}
-          target="_blank"
-          rel="noreferrer"
-          className="w-fit text-primary underline-offset-2 hover:underline"
-        >
-          Open the problem in a new tab
-        </a>
-      </div>
+      <CodingAnswer problemId={question.problemId} title={question.problemTitle} />
     ) : (
       <p className="text-sm text-text-muted">A teacher marks this question after you submit.</p>
     )

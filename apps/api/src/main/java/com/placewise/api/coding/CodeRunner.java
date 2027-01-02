@@ -35,7 +35,10 @@ public class CodeRunner {
         });
     }
 
-    /** Runs every case. Throws {@link RunnerUnavailableException} if the runner fails on any of them. */
+    /**
+     * Runs every case, each allowed the problem's base limit scaled for the language (see
+     * {@link Language#limitMs(int)}). Throws {@link RunnerUnavailableException} if the runner fails on any of them.
+     */
     public List<Result> runAll(Language language, String code, List<Case> cases, int timeLimitMs) {
         if (cases.isEmpty()) {
             return List.of();
@@ -72,7 +75,7 @@ public class CodeRunner {
     }
 
     private Result runOne(Language language, String code, Case c, int timeLimitMs) {
-        RunOutcome outcome = piston.run(language, code, c.input(), timeLimitMs);
+        RunOutcome outcome = piston.run(language, code, c.input(), language.limitMs(timeLimitMs));
         Verdict verdict = Grader.grade(outcome, c.expected(), language);
         return new Result(c, verdict, outcome.wallTimeMs(), outcome.stdout());
     }
